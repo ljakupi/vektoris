@@ -16,7 +16,8 @@ stills and video with `wgpu`. No GUI, no modelling, no realistic rendering.
 | `scripts/gate.sh` | **The gate.** fmt check, clippy (warnings are errors), all tests, rustdoc. Exit 0 = passing. No CI exists; this is the only protection for `main`. |
 | `cargo test -p <crate> <filter>` | Fast inner loop while working. |
 | `scripts/approve-golden.sh --list` | List pending golden candidates. Approving is **human only** (interactive terminal). |
-| `scripts/clean-build-cache.sh` | Clear the shared build cache. **Never run `cargo clean`.** |
+| `scripts/check-test-immutability.py <red-sha>` | Fails if tests, gate config or golden references changed since the RED commit. |
+| `scripts/clean-build-cache.sh` | Clear the shared build cache (human only). **Never run `cargo clean`.** |
 
 Builds share one Cargo `build-dir` across all worktrees (`.cargo/config.toml`). Cargo
 locks it, so a build may print "Blocking waiting for file lock": that is another worktree
@@ -97,8 +98,14 @@ testkit   (dev-dependency only)                  (golden images, fixture paths)
    the public interface changed. Approves or sends it back to the implementer (two
    rounds at most, then the issue is flagged to a human).
 
-Entry point: the `implement-issue` skill. Flagging = comment on the issue with reason and
-evidence, add the `needs-human` label, stop that issue, continue the others.
+Entry point: the `implement-issue` skill (`/implement-issue 5 8`); each issue runs in its
+own worktree under `.claude/worktrees/` (at most 2 in parallel). Flagging = comment on the
+issue with reason and evidence, add the `needs-human` label, stop that issue, continue
+the others. Spikes (`type:spike`) skip RED. Wiring and sources: `.claude/README.md`.
+
+Commits: `[RED #<n>] <issue title>`, `[GREEN #<n>] <summary>`; end every commit message
+with a `Co-Authored-By: Claude <model> <noreply@anthropic.com>` trailer. Issues are
+written with the `write-issue` skill; placeholders must be detailed before implementation.
 
 ## Documentation rule
 
@@ -110,14 +117,17 @@ format) updates `docs/agent-guide.md` in the same pull request. Every `json shot
 ## Never
 
 - Never edit protected test paths outside the RED step, or weaken lints
-  (`[workspace.lints]`, `clippy.toml`, `rustfmt.toml`), `scripts/gate.sh` or
-  `.claude/` to make something pass.
+  (`[workspace.lints]`, `[profile.*]`, `clippy.toml`, `rustfmt.toml`), `scripts/`,
+  `.cargo/`, `.claude/` or this file to make something pass. Silence a lint only with
+  `#[expect(lint, reason = "...")]`.
 - Never approve or create golden references, or run `scripts/approve-golden.sh`.
 - Never run `cargo clean`, delete the shared build cache, or kill other processes.
 - Never push to `main` directly, force-push, rewrite published history, or merge
   without a passing gate after rebasing on the latest `main`.
 - Never add network access outside `vektoris-assets/fetch`, and never download assets
-  from websites; source packs are placed in `catalog/staging/` by a human.
+  from websites; source packs are placed in `catalog/staging/` by a human. The only
+  exception: exact pinned URLs listed in an issue (e.g. Khronos test fixtures at a fixed
+  commit), verified by SHA-256.
 - Never commit assets without a recorded CC0 (or equivalent) license, or exceed the
   25 MB core-set budget.
 - Never add dependencies, crates or public API beyond the issue's interface sketch

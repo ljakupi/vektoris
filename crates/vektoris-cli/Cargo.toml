@@ -12,6 +12,8 @@ publish.workspace = true
 [[bin]]
 name = "vektoris"
 path = "src/main.rs"
+# Same name as the `vektoris` library crate; documenting both collides in target/doc.
+doc = false
 
 [dependencies]
 clap.workspace = true

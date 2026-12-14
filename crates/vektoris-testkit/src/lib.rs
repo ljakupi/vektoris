@@ -12,4 +12,6 @@
 pub mod golden;
 pub mod paths;
 
-pub use golden::{GoldenFailure, GoldenStore, Tolerance, assert_golden, compare};
+pub use golden::{
+    GoldenFailure, GoldenStore, PENDING_ENV, Tolerance, assert_golden, compare, golden_verdict,
+};

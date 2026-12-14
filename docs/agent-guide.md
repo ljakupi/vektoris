@@ -1,3 +1,150 @@
 # Vektoris agent guide
 
-Placeholder; the structured skeleton is written in setup Part 5.
+How to use Vektoris, written for AI agents. Read this document and nothing else to
+compose, check and render shots.
+
+> **Status (December 2026): early development.** Sections marked *Not yet available*
+> describe features that do not exist yet; their issue number says where they are being
+> built. Do not use fields or commands from those sections.
+
+## Contents
+
+1. [What Vektoris does](#1-what-vektoris-does)
+2. [Workflow](#2-workflow)
+3. [Conventions](#3-conventions)
+4. [Shot files](#4-shot-files)
+5. [Sequence files](#5-sequence-files)
+6. [Asset catalog](#6-asset-catalog)
+7. [Asset requests](#7-asset-requests)
+8. [Errors and validators](#8-errors-and-validators)
+9. [Command-line interface](#9-command-line-interface)
+10. [MCP tools](#10-mcp-tools)
+11. [Worked examples](#11-worked-examples)
+12. [Limits and known gaps](#12-limits-and-known-gaps)
+
+---
+
+## 1. What Vektoris does
+
+Vektoris turns a declarative **shot file** into a 3D previz: it assembles a scene from
+pre-made, openly licensed (CC0) assets, places characters and props, animates them,
+points a virtual camera, checks the scene for spatial mistakes, and renders
+blockout-quality stills and video.
+
+The renders are **reference material for downstream video models**: shape, proportion,
+position, motion and camera are accurate; surfaces are flat colours on purpose.
+
+Vektoris does **not**: model or sculpt new objects, texture or rig them, render
+realistically (no PBR, global illumination, hair or cloth), write stories, generate
+reference images, or call video models. If an object you need is not in the catalog, you
+use a primitive stand-in or request an asset (section 7).
+
+## 2. Workflow
+
+1. **Find assets** in the catalog (section 6) and note their IDs and real-world sizes.
+2. **Write a shot file** (section 4): set, cast, actions, camera, lighting.
+3. **Validate** it: schema errors and spatial diagnostics come back with a code, the
+   field or objects involved, and a suggested fix (section 8). Fix and repeat.
+4. **Preview**: stills and a contact sheet (camera view, top-down plan, side elevation).
+5. **Render** the full shot to PNG frames (and MP4 when `ffmpeg` is installed).
+
+Every step is stateless: one file in, one result out.
+
+*Commands for steps 3–5: not yet available (CLI in #33, #34, #54; MCP in #56).*
+
+## 3. Conventions
+
+These are fixed. Every number in a shot file follows them.
+
+| Topic | Convention |
+|---|---|
+| Axes | Right-handed, **+Y up**. Ground is the plane y = 0. Same as glTF. |
+| Length | **Metres** |
+| Facing | Assets and characters face **+Z**. A camera looks along its local −Z. |
+| Placement | `position_m` places an object's **ground point** (bottom centre of its bounding box). `[0, 0, 0]` = standing on the ground at the origin. |
+| Rotation | `yaw_deg`: degrees about +Y, counter-clockwise seen from above; `yaw_deg: 90` turns an object facing +Z to face +X. Or `rotation_deg: [x, y, z]`: intrinsic X→Y→Z Euler degrees. Never both. |
+| Time | Seconds. `fps` is an integer (24, 25, 30, 48, 50, 60). `duration_s × fps` must be a whole number. Frame n is shown at t = n / fps. Intervals `from_s`–`to_s` include `from_s` and exclude `to_s`. |
+| Units in names | Every number with a unit has it in its field name: `_m`, `_s`, `_deg`, `_mm`, `_px`. |
+| Colour | sRGB hex strings, `"#rrggbb"`. |
+| Camera lens | `focal_length_mm` on a sensor of `sensor_mm` (default 36 × 24 mm, full frame); horizontal field of view from the sensor width. |
+| IDs | Object IDs in a shot: `snake_case`, unique. Catalog assets: `catalog:<category>/<name>`. glTF files: `file:<path>` relative to the shot file. |
+
+## 4. Shot files
+
+A shot is one continuous camera take with a fixed duration and frame rate, written as
+JSON (`.json`) or RON (`.ron`). Unknown fields are errors, so typos are caught.
+
+*Not yet available: the schema is being built in #11 (header, output, set, cast),
+#12 (camera, lighting), #13 (validation) and #14 (JSON Schema). This section will list
+every field with its type, unit, default and meaning.*
+
+### 4.1 Header and output
+*Not yet available (#11).*
+
+### 4.2 Set: props, primitives, generators
+*Not yet available (#11, #19, #20, #21).*
+
+### 4.3 Cast
+*Not yet available (#11, #21; animated characters in Phase 4).*
+
+### 4.4 Actions and motion
+*Not yet available (Phase 4: #40–#44).*
+
+### 4.5 Camera
+*Not yet available (#12, #22; camera moves and framing helpers in #47, #48).*
+
+### 4.6 Lighting and background
+*Not yet available (#12, #22; presets and shadows in #49).*
+
+### 4.7 JSON Schema
+*Not yet available (#14).*
+
+## 5. Sequence files
+
+*Not yet available (#60).* A sequence lists shots and shared definitions (cast, set, base
+lighting) so consecutive shots stay consistent.
+
+## 6. Asset catalog
+
+*Not yet available (#15, #16, #18).* This section will describe catalog entries (ID,
+tags, description, real-world dimensions, license), the bundled core set, and how to
+search.
+
+## 7. Asset requests
+
+*Not yet available (#21 for the "asset missing" result; download and approval flow in
+#58, #59).* When no catalog entry fits, Vektoris reports the missing asset with the
+closest candidates; downloads happen only after the caller approves them.
+
+## 8. Errors and validators
+
+### 8.1 Schema errors
+*Not yet available (#13).* Table of error codes, meanings and fixes.
+
+### 8.2 Spatial validators
+*Not yet available (Phase 3: #25–#31; motion in #45).* Framing, camera clearance, line of
+sight, ground contact, interpenetration, scale sanity, motion sanity: what each checks,
+its diagnostic codes and how to fix them.
+
+## 9. Command-line interface
+
+*Not yet available (#33 `validate`, #34 `preview`, #35 `schema`, #54 `render`).*
+
+## 10. MCP tools
+
+*Not yet available (#56).*
+
+## 11. Worked examples
+
+*Not yet available (first complete example in #23).* Every example in this guide that is
+tagged `json shot`, `ron shot`, `json sequence` or `ron sequence` is checked by the test
+suite, so examples always match the current schema.
+
+## 12. Limits and known gaps
+
+- Blockout fidelity only: flat colours, simple lighting.
+- Characters (Phase 4): humanoids on one standard skeleton; no faces, fingers, clothing or
+  hair; no animals. Children are approximated by scaling a teen body.
+- Motion clips come from game-oriented libraries; everyday actions (cooking, typing,
+  hugging) are thin.
+- Rendering is tested on Apple Silicon (Metal).

@@ -142,3 +142,16 @@ fn invalid_names_are_rejected() {
         );
     }
 }
+
+#[test]
+fn record_pending_mode_tolerates_only_reviewable_failures() {
+    let (_dir, store) = store();
+    let img = solid(2, 2, [9, 9, 9, 255]);
+    let missing = store.check("pending_case", &img, Tolerance::RENDER);
+    assert!(golden_verdict(missing, true).is_ok());
+    let missing_again = store.check("pending_case", &img, Tolerance::RENDER);
+    assert!(golden_verdict(missing_again, false).is_err());
+    let invalid = store.check("Bad Name", &img, Tolerance::RENDER);
+    assert!(golden_verdict(invalid, true).is_err());
+    assert!(golden_verdict(Ok(()), false).is_ok());
+}

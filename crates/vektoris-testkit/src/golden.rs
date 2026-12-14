@@ -330,12 +330,45 @@ fn is_valid_name(name: &str) -> bool {
         })
 }
 
+/// Environment variable that switches golden assertions into *record-pending* mode.
+///
+/// Only the `implement-issue` orchestrator sets it (`VEKTORIS_GOLDEN_PENDING=record`), to
+/// check that everything except not-yet-approved golden images passes. In that mode a
+/// missing or mismatching reference writes its candidate and does **not** fail the test;
+/// pending candidates are then listed with `scripts/approve-golden.sh --list`. Agents in
+/// the TDD roles are blocked from setting it, and the final gate before a merge never
+/// sets it.
+pub const PENDING_ENV: &str = "VEKTORIS_GOLDEN_PENDING";
+
+/// Decide whether a golden check result fails the test.
+///
+/// Returns `Err(message)` when the test must fail. In record-pending mode, failures that
+/// a human must review (missing, size mismatch, mismatch) are tolerated; invalid names and
+/// I/O errors still fail.
+pub fn golden_verdict(
+    result: Result<(), GoldenFailure>,
+    record_pending: bool,
+) -> Result<(), String> {
+    match result {
+        Ok(()) => Ok(()),
+        Err(
+            GoldenFailure::Missing { .. }
+            | GoldenFailure::SizeMismatch { .. }
+            | GoldenFailure::Mismatch { .. },
+        ) if record_pending => Ok(()),
+        Err(failure) => Err(failure.to_string()),
+    }
+}
+
 /// Assert that `actual` matches the workspace golden reference `name`
-/// (`tests/golden/<name>.png`) within `tolerance`. Panics with review instructions otherwise.
+/// (`tests/golden/<name>.png`) within `tolerance`. Panics with review instructions otherwise
+/// (see [`PENDING_ENV`] for the orchestrator-only record-pending mode).
 #[track_caller]
 pub fn assert_golden(name: &str, actual: &RgbaImage, tolerance: Tolerance) {
-    if let Err(failure) = GoldenStore::workspace().check(name, actual, tolerance) {
-        panic!("{failure}");
+    let record_pending = std::env::var(PENDING_ENV).is_ok_and(|v| v == "record");
+    let result = GoldenStore::workspace().check(name, actual, tolerance);
+    if let Err(message) = golden_verdict(result, record_pending) {
+        panic!("{message}");
     }
 }
 

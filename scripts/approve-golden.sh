@@ -6,8 +6,12 @@
 #   scripts/approve-golden.sh --list                  show pending candidates
 #
 # For each name: opens the reference (if any), the candidate and the diff in Preview,
-# asks for confirmation, then copies the candidate to tests/golden/<name>.png and
-# records the machine it was produced on in tests/golden/<name>.meta.json.
+# asks for confirmation, then copies the candidate to tests/golden/<name>.png, records
+# the machine it was produced on in tests/golden/<name>.meta.json, and commits the
+# approved files with a `Golden-Approved: <names>` trailer. The trailer is what the
+# test-immutability check accepts as human approval; agents never write it.
+#
+# Run it in the checkout (or issue worktree) that produced the candidates.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -35,6 +39,7 @@ chip="$(sysctl -n machdep.cpu.brand_string)"
 wgpu_version="$(awk '/^name = "wgpu"$/{getline; gsub(/version = |"/,""); print; exit}' Cargo.lock)"
 commit="$(git rev-parse --short HEAD)"
 
+approved=()
 for name in "$@"; do
   candidate="$candidates/$name.png"
   diff="$candidates/$name.diff.png"
@@ -70,5 +75,18 @@ for name in "$@"; do
 }
 META
   rm -f "$candidate" "$diff"
-  echo "approved $name -> $reference (commit it with a message that says why it changed)"
+  approved+=("$name")
+  echo "approved $name -> $reference"
 done
+
+if [[ ${#approved[@]} -eq 0 ]]; then
+  echo "nothing approved"
+  exit 0
+fi
+read -r -p "Why are these references new or changed? (one line for the commit message): " why
+for name in "${approved[@]}"; do
+  git add "tests/golden/$name.png" "tests/golden/$name.meta.json"
+done
+names="$(IFS=,; echo "${approved[*]}")"
+git commit -q -m "Approve golden references: ${names}" -m "${why:-no reason given}" --trailer "Golden-Approved: ${names}"
+echo "committed: $(git log -1 --format='%h %s')"

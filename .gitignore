@@ -16,3 +16,6 @@
 
 # OS
 .DS_Store
+
+# Python bytecode from workflow scripts
+__pycache__/
