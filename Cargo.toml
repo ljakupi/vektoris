@@ -21,6 +21,7 @@ publish = false
 vektoris-testkit = { path = "crates/vektoris-testkit" }
 
 glam = { version = "0.33.12", features = ["serde"] }
+thiserror = "2.0.21"
 
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 serde_json = "1.0.157"

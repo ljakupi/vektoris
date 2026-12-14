@@ -4,7 +4,10 @@
 
 pub use glam;
 
+pub mod color;
+pub mod id;
 pub mod rotation;
+pub mod time;
 pub mod transform;
 
 pub use transform::Transform;
