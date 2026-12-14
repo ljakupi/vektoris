@@ -4,6 +4,7 @@
 
 mod context;
 mod error;
+mod mesh_cache;
 mod readback;
 mod renderer;
 

@@ -86,9 +86,16 @@ pub(crate) fn readback(
     let padded = unpadded.div_ceil(align) * align;
     let padded_u32 = u32::try_from(padded)
         .map_err(|_| RenderError::Readback("row size exceeds u32".to_owned()))?;
+    let buffer_size = padded * u64::from(height_px);
+    let max_buffer = device.limits().max_buffer_size;
+    if buffer_size > max_buffer {
+        return Err(RenderError::Readback(format!(
+            "readback buffer of {buffer_size} bytes exceeds the device limit of {max_buffer} bytes"
+        )));
+    }
     let buffer = device.create_buffer(&wgpu::BufferDescriptor {
         label: Some("readback buffer"),
-        size: padded * u64::from(height_px),
+        size: buffer_size,
         usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
         mapped_at_creation: false,
     });

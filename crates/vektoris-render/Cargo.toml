@@ -12,14 +12,15 @@ publish.workspace = true
 [dependencies]
 vektoris-core.workspace = true
 vektoris-scene.workspace = true
+vektoris-camera.workspace = true
 wgpu.workspace = true
 pollster.workspace = true
+bytemuck.workspace = true
 image.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
-vektoris-camera.workspace = true
 
 [lints]
 workspace = true
