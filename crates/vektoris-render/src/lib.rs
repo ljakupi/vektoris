@@ -4,8 +4,11 @@
 
 mod context;
 mod error;
+mod mesh_cache;
 mod readback;
+mod renderer;
 
 pub use context::{AdapterSummary, GpuContext};
 pub use error::RenderError;
 pub use readback::{render_clear, save_png};
+pub use renderer::{CLAY_COLOR, RenderSettings, Renderer, Shading};

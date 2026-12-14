@@ -1397,11 +1397,14 @@ version = "0.1.0"
 name = "vektoris-render"
 version = "0.1.0"
 dependencies = [
+ "bytemuck",
  "image",
  "pollster",
  "tempfile",
  "thiserror",
+ "vektoris-camera",
  "vektoris-core",
+ "vektoris-scene",
  "wgpu",
 ]
 

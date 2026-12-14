@@ -24,6 +24,10 @@ pub enum RenderError {
     /// Copying the rendered texture back to the CPU failed.
     #[error("texture readback failed: {0}")]
     Readback(String),
+    /// The GPU reported a validation or out-of-memory error while creating resources or
+    /// recording a render.
+    #[error("gpu error: {0}")]
+    Gpu(String),
     /// Reading or writing a file failed.
     #[error("i/o error: {0}")]
     Io(String),
