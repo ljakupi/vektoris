@@ -1,0 +1,19 @@
+[package]
+name = "vektoris-testkit"
+description = "Test support for the Vektoris workspace: golden-image comparison with tolerance, candidate output and fixture paths. Dev-dependency only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+image.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

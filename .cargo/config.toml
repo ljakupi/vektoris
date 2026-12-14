@@ -1,0 +1,12 @@
+# Shared intermediate build cache for every checkout and git worktree of Vektoris.
+#
+# Registry dependencies (wgpu, parry3d, image, ...) compile once and are reused by
+# all worktrees. Cargo locks the build-dir, so concurrent builds from parallel
+# worktrees take turns instead of overheating the laptop. Final artifacts (binaries,
+# golden candidates) stay in each worktree's own `target/`, so worktrees never
+# overwrite each other's outputs.
+#
+# Never run `cargo clean` (it would wipe the shared cache under every worktree);
+# use `scripts/clean-build-cache.sh` instead.
+[build]
+build-dir = "{cargo-cache-home}/build-cache/vektoris"

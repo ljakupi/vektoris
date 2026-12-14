@@ -1,0 +1,5 @@
+# Tests may unwrap/expect freely; library code may not (workspace lint `unwrap_used`).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true
+allow-dbg-in-tests = false

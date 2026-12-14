@@ -1,0 +1,18 @@
+# Build outputs (intermediate artifacts live in the shared build-dir, see .cargo/config.toml)
+/target/
+
+# Local-only planning notes
+.local
+
+# Claude Code: per-user settings and agent worktrees
+.claude/settings.local.json
+.claude/worktrees/
+
+# Asset intake: source packs downloaded by a human, processed by agents, never committed
+/catalog/staging/
+
+# Workflow run state (implement-issue)
+/.vektoris-runs/
+
+# OS
+.DS_Store

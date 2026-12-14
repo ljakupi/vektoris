@@ -1,0 +1,45 @@
+[package]
+name = "vektoris-tests"
+description = "Workspace-level tests: crate boundaries, catalog budget, agent-guide examples, end-to-end and validator cases."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+autotests = false
+autobenches = false
+
+[lib]
+path = "src/lib.rs"
+
+[[test]]
+name = "boundaries"
+path = "boundaries.rs"
+
+[[test]]
+name = "catalog"
+path = "catalog.rs"
+
+[[test]]
+name = "agent_guide"
+path = "agent_guide.rs"
+
+[[test]]
+name = "e2e"
+path = "e2e/main.rs"
+
+[[test]]
+name = "validators"
+path = "validators/main.rs"
+
+[dependencies]
+serde_json.workspace = true
+ron.workspace = true
+
+[dev-dependencies]
+vektoris-testkit.workspace = true
+
+[lints]
+workspace = true

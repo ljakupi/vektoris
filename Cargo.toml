@@ -1,0 +1,55 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "tests"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ljakupi/vektoris"
+authors = ["Vektoris contributors"]
+publish = false
+
+[workspace.dependencies]
+# Every external dependency is declared here once, with its version, and only when a
+# crate actually uses it (Cargo warns about unused ones). Verified versions for the
+# planned dependencies are listed in docs/PLAN.md, "Library versions". Which crate may
+# use which dependency is enforced by tests/boundaries.rs (see CLAUDE.md).
+#
+# Note: glam must stay on 0.33 (parry3d 0.31 uses glam 0.33 via glamx 0.3).
+vektoris-testkit = { path = "crates/vektoris-testkit" }
+
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+serde_json = "1.0.157"
+ron = "0.12.3"
+clap = { version = "4.6.10", features = ["derive"] }
+tempfile = "3.27.0"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+[workspace.lints.cargo]
+unused_dependencies = "deny"
+unused_workspace_dependencies = "deny"
+
+[profile.dev]
+# Line tables keep backtraces useful while cutting build-dir size and link time.
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+# Dependencies (image decoding, glTF parsing, parry) are slow unoptimised; they compile
+# once into the shared build-dir, so the cost is paid rarely.
+opt-level = 2

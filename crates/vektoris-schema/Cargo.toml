@@ -1,0 +1,13 @@
+[package]
+name = "vektoris-schema"
+description = "Shot and sequence file types: serde (JSON and RON) parsing, type-level validation, and JSON Schema export."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

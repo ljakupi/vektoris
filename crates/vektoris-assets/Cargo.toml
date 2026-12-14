@@ -1,0 +1,16 @@
+[package]
+name = "vektoris-assets"
+description = "Asset catalog index and search, glTF import into core mesh types, normalisation, hashing, and (behind the `fetch` feature) approved downloads."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[features]
+fetch = []
+
+[lints]
+workspace = true

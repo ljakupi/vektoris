@@ -1,0 +1,17 @@
+[package]
+name = "vektoris-mcp"
+description = "MCP server exposing Vektoris operations as tools (binary `vektoris-mcp`)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "vektoris-mcp"
+path = "src/main.rs"
+
+[lints]
+workspace = true

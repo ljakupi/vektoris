@@ -1,0 +1,13 @@
+[package]
+name = "vektoris-core"
+description = "Shared foundations: math types (glam), units, coordinate conventions, IDs, CPU mesh and bounding-box types, and the common error type."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

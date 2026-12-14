@@ -1,0 +1,13 @@
+[package]
+name = "vektoris-render"
+description = "Headless wgpu renderer: previz passes, preview stills and contact sheets, depth pass, PNG frames and optional ffmpeg encoding."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

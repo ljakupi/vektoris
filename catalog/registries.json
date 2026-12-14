@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "registries": [
+    {
+      "id": "vektoris-catalog",
+      "description": "CC0 asset mirror: release assets of the Vektoris repository under catalog-v* tags.",
+      "url_prefix": "https://github.com/ljakupi/vektoris/releases/download/"
+    }
+  ]
+}

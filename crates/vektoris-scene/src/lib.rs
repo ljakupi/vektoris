@@ -1,0 +1,3 @@
+//! Scene graph, transforms, primitives and generators; builds a scene from a shot and evaluates it at a time.
+//!
+//! See `CLAUDE.md` for crate boundaries and `docs/PLAN.md` for the roadmap.
