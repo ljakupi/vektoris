@@ -1,6 +1,6 @@
 //! Translation, rotation and scale transform used by every crate.
 
-use glam::{Mat4, Quat, Vec3};
+use glam::{Mat3, Mat4, Quat, Vec3, Vec4};
 
 /// An affine transform made of translation (metres), rotation and scale, applied as
 /// `T · R · S` (scale first, then rotate, then translate).
@@ -46,32 +46,43 @@ impl Transform {
 
     /// Transforms a point (scale, then rotate, then translate).
     pub fn transform_point(&self, p: Vec3) -> Vec3 {
-        self.to_mat4().transform_point3(p)
+        self.rotation * (self.scale * p) + self.translation
     }
 
-    /// Decomposes an affine matrix (e.g. a glTF node matrix).
+    /// Decomposes an affine matrix (e.g. a glTF node matrix) into `T · R · S`.
     ///
-    /// Returns `None` if the matrix has shear, a zero or negative-determinant scale, or
-    /// non-finite values.
+    /// Returns `None` if any value is non-finite, the bottom row is not `(0, 0, 0, 1)`
+    /// within `1e-6`, a column of the 3×3 part has length `<= 1e-8`, the determinant of
+    /// the 3×3 part is `<= 0` (mirror), or two normalised columns have `|dot| > 1e-4`
+    /// (shear). The checks do not depend on the scale. The returned rotation is normalised.
     pub fn from_mat4(m: Mat4) -> Option<Self> {
-        if !m.is_finite() || m.determinant() <= 0.0 {
+        if !m.is_finite() {
             return None;
         }
-        let (scale, rotation, translation) = m.to_scale_rotation_translation();
-        if !(scale.is_finite() && rotation.is_finite() && translation.is_finite())
-            || scale.min_element() <= 1e-8
-        {
+        let bottom = Vec4::new(m.x_axis.w, m.y_axis.w, m.z_axis.w, m.w_axis.w);
+        if (bottom - Vec4::W).abs().max_element() > 1e-6 {
             return None;
         }
-        let t = Self::new(translation, rotation, scale);
-        // Shear check: recomposing must reproduce the input.
-        let tol = 1e-4 * (1.0 + scale.max_element());
-        let faithful = m
-            .to_cols_array()
-            .iter()
-            .zip(t.to_mat4().to_cols_array().iter())
-            .all(|(a, b)| (a - b).abs() <= tol);
-        faithful.then_some(t)
+        let cols = Mat3::from_mat4(m);
+        let scale = Vec3::new(
+            cols.x_axis.length(),
+            cols.y_axis.length(),
+            cols.z_axis.length(),
+        );
+        if !scale.is_finite() || scale.min_element() <= 1e-8 || cols.determinant() <= 0.0 {
+            return None;
+        }
+        let n0 = cols.x_axis / scale.x;
+        let n1 = cols.y_axis / scale.y;
+        let n2 = cols.z_axis / scale.z;
+        if n0.dot(n1).abs() > 1e-4 || n0.dot(n2).abs() > 1e-4 || n1.dot(n2).abs() > 1e-4 {
+            return None;
+        }
+        let rotation = Quat::from_mat3(&Mat3::from_cols(n0, n1, n2)).normalize();
+        if !rotation.is_finite() {
+            return None;
+        }
+        Some(Self::new(m.w_axis.truncate(), rotation, scale))
     }
 }
 
