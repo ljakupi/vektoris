@@ -27,7 +27,22 @@ impl Default for Lights {
     /// The default rig: ambient `(0.25, 0.25, 0.25)` and one white key light with
     /// intensity 0.8 travelling along `normalize(-0.4, -1.0, -0.3)`.
     fn default() -> Self {
-        todo!()
+        Self {
+            ambient: LinearRgb {
+                r: 0.25,
+                g: 0.25,
+                b: 0.25,
+            },
+            directional: vec![DirectionalLight {
+                direction: Vec3::new(-0.4, -1.0, -0.3).normalize(),
+                color: LinearRgb {
+                    r: 1.0,
+                    g: 1.0,
+                    b: 1.0,
+                },
+                intensity: 0.8,
+            }],
+        }
     }
 }
 

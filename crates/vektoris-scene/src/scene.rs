@@ -75,14 +75,27 @@ pub struct Scene {
 impl Scene {
     /// An empty scene with the given camera, default lights and background `#9aa4ad`.
     pub fn new(camera: Camera) -> Self {
-        let _ = camera;
-        todo!()
+        Self {
+            meshes: Vec::new(),
+            nodes: Vec::new(),
+            camera,
+            lights: Lights::default(),
+            background: Srgb8 {
+                r: 0x9a,
+                g: 0xa4,
+                b: 0xad,
+            },
+        }
     }
 
     /// Adds a mesh and returns its ID.
+    ///
+    /// # Panics
+    /// If the scene already holds `u32::MAX` meshes.
     pub fn add_mesh(&mut self, mesh: Mesh) -> MeshId {
-        let _ = mesh;
-        todo!()
+        let id = MeshId(u32::try_from(self.meshes.len()).expect("mesh count fits in u32"));
+        self.meshes.push(mesh);
+        id
     }
 
     /// Adds a visible node and returns its ID.
@@ -90,6 +103,9 @@ impl Scene {
     /// # Errors
     /// [`SceneError::UnknownParent`] or [`SceneError::UnknownMesh`] if `parent` or `mesh`
     /// is not part of this scene.
+    ///
+    /// # Panics
+    /// If the scene already holds `u32::MAX` nodes.
     pub fn add_node(
         &mut self,
         name: impl Into<String>,
@@ -97,48 +113,102 @@ impl Scene {
         local: Transform,
         mesh: Option<MeshId>,
     ) -> Result<NodeId, SceneError> {
-        let _ = (name.into(), parent, local, mesh);
-        todo!()
+        if let Some(parent) = parent
+            && parent.0 as usize >= self.nodes.len()
+        {
+            return Err(SceneError::UnknownParent { parent });
+        }
+        if let Some(mesh) = mesh
+            && mesh.0 as usize >= self.meshes.len()
+        {
+            return Err(SceneError::UnknownMesh { mesh });
+        }
+        let id = NodeId(u32::try_from(self.nodes.len()).expect("node count fits in u32"));
+        self.nodes.push(Node {
+            name: name.into(),
+            parent,
+            local,
+            mesh,
+            visible: true,
+        });
+        Ok(id)
     }
 
     /// The node with the given ID.
+    ///
+    /// # Panics
+    /// If `id` does not belong to this scene.
     pub fn node(&self, id: NodeId) -> &Node {
-        let _ = (id, &self.nodes);
-        todo!()
+        &self.nodes[id.0 as usize]
     }
 
     /// The node with the given ID, mutably.
+    ///
+    /// # Panics
+    /// If `id` does not belong to this scene.
     pub fn node_mut(&mut self, id: NodeId) -> &mut Node {
-        let _ = id;
-        todo!()
+        &mut self.nodes[id.0 as usize]
     }
 
     /// The mesh with the given ID.
+    ///
+    /// # Panics
+    /// If `id` does not belong to this scene.
     pub fn mesh(&self, id: MeshId) -> &Mesh {
-        let _ = (id, &self.meshes);
-        todo!()
+        &self.meshes[id.0 as usize]
     }
 
     /// The first node (in insertion order) with the given name.
     pub fn find_node(&self, name: &str) -> Option<NodeId> {
-        let _ = name;
-        todo!()
+        self.nodes
+            .iter()
+            .position(|n| n.name == name)
+            .and_then(|i| u32::try_from(i).ok())
+            .map(NodeId)
     }
 
     /// World matrix of a node: the product of the local matrices along its parent chain.
+    ///
+    /// # Panics
+    /// If `id` does not belong to this scene.
     pub fn world_matrix(&self, id: NodeId) -> Mat4 {
-        let _ = id;
-        todo!()
+        let mut world = Mat4::IDENTITY;
+        let mut current = Some(id);
+        while let Some(id) = current {
+            let node = self.node(id);
+            world = node.local.to_mat4() * world;
+            current = node.parent;
+        }
+        world
     }
 
     /// Visible nodes that have a mesh, in insertion order; an invisible node hides its subtree.
     pub fn draw_list(&self) -> Vec<DrawItem> {
-        todo!()
+        // Parents are always inserted before their children, so one pass suffices.
+        let mut shown = Vec::with_capacity(self.nodes.len());
+        let mut items = Vec::new();
+        for (i, node) in self.nodes.iter().enumerate() {
+            let parent_shown = node.parent.is_none_or(|p| shown[p.0 as usize]);
+            let is_shown = node.visible && parent_shown;
+            shown.push(is_shown);
+            if let (true, Some(mesh)) = (is_shown, node.mesh) {
+                let id = NodeId(u32::try_from(i).expect("node count fits in u32"));
+                items.push(DrawItem {
+                    node: id,
+                    mesh,
+                    world: self.world_matrix(id),
+                });
+            }
+        }
+        items
     }
 
     /// Union of mesh bounds transformed by world matrices over the draw list; None if empty.
     pub fn bounds(&self) -> Option<Aabb> {
-        todo!()
+        self.draw_list()
+            .iter()
+            .map(|item| self.mesh(item.mesh).bounds().transformed(&item.world))
+            .reduce(|a, b| a.union(&b))
     }
 }
 
