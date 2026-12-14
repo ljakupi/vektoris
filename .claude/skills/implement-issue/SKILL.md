@@ -16,8 +16,8 @@ GitHub, and merge. Issue numbers: `$ARGUMENTS`.
 Constants: repo `ljakupi/vektoris`; main checkout = the directory containing this
 `.claude/` (the project root); worktrees at `<root>/.claude/worktrees/issue-<n>`; branch
 `issue-<n>-<slug>`; run state `<root>/.vektoris-runs/<n>.json`; **max 2 issues in flight**
-(MacBook Air M2, 24 GB, fanless; builds share one Cargo build-dir and take turns on its
-lock). Every comment you post starts with `🤖 implement-issue:` so the owner's own
+(MacBook Air M2, 24 GB, fanless; each worktree has its own `target/`, and its first build
+compiles all dependencies). Every comment you post starts with `🤖 implement-issue:` so the owner's own
 comments can be told apart.
 
 **Tracker:** the pinned issue labelled `tracker` (#63, "Vektoris tracker") holds project
