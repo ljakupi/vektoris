@@ -1401,7 +1401,9 @@ dependencies = [
  "pollster",
  "tempfile",
  "thiserror",
+ "vektoris-camera",
  "vektoris-core",
+ "vektoris-scene",
  "wgpu",
 ]
 
