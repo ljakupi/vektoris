@@ -43,6 +43,8 @@ testkit   (dev-dependency only)                  (golden images, fixture paths)
   in the issue, never improvised.
 - Declare every external dependency once in the root `[workspace.dependencies]`; crates
   use `name.workspace = true`.
+- `glam` is a direct dependency of `vektoris-core` only, which re-exports it; every other
+  crate uses `vektoris_core::glam` (one glam version in the lockfile).
 - Schema types are plain data (arrays, strings, enums); convert to `glam` in `scene`.
 - No network access anywhere except `vektoris-assets` with feature `fetch`.
 
