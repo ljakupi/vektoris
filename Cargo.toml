@@ -20,6 +20,7 @@ publish = false
 # Note: glam must stay on 0.33 (parry3d 0.31 uses glam 0.33 via glamx 0.3).
 vektoris-testkit = { path = "crates/vektoris-testkit" }
 vektoris-core = { path = "crates/vektoris-core" }
+vektoris-camera = { path = "crates/vektoris-camera" }
 
 glam = { version = "0.33.12", features = ["serde"] }
 thiserror = "2.0.21"
