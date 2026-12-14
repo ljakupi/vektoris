@@ -30,6 +30,13 @@ orchestrator; it never writes tests or code itself.
 - Golden approval: `scripts/approve-golden.sh` (interactive terminal only, commits with
   a `Golden-Approved:` trailer).
 
+## Tracker
+Pinned issue #63 ("Vektoris tracker", label `tracker`): status by phase, in progress,
+waiting on owner, notes for agents, items to promote into the repo. The orchestrator
+reads its body in preflight, passes the notes to every agent, and updates it after each
+merge or flag; agents contribute through a `tracker notes:` line in their reports. Its
+comments are never read by agents (public repo).
+
 ## Supporting skills (`skills/`)
 `rust-conventions`, `wgpu-headless`, `golden-testing`, `write-issue`, `update-agent-guide`.
 

@@ -13,9 +13,11 @@ code. The issue must stand alone.
 ## Before writing
 1. Read `docs/PLAN.md` (phase, deliverable), `docs/conventions.md`, `CLAUDE.md`, and the
    code the issue builds on (actual type and function names — never guess).
-2. Verify external facts (crate versions on crates.io, API on docs.rs for the exact
+2. Read the body of the pinned tracker issue (#63): the status of merged work and the
+   "Notes for agents" often change what an issue must say (only the body, not comments).
+3. Verify external facts (crate versions on crates.io, API on docs.rs for the exact
    version, licenses of assets) and write them into the issue.
-3. Size: one agent session — roughly ≤ 600 lines of new code, ≤ 8 acceptance criteria,
+4. Size: one agent session — roughly ≤ 600 lines of new code, ≤ 8 acceptance criteria,
    one crate (plus tests/docs). Split anything bigger into dependent issues.
 
 ## Template (all sections required)
@@ -64,6 +66,10 @@ Rewrite the body in the template (keep the original intent; reference the spike 
 earlier issues that informed it), update labels (remove `type:placeholder`, add
 `type:feature`/…), and fix dependencies. If it is too big, create the split issues and
 turn the placeholder into the first of them.
+
+## After creating or detailing
+If the new issue changes the plan's status picture (new issues, splits), the next
+`implement-issue` run updates the tracker; mention it in your answer to the owner.
 
 ## Creating
 `gh issue create -R ljakupi/vektoris --title "<crate>: <imperative summary>" --body-file <file> --milestone "<milestone>" --label ...`
