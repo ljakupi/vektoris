@@ -2,7 +2,7 @@
 
 use crate::lens::Lens;
 use vektoris_core::geometry::Aabb;
-use vektoris_core::glam::{Mat4, Quat, Vec2, Vec3};
+use vektoris_core::glam::{Mat3, Mat4, Quat, Vec2, Vec3};
 
 /// Errors from lens validation and camera construction.
 #[derive(Debug, thiserror::Error, PartialEq)]
@@ -54,24 +54,44 @@ impl Camera {
     /// # Errors
     /// [`CameraError::DegenerateLookAt`] if `target == position`.
     pub fn look_at(position: Vec3, target: Vec3, lens: Lens) -> Result<Self, CameraError> {
-        let _ = (position, target, lens);
-        todo!()
+        let forward = (target - position)
+            .try_normalize()
+            .ok_or(CameraError::DegenerateLookAt)?;
+        // cos(0.1°): view directions at least this close to ±Y use the −Z up hint.
+        let vertical_cos = 0.1_f32.to_radians().cos();
+        let up_hint = if forward.y.abs() >= vertical_cos {
+            Vec3::NEG_Z
+        } else {
+            Vec3::Y
+        };
+        let right = forward.cross(up_hint).normalize();
+        let up = right.cross(forward);
+        let rotation = Quat::from_mat3(&Mat3::from_cols(right, up, -forward)).normalize();
+        Ok(Self {
+            position,
+            rotation,
+            lens,
+        })
     }
 
     /// View direction: local −Z in world space.
     pub fn forward(&self) -> Vec3 {
-        todo!()
+        self.rotation * Vec3::NEG_Z
     }
 
     /// World → view matrix.
     pub fn view_matrix(&self) -> Mat4 {
-        todo!()
+        Mat4::from_rotation_translation(self.rotation, self.position).inverse()
     }
 
     /// Right-handed perspective projection with depth range 0..1 (wgpu convention).
     pub fn projection_matrix(&self, aspect: f32) -> Mat4 {
-        let _ = aspect;
-        todo!()
+        vektoris_core::glam::camera::rh::proj::directx::perspective(
+            self.lens.vertical_fov_rad(aspect),
+            aspect,
+            self.lens.near_m,
+            self.lens.far_m,
+        )
     }
 
     /// Projects a world point to pixel coordinates (origin top-left, x right, y down;
@@ -79,8 +99,20 @@ impl Camera {
     ///
     /// Returns `None` if the point is behind the camera (view depth <= 0).
     pub fn project(&self, point: Vec3, width_px: u32, height_px: u32) -> Option<Projection> {
-        let _ = (point, width_px, height_px);
-        todo!()
+        let view = self.rotation.inverse() * (point - self.position);
+        let depth_m = -view.z;
+        if depth_m <= 0.0 || depth_m.is_nan() {
+            return None;
+        }
+        let (w, h) = (width_px as f32, height_px as f32);
+        let tan_half_h = self.lens.half_tan_horizontal();
+        let tan_half_v = tan_half_h / (w / h);
+        let ndc_x = view.x / (depth_m * tan_half_h);
+        let ndc_y = view.y / (depth_m * tan_half_v);
+        Some(Projection {
+            pixel: Vec2::new((1.0 + ndc_x) * 0.5 * w, (1.0 - ndc_y) * 0.5 * h),
+            depth_m,
+        })
     }
 
     /// A camera on the ray from `bounds.center()` along `direction`, looking at the centre,
@@ -97,8 +129,18 @@ impl Camera {
         aspect: f32,
         margin: f32,
     ) -> Result<Self, CameraError> {
-        let _ = (bounds, direction, lens, aspect, margin);
-        todo!()
+        if !aspect.is_finite() || aspect <= 0.0 {
+            return Err(CameraError::InvalidAspect { aspect });
+        }
+        lens.validate()?;
+        let dir = direction
+            .try_normalize()
+            .ok_or(CameraError::DegenerateLookAt)?;
+        let centre = bounds.center();
+        let radius = bounds.size().length() * 0.5;
+        let half_fov = lens.horizontal_fov_rad().min(lens.vertical_fov_rad(aspect)) * 0.5;
+        let distance = margin.max(1.0) * radius / half_fov.sin();
+        Self::look_at(centre + dir * distance, centre, lens)
     }
 }
 
