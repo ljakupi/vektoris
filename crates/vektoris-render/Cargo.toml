@@ -12,6 +12,7 @@ publish.workspace = true
 [dependencies]
 vektoris-core.workspace = true
 wgpu.workspace = true
+pollster.workspace = true
 image.workspace = true
 thiserror.workspace = true
 

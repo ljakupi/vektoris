@@ -25,6 +25,7 @@ glam = { version = "0.33.12", features = ["serde"] }
 thiserror = "2.0.21"
 
 wgpu = "31.0.1"
+pollster = "1.0.3"
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 serde_json = "1.0.157"
 ron = "0.12.3"
