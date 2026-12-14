@@ -28,8 +28,23 @@ impl Mesh {
         indices: Vec<u32>,
         base_color: LinearRgb,
     ) -> Result<Self, MeshError> {
-        let _ = (positions, indices, base_color);
-        todo!()
+        validate(&positions, &indices)?;
+        let mut sums = vec![Vec3::ZERO; positions.len()];
+        for tri in indices.as_chunks::<3>().0.iter() {
+            let [a, b, c] = [tri[0] as usize, tri[1] as usize, tri[2] as usize];
+            // The cross product's length is twice the triangle area: area weighting.
+            let n = (positions[b] - positions[a]).cross(positions[c] - positions[a]);
+            sums[a] += n;
+            sums[b] += n;
+            sums[c] += n;
+        }
+        let normals = sums.into_iter().map(|n| n.normalize_or(Vec3::Y)).collect();
+        Ok(Self {
+            positions,
+            normals,
+            indices,
+            base_color,
+        })
     }
 
     /// Validates the given normals (same count as positions, finite, non-zero) and
@@ -37,51 +52,115 @@ impl Mesh {
     ///
     /// # Errors
     /// Returns a [`MeshError`] for the same reasons as [`Mesh::new`], and if the normal
-    /// count differs from the position count or a normal is non-finite or zero-length.
+    /// count differs from the position count, or a normal is non-finite or zero-length
+    /// (zero-length normals are reported as [`MeshError::NonFinite`]).
     pub fn with_normals(
         positions: Vec<Vec3>,
         normals: Vec<Vec3>,
         indices: Vec<u32>,
         base_color: LinearRgb,
     ) -> Result<Self, MeshError> {
-        let _ = (positions, normals, indices, base_color);
-        todo!()
+        validate(&positions, &indices)?;
+        if normals.len() != positions.len() {
+            return Err(MeshError::NormalCountMismatch {
+                normals: normals.len(),
+                positions: positions.len(),
+            });
+        }
+        let normals = normals
+            .into_iter()
+            .map(|n| {
+                if n.is_finite() && n.length_squared() > 0.0 {
+                    let unit = n.normalize();
+                    if unit.is_finite() {
+                        return Ok(unit);
+                    }
+                }
+                Err(MeshError::NonFinite)
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(Self {
+            positions,
+            normals,
+            indices,
+            base_color,
+        })
     }
 
     /// Vertex positions in metres.
     pub fn positions(&self) -> &[Vec3] {
-        todo!()
+        &self.positions
     }
 
     /// Unit vertex normals, one per position.
     pub fn normals(&self) -> &[Vec3] {
-        todo!()
+        &self.normals
     }
 
     /// Triangle indices, three per triangle.
     pub fn indices(&self) -> &[u32] {
-        todo!()
+        &self.indices
     }
 
     /// The linear base colour.
     pub fn base_color(&self) -> LinearRgb {
-        todo!()
+        self.base_color
     }
 
     /// Number of triangles (`indices().len() / 3`).
     pub fn triangle_count(&self) -> usize {
-        todo!()
+        self.indices.len() / 3
     }
 
     /// Bounds of all positions.
     pub fn bounds(&self) -> Aabb {
-        todo!()
+        Aabb::from_points(self.positions.iter().copied())
+            .expect("a Mesh always has at least one vertex")
     }
 
     /// One vertex per triangle corner, each with its face normal.
     pub fn to_flat_shaded(&self) -> Mesh {
-        todo!()
+        let mut positions = Vec::with_capacity(self.indices.len());
+        let mut normals = Vec::with_capacity(self.indices.len());
+        for tri in self.indices.as_chunks::<3>().0.iter() {
+            let [a, b, c] = [
+                self.positions[tri[0] as usize],
+                self.positions[tri[1] as usize],
+                self.positions[tri[2] as usize],
+            ];
+            let n = (b - a).cross(c - a).normalize_or(Vec3::Y);
+            positions.extend([a, b, c]);
+            normals.extend([n, n, n]);
+        }
+        let indices = (0..positions.len() as u32).collect();
+        Mesh {
+            positions,
+            normals,
+            indices,
+            base_color: self.base_color,
+        }
     }
+}
+
+fn validate(positions: &[Vec3], indices: &[u32]) -> Result<(), MeshError> {
+    if positions.is_empty() || indices.is_empty() {
+        return Err(MeshError::Empty);
+    }
+    if !indices.len().is_multiple_of(3) {
+        return Err(MeshError::IndexCountNotMultipleOfThree {
+            count: indices.len(),
+        });
+    }
+    if let Some(&index) = indices.iter().find(|&&i| i as usize >= positions.len()) {
+        return Err(MeshError::IndexOutOfRange {
+            index,
+            vertex_count: positions.len(),
+        });
+    }
+    if positions.iter().any(|p| !p.is_finite()) {
+        return Err(MeshError::NonFinite);
+    }
+    Ok(())
 }
 
 /// Why mesh data was rejected.
