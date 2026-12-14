@@ -3,6 +3,7 @@
 //! See `CLAUDE.md` for crate boundaries and `docs/PLAN.md` for the roadmap.
 
 pub mod lights;
+mod model;
 pub mod scene;
 
 pub use lights::{DirectionalLight, Lights};

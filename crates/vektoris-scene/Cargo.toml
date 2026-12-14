@@ -12,7 +12,11 @@ publish.workspace = true
 [dependencies]
 vektoris-core.workspace = true
 vektoris-camera.workspace = true
+vektoris-assets.workspace = true
 thiserror.workspace = true
+
+[dev-dependencies]
+vektoris-testkit.workspace = true
 
 [lints]
 workspace = true
