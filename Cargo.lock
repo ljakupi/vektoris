@@ -1408,6 +1408,11 @@ dependencies = [
 [[package]]
 name = "vektoris-scene"
 version = "0.1.0"
+dependencies = [
+ "thiserror",
+ "vektoris-camera",
+ "vektoris-core",
+]
 
 [[package]]
 name = "vektoris-schema"
