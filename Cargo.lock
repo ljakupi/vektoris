@@ -1221,6 +1221,10 @@ version = "0.1.0"
 [[package]]
 name = "vektoris-camera"
 version = "0.1.0"
+dependencies = [
+ "thiserror",
+ "vektoris-core",
+]
 
 [[package]]
 name = "vektoris-cli"
