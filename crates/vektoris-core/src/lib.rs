@@ -5,7 +5,9 @@
 pub use glam;
 
 pub mod color;
+pub mod geometry;
 pub mod id;
+pub mod mesh;
 pub mod rotation;
 pub mod time;
 pub mod transform;
