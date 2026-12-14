@@ -1,6 +1,6 @@
 //! Instantiating imported glTF models in a [`Scene`].
 
-use crate::scene::{NodeId, Scene, SceneError};
+use crate::scene::{MeshId, NodeId, Scene, SceneError};
 use vektoris_assets::gltf_import::ImportedModel;
 use vektoris_core::transform::Transform;
 
@@ -23,7 +23,52 @@ impl Scene {
         parent: Option<NodeId>,
         root: Transform,
     ) -> Result<NodeId, SceneError> {
-        let _ = (model, name, parent, root);
-        todo!("issue #9: instantiate the model's meshes and node hierarchy")
+        // The group node comes first so an unknown parent fails before anything is added.
+        let group = self.add_node(name, parent, root, None)?;
+        let mesh_ids: Vec<MeshId> = model
+            .meshes
+            .iter()
+            .map(|mesh| self.add_mesh(mesh.clone()))
+            .collect();
+
+        // Model nodes, parents before children, in depth-first pre-order from the roots.
+        let mut scene_ids: Vec<Option<NodeId>> = vec![None; model.nodes.len()];
+        let mut full_names: Vec<(usize, String)> = Vec::new();
+        let mut stack: Vec<(usize, NodeId)> =
+            model.roots.iter().rev().map(|&r| (r, group)).collect();
+        while let Some((index, scene_parent)) = stack.pop() {
+            let Some(node) = model.nodes.get(index) else {
+                continue;
+            };
+            if scene_ids[index].is_some() {
+                continue;
+            }
+            let full_name = match &node.name {
+                Some(n) => format!("{name}/{n}"),
+                None => format!("{name}/node_{index}"),
+            };
+            let mesh = node.meshes.first().and_then(|&m| mesh_ids.get(m)).copied();
+            let id = self.add_node(full_name.clone(), Some(scene_parent), node.local, mesh)?;
+            scene_ids[index] = Some(id);
+            full_names.push((index, full_name));
+            stack.extend(node.children.iter().rev().map(|&c| (c, id)));
+        }
+
+        // One extra child per additional mesh of a node.
+        for (index, full_name) in full_names {
+            let (Some(node), Some(id)) = (model.nodes.get(index), scene_ids[index]) else {
+                continue;
+            };
+            for (k, &mesh_index) in node.meshes.iter().enumerate().skip(1) {
+                let mesh = mesh_ids.get(mesh_index).copied();
+                self.add_node(
+                    format!("{full_name}#{k}"),
+                    Some(id),
+                    Transform::IDENTITY,
+                    mesh,
+                )?;
+            }
+        }
+        Ok(group)
     }
 }
