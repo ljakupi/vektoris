@@ -16,19 +16,21 @@ impl FrameRate {
     /// # Errors
     /// [`TimeError::UnsupportedFps`] if `fps` is not in [`SUPPORTED_FPS`].
     pub fn new(fps: u32) -> Result<Self, TimeError> {
-        let _ = fps;
-        todo!()
+        if SUPPORTED_FPS.contains(&fps) {
+            Ok(Self(fps))
+        } else {
+            Err(TimeError::UnsupportedFps { fps })
+        }
     }
 
     /// Frames per second.
     pub fn get(self) -> u32 {
-        todo!()
+        self.0
     }
 
     /// Time of frame `frame` in seconds: `t = frame / fps`.
     pub fn frame_time_s(self, frame: u32) -> f64 {
-        let _ = frame;
-        todo!()
+        f64::from(frame) / f64::from(self.0)
     }
 
     /// Number of frames in a shot of `duration_s` seconds: `duration_s × fps`.
@@ -38,14 +40,36 @@ impl FrameRate {
     /// [`TimeError::FractionalFrameCount`] if `duration_s × fps` is not a whole number
     /// (within 1e-6).
     pub fn frame_count(self, duration_s: f64) -> Result<u32, TimeError> {
-        let _ = duration_s;
-        todo!()
+        if duration_s.is_nan() || duration_s <= 0.0 {
+            return Err(TimeError::NonPositiveDuration { duration_s });
+        }
+        let frames = duration_s * f64::from(self.0);
+        let rounded = frames.round();
+        let fractional = TimeError::FractionalFrameCount {
+            duration_s,
+            fps: self.0,
+        };
+        if (frames - rounded).abs() > 1e-6 || rounded > f64::from(u32::MAX) {
+            return Err(fractional);
+        }
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "rounded is a positive whole number checked to fit in u32"
+        )]
+        let count = rounded as u32;
+        Ok(count)
     }
 
     /// Index of the frame shown at time `t_s`: `floor(t_s × fps + 1e-9)`.
     pub fn frame_at_s(self, t_s: f64) -> u32 {
-        let _ = t_s;
-        todo!()
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "float-to-int casts saturate: negative and NaN times map to frame 0"
+        )]
+        let frame = (t_s * f64::from(self.0) + 1e-9).floor() as u32;
+        frame
     }
 }
 
