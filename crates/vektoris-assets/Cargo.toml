@@ -12,6 +12,7 @@ publish.workspace = true
 [dependencies]
 vektoris-core.workspace = true
 thiserror.workspace = true
+gltf.workspace = true
 
 [dev-dependencies]
 vektoris-testkit.workspace = true
