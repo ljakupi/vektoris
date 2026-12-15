@@ -62,7 +62,8 @@ Every model of a Kenney kit becomes one catalog entry (`catalog/core/kenney/<pac
 Manifests: `kenney_furniture_kit.json` (140 models), `kenney_city_kit_suburban.json`
 (40 models), `kenney_city_kit_commercial.json` (41), `kenney_city_kit_roads.json` (95),
 `kenney_car_kit.json` (50), `kenney_survival_kit.json` (80), `kenney_building_kit.json`
-(79). Later catalog issues add their kits with the same rules and append a row to
+(79), `kenney_nature_kit.json` (184 of the kit's 329; the terrain models `cliff_*`, `ground_*`,
+`rock_*`, `stone_*` are appended by a later issue). Later catalog issues add their kits with the same rules and append a row to
 `catalog/LICENSES/kenney.md`.
 
 ### IDs and categories
@@ -148,7 +149,11 @@ of `barricade_*` and the bolts of `plating_detailed*` are on the -X (inner) face
 `forward: +x` walls run along X and their outside faces +Z. Windows, doorways and doors are
 the same on both faces. After normalisation the only pieces whose detail faces -Z are the
 barricades (planks and nails) and the bolt heads of `plating_detailed*`: that is the inner
-side, as in a house seen from the front. The Survival Kit stays `+z` (the `chest` clasp is
+side, as in a house seen from the front. The **Nature Kit uses `-z`**: the sign
+panel, the open ends of both open tents and the face of `statue_head` are on -Z in the source; the
+small window of every tent is on +Z in the source. The terrain models of the same kit were looked
+at too: the cave opening of `cliff_cave_rock` and the water of `cliff_waterfall_rock` also face -Z
+in the source, so `-z` turns them to +Z and the terrain issue keeps this axis. The Survival Kit stays `+z` (the `chest` clasp is
 on +Z, the hinges on -Z; most other pieces are symmetric).
 
 #### Scale: Furniture Kit
@@ -238,6 +243,31 @@ position that restores its place next to its neighbour: `wall_corner*` (includin
 column variants), `border*`, `barricade_*`, `roof_flat_side`, `roof_flat_corner*`,
 `floor_quarter`, `stairs_*_short` and the gutter elbows. The Survival Kit has the same
 effect for `camp_fence*`, `camp_shelter_metal_wall` and `camp_shelter_metal_doorway`;
-`camp_metal_panel*` is centred in its file and goes 0.6 m from a frame's centre to close
-a side.
+`plating` and `plating_detailed` are also off-centre in the source (0.5 m in x); they place
+normally by their own centre. `camp_metal_panel*` is centred in its file and goes 0.6 m from a
+frame's centre to close a side.
 Zero-thickness `terrain/patch_grass*` needs `y = 0.01` over a ground.
+
+#### Scale: Nature Kit
+
+One manifest for the whole kit; the vegetation and props issue creates it, the terrain issue
+appends `cliff_*`, `ground_*`, `rock_*`, `stone_*` with the same `normalize` block and licence.
+
+| Reference | Raw size | Target | Result at 3.0 |
+|---|---|---|---|
+| `fence_simple` | 0.345 high | 0.9-1.3 m | 1.04 m |
+| `canoe` | 1.15 long | 3-5 m | 3.45 m |
+| `tent_detailedClosed` | 0.561 high | 1.2-2.2 m | 1.68 m |
+| `tree_default` | 1.708 high | 4-10 m | 5.12 m |
+| bridge and fence modules, `cliff_block_rock`, ground tiles | 1.0 wide | 3 m module | 3.0 m |
+
+Allowed range from these: about 2.61-3.77. **Chosen: 3.0** (a 1 m raw tile becomes 3 m).
+**Forward axis `-z`** (reasoning above). Every file is placed by the centre of its own bounding
+box. Most models have their lowest point 0.05 raw (0.15 m) below their origin, which ingestion
+removes; the exceptions are `bridge_center_stone_round` and `bridge_center_wood_round`, whose
+lowest point is 0.1 raw above the origin, so next to their `bridge_side_*_round` end pieces they
+need `y = 0.45`. Off-centre in the source (offsets in the agent guide section 6): the straight
+fences (`fence_simple`, `fence_simple_center`, `fence_simple_high`, `fence_simple_low`,
+`fence_planks`, `fence_planks_double`, `fence_gate`) lie on a tile edge 1.4 m from the tile
+centre, `hanging_moss` 1.45 m, path and crop-row corners and ends 0.3-0.6 m, and the trunk of
+`tree_thin` and its variants 0.3 m.

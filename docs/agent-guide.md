@@ -428,27 +428,27 @@ contain `wooden` and `chair`.
 
 ### Bundled core set
 
-The bundled catalog (`catalog/core/`, all CC0, author Kenney) currently holds 525 models
-from seven kits: Kenney *Furniture Kit* (140), *City Kit Suburban* (40), *City Kit
-Commercial* (41), *City Kit Roads* (95), *Car Kit* (50), *Survival Kit* (80) and
-*Building Kit* (79). IDs are `<category>/<name>`;
-names are the kit's file names in snake_case. All assets are scaled to real-world metres;
-the three city kits share one scale (a road tile is 6 m wide, a sedan is 1.9 m wide), so
-roads, buildings, street props and cars fit together. The Survival Kit is scaled to
-real-world size (a fence 1.35 m, a barrel 0.9 m) and the Building Kit already is (a wall is
-2.0 m wide and 2.4 m high). More kits will extend this table.
+The bundled catalog (`catalog/core/`, all CC0, author Kenney) currently holds 709 models
+from eight kits: Kenney *Furniture Kit* (140), *City Kit Suburban* (40), *City Kit Commercial*
+(41), *City Kit Roads* (95), *Car Kit* (50), *Survival Kit* (80), *Building Kit* (79) and *Nature
+Kit* (184 of 329 so far). IDs are `<category>/<name>`; names are the kit's file names in
+snake_case. All assets are scaled to real-world metres; the three city kits share one scale (a
+road tile is 6 m wide, a sedan is 1.9 m wide), so roads, buildings, street props and cars fit
+together. The Survival Kit is scaled to real-world size (a fence 1.35 m, a barrel 0.9 m) and the
+Building Kit already is (a wall is 2.0 m wide and 2.4 m high). In the Nature Kit a fence is 1.04 m
+high, a tent 1.7 m and a tree 2.7 to 6.2 m. More kits will extend this table.
 
 | Category | Holds | Example IDs |
 |---|---|---|
 | `furniture` | Indoor furniture, appliances, electronics, decor | `furniture/chair`, `furniture/lounge_sofa`, `furniture/bed_double`, `furniture/kitchen_fridge`, `furniture/lamp_round_floor`, `furniture/teddy_bear` |
-| `structure` | Modular building parts, in three families that do not fit each other: Furniture Kit interior walls, floors, doorways, stairs (`interior_*`); Survival Kit camp pieces (`camp_*`: fences, floor tiles, metal panels, wooden and metal shelter frames `camp_shelter*`); Building Kit parts (`wall*`, `door_rotate_*`, `floor*`, `stairs_*`, `roof_flat_*`, `border*`, `column*`, `gutter_vertical*`, `plating*`, `barricade_*`, `detail_pipe`). Also garden fences and shop awnings and overhangs | `structure/interior_doorway`, `structure/interior_wall`, `structure/fence`, `structure/detail_awning`, `structure/camp_fence`, `structure/camp_shelter`, `structure/wall`, `structure/wall_window_square`, `structure/wall_doorway_square`, `structure/door_rotate_square_a`, `structure/stairs_open`, `structure/roof_flat_center` |
+| `structure` | Modular building parts, in three families that do not fit each other: Furniture Kit interior walls, floors, doorways, stairs (`interior_*`); Survival Kit camp pieces (`camp_*`: fences, floor tiles, metal panels, wooden and metal shelter frames `camp_shelter*`); Building Kit parts (`wall*`, `door_rotate_*`, `floor*`, `stairs_*`, `roof_flat_*`, `border*`, `column*`, `gutter_vertical*`, `plating*`, `barricade_*`, `detail_pipe`). Also garden fences and shop awnings and overhangs; Nature Kit wooden fences (`fence_simple*`, `fence_planks*`, `fence_gate`, `fence_bend*`, `fence_corner`; 1.04 m high, 3 m modules) and bridges (`bridge_stone*`, `bridge_wood*`, `bridge_side_*`, `bridge_center_*`) | `structure/fence_simple`, `structure/fence_gate`, `structure/bridge_wood`, `structure/interior_doorway`, `structure/interior_wall`, `structure/fence`, `structure/detail_awning`, `structure/camp_fence`, `structure/camp_shelter`, `structure/wall`, `structure/wall_window_square`, `structure/wall_doorway_square`, `structure/door_rotate_square_a`, `structure/stairs_open`, `structure/roof_flat_center` |
 | `building` | Suburban houses `house_a` to `house_u`; commercial buildings `commercial_a` to `commercial_n`, skyscrapers `skyscraper_a` to `skyscraper_e`, and `low_detail_*` towers and blocks (tags `background`, `distant`) for the far distance | `building/house_a`, `building/house_u`, `building/commercial_a`, `building/skyscraper_a`, `building/low_detail_a` |
 | `street` | Street and garden props: paths, driveways, planter; street lights, traffic lights, road signs, cones, barriers, dumpster, utility poles, parasols | `street/path_long`, `street/driveway_long`, `street/planter`, `street/light_square`, `street/traffic_light`, `street/road_sign_stop`, `street/construction_cone`, `street/dumpster`, `street/traffic_cone` |
 | `road` | Road tiles on a 6 m grid (straight, bends, crossroads, T-junctions, roundabout, crossing, ramps, bridge), `*_barrier` guard strips, bridge pillars, `tile_*` blocks. Larger pieces span 2-3 cells (`road_curve` 12 x 12 m, `road_split` 6 x 12 m, `road_slant_curve` 12 x 6 m, `road_roundabout` 18 x 18 m); read `dimensions_m` | `road/road_straight`, `road/road_crossroad`, `road/road_roundabout`, `road/road_bridge` |
 | `vehicle` | Cars, trucks, tractors, karts (facing +Z), wheels and car parts (tag `part`) | `vehicle/sedan`, `vehicle/police`, `vehicle/taxi`, `vehicle/firetruck`, `vehicle/wheel_default` |
-| `prop` | Loose props: barrels, boxes, bottles, bucket, bedrolls, campfires, chest, fish, resource piles, signposts, tents, tools (axe, hammer, hoe, pickaxe, shovel; `*_upgraded` have a dark metal handle), workbenches | `prop/cardboard_box`, `prop/box`, `prop/barrel`, `prop/tent`, `prop/tool_axe`, `prop/campfire_pit`, `prop/chest`, `prop/workbench` |
-| `nature` | Trees, rocks, grass | `nature/tree_poplar_large`, `nature/tree_pine`, `nature/tree_pine_tall`, `nature/tree_log`, `nature/rock_a`, `nature/rock_flat`, `nature/grass_clump` |
-| `terrain` | Flat ground patches | `terrain/patch_grass`, `terrain/patch_grass_large` |
+| `prop` | Loose props: barrels, boxes, bottles, bucket, bedrolls, campfires, chest, fish, resource piles, signposts, tents, tools (axe, hammer, hoe, pickaxe, shovel; `*_upgraded` have a dark metal handle), workbenches; Nature Kit: `bed`, `bed_floor`, `canoe`, `canoe_paddle`, `campfire_bricks`, `campfire_logs`, `campfire_planks`, `campfire_stones`, `pot_large`, `pot_small`, `sign`, `statue_*`, `tent_small_*`, `tent_detailed_*` | `prop/cardboard_box`, `prop/box`, `prop/barrel`, `prop/tent`, `prop/tool_axe`, `prop/campfire_pit`, `prop/chest`, `prop/workbench`, `prop/canoe`, `prop/tent_detailed_closed`, `prop/statue_obelisk`, `prop/campfire_logs` |
+| `nature` | Trees, rocks, grass; Nature Kit: eleven tree shapes (`tree_oak`, `tree_cone`, `tree_thin`, ...) each in a base, `_dark` and `_fall` colour, pines (`tree_pine_default_*`, `tree_pine_ground_*`, `tree_pine_round_*`, `tree_pine_small_*`, `tree_pine_tall_*`), palms (`tree_palm*`), bushes and plants (`plant_*`), flowers (`flower_*`), mushrooms, stumps, logs, lilies, cacti, crops (`crop_*`, `crops_*`) and `hanging_moss` | `nature/tree_poplar_large`, `nature/tree_pine`, `nature/tree_log`, `nature/rock_a`, `nature/grass_clump`, `nature/tree_oak`, `nature/tree_oak_fall`, `nature/tree_pine_tall_a_detailed`, `nature/tree_palm`, `nature/flower_red_a`, `nature/plant_bush`, `nature/mushroom_red`, `nature/crops_corn_stage_d`, `nature/cactus_tall`, `nature/stump_old` |
+| `terrain` | Flat ground patches; Nature Kit: stepping-stone and plank paths (`path_stone*`, `path_wood*`) and small ground platforms (`platform_*`) | `terrain/patch_grass`, `terrain/patch_grass_large`, `terrain/path_stone`, `terrain/path_wood`, `terrain/platform_grass` |
 
 Facing and directions (at `yaw_deg: 0`):
 
@@ -471,7 +471,8 @@ Facing and directions (at `yaw_deg: 0`):
   same name (the sign matters for the entry and exit barriers; the symmetric ones also take
   90). All other `*_barrier` pieces use the same transform as their tile.
 
-**Survival Kit** (`prop/*`, `nature/*`, `terrain/*`, `structure/camp_*`): faces **+Z** (the
+**Survival Kit** (the Survival Kit's `prop/`, `nature/` and `terrain/` models and
+`structure/camp_*`): faces **+Z** (the
 `prop/chest` clasp is at the front; most pieces are symmetric). `structure/camp_*` pieces
 share a grid of 1.3 m. Every file is placed by the centre of its own bounding box, so the
 pieces that sit at the edge of a shelter frame in the kit need an offset: at `yaw_deg: 0`,
@@ -481,7 +482,7 @@ for a frame (`camp_shelter*`) at `position_m` `(x, y, z)`, put `camp_fence` and
 its own file, so at the position of a frame it would stand in the middle of the cell; to close
 a side of a frame, put it on that side, 0.6 m from the frame's centre (this fits the 1.3 m
 wooden frames and the 1.39 m metal frames to within 2 cm) and turn it so that its +Z face
-(the rust-red, screwed face of `camp_metal_panel_screws*`) looks out:
+(the screwed face of the `camp_metal_panel_screws*` panels; only the full-size `camp_metal_panel_screws` is rust-red there, `_narrow` and `_half` are grey with screws) looks out:
 
 | Side | `position_m` | `yaw_deg` |
 |---|---|---|
@@ -497,6 +498,75 @@ A panel is 1.3 m high and wide like the wooden frame; two `_narrow` panels (0.65
 centred (offset at most 1.4 cm) and are placed at the frame's own position.
 `terrain/patch_grass*` has zero thickness and z-fights with a ground at `y = 0`: place it at
 `y: 0.01`.
+
+**Nature Kit** (the IDs listed in the table above): faces **+Z** (open tent fronts, the `sign` board, the
+face of `statue_head`; every tent has a small window at its back, -Z). A canoe is 3.45 m long; fence,
+bridge, path and crop-row pieces are 3 m modules. Colour variants: each tree shape exists as base,
+`_dark` and `_fall` (tags `dark`, `autumn`, `fall`) with the same geometry. The palette renders the
+base green as teal and `_dark` as blue-teal; `_fall` is a tan-orange crown on a cream trunk, except
+`tree_default_fall` and `tree_blocks_fall` (cream all over) and `tree_tall_fall` (orange all over);
+`tree_cone_dark` and `tree_small_dark` are dusty pink-brown, and all pines are blue-teal. Read the
+description of a hit.
+
+Every file is placed by the centre of its own bounding box, so pieces that sit off-centre in their
+3 m tile need an offset. For a tile centred at `(xt, 0, zt)` the table gives the offset `(dx, dz)`
+at `yaw_deg: 0`; at another yaw the offset turns with the piece: `(dz, -dx)` at 90, `(-dx, -dz)` at
+180, `(-dz, dx)` at 270, so the position is `(xt + that x, 0, zt + that z)`. Row, path and fence
+tiles run along X at yaw 0 and along Z at yaw 90 or 270.
+
+| Piece | dx | dz | Notes at yaw 0 |
+|---|---|---|---|
+| `fence_corner`, `fence_bend`, `fence_bend_center`, `fence_simple_diagonal`, `fence_simple_diagonal_center` | 0 | 0 | the corner joins +X and -Z |
+| `fence_simple`, `fence_simple_center`, `fence_simple_high`, `fence_simple_low`, `fence_gate` | 0 | 1.395 | on the +Z edge of the tile, same from both sides |
+| `fence_planks` | 0 | 1.434 | on the +Z edge of the tile, posts on the -Z side |
+| `fence_planks_double` | 0 | 1.488 | on the +Z edge of the tile, posts on the -Z side |
+| `crops_dirt_row`, `crops_dirt_double_row` | 0 | -0.093 | along X |
+| `crops_dirt_row_corner` | 0.332 | -0.332 | joins +X and -Z |
+| `crops_dirt_double_row_corner` | 0.093 | -0.093 | joins +X and -Z |
+| `crops_dirt_row_end`, `crops_dirt_double_row_end` | -0.6 | -0.093 | open towards -X |
+| `path_stone_corner` | 0.304 | -0.256 | joins +X and -Z |
+| `path_wood_corner` | 0.375 | -0.375 | joins +X and -Z |
+| `path_stone_end` | -0.573 | 0.022 | open towards -X |
+| `path_wood_end` | -0.578 | 0 | open towards -X |
+
+So the four edges of a tile of `fence_simple` are: `(xt, zt + 1.395)` at yaw 0, `(xt + 1.395, zt)` at
+90, `(xt, zt - 1.395)` at 180 and `(xt - 1.395, zt)` at 270; use 1.434
+for `fence_planks` and 1.488 for `fence_planks_double` (their posts are then on the inside). A corner at yaw 0, 90, 180, 270 joins
+east+north, north+west, west+south, south+east (north is -Z). Other crop-row and path pieces are
+centred within 0.1 m. `tree_thin`, `tree_thin_dark` and `tree_thin_fall` have their trunk 0.3 m from
+the model origin. Rows and paths are 0.15 m thick.
+
+Bridges: `bridge_stone`, `bridge_stone_narrow`, `bridge_stone_round`, `bridge_stone_round_narrow` and
+the four `bridge_wood*` equivalents are complete, 3.12 m long along X, with four posts. For a longer
+bridge, a `bridge_side_*` end piece has its two posts at its +X end: put the left end at `yaw_deg: 180`
+and the right end at 0 for posts at the outer ends, and a `bridge_center_*` between them (no posts,
+3 m). `bridge_center_stone_round` and `bridge_center_wood_round` start 0.45 m higher than the
+`_round` end pieces, so give them `y = 0.45`; the other centre pieces take `y = 0`.
+`hanging_moss` is a flat strip, 0.48 m wide, 1.44 m high and 0.11 m thick: to hang it from the top of
+a wall whose face looks to +Z at `z = zf`, use `z = zf + 0.06` and `y = wall_top - 1.44` (for the 0.1 m
+`structure/wall` at `z = 0` that is `z = 0.11`, `y = 0.96`). `validate` reports `GROUND_FLOATING` for
+the raised bridge centre and for the moss; this is expected, do not follow its fix.
+
+```json shot
+{
+  "shot": "yard",
+  "duration_s": 2.0,
+  "fps": 24,
+  "set": [
+    { "id": "ground", "generator": "ground", "size_m": [30.0, 0.0, 30.0] },
+    { "id": "corner", "asset": "catalog:structure/fence_corner", "position_m": [0.0, 0.0, 0.0] },
+    { "id": "fence", "asset": "catalog:structure/fence_simple", "position_m": [3.0, 0.0, 1.395] },
+    { "id": "gate", "asset": "catalog:structure/fence_gate", "position_m": [6.0, 0.0, 1.395] },
+    { "id": "side", "asset": "catalog:structure/fence_simple_center", "position_m": [-1.395, 0.0, -3.0], "yaw_deg": 270.0 },
+    { "id": "bridge_w", "asset": "catalog:structure/bridge_side_wood_round", "position_m": [-3.0, 0.0, -9.0], "yaw_deg": 180.0 },
+    { "id": "bridge_m", "asset": "catalog:structure/bridge_center_wood_round", "position_m": [0.0, 0.45, -9.0] },
+    { "id": "bridge_e", "asset": "catalog:structure/bridge_side_wood_round", "position_m": [3.0, 0.0, -9.0] },
+    { "id": "oak", "asset": "catalog:nature/tree_oak", "position_m": [-4.5, 0.0, -1.0] },
+    { "id": "tent", "asset": "catalog:prop/tent_detailed_open", "position_m": [9.0, 0.0, -4.0] }
+  ],
+  "camera": { "position_m": [4.0, 9.0, 12.0], "look_at": [2.0, 0.5, -3.0], "focal_length_mm": 28.0 }
+}
+```
 
 **Building Kit**: the `structure/` IDs `barricade_*`, `border*`, `column*`, `detail_pipe`,
 `door_rotate_*`, `floor*`, `gutter_vertical*`, `plating*`, `roof_flat_*`, `stairs_*` and
@@ -521,6 +591,7 @@ at `(xn, 0, zn)` and give a continuous facade at `yaw_deg: 0`:
 | `wall_corner_column_small` | `xn - 1.539` | 0 | `zn - 0.4125` |
 | `wall_corner_column_small_bottom` | `xn - 1.5625` | 0 | `zn - 0.3875` |
 | any `wall_corner*` as the right end: `yaw_deg: 90` | mirror: `xn + `the value above | 0 | same as above |
+| any `border*_corner*` as the right end: `yaw_deg: 90` | mirror: `xn + 2.1` (`_small`: `xn + 1.6`) | as the border | same as the left one |
 | `border`, `border_high` (a ledge outside the wall) | `xn` | 0 (base), 2.1 or 1.9 (top cornice on a 2.4 m wall) | `zn + 0.15` |
 | `border_corner`, `_diagonal`, `_round`, `border_high_corner`, `_diagonal`, `_round` (left of a `border` at `xn`) | `xn - 2.1` | as the border | `zn - 0.85` |
 | `border_corner_small`, `border_high_corner_small` | `xn - 1.6` | as the border | `zn - 0.35` |
@@ -529,8 +600,8 @@ at `(xn, 0, zn)` and give a continuous facade at `yaw_deg: 0`:
 | `barricade_window_a`, `_b`, on the outside: `yaw_deg: 180` | `xn` | 0.82, 0.76 | `zn + 0.04` |
 | `barricade_window_c`, on the outside: `yaw_deg: 180` | `xn` | 0.62 | `zn + 0.06` |
 | `barricade_doorway_a`, `_b`, `_c` (on the inside; visible from both sides) | `xn` | 0.32, 0.26, 0.18 | `zn - 0.04` (`_c`: `zn - 0.06`) |
-| `roof_flat_side` (raised edge at +Z), next to a `roof_flat_center` slab at `(xs, ys, zs)` | `xs` | `ys` | `zs + 0.1` |
-| `roof_flat_corner`, `roof_flat_corner_inner` (corner at -X, +Z) | `xs - 0.1` | `ys` | `zs + 0.1` |
+| `roof_flat_side` (raised edge at +Z), in the roof cell centred at `(xs, ys, zs)` (instead of a `roof_flat_center` there) | `xs` | `ys` | `zs + 0.1` |
+| `roof_flat_corner`, `roof_flat_corner_inner` (corner at -X, +Z), in the roof cell centred at `(xs, ys, zs)` (instead of a `roof_flat_center`) | `xs - 0.1` | `ys` | `zs + 0.1` |
 | `floor_quarter` (covers the +X half of a `floor_half` at `xh`) | `xh + 0.5` | as the floor | same |
 | `stairs_*_short` (covers the low, +X half of a long stair at `xl`) | `xl + 1.0` | as the stair | same |
 | `gutter_vertical_bottom` (elbow below a pipe at `(xp, yp, zp)`, outlet to +X) | `xp + 0.05` | `yp - 0.3` | `zp` |

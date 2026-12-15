@@ -1,0 +1,2610 @@
+{
+  "pack": "kenney_nature_kit",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "Nature Kit",
+    "source_url": "https://kenney.nl/assets/nature-kit"
+  },
+  "normalize": {
+    "scale": 3.0,
+    "up": "+y",
+    "forward": "-z"
+  },
+  "files": [
+    {
+      "path": "Models/GLTF format/bed.glb",
+      "id": "prop/bed",
+      "tags": [
+        "bed",
+        "cot",
+        "sleeping",
+        "blanket",
+        "pillow",
+        "wooden",
+        "legs"
+      ],
+      "description": "Single bed with a teal blanket and pillow on a cream mattress, standing on crossed wooden legs"
+    },
+    {
+      "path": "Models/GLTF format/bed_floor.glb",
+      "id": "prop/bed_floor",
+      "tags": [
+        "bed",
+        "mattress",
+        "sleeping",
+        "blanket",
+        "pillow",
+        "floor",
+        "flat"
+      ],
+      "description": "Single bed mattress with a teal blanket and pillow lying flat on the ground, no legs"
+    },
+    {
+      "path": "Models/GLTF format/bridge_center_stone.glb",
+      "id": "structure/bridge_center_stone",
+      "tags": [
+        "bridge",
+        "stone",
+        "center",
+        "middle",
+        "deck",
+        "rail",
+        "section"
+      ],
+      "description": "Middle section of a pale grey stone bridge: flat deck with a low rail on each side and no end posts"
+    },
+    {
+      "path": "Models/GLTF format/bridge_center_stoneRound.glb",
+      "id": "structure/bridge_center_stone_round",
+      "tags": [
+        "bridge",
+        "stone",
+        "center",
+        "middle",
+        "deck",
+        "rail",
+        "section",
+        "thin"
+      ],
+      "description": "Middle section of a stone bridge, thinner than bridge_center_stone: flat deck, low side rails, no posts"
+    },
+    {
+      "path": "Models/GLTF format/bridge_center_wood.glb",
+      "id": "structure/bridge_center_wood",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "center",
+        "middle",
+        "deck",
+        "rail",
+        "section"
+      ],
+      "description": "Middle section of a wooden bridge: pale deck with a light brown wooden rail on each side and no end posts"
+    },
+    {
+      "path": "Models/GLTF format/bridge_center_woodRound.glb",
+      "id": "structure/bridge_center_wood_round",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "center",
+        "middle",
+        "deck",
+        "rail",
+        "section",
+        "thin"
+      ],
+      "description": "Middle section of a wooden bridge, thinner, with a grey-blue inset panel in the pale deck and no posts"
+    },
+    {
+      "path": "Models/GLTF format/bridge_side_stone.glb",
+      "id": "structure/bridge_side_stone",
+      "tags": [
+        "bridge",
+        "stone",
+        "side",
+        "end",
+        "deck",
+        "rail",
+        "post"
+      ],
+      "description": "End section of a stone bridge: deck with side rails and a post at each corner of one end, flat underside"
+    },
+    {
+      "path": "Models/GLTF format/bridge_side_stoneRound.glb",
+      "id": "structure/bridge_side_stone_round",
+      "tags": [
+        "bridge",
+        "stone",
+        "side",
+        "end",
+        "deck",
+        "rail",
+        "post",
+        "arch",
+        "arched",
+        "round"
+      ],
+      "description": "End section of a stone bridge: deck with side rails, two end posts and a shallow arch under the rails"
+    },
+    {
+      "path": "Models/GLTF format/bridge_side_wood.glb",
+      "id": "structure/bridge_side_wood",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "side",
+        "end",
+        "deck",
+        "rail",
+        "post"
+      ],
+      "description": "End section of a wooden bridge: deck with light brown rails and a post at each corner of one end"
+    },
+    {
+      "path": "Models/GLTF format/bridge_side_woodRound.glb",
+      "id": "structure/bridge_side_wood_round",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "side",
+        "end",
+        "deck",
+        "rail",
+        "post",
+        "arch",
+        "arched",
+        "round"
+      ],
+      "description": "End section of a wooden bridge with two end posts, a shallow arch under the rails and a grey-blue deck inset"
+    },
+    {
+      "path": "Models/GLTF format/bridge_stone.glb",
+      "id": "structure/bridge_stone",
+      "tags": [
+        "bridge",
+        "stone",
+        "complete",
+        "rail",
+        "post",
+        "footbridge"
+      ],
+      "description": "Complete pale grey stone bridge, 3.1 m square, with a post at each of the four corners and a flat underside"
+    },
+    {
+      "path": "Models/GLTF format/bridge_stoneNarrow.glb",
+      "id": "structure/bridge_stone_narrow",
+      "tags": [
+        "bridge",
+        "stone",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "narrow"
+      ],
+      "description": "Narrow complete stone bridge, 2.5 m wide, with four corner posts and a flat underside"
+    },
+    {
+      "path": "Models/GLTF format/bridge_stoneRound.glb",
+      "id": "structure/bridge_stone_round",
+      "tags": [
+        "bridge",
+        "stone",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "arch",
+        "arched",
+        "round"
+      ],
+      "description": "Complete stone bridge, 3.1 m square, with four corner posts and an arch under each side"
+    },
+    {
+      "path": "Models/GLTF format/bridge_stoneRoundNarrow.glb",
+      "id": "structure/bridge_stone_round_narrow",
+      "tags": [
+        "bridge",
+        "stone",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "arch",
+        "arched",
+        "round",
+        "narrow"
+      ],
+      "description": "Narrow complete stone bridge, 2.5 m wide, with four corner posts and an arch under each side"
+    },
+    {
+      "path": "Models/GLTF format/bridge_wood.glb",
+      "id": "structure/bridge_wood",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "complete",
+        "rail",
+        "post",
+        "footbridge"
+      ],
+      "description": "Complete wooden bridge, 3.1 m square, with light brown rails, four corner posts and a flat underside"
+    },
+    {
+      "path": "Models/GLTF format/bridge_woodNarrow.glb",
+      "id": "structure/bridge_wood_narrow",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "narrow"
+      ],
+      "description": "Narrow complete wooden bridge, 2.5 m wide, with four corner posts and a flat underside"
+    },
+    {
+      "path": "Models/GLTF format/bridge_woodRound.glb",
+      "id": "structure/bridge_wood_round",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "arch",
+        "arched",
+        "round"
+      ],
+      "description": "Complete wooden bridge, 3.1 m square, with four corner posts, an arch under each side and a grey-blue deck inset"
+    },
+    {
+      "path": "Models/GLTF format/bridge_woodRoundNarrow.glb",
+      "id": "structure/bridge_wood_round_narrow",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "arch",
+        "arched",
+        "round",
+        "narrow"
+      ],
+      "description": "Narrow complete wooden bridge, 2.5 m wide, with four corner posts, side arches and a grey-blue deck inset"
+    },
+    {
+      "path": "Models/GLTF format/cactus_short.glb",
+      "id": "nature/cactus_short",
+      "tags": [
+        "cactus",
+        "desert",
+        "plant",
+        "green",
+        "short",
+        "succulent"
+      ],
+      "description": "Short teal-green cactus, 1.6 m tall: one thick prismatic trunk with three short stubby arms"
+    },
+    {
+      "path": "Models/GLTF format/cactus_tall.glb",
+      "id": "nature/cactus_tall",
+      "tags": [
+        "cactus",
+        "desert",
+        "plant",
+        "green",
+        "tall",
+        "succulent"
+      ],
+      "description": "Tall teal-green cactus, 2.25 m tall: one thick prismatic trunk with three long upturned arms"
+    },
+    {
+      "path": "Models/GLTF format/campfire_bricks.glb",
+      "id": "prop/campfire_bricks",
+      "tags": [
+        "campfire",
+        "fire",
+        "pit",
+        "ring",
+        "bricks",
+        "stone",
+        "grey"
+      ],
+      "description": "Campfire ring of eight pale grey stone bricks laid in an octagon around an empty centre"
+    },
+    {
+      "path": "Models/GLTF format/campfire_logs.glb",
+      "id": "prop/campfire_logs",
+      "tags": [
+        "campfire",
+        "fire",
+        "logs",
+        "wood",
+        "wooden",
+        "firewood",
+        "pile"
+      ],
+      "description": "Campfire of eight short light brown logs laid in a star, crossing in the middle"
+    },
+    {
+      "path": "Models/GLTF format/campfire_planks.glb",
+      "id": "prop/campfire_planks",
+      "tags": [
+        "campfire",
+        "fire",
+        "planks",
+        "wood",
+        "wooden",
+        "pile"
+      ],
+      "description": "Campfire of eight flat light brown planks laid like the spokes of a star"
+    },
+    {
+      "path": "Models/GLTF format/campfire_stones.glb",
+      "id": "prop/campfire_stones",
+      "tags": [
+        "campfire",
+        "fire",
+        "pit",
+        "ring",
+        "stones",
+        "rocks",
+        "grey"
+      ],
+      "description": "Campfire ring of many irregular pale grey stones around an empty centre"
+    },
+    {
+      "path": "Models/GLTF format/canoe.glb",
+      "id": "prop/canoe",
+      "tags": [
+        "canoe",
+        "boat",
+        "wooden",
+        "wood",
+        "watercraft"
+      ],
+      "description": "Light brown wooden canoe, 3.45 m long, with pointed ends, an orange-tan floor and one thwart"
+    },
+    {
+      "path": "Models/GLTF format/canoe_paddle.glb",
+      "id": "prop/canoe_paddle",
+      "tags": [
+        "paddle",
+        "oar",
+        "canoe",
+        "wooden",
+        "wood"
+      ],
+      "description": "Wooden canoe paddle with a long light brown shaft and a single wide blade"
+    },
+    {
+      "path": "Models/GLTF format/crop_carrot.glb",
+      "id": "nature/crop_carrot",
+      "tags": [
+        "crop",
+        "carrot",
+        "vegetable",
+        "farm",
+        "orange",
+        "root",
+        "garden"
+      ],
+      "description": "Upright carrot: a pointed orange root with a tuft of teal-green leaves on top"
+    },
+    {
+      "path": "Models/GLTF format/crop_melon.glb",
+      "id": "nature/crop_melon",
+      "tags": [
+        "crop",
+        "melon",
+        "fruit",
+        "vegetable",
+        "farm",
+        "green",
+        "garden"
+      ],
+      "description": "Round green melon with segmented ribs and a small orange hexagon on top"
+    },
+    {
+      "path": "Models/GLTF format/crop_pumpkin.glb",
+      "id": "nature/crop_pumpkin",
+      "tags": [
+        "crop",
+        "pumpkin",
+        "vegetable",
+        "farm",
+        "orange",
+        "garden",
+        "harvest"
+      ],
+      "description": "Orange pumpkin with a lobed body and a short green stem"
+    },
+    {
+      "path": "Models/GLTF format/crop_turnip.glb",
+      "id": "nature/crop_turnip",
+      "tags": [
+        "crop",
+        "turnip",
+        "vegetable",
+        "farm",
+        "white",
+        "root",
+        "garden"
+      ],
+      "description": "White turnip with a tapering root and a tuft of teal-green leaves on top"
+    },
+    {
+      "path": "Models/GLTF format/crops_bambooStageA.glb",
+      "id": "nature/crops_bamboo_stage_a",
+      "tags": [
+        "crop",
+        "bamboo",
+        "plant",
+        "stage",
+        "young",
+        "cane",
+        "green",
+        "farm"
+      ],
+      "description": "Young bamboo, stage A: three short green canes, 1.65 m tall, with a few joints"
+    },
+    {
+      "path": "Models/GLTF format/crops_bambooStageB.glb",
+      "id": "nature/crops_bamboo_stage_b",
+      "tags": [
+        "crop",
+        "bamboo",
+        "plant",
+        "stage",
+        "grown",
+        "cane",
+        "green",
+        "tall",
+        "farm"
+      ],
+      "description": "Grown bamboo, stage B: three tall green canes, 2.7 m tall, with many joints"
+    },
+    {
+      "path": "Models/GLTF format/crops_cornStageA.glb",
+      "id": "nature/crops_corn_stage_a",
+      "tags": [
+        "crop",
+        "corn",
+        "maize",
+        "plant",
+        "stage",
+        "young",
+        "seedling",
+        "green",
+        "farm"
+      ],
+      "description": "Young corn, stage A: a short thick stalk with a few broad teal-green leaves"
+    },
+    {
+      "path": "Models/GLTF format/crops_cornStageB.glb",
+      "id": "nature/crops_corn_stage_b",
+      "tags": [
+        "crop",
+        "corn",
+        "maize",
+        "plant",
+        "stage",
+        "growing",
+        "stalk",
+        "green",
+        "farm"
+      ],
+      "description": "Growing corn, stage B: a 3 m slender stalk with leaves along it and no cobs"
+    },
+    {
+      "path": "Models/GLTF format/crops_cornStageC.glb",
+      "id": "nature/crops_corn_stage_c",
+      "tags": [
+        "crop",
+        "corn",
+        "maize",
+        "plant",
+        "stage",
+        "tall",
+        "stalk",
+        "green",
+        "farm"
+      ],
+      "description": "Tall corn, stage C: a 3.75 m slender stalk with leaves along it and no cobs"
+    },
+    {
+      "path": "Models/GLTF format/crops_cornStageD.glb",
+      "id": "nature/crops_corn_stage_d",
+      "tags": [
+        "crop",
+        "corn",
+        "maize",
+        "plant",
+        "stage",
+        "ripe",
+        "cob",
+        "tan",
+        "green",
+        "farm"
+      ],
+      "description": "Ripe corn, stage D: a 3.75 m stalk with leaves and tan cobs"
+    },
+    {
+      "path": "Models/GLTF format/crops_dirtDoubleRow.glb",
+      "id": "nature/crops_dirt_double_row",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "double",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "Two parallel raised strips of brown soil for planting, 3 m long"
+    },
+    {
+      "path": "Models/GLTF format/crops_dirtDoubleRowCorner.glb",
+      "id": "nature/crops_dirt_double_row_corner",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "double",
+        "corner",
+        "bend",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "Corner of a double soil row: two curved strips of brown soil turning 90 degrees"
+    },
+    {
+      "path": "Models/GLTF format/crops_dirtDoubleRowEnd.glb",
+      "id": "nature/crops_dirt_double_row_end",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "double",
+        "end",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "End piece of a double soil row: two short strips of brown soil, 1.8 m long"
+    },
+    {
+      "path": "Models/GLTF format/crops_dirtRow.glb",
+      "id": "nature/crops_dirt_row",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "single",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "One raised strip of brown soil for planting, 3 m long"
+    },
+    {
+      "path": "Models/GLTF format/crops_dirtRowCorner.glb",
+      "id": "nature/crops_dirt_row_corner",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "single",
+        "corner",
+        "bend",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "Corner of a single soil row: one strip of brown soil turning 90 degrees"
+    },
+    {
+      "path": "Models/GLTF format/crops_dirtRowEnd.glb",
+      "id": "nature/crops_dirt_row_end",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "single",
+        "end",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "End piece of a single soil row: a short strip of brown soil, 1.8 m long"
+    },
+    {
+      "path": "Models/GLTF format/crops_dirtSingle.glb",
+      "id": "nature/crops_dirt_single",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "mound",
+        "single",
+        "planting",
+        "farm",
+        "brown"
+      ],
+      "description": "Single round mound of brown soil with a flat top, a spot for one plant"
+    },
+    {
+      "path": "Models/GLTF format/crops_leafsStageA.glb",
+      "id": "nature/crops_leafs_stage_a",
+      "tags": [
+        "crop",
+        "leaf",
+        "leaves",
+        "plant",
+        "stage",
+        "young",
+        "green",
+        "farm"
+      ],
+      "description": "Young leaf crop, stage A: a short stem with four broad teal-green leaves"
+    },
+    {
+      "path": "Models/GLTF format/crops_leafsStageB.glb",
+      "id": "nature/crops_leafs_stage_b",
+      "tags": [
+        "crop",
+        "leaf",
+        "leaves",
+        "plant",
+        "stage",
+        "grown",
+        "green",
+        "farm"
+      ],
+      "description": "Grown leaf crop, stage B: a taller stem, 2 m high, with four broad teal-green leaves"
+    },
+    {
+      "path": "Models/GLTF format/crops_wheatStageA.glb",
+      "id": "nature/crops_wheat_stage_a",
+      "tags": [
+        "crop",
+        "wheat",
+        "grain",
+        "plant",
+        "stage",
+        "young",
+        "green",
+        "farm",
+        "field"
+      ],
+      "description": "Young wheat, stage A: a patch of thin green stalks with small pointed tips"
+    },
+    {
+      "path": "Models/GLTF format/crops_wheatStageB.glb",
+      "id": "nature/crops_wheat_stage_b",
+      "tags": [
+        "crop",
+        "wheat",
+        "grain",
+        "plant",
+        "stage",
+        "ripe",
+        "cream",
+        "farm",
+        "field",
+        "harvest"
+      ],
+      "description": "Ripe wheat, stage B: a patch of tall pale cream stalks with pointed ears"
+    },
+    {
+      "path": "Models/GLTF format/fence_bend.glb",
+      "id": "structure/fence_bend",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "curved",
+        "bend"
+      ],
+      "description": "Curved wooden fence turning about 90 degrees: two curved rails between a post at each end"
+    },
+    {
+      "path": "Models/GLTF format/fence_bendCenter.glb",
+      "id": "structure/fence_bend_center",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "curved",
+        "bend",
+        "post"
+      ],
+      "description": "Curved wooden fence turning about 90 degrees with an extra post in the middle: three posts, two rails"
+    },
+    {
+      "path": "Models/GLTF format/fence_corner.glb",
+      "id": "structure/fence_corner",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "corner"
+      ],
+      "description": "Wooden fence corner with two straight arms at 90 degrees: two rails per arm and three posts"
+    },
+    {
+      "path": "Models/GLTF format/fence_gate.glb",
+      "id": "structure/fence_gate",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "gate",
+        "door"
+      ],
+      "description": "Wooden fence section with a gate: a leaf with an arched top between two posts, rails on both sides"
+    },
+    {
+      "path": "Models/GLTF format/fence_planks.glb",
+      "id": "structure/fence_planks",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "planks"
+      ],
+      "description": "Straight wooden fence: two rails that stick out past the two posts"
+    },
+    {
+      "path": "Models/GLTF format/fence_planksDouble.glb",
+      "id": "structure/fence_planks_double",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "planks",
+        "double"
+      ],
+      "description": "Long straight wooden fence: two rails that stick out past the four evenly spaced posts"
+    },
+    {
+      "path": "Models/GLTF format/fence_simple.glb",
+      "id": "structure/fence_simple",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "simple"
+      ],
+      "description": "Simple straight wooden fence, 1 m high: two rails between two posts"
+    },
+    {
+      "path": "Models/GLTF format/fence_simpleCenter.glb",
+      "id": "structure/fence_simple_center",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "simple",
+        "post"
+      ],
+      "description": "Straight wooden fence with an extra post in the middle: three posts and two rails"
+    },
+    {
+      "path": "Models/GLTF format/fence_simpleDiagonal.glb",
+      "id": "structure/fence_simple_diagonal",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "simple",
+        "diagonal"
+      ],
+      "description": "Wooden fence running diagonally across a 3 m tile: two rails between two posts"
+    },
+    {
+      "path": "Models/GLTF format/fence_simpleDiagonalCenter.glb",
+      "id": "structure/fence_simple_diagonal_center",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "simple",
+        "diagonal",
+        "post"
+      ],
+      "description": "Diagonal wooden fence with an extra post in the middle: three posts and two rails"
+    },
+    {
+      "path": "Models/GLTF format/fence_simpleHigh.glb",
+      "id": "structure/fence_simple_high",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "rail",
+        "beam"
+      ],
+      "description": "Single high wooden rail, 1 m above the ground, on two legs; no second rail"
+    },
+    {
+      "path": "Models/GLTF format/fence_simpleLow.glb",
+      "id": "structure/fence_simple_low",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "rail",
+        "beam",
+        "low"
+      ],
+      "description": "Single low wooden rail, 0.6 m above the ground, on two legs; no second rail"
+    },
+    {
+      "path": "Models/GLTF format/flower_purpleA.glb",
+      "id": "nature/flower_purple_a",
+      "tags": [
+        "flower",
+        "purple",
+        "violet",
+        "lavender",
+        "plant",
+        "bloom",
+        "garden",
+        "tulip"
+      ],
+      "description": "Purple tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves"
+    },
+    {
+      "path": "Models/GLTF format/flower_purpleB.glb",
+      "id": "nature/flower_purple_b",
+      "tags": [
+        "flower",
+        "purple",
+        "violet",
+        "lavender",
+        "plant",
+        "bloom",
+        "garden",
+        "wide"
+      ],
+      "description": "Purple flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves"
+    },
+    {
+      "path": "Models/GLTF format/flower_purpleC.glb",
+      "id": "nature/flower_purple_c",
+      "tags": [
+        "flower",
+        "purple",
+        "violet",
+        "lavender",
+        "plant",
+        "bloom",
+        "garden",
+        "bowl"
+      ],
+      "description": "Purple flower with an open bowl-shaped bloom and a white centre, on a stem with leaves"
+    },
+    {
+      "path": "Models/GLTF format/flower_redA.glb",
+      "id": "nature/flower_red_a",
+      "tags": [
+        "flower",
+        "red",
+        "pink",
+        "plant",
+        "bloom",
+        "garden",
+        "tulip"
+      ],
+      "description": "Red tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves"
+    },
+    {
+      "path": "Models/GLTF format/flower_redB.glb",
+      "id": "nature/flower_red_b",
+      "tags": [
+        "flower",
+        "red",
+        "pink",
+        "plant",
+        "bloom",
+        "garden",
+        "wide"
+      ],
+      "description": "Red flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves"
+    },
+    {
+      "path": "Models/GLTF format/flower_redC.glb",
+      "id": "nature/flower_red_c",
+      "tags": [
+        "flower",
+        "red",
+        "pink",
+        "plant",
+        "bloom",
+        "garden",
+        "bowl"
+      ],
+      "description": "Red flower with an open bowl-shaped bloom and a white centre, on a stem with leaves"
+    },
+    {
+      "path": "Models/GLTF format/flower_yellowA.glb",
+      "id": "nature/flower_yellow_a",
+      "tags": [
+        "flower",
+        "yellow",
+        "golden",
+        "plant",
+        "bloom",
+        "garden",
+        "tulip"
+      ],
+      "description": "Yellow tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves"
+    },
+    {
+      "path": "Models/GLTF format/flower_yellowB.glb",
+      "id": "nature/flower_yellow_b",
+      "tags": [
+        "flower",
+        "yellow",
+        "golden",
+        "plant",
+        "bloom",
+        "garden",
+        "wide"
+      ],
+      "description": "Yellow flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves"
+    },
+    {
+      "path": "Models/GLTF format/flower_yellowC.glb",
+      "id": "nature/flower_yellow_c",
+      "tags": [
+        "flower",
+        "yellow",
+        "golden",
+        "plant",
+        "bloom",
+        "garden",
+        "bowl"
+      ],
+      "description": "Yellow flower with an open bowl-shaped bloom and a white centre, on a stem with leaves"
+    },
+    {
+      "path": "Models/GLTF format/grass.glb",
+      "id": "nature/grass",
+      "tags": [
+        "grass",
+        "clump",
+        "tuft",
+        "blades",
+        "green",
+        "plant",
+        "meadow"
+      ],
+      "description": "Clump of thin teal-green grass blades, 0.76 m tall"
+    },
+    {
+      "path": "Models/GLTF format/grass_large.glb",
+      "id": "nature/grass_large",
+      "tags": [
+        "grass",
+        "clump",
+        "tuft",
+        "blades",
+        "green",
+        "plant",
+        "meadow",
+        "large"
+      ],
+      "description": "Larger and denser clump of thin teal-green grass blades, 1.2 m wide"
+    },
+    {
+      "path": "Models/GLTF format/grass_leafs.glb",
+      "id": "nature/grass_leafs",
+      "tags": [
+        "grass",
+        "leaf",
+        "leaves",
+        "tuft",
+        "green",
+        "plant",
+        "ground"
+      ],
+      "description": "Small low tuft of a few broad flat teal-green leaves"
+    },
+    {
+      "path": "Models/GLTF format/grass_leafsLarge.glb",
+      "id": "nature/grass_leafs_large",
+      "tags": [
+        "grass",
+        "leaf",
+        "leaves",
+        "patch",
+        "green",
+        "plant",
+        "ground",
+        "large"
+      ],
+      "description": "Large low patch of many broad flat teal-green leaves, 1.4 m wide"
+    },
+    {
+      "path": "Models/GLTF format/hanging_moss.glb",
+      "id": "nature/hanging_moss",
+      "tags": [
+        "moss",
+        "hanging",
+        "green",
+        "plant",
+        "wall",
+        "cliff",
+        "strip"
+      ],
+      "description": "Thin flat strip of green moss, 1.44 m long, that hangs down a wall or cliff and narrows towards the bottom"
+    },
+    {
+      "path": "Models/GLTF format/lily_large.glb",
+      "id": "nature/lily_large",
+      "tags": [
+        "lily",
+        "pad",
+        "water",
+        "pond",
+        "plant",
+        "flower",
+        "red",
+        "green"
+      ],
+      "description": "Large teal-green lily pad with a notch and a red flower in the middle"
+    },
+    {
+      "path": "Models/GLTF format/lily_small.glb",
+      "id": "nature/lily_small",
+      "tags": [
+        "lily",
+        "pad",
+        "water",
+        "pond",
+        "plant",
+        "leaf",
+        "green"
+      ],
+      "description": "Small teal-green lily pad with a notch and no flower"
+    },
+    {
+      "path": "Models/GLTF format/log.glb",
+      "id": "nature/log",
+      "tags": [
+        "log",
+        "wood",
+        "wooden",
+        "timber",
+        "trunk",
+        "firewood"
+      ],
+      "description": "Single cut log, 2.1 m long, with a hexagonal cross-section, two hollow pale ends and small knots"
+    },
+    {
+      "path": "Models/GLTF format/log_large.glb",
+      "id": "nature/log_large",
+      "tags": [
+        "log",
+        "wood",
+        "wooden",
+        "timber",
+        "trunk",
+        "hollow",
+        "large"
+      ],
+      "description": "Large hollow log, 3 m long, with two pale open ends and three small knots (one on top, one on each side)"
+    },
+    {
+      "path": "Models/GLTF format/log_stack.glb",
+      "id": "nature/log_stack",
+      "tags": [
+        "log",
+        "wood",
+        "wooden",
+        "timber",
+        "stack",
+        "pile",
+        "firewood"
+      ],
+      "description": "Stack of three logs: two side by side with one on top, hexagonal ends"
+    },
+    {
+      "path": "Models/GLTF format/log_stackLarge.glb",
+      "id": "nature/log_stack_large",
+      "tags": [
+        "log",
+        "wood",
+        "wooden",
+        "timber",
+        "stack",
+        "pile",
+        "firewood",
+        "large"
+      ],
+      "description": "Larger stack of five logs: three in the bottom row and two on top, hexagonal ends"
+    },
+    {
+      "path": "Models/GLTF format/mushroom_red.glb",
+      "id": "nature/mushroom_red",
+      "tags": [
+        "mushroom",
+        "red",
+        "fungus",
+        "toadstool",
+        "cap",
+        "forest"
+      ],
+      "description": "Red mushroom with a rounded cap and a short white stem"
+    },
+    {
+      "path": "Models/GLTF format/mushroom_redGroup.glb",
+      "id": "nature/mushroom_red_group",
+      "tags": [
+        "mushroom",
+        "red",
+        "fungus",
+        "toadstool",
+        "group",
+        "cluster",
+        "forest"
+      ],
+      "description": "Group of three red mushrooms of different sizes with white stems"
+    },
+    {
+      "path": "Models/GLTF format/mushroom_redTall.glb",
+      "id": "nature/mushroom_red_tall",
+      "tags": [
+        "mushroom",
+        "red",
+        "fungus",
+        "toadstool",
+        "tall",
+        "forest"
+      ],
+      "description": "Red mushroom with a small cap on a long thin white stem"
+    },
+    {
+      "path": "Models/GLTF format/mushroom_tan.glb",
+      "id": "nature/mushroom_tan",
+      "tags": [
+        "mushroom",
+        "tan",
+        "brown",
+        "fungus",
+        "cap",
+        "forest"
+      ],
+      "description": "Tan mushroom with a wide rounded cap and a short white stem"
+    },
+    {
+      "path": "Models/GLTF format/mushroom_tanGroup.glb",
+      "id": "nature/mushroom_tan_group",
+      "tags": [
+        "mushroom",
+        "tan",
+        "brown",
+        "fungus",
+        "group",
+        "cluster",
+        "forest"
+      ],
+      "description": "Group of three tan mushrooms of different sizes with white stems"
+    },
+    {
+      "path": "Models/GLTF format/mushroom_tanTall.glb",
+      "id": "nature/mushroom_tan_tall",
+      "tags": [
+        "mushroom",
+        "tan",
+        "brown",
+        "fungus",
+        "tall",
+        "forest"
+      ],
+      "description": "Tan mushroom with a small cap on a long thin white stem"
+    },
+    {
+      "path": "Models/GLTF format/path_stone.glb",
+      "id": "terrain/path_stone",
+      "tags": [
+        "path",
+        "stone",
+        "stones",
+        "stepping",
+        "walkway",
+        "grey",
+        "straight"
+      ],
+      "description": "Straight 3 m stretch of path made of six separate flat pale grey hexagonal stones"
+    },
+    {
+      "path": "Models/GLTF format/path_stoneCircle.glb",
+      "id": "terrain/path_stone_circle",
+      "tags": [
+        "path",
+        "stone",
+        "stones",
+        "stepping",
+        "circle",
+        "round",
+        "grey"
+      ],
+      "description": "Round patch of seven flat pale grey hexagonal stones: one in the centre and six around it"
+    },
+    {
+      "path": "Models/GLTF format/path_stoneCorner.glb",
+      "id": "terrain/path_stone_corner",
+      "tags": [
+        "path",
+        "stone",
+        "stones",
+        "stepping",
+        "corner",
+        "bend",
+        "grey"
+      ],
+      "description": "Path corner made of five separate flat pale grey hexagonal stones"
+    },
+    {
+      "path": "Models/GLTF format/path_stoneEnd.glb",
+      "id": "terrain/path_stone_end",
+      "tags": [
+        "path",
+        "stone",
+        "stones",
+        "stepping",
+        "end",
+        "grey"
+      ],
+      "description": "Path end made of four separate flat pale grey hexagonal stones"
+    },
+    {
+      "path": "Models/GLTF format/path_wood.glb",
+      "id": "terrain/path_wood",
+      "tags": [
+        "path",
+        "wood",
+        "wooden",
+        "planks",
+        "walkway",
+        "boardwalk",
+        "straight"
+      ],
+      "description": "Straight 3 m stretch of path made of five separate light brown wooden planks"
+    },
+    {
+      "path": "Models/GLTF format/path_woodCorner.glb",
+      "id": "terrain/path_wood_corner",
+      "tags": [
+        "path",
+        "wood",
+        "wooden",
+        "planks",
+        "walkway",
+        "boardwalk",
+        "corner",
+        "bend"
+      ],
+      "description": "Path corner made of five light brown wooden planks fanned out around the bend"
+    },
+    {
+      "path": "Models/GLTF format/path_woodEnd.glb",
+      "id": "terrain/path_wood_end",
+      "tags": [
+        "path",
+        "wood",
+        "wooden",
+        "planks",
+        "walkway",
+        "boardwalk",
+        "end"
+      ],
+      "description": "Path end made of three light brown wooden planks"
+    },
+    {
+      "path": "Models/GLTF format/plant_bush.glb",
+      "id": "nature/plant_bush",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves"
+      ],
+      "description": "Small bush of four broad teal-green leaves spreading from the centre"
+    },
+    {
+      "path": "Models/GLTF format/plant_bushDetailed.glb",
+      "id": "nature/plant_bush_detailed",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "detailed",
+        "spiky"
+      ],
+      "description": "Wide spiky bush made of many narrow pointed teal-green leaves, 1.8 m across"
+    },
+    {
+      "path": "Models/GLTF format/plant_bushLarge.glb",
+      "id": "nature/plant_bush_large",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "large",
+        "ring"
+      ],
+      "description": "Bush of broad teal-green leaves forming a ring around an open centre"
+    },
+    {
+      "path": "Models/GLTF format/plant_bushLargeTriangle.glb",
+      "id": "nature/plant_bush_large_triangle",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "large",
+        "triangle"
+      ],
+      "description": "Low bush of three broad teal-green leaves arranged in a triangle, 0.5 m high"
+    },
+    {
+      "path": "Models/GLTF format/plant_bushSmall.glb",
+      "id": "nature/plant_bush_small",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "small"
+      ],
+      "description": "Small bush of four pointed teal-green leaves in a star shape"
+    },
+    {
+      "path": "Models/GLTF format/plant_bushTriangle.glb",
+      "id": "nature/plant_bush_triangle",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "triangle"
+      ],
+      "description": "Bush of three teal-green leaves arranged in a triangle, 0.9 m high"
+    },
+    {
+      "path": "Models/GLTF format/plant_flatShort.glb",
+      "id": "nature/plant_flat_short",
+      "tags": [
+        "plant",
+        "flat",
+        "leaves",
+        "green",
+        "spiky",
+        "short"
+      ],
+      "description": "Short plant made of flat crossed spiky teal-green leaf shapes, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/plant_flatTall.glb",
+      "id": "nature/plant_flat_tall",
+      "tags": [
+        "plant",
+        "flat",
+        "leaves",
+        "green",
+        "spiky",
+        "tall"
+      ],
+      "description": "Taller plant made of flat crossed spiky teal-green leaf shapes, 0.85 m high"
+    },
+    {
+      "path": "Models/GLTF format/platform_beach.glb",
+      "id": "terrain/platform_beach",
+      "tags": [
+        "platform",
+        "beach",
+        "sand",
+        "island",
+        "ground",
+        "cream"
+      ],
+      "description": "Flat low platform of pale cream sand with a ragged outline, 2.7 m wide"
+    },
+    {
+      "path": "Models/GLTF format/platform_grass.glb",
+      "id": "terrain/platform_grass",
+      "tags": [
+        "platform",
+        "grass",
+        "island",
+        "ground",
+        "green",
+        "dirt"
+      ],
+      "description": "Flat low platform with a teal-green grass top and a brown dirt edge, 2.7 m wide"
+    },
+    {
+      "path": "Models/GLTF format/platform_stone.glb",
+      "id": "terrain/platform_stone",
+      "tags": [
+        "platform",
+        "stone",
+        "rock",
+        "island",
+        "ground",
+        "grey"
+      ],
+      "description": "Flat low platform of pale grey stone with a ragged outline, 2.7 m wide"
+    },
+    {
+      "path": "Models/GLTF format/pot_large.glb",
+      "id": "prop/pot_large",
+      "tags": [
+        "pot",
+        "planter",
+        "flowerpot",
+        "terracotta",
+        "clay",
+        "garden",
+        "wide"
+      ],
+      "description": "Wide shallow hexagonal terracotta planter pot on a short base"
+    },
+    {
+      "path": "Models/GLTF format/pot_small.glb",
+      "id": "prop/pot_small",
+      "tags": [
+        "pot",
+        "planter",
+        "flowerpot",
+        "terracotta",
+        "clay",
+        "garden",
+        "tall"
+      ],
+      "description": "Hexagonal terracotta flower pot with a straight rim band over a tapering base"
+    },
+    {
+      "path": "Models/GLTF format/sign.glb",
+      "id": "prop/sign",
+      "tags": [
+        "sign",
+        "signpost",
+        "board",
+        "wooden",
+        "wood",
+        "post"
+      ],
+      "description": "Wooden signpost: a blank rectangular board with a recessed panel on a single post"
+    },
+    {
+      "path": "Models/GLTF format/statue_block.glb",
+      "id": "prop/statue_block",
+      "tags": [
+        "statue",
+        "block",
+        "pedestal",
+        "stone",
+        "cube",
+        "grey"
+      ],
+      "description": "Cube-shaped pale grey stone block, 1.2 m, with a recessed square panel on its sides and a square recess on top"
+    },
+    {
+      "path": "Models/GLTF format/statue_column.glb",
+      "id": "prop/statue_column",
+      "tags": [
+        "statue",
+        "column",
+        "pillar",
+        "stone",
+        "grey",
+        "plinth"
+      ],
+      "description": "Tall pale grey stone column on a square plinth, with a recessed panel on the shaft and a wider top"
+    },
+    {
+      "path": "Models/GLTF format/statue_columnDamaged.glb",
+      "id": "prop/statue_column_damaged",
+      "tags": [
+        "statue",
+        "column",
+        "pillar",
+        "stone",
+        "grey",
+        "broken",
+        "ruin"
+      ],
+      "description": "Broken stone column: a square plinth with a short shaft stub and four tall jagged corner shards"
+    },
+    {
+      "path": "Models/GLTF format/statue_head.glb",
+      "id": "prop/statue_head",
+      "tags": [
+        "statue",
+        "head",
+        "face",
+        "stone",
+        "grey",
+        "moai"
+      ],
+      "description": "Stone head statue: a tall tapering slab with a brow, a nose and a ring at each side"
+    },
+    {
+      "path": "Models/GLTF format/statue_obelisk.glb",
+      "id": "prop/statue_obelisk",
+      "tags": [
+        "statue",
+        "obelisk",
+        "monument",
+        "stone",
+        "grey"
+      ],
+      "description": "Tall pale grey stone obelisk with a pointed tip on a stepped base"
+    },
+    {
+      "path": "Models/GLTF format/statue_ring.glb",
+      "id": "prop/statue_ring",
+      "tags": [
+        "statue",
+        "ring",
+        "hoop",
+        "stone",
+        "grey",
+        "monument"
+      ],
+      "description": "Stone ring: an upright six-sided hoop on a square plinth"
+    },
+    {
+      "path": "Models/GLTF format/stump_old.glb",
+      "id": "nature/stump_old",
+      "tags": [
+        "stump",
+        "old",
+        "broken",
+        "tree",
+        "wood",
+        "wooden",
+        "splintered"
+      ],
+      "description": "Old broken tree stump with a flared base, a jagged splintered top and short side stubs"
+    },
+    {
+      "path": "Models/GLTF format/stump_oldTall.glb",
+      "id": "nature/stump_old_tall",
+      "tags": [
+        "stump",
+        "old",
+        "broken",
+        "tree",
+        "wood",
+        "wooden",
+        "splintered",
+        "tall"
+      ],
+      "description": "Tall old broken tree stump, 2 m high, with a jagged splintered top and short side stubs"
+    },
+    {
+      "path": "Models/GLTF format/stump_round.glb",
+      "id": "nature/stump_round",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "round"
+      ],
+      "description": "Tree stump with a six-sided trunk, a flared base and a pale cut top"
+    },
+    {
+      "path": "Models/GLTF format/stump_roundDetailed.glb",
+      "id": "nature/stump_round_detailed",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "round",
+        "detailed"
+      ],
+      "description": "Tree stump with a six-sided trunk, a flared base, a pale cut top and two short side stubs"
+    },
+    {
+      "path": "Models/GLTF format/stump_square.glb",
+      "id": "nature/stump_square",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "square"
+      ],
+      "description": "Square-cut tree stump with a flared base, a pale cut top and one short side stub"
+    },
+    {
+      "path": "Models/GLTF format/stump_squareDetailed.glb",
+      "id": "nature/stump_square_detailed",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "square",
+        "detailed",
+        "roots"
+      ],
+      "description": "Square-cut tree stump with a pale cut top and root ridges flaring out from the base"
+    },
+    {
+      "path": "Models/GLTF format/stump_squareDetailedWide.glb",
+      "id": "nature/stump_square_detailed_wide",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "square",
+        "detailed",
+        "roots",
+        "wide"
+      ],
+      "description": "Square-cut tree stump with a pale cut top and wide root ridges spreading 1.9 m"
+    },
+    {
+      "path": "Models/GLTF format/tent_detailedClosed.glb",
+      "id": "prop/tent_detailed_closed",
+      "tags": [
+        "tent",
+        "camp",
+        "canvas",
+        "red",
+        "shelter",
+        "closed",
+        "posts"
+      ],
+      "description": "Large red A-frame tent, 2.6 m wide, closed front, two ridge poles, outer canvas on four corner posts, back window"
+    },
+    {
+      "path": "Models/GLTF format/tent_detailedOpen.glb",
+      "id": "prop/tent_detailed_open",
+      "tags": [
+        "tent",
+        "camp",
+        "canvas",
+        "red",
+        "shelter",
+        "open",
+        "posts"
+      ],
+      "description": "Large red A-frame tent, 2.6 m wide, open front with centre pole, two ridge poles, four corner posts, back window"
+    },
+    {
+      "path": "Models/GLTF format/tent_smallClosed.glb",
+      "id": "prop/tent_small_closed",
+      "tags": [
+        "tent",
+        "camp",
+        "canvas",
+        "red",
+        "shelter",
+        "closed",
+        "small"
+      ],
+      "description": "Small red A-frame tent, 1.6 m wide, with a closed front, two ridge poles and a small back window"
+    },
+    {
+      "path": "Models/GLTF format/tent_smallOpen.glb",
+      "id": "prop/tent_small_open",
+      "tags": [
+        "tent",
+        "camp",
+        "canvas",
+        "red",
+        "shelter",
+        "open",
+        "small"
+      ],
+      "description": "Small red A-frame tent, 1.6 m wide, with an open front showing the centre pole and a back window"
+    },
+    {
+      "path": "Models/GLTF format/tree_blocks.glb",
+      "id": "nature/tree_blocks",
+      "tags": [
+        "tree",
+        "blocks",
+        "forest",
+        "green"
+      ],
+      "description": "Tree with a crown of stacked boxes on a thin trunk, 3.6 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_blocks_dark.glb",
+      "id": "nature/tree_blocks_dark",
+      "tags": [
+        "tree",
+        "blocks",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Tree with a crown of stacked boxes on a thin trunk, 3.6 m, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_blocks_fall.glb",
+      "id": "nature/tree_blocks_fall",
+      "tags": [
+        "tree",
+        "blocks",
+        "forest",
+        "autumn",
+        "fall",
+        "cream"
+      ],
+      "description": "Tree with a crown of stacked boxes on a thin trunk, 3.6 m, cream-white autumn crown and trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_cone.glb",
+      "id": "nature/tree_cone",
+      "tags": [
+        "tree",
+        "cone",
+        "forest",
+        "green"
+      ],
+      "description": "Tall cone-shaped tree, 4.3 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_cone_dark.glb",
+      "id": "nature/tree_cone_dark",
+      "tags": [
+        "tree",
+        "cone",
+        "forest",
+        "dark",
+        "brown",
+        "pink"
+      ],
+      "description": "Tall cone-shaped tree, 4.3 m, dusty pink-brown crown and trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_cone_fall.glb",
+      "id": "nature/tree_cone_fall",
+      "tags": [
+        "tree",
+        "cone",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Tall cone-shaped tree, 4.3 m, tan-orange autumn crown on a cream trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_default.glb",
+      "id": "nature/tree_default",
+      "tags": [
+        "tree",
+        "default",
+        "forest",
+        "green"
+      ],
+      "description": "Rounded tree, 5.1 m, with a pointed crown, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_default_dark.glb",
+      "id": "nature/tree_default_dark",
+      "tags": [
+        "tree",
+        "default",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Rounded tree, 5.1 m, with a pointed crown, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_default_fall.glb",
+      "id": "nature/tree_default_fall",
+      "tags": [
+        "tree",
+        "default",
+        "forest",
+        "autumn",
+        "fall",
+        "cream"
+      ],
+      "description": "Rounded tree, 5.1 m, with a pointed crown, cream-white autumn crown and trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_detailed.glb",
+      "id": "nature/tree_detailed",
+      "tags": [
+        "tree",
+        "detailed",
+        "forest",
+        "green"
+      ],
+      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_detailed_dark.glb",
+      "id": "nature/tree_detailed_dark",
+      "tags": [
+        "tree",
+        "detailed",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_detailed_fall.glb",
+      "id": "nature/tree_detailed_fall",
+      "tags": [
+        "tree",
+        "detailed",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, tan-orange autumn crown on a cream trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_fat.glb",
+      "id": "nature/tree_fat",
+      "tags": [
+        "tree",
+        "fat",
+        "forest",
+        "green"
+      ],
+      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_fat_darkh.glb",
+      "id": "nature/tree_fat_dark",
+      "tags": [
+        "tree",
+        "fat",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_fat_fall.glb",
+      "id": "nature/tree_fat_fall",
+      "tags": [
+        "tree",
+        "fat",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, tan-orange autumn crown on a cream trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_oak.glb",
+      "id": "nature/tree_oak",
+      "tags": [
+        "tree",
+        "oak",
+        "forest",
+        "green"
+      ],
+      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_oak_dark.glb",
+      "id": "nature/tree_oak_dark",
+      "tags": [
+        "tree",
+        "oak",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_oak_fall.glb",
+      "id": "nature/tree_oak_fall",
+      "tags": [
+        "tree",
+        "oak",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, tan-orange autumn crown on a cream trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_palm.glb",
+      "id": "nature/tree_palm",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "tall",
+        "straight"
+      ],
+      "description": "Tall palm tree, 4.5 m, with a straight trunk and a crown of teal-green fronds"
+    },
+    {
+      "path": "Models/GLTF format/tree_palmBend.glb",
+      "id": "nature/tree_palm_bend",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "bent"
+      ],
+      "description": "Palm tree, 4.1 m, with a trunk that bends in the middle and teal-green fronds"
+    },
+    {
+      "path": "Models/GLTF format/tree_palmDetailedShort.glb",
+      "id": "nature/tree_palm_detailed_short",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "detailed",
+        "short"
+      ],
+      "description": "Short palm, 3.4 m, with a kinked trunk and a crown of many teal-green fronds"
+    },
+    {
+      "path": "Models/GLTF format/tree_palmDetailedTall.glb",
+      "id": "nature/tree_palm_detailed_tall",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "detailed",
+        "tall"
+      ],
+      "description": "Tall palm, 4.3 m, with a kinked trunk and a crown of many teal-green fronds"
+    },
+    {
+      "path": "Models/GLTF format/tree_palmShort.glb",
+      "id": "nature/tree_palm_short",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "short"
+      ],
+      "description": "Short palm, 3.2 m, with a leaning trunk and four big teal-green fronds"
+    },
+    {
+      "path": "Models/GLTF format/tree_palmTall.glb",
+      "id": "nature/tree_palm_tall",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "tall"
+      ],
+      "description": "Tall palm, 4.1 m, with a leaning trunk and four big teal-green fronds"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineDefaultA.glb",
+      "id": "nature/tree_pine_default_a",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "default",
+        "tall",
+        "slender"
+      ],
+      "description": "Slender pine, 4.6 m, with evenly stacked tiers and a few small knots on the trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineDefaultB.glb",
+      "id": "nature/tree_pine_default_b",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "default",
+        "tall",
+        "slender"
+      ],
+      "description": "Slender pine, 4.6 m, with slightly irregular tiers and a few small knots on the trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineGroundA.glb",
+      "id": "nature/tree_pine_ground_a",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "ground",
+        "wide"
+      ],
+      "description": "Broad tiered pine that reaches the ground with no trunk visible, 2.7 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineGroundB.glb",
+      "id": "nature/tree_pine_ground_b",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "ground",
+        "slender"
+      ],
+      "description": "Slender tiered pine that reaches the ground with no trunk visible, 3.1 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineRoundA.glb",
+      "id": "nature/tree_pine_round_a",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "tiers"
+      ],
+      "description": "Pine of widely spaced round tiers with the trunk visible between them, 4.1 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineRoundB.glb",
+      "id": "nature/tree_pine_round_b",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "tiers"
+      ],
+      "description": "Pine of many round tiers with the trunk visible between the upper ones, 3.6 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineRoundC.glb",
+      "id": "nature/tree_pine_round_c",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "tall"
+      ],
+      "description": "Dense tiered pine with a very short trunk, 3.8 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineRoundD.glb",
+      "id": "nature/tree_pine_round_d",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "wide"
+      ],
+      "description": "Wide dense tiered pine with a very short trunk, 3.25 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineRoundE.glb",
+      "id": "nature/tree_pine_round_e",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "slender"
+      ],
+      "description": "Slender dense tiered pine with a very short trunk, 3.8 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineRoundF.glb",
+      "id": "nature/tree_pine_round_f",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "slender"
+      ],
+      "description": "Slender tiered pine with a short trunk and a small knot, 3.8 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineSmallA.glb",
+      "id": "nature/tree_pine_small_a",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "small",
+        "round"
+      ],
+      "description": "Small pine of three broad round tiers on a stubby trunk, 2.9 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineSmallB.glb",
+      "id": "nature/tree_pine_small_b",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "small",
+        "angular"
+      ],
+      "description": "Small angular pine of three tiers with a lopsided tip, 3 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineSmallC.glb",
+      "id": "nature/tree_pine_small_c",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "small",
+        "angular"
+      ],
+      "description": "Small angular pine of three tiers with a lopsided tip, 3.4 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineSmallD.glb",
+      "id": "nature/tree_pine_small_d",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "small",
+        "angular"
+      ],
+      "description": "Small symmetric angular pine of three tiers on a stubby trunk, 2.9 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineTallA.glb",
+      "id": "nature/tree_pine_tall_a",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "narrow"
+      ],
+      "description": "Tall pine with a small narrow crown on a long bare trunk, 4.6 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineTallA_detailed.glb",
+      "id": "nature/tree_pine_tall_a_detailed",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "narrow",
+        "detailed"
+      ],
+      "description": "Tall pine with a small narrow crown on a long trunk with small branch stubs, 4.6 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineTallB.glb",
+      "id": "nature/tree_pine_tall_b",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "narrow"
+      ],
+      "description": "Tall pine with a small narrow crown on a long bare trunk, 5.8 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineTallB_detailed.glb",
+      "id": "nature/tree_pine_tall_b_detailed",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "narrow",
+        "detailed"
+      ],
+      "description": "Tall pine with a small narrow crown on a long trunk with small branch stubs, 5.8 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineTallC.glb",
+      "id": "nature/tree_pine_tall_c",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "wide"
+      ],
+      "description": "Tall pine with a small wide crown on a long bare trunk, 5 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineTallC_detailed.glb",
+      "id": "nature/tree_pine_tall_c_detailed",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "wide",
+        "detailed"
+      ],
+      "description": "Tall pine with a small wide crown on a long trunk with small branch stubs, 5 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineTallD.glb",
+      "id": "nature/tree_pine_tall_d",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "wide"
+      ],
+      "description": "Tall pine with a small wide crown on a long bare trunk, 6.2 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_pineTallD_detailed.glb",
+      "id": "nature/tree_pine_tall_d_detailed",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "wide",
+        "detailed"
+      ],
+      "description": "Tall pine with a small wide crown on a long trunk with small branch stubs, 6.2 m"
+    },
+    {
+      "path": "Models/GLTF format/tree_plateau.glb",
+      "id": "nature/tree_plateau",
+      "tags": [
+        "tree",
+        "plateau",
+        "forest",
+        "green"
+      ],
+      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_plateau_dark.glb",
+      "id": "nature/tree_plateau_dark",
+      "tags": [
+        "tree",
+        "plateau",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_plateau_fall.glb",
+      "id": "nature/tree_plateau_fall",
+      "tags": [
+        "tree",
+        "plateau",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, tan-orange autumn crown on a cream trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_simple.glb",
+      "id": "nature/tree_simple",
+      "tags": [
+        "tree",
+        "simple",
+        "forest",
+        "green"
+      ],
+      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_simple_dark.glb",
+      "id": "nature/tree_simple_dark",
+      "tags": [
+        "tree",
+        "simple",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_simple_fall.glb",
+      "id": "nature/tree_simple_fall",
+      "tags": [
+        "tree",
+        "simple",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, tan-orange autumn crown on a cream trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_small.glb",
+      "id": "nature/tree_small",
+      "tags": [
+        "tree",
+        "small",
+        "forest",
+        "green"
+      ],
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_small_dark.glb",
+      "id": "nature/tree_small_dark",
+      "tags": [
+        "tree",
+        "small",
+        "forest",
+        "dark",
+        "brown",
+        "pink"
+      ],
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, dusty pink-brown crown and trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_small_fall.glb",
+      "id": "nature/tree_small_fall",
+      "tags": [
+        "tree",
+        "small",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, tan-orange autumn crown on a cream trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_tall.glb",
+      "id": "nature/tree_tall",
+      "tags": [
+        "tree",
+        "tall",
+        "forest",
+        "green"
+      ],
+      "description": "Very tall narrow tree on a short trunk, 5.1 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_tall_dark.glb",
+      "id": "nature/tree_tall_dark",
+      "tags": [
+        "tree",
+        "tall",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Very tall narrow tree on a short trunk, 5.1 m, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_tall_fall.glb",
+      "id": "nature/tree_tall_fall",
+      "tags": [
+        "tree",
+        "tall",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Very tall narrow tree on a short trunk, 5.1 m, tan-orange autumn crown and trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_thin.glb",
+      "id": "nature/tree_thin",
+      "tags": [
+        "tree",
+        "thin",
+        "forest",
+        "green"
+      ],
+      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, teal-green crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_thin_dark.glb",
+      "id": "nature/tree_thin_dark",
+      "tags": [
+        "tree",
+        "thin",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, dark blue-teal crown on a brown trunk"
+    },
+    {
+      "path": "Models/GLTF format/tree_thin_fall.glb",
+      "id": "nature/tree_thin_fall",
+      "tags": [
+        "tree",
+        "thin",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, tan-orange autumn crown on a cream trunk"
+    }
+  ]
+}
