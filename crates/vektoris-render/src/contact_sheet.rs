@@ -113,7 +113,9 @@ pub struct ContactSheet {
 /// # Errors
 /// [`RenderError::NoFrames`] if `frames` is empty; [`RenderError::InvalidSize`] for a
 /// non-finite or non-positive `aspect` or an invalid cell size; other [`RenderError`]s
-/// from rendering.
+/// from rendering. If the plan or elevation framing fails (non-finite scene bounds or
+/// camera position), the result is [`RenderError::Gpu`] with a `framing: ...` message; this
+/// cannot happen for a valid shot, and the facade reports it as `GPU_ERROR`.
 pub fn render_contact_sheet(
     renderer: &mut Renderer,
     ctx: &GpuContext,
