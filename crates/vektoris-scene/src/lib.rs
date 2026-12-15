@@ -4,7 +4,9 @@
 
 pub mod lights;
 mod model;
+pub mod primitives;
 pub mod scene;
 
 pub use lights::{DirectionalLight, Lights};
+pub use primitives::{Primitive, PrimitiveError, primitive_mesh};
 pub use scene::{DrawItem, MeshId, Node, NodeId, Scene, SceneError};

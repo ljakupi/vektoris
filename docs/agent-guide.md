@@ -132,6 +132,20 @@ validation, #13).
 | `rotation_deg` | `[x, y, z]` | deg | none | Intrinsic XYZ rotation (alternative to `yaw_deg`). |
 | `scale` | number | - | 1 | Uniform scale. |
 
+Primitives are generated stand-ins. `size_m` is always the bounding box `[x, y, z]`;
+the ground point (bottom centre) is at the origin and the front faces +Z. All components
+must be finite and greater than 0, except the plane, whose `y` must be exactly 0.
+
+| `primitive` | `size_m` meaning | Orientation |
+|---|---|---|
+| `box` | Width x, height y, depth z. | Flat shaded. |
+| `plane` | Width x, depth z; `y` must be `0`. | Horizontal at `y = 0`, faces up. |
+| `cylinder` | Diameters x and z (elliptical if different), height y. | Vertical axis. |
+| `sphere` | Ellipsoid diameters x, y, z. | Centre at `y / 2`. |
+| `capsule` | Diameter x (= z), total height y, which must be at least the diameter. If x differs from z the cross-section is elliptical and y must be at least max(x, z). | Vertical axis, hemispherical ends. |
+| `wedge` | Width x, height y at the high end, depth z. | Full height at -Z, zero height at +Z (a ramp rising toward -Z). |
+| `stairs` | Width x, total height y, depth z. | `max(1, round(y / 0.18))` equal steps rising toward -Z; the top step is at the -Z end. More than 10,000 steps (y above about 1800 m) is an error. |
+
 Opening fields (walls: north = -Z, south = +Z, east = +X, west = -X, seen from inside):
 
 | Field | Type | Unit | Default | Meaning |
