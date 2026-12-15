@@ -5,8 +5,11 @@ use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use vektoris_core::glam::Vec3;
+use vektoris_core::id::ObjectId;
 
-use crate::gltf_import::{ImportError, ImportedModel};
+use crate::gltf_import::{ImportError, ImportedModel, import_gltf};
 use crate::normalize::Normalization;
 
 /// The contents of a catalog's `index.json`.
@@ -91,8 +94,24 @@ impl Catalog {
     /// [`CatalogError::Io`], [`CatalogError::Parse`] or
     /// [`CatalogError::UnsupportedFormatVersion`].
     pub fn load(root: &Path) -> Result<Self, CatalogError> {
-        let _ = root;
-        todo!()
+        let path = root.join("index.json");
+        let text = std::fs::read_to_string(&path).map_err(|e| CatalogError::Io {
+            path: path.clone(),
+            message: e.to_string(),
+        })?;
+        let index: CatalogIndex = serde_json::from_str(&text).map_err(|e| CatalogError::Parse {
+            path: path.clone(),
+            message: e.to_string(),
+        })?;
+        if index.format_version != 1 {
+            return Err(CatalogError::UnsupportedFormatVersion {
+                found: index.format_version,
+            });
+        }
+        Ok(Self {
+            root: root.to_path_buf(),
+            index,
+        })
     }
 
     /// Loads the bundled catalog (see [`bundled_dir`]), honouring `VEKTORIS_CATALOG_DIR`.
@@ -100,7 +119,9 @@ impl Catalog {
     /// # Errors
     /// As [`Catalog::load`].
     pub fn bundled() -> Result<Self, CatalogError> {
-        todo!()
+        Self::load(&bundled_dir(
+            std::env::var_os("VEKTORIS_CATALOG_DIR").as_deref(),
+        ))
     }
 
     /// The catalog root directory, as passed to [`Catalog::load`].
@@ -120,14 +141,12 @@ impl Catalog {
 
     /// The first entry with the given ID.
     pub fn get(&self, id: &str) -> Option<&CatalogEntry> {
-        let _ = id;
-        todo!()
+        self.index.entries.iter().find(|e| e.id == id)
     }
 
     /// Absolute path of an entry's file.
     pub fn entry_path(&self, entry: &CatalogEntry) -> PathBuf {
-        let _ = entry;
-        todo!()
+        self.root.join(&entry.file)
     }
 
     /// Imports an entry's file and applies its normalisation.
@@ -136,21 +155,159 @@ impl Catalog {
     /// [`CatalogError::UnknownId`], [`CatalogError::InvalidNormalization`] or
     /// [`CatalogError::Import`].
     pub fn load_model(&self, id: &str) -> Result<ImportedModel, CatalogError> {
-        let _ = id;
-        todo!()
+        let entry = self
+            .get(id)
+            .ok_or_else(|| CatalogError::UnknownId(id.to_string()))?;
+        let path = self.entry_path(entry);
+        let model = import_gltf(&path).map_err(|source| CatalogError::Import {
+            id: entry.id.clone(),
+            path,
+            source,
+        })?;
+        entry
+            .normalize
+            .apply(model)
+            .map_err(|_| CatalogError::InvalidNormalization {
+                id: entry.id.clone(),
+            })
     }
 
     /// Checks every entry; issues are sorted by entry ID, then code.
     pub fn verify(&self) -> Vec<IntegrityIssue> {
-        todo!()
+        let mut issues = Vec::new();
+        for entry in self.entries() {
+            self.verify_entry(entry, &mut issues);
+        }
+        issues.sort_by(|a, b| (&a.entry_id, a.code).cmp(&(&b.entry_id, b.code)));
+        issues
+    }
+
+    fn verify_entry(&self, entry: &CatalogEntry, issues: &mut Vec<IntegrityIssue>) {
+        let mut push = |code: &'static str, message: String| {
+            issues.push(IntegrityIssue {
+                entry_id: entry.id.clone(),
+                code,
+                message,
+            });
+        };
+        let id = entry.id.as_str();
+
+        let valid_id = id.split_once('/').is_some_and(|(category, name)| {
+            ObjectId::new(category).is_ok() && ObjectId::new(name).is_ok()
+        });
+        if !valid_id {
+            push(
+                "INVALID_ID",
+                format!("entry ID {id:?} is not \"<category>/<name>\" in snake_case"),
+            );
+        }
+        if self.entries().iter().filter(|e| e.id == entry.id).count() > 1 {
+            push(
+                "DUPLICATE_ID",
+                format!("entry ID {id:?} is used by more than one entry"),
+            );
+        }
+        if entry.license.spdx != "CC0-1.0" {
+            push(
+                "DISALLOWED_LICENSE",
+                format!(
+                    "entry {id:?} has license {:?}; only CC0-1.0 is allowed",
+                    entry.license.spdx
+                ),
+            );
+        }
+        let normalization_ok = entry.normalize.root_transform().is_some();
+        if !normalization_ok {
+            push(
+                "INVALID_NORMALIZATION",
+                format!(
+                    "entry {id:?}: scale must be finite and > 0 and up/forward must not be parallel"
+                ),
+            );
+        }
+
+        let path = self.entry_path(entry);
+        let bytes = match std::fs::read(&path) {
+            Ok(b) => b,
+            Err(e) => {
+                push(
+                    "MISSING_FILE",
+                    format!("entry {id:?}: cannot read {}: {e}", path.display()),
+                );
+                return;
+            }
+        };
+        let actual = hex_sha256(&bytes);
+        if actual != entry.sha256 {
+            push(
+                "HASH_MISMATCH",
+                format!(
+                    "entry {id:?}: {} has SHA-256 {actual}, index says {}",
+                    entry.file, entry.sha256
+                ),
+            );
+        }
+
+        let model = match import_gltf(&path) {
+            Ok(m) => m,
+            Err(source) => {
+                push(
+                    "IMPORT_FAILED",
+                    format!("entry {id:?}: cannot import {}: {source}", entry.file),
+                );
+                return;
+            }
+        };
+        if !normalization_ok {
+            return;
+        }
+        let Ok(model) = entry.normalize.apply(model) else {
+            return;
+        };
+        let Some(bounds) = model.bounds() else {
+            return;
+        };
+        let size = bounds.size();
+        let recorded = Vec3::from_array(entry.dimensions_m);
+        if (size - recorded).abs().max_element() > TOLERANCE_M {
+            push(
+                "DIMENSIONS_MISMATCH",
+                format!(
+                    "entry {id:?}: recorded dimensions_m {:?} but the normalised model is [{}, {}, {}]",
+                    entry.dimensions_m, size.x, size.y, size.z
+                ),
+            );
+        }
+        let ground = bounds.ground_point();
+        if ground.length() > TOLERANCE_M {
+            push(
+                "GROUND_POINT_OFFSET",
+                format!(
+                    "entry {id:?}: normalised ground point is [{}, {}, {}], expected the origin",
+                    ground.x, ground.y, ground.z
+                ),
+            );
+        }
     }
 }
 
 /// The override directory if given, else the repository's `catalog/` directory (located
 /// from `CARGO_MANIFEST_DIR` at compile time).
 pub fn bundled_dir(override_dir: Option<&OsStr>) -> PathBuf {
-    let _ = override_dir;
-    todo!()
+    match override_dir {
+        Some(dir) => PathBuf::from(dir),
+        None => Path::new(env!("CARGO_MANIFEST_DIR")).join("../../catalog"),
+    }
+}
+
+/// Tolerance for dimension and ground-point checks: 1 mm.
+const TOLERANCE_M: f32 = 0.001;
+
+fn hex_sha256(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 /// One integrity problem of a catalog entry.
