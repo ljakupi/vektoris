@@ -66,8 +66,13 @@ text, worktree. Outcomes:
   - the RED commit exists, subject starts with `[RED #<n>]`, and is HEAD;
   - `cargo test --workspace --no-run` succeeds (tests compile);
   - `cargo test --workspace` fails, and the failing tests include every test listed in
-    the report (a listed test that passes → send back once to the test writer with the
-    evidence; second time → Flag).
+    the report as failing (a listed test that passes → send back once to the test writer
+    with the evidence; second time → Flag). Use `cargo test --workspace --no-fail-fast`, so a
+    failing unit-test binary does not hide the results of the integration tests.
+  - A test may pass at RED only if the report marks it `passes at RED` with reason
+    (a) it checks only a dependency/config change the RED commit had to make, or (b) the
+    issue explicitly names it as a regression guard. Verify the reason against the test
+    and the issue; any other passing test → send back as above.
   Record `red` = RED commit sha.
 
 ## 3. GREEN — implementer

@@ -35,7 +35,9 @@ camera    → core                                 (lens model, view/projection,
 scene     → core, schema, assets, anim, camera   (scene graph, primitives, generators, evaluation)
 validate  → core, scene (+ parry3d)              (validators, diagnostics)
 render    → core, scene, camera (+ wgpu, pollster, bytemuck, image)
-vektoris  → all library crates                   (public facade, re-exports only)
+vektoris  → all library crates (+ image, thiserror, serde, serde_json)
+                                                 (public facade: re-exports, thin entry points,
+                                                  serialisable ErrorReport shared by cli and mcp)
 cli, mcp  → vektoris                             (binaries; anyhow, clap / rmcp, tokio)
 testkit   (dev-dependency only)                  (golden images, fixture paths)
 ```
@@ -44,6 +46,8 @@ testkit   (dev-dependency only)                  (golden images, fixture paths)
   in the issue, never improvised.
 - Declare every external dependency once in the root `[workspace.dependencies]`; crates
   use `name.workspace = true`.
+- `glam` is a direct dependency of `vektoris-core` only, which re-exports it; every other
+  crate uses `vektoris_core::glam` (one glam version in the lockfile).
 - Schema types are plain data (arrays, strings, enums); convert to `glam` in `scene`.
 - No network access anywhere except `vektoris-assets` with feature `fetch`.
 
@@ -136,6 +140,7 @@ format) updates `docs/agent-guide.md` in the same pull request. Every `json shot
   exception: exact pinned URLs listed in an issue (e.g. Khronos test fixtures at a fixed
   commit), verified by SHA-256.
 - Never commit assets without a recorded CC0 (or equivalent) license, or exceed the
-  25 MB core-set budget.
+  25 MB core-set budget. Exception: test fixtures under `tests/` may be CC-BY-4.0 when
+  the attribution is recorded in that directory's `LICENSES.md`; the catalog stays CC0.
 - Never add dependencies, crates or public API beyond the issue's interface sketch
   without flagging it.
