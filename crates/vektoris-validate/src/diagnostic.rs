@@ -56,20 +56,20 @@ impl Diagnostic {
         message: impl Into<String>,
         fix: impl Into<String>,
     ) -> Self {
-        let _ = (
+        Self {
             code,
             severity,
             objects,
             time_range,
-            message.into(),
-            fix.into(),
-        );
-        todo!("#25: Diagnostic::new")
+            message: message.into(),
+            fix: fix.into(),
+            details: BTreeMap::new(),
+        }
     }
 
     /// Adds (or replaces) the numeric detail `key`.
-    pub fn with_detail(self, key: &'static str, value: f64) -> Self {
-        let _ = (key, value);
-        todo!("#25: Diagnostic::with_detail")
+    pub fn with_detail(mut self, key: &'static str, value: f64) -> Self {
+        self.details.insert(key, value);
+        self
     }
 }
