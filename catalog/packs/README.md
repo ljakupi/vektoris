@@ -60,8 +60,9 @@ ignored.
 
 Every model of a Kenney kit becomes one catalog entry (`catalog/core/kenney/<pack>/`).
 Manifests: `kenney_furniture_kit.json` (140 models), `kenney_city_kit_suburban.json`
-(40 models). Later catalog issues add their kits with the same rules and append a row
-to `catalog/LICENSES/kenney.md`.
+(40 models), `kenney_city_kit_commercial.json` (41), `kenney_city_kit_roads.json` (95),
+`kenney_car_kit.json` (50). Later catalog issues add their kits with the same rules and
+append a row to `catalog/LICENSES/kenney.md`.
 
 ### IDs and categories
 
@@ -75,12 +76,20 @@ to `catalog/LICENSES/kenney.md`.
   `interior_` prefix on Furniture Kit room pieces (`wall` -> `interior_wall`), typo
   `wallCornerRond` -> `interior_wall_corner_round`, `bear` -> `teddy_bear`,
   `building-type-<x>` -> `house_<x>`, `tree-large` -> `tree_poplar_large`,
-  `tree-small` -> `tree_poplar_small`.
+  `tree-small` -> `tree_poplar_small`. City Kit Commercial: `building-<x>` ->
+  `building/commercial_<x>`, `building-skyscraper-<x>` -> `building/skyscraper_<x>`,
+  `low-detail-building-<x>` -> `building/low_detail_<x>`, `low-detail-building-wide-<x>`
+  -> `building/low_detail_wide_<x>`. City Kit Roads: `tile-slantHigh` ->
+  `road/tile_slant_high`. Car Kit: `cone`, `cone-flat` -> `street/traffic_cone`,
+  `street/traffic_cone_flat`; `box` -> `prop/cardboard_box` (`prop/box` stays free for the
+  Survival Kit).
 - Categories: `furniture` (indoor furniture, appliances, electronics, decor), `structure`
   (modular building parts: walls, floors, doorways, doors, windows, stairs, fences,
   gates, bridges), `building` (complete buildings), `street` (urban street props and
-  paving), `nature` (trees, plants, rocks); later `road`, `vehicle`, `terrain`, `prop`,
-  `food`, `kitchenware`.
+  paving, street furniture, signs, lights, poles, cones), `nature` (trees, plants, rocks),
+  `road` (road, bridge and tile pieces), `vehicle` (cars, trucks, tractors, karts, wheels
+  and car parts); later `terrain`, `prop`, `food`, `kitchenware`. `prop/cardboard_box` is
+  the first `prop`.
 - Furniture Kit room pieces (`wall*`, `floor*`, `doorway*`, `paneling`, `stairs*`) are
   `structure/interior_<name>`; the plain names `structure/wall`, `structure/floor_half`,
   ... stay free for the Building Kit.
@@ -109,9 +118,11 @@ Write them per model after looking at the preview image.
 
 ### Scale
 
-Both kits are +Y up, face +Z, and use arbitrary source units (about one unit per "tile"),
+All kits are +Y up, face +Z, and use arbitrary source units (about one unit per "tile"),
 so each pack needs one `normalize.scale` (all models of a pack share it, which keeps
-their relative sizes).
+their relative sizes). The three city kits share one grid (road tile 1.0), so City Kit
+Commercial and City Kit Roads use exactly the suburban factor; cars are measured
+against the roads.
 
 #### Scale: Furniture Kit
 
@@ -136,3 +147,34 @@ Allowed range for the doorway and table together: about 1.99-2.27. **Chosen: 2.1
 | `building-type-a` | 0.834 high | 4-7 m | 5.0 m |
 
 Allowed range from fence, tree and path: about 5.22-6.66. **Chosen: 6.0.**
+
+#### Scale: City Kit Commercial and City Kit Roads
+
+Both use the suburban factor **6.0** (checked by a test), so a road tile is 6 m wide and
+the houses of the Suburban kit fit next to the shops.
+
+| Reference | Raw size | Target | Result at 6.0 |
+|---|---|---|---|
+| `road-straight` | 1.0 wide | two lanes, about 5-9 m | 6.0 m |
+| `light-square` | 0.6 high | street light 3-8 m | 3.6 m |
+| `traffic-light` | 0.515 high | 2.5-6 m | 3.1 m |
+| `construction-cone` | 0.094 high | 0.3-0.9 m | 0.56 m |
+| `dumpster` | 0.209 high | 1.0-1.6 m | 1.25 m |
+| `building-a` (commercial) | 1.293 high | 6-12 m | 7.8 m |
+| `building-skyscraper-d` | 5.47 high | skyscraper | 32.8 m |
+
+#### Scale: Car Kit
+
+Cars are stylised (short and tall), so the factor follows the sedan and the wheel, and
+the result is checked against the 6 m road.
+
+| Reference | Raw size | Target | Result at 1.25 |
+|---|---|---|---|
+| `sedan` width | 1.5 | 1.6-2.0 m | 1.88 m |
+| `sedan` length | 2.55 | at least 3.0 m (faces Z) | 3.19 m |
+| `wheel-default` | 0.6 diameter | 0.55-0.8 m | 0.75 m |
+
+Allowed range from the sedan width and length and the wheel: about 1.18-1.33.
+**Chosen: 1.25.** A sedan is 1.9 m wide in a 6 m road (about 3 m per lane). Wheels and
+`debris-*` parts have their origin at the wheel centre; ingestion computes the ground
+offset per file, so they rest on the ground.

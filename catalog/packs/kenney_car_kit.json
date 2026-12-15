@@ -1,0 +1,846 @@
+{
+  "pack": "kenney_car_kit",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "Car Kit",
+    "source_url": "https://kenney.nl/assets/car-kit"
+  },
+  "normalize": {
+    "scale": 1.25,
+    "up": "+y",
+    "forward": "+z"
+  },
+  "files": [
+    {
+      "path": "Models/GLB format/ambulance.glb",
+      "id": "vehicle/ambulance",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "ambulance",
+        "emergency",
+        "medical",
+        "van",
+        "white",
+        "red"
+      ],
+      "description": "White ambulance van with a red stripe, a blue light bar and a box body"
+    },
+    {
+      "path": "Models/GLB format/box.glb",
+      "id": "prop/cardboard_box",
+      "tags": [
+        "box",
+        "cardboard",
+        "crate",
+        "package",
+        "parcel",
+        "carton",
+        "brown"
+      ],
+      "description": "Brown cardboard box sealed with tape"
+    },
+    {
+      "path": "Models/GLB format/cone-flat.glb",
+      "id": "street/traffic_cone_flat",
+      "tags": [
+        "traffic",
+        "cone",
+        "flat",
+        "low",
+        "short",
+        "pylon",
+        "orange",
+        "street"
+      ],
+      "description": "Short flat orange and white traffic cone on a square base"
+    },
+    {
+      "path": "Models/GLB format/cone.glb",
+      "id": "street/traffic_cone",
+      "tags": [
+        "traffic",
+        "cone",
+        "pylon",
+        "orange",
+        "roadwork",
+        "street"
+      ],
+      "description": "Orange and white traffic cone on a square base"
+    },
+    {
+      "path": "Models/GLB format/debris-bolt.glb",
+      "id": "vehicle/debris_bolt",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "bolt",
+        "screw",
+        "hex",
+        "metal"
+      ],
+      "description": "Large hex-head bolt, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-bumper.glb",
+      "id": "vehicle/debris_bumper",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "bumper",
+        "grey",
+        "metal"
+      ],
+      "description": "Grey car bumper bar with two mounts, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-door-window.glb",
+      "id": "vehicle/debris_door_window",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "door",
+        "window",
+        "red"
+      ],
+      "description": "Red car door with a window opening, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-door.glb",
+      "id": "vehicle/debris_door",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "door",
+        "red"
+      ],
+      "description": "Red car door panel, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-drivetrain-axle.glb",
+      "id": "vehicle/debris_drivetrain_axle",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "drivetrain",
+        "axle",
+        "shaft",
+        "grey",
+        "metal"
+      ],
+      "description": "Single axle with a differential in the middle, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-drivetrain.glb",
+      "id": "vehicle/debris_drivetrain",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "drivetrain",
+        "axle",
+        "shaft",
+        "grey",
+        "metal"
+      ],
+      "description": "Two axles joined by a long driveshaft, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-nut.glb",
+      "id": "vehicle/debris_nut",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "nut",
+        "hex",
+        "metal"
+      ],
+      "description": "Large hex nut with a square hole, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-plate-a.glb",
+      "id": "vehicle/debris_plate_a",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "plate",
+        "panel",
+        "body",
+        "orange",
+        "metal"
+      ],
+      "description": "Large orange body panel with a crease along the middle, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-plate-b.glb",
+      "id": "vehicle/debris_plate_b",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "plate",
+        "panel",
+        "body",
+        "orange",
+        "metal",
+        "bent"
+      ],
+      "description": "Large bent orange body panel, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-plate-small-a.glb",
+      "id": "vehicle/debris_plate_small_a",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "plate",
+        "panel",
+        "body",
+        "grey",
+        "metal",
+        "small"
+      ],
+      "description": "Small dark grey body panel with a flat top, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-plate-small-b.glb",
+      "id": "vehicle/debris_plate_small_b",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "plate",
+        "panel",
+        "body",
+        "grey",
+        "metal",
+        "small",
+        "bent"
+      ],
+      "description": "Small bent dark grey body panel, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-spoiler-a.glb",
+      "id": "vehicle/debris_spoiler_a",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "spoiler",
+        "wing",
+        "orange"
+      ],
+      "description": "Orange rear spoiler wing on two black stands, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-spoiler-b.glb",
+      "id": "vehicle/debris_spoiler_b",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "spoiler",
+        "wing",
+        "orange",
+        "end",
+        "plates"
+      ],
+      "description": "Orange rear spoiler wing with end plates on two black stands, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/debris-tire.glb",
+      "id": "vehicle/debris_tire",
+      "tags": [
+        "debris",
+        "wreck",
+        "part",
+        "spare",
+        "vehicle",
+        "tire",
+        "tyre",
+        "rubber",
+        "black",
+        "wheel"
+      ],
+      "description": "Single black tire without a rim, a loose car part"
+    },
+    {
+      "path": "Models/GLB format/delivery-flat.glb",
+      "id": "vehicle/delivery_flat",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "truck",
+        "delivery",
+        "flatbed",
+        "pickup",
+        "lorry",
+        "red",
+        "cargo"
+      ],
+      "description": "Small delivery truck with a red cab and an open flat loading bed"
+    },
+    {
+      "path": "Models/GLB format/delivery.glb",
+      "id": "vehicle/delivery",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "truck",
+        "delivery",
+        "box",
+        "lorry",
+        "van",
+        "green",
+        "cargo"
+      ],
+      "description": "Small delivery truck with a white cab and a green box body"
+    },
+    {
+      "path": "Models/GLB format/firetruck.glb",
+      "id": "vehicle/firetruck",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "truck",
+        "firetruck",
+        "fire",
+        "engine",
+        "emergency",
+        "red",
+        "ladder"
+      ],
+      "description": "Red fire truck with a blue light bar and equipment compartments on the side"
+    },
+    {
+      "path": "Models/GLB format/garbage-truck.glb",
+      "id": "vehicle/garbage_truck",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "truck",
+        "garbage",
+        "trash",
+        "refuse",
+        "waste",
+        "green",
+        "dustcart"
+      ],
+      "description": "Green garbage truck with a white cab, a green box body and grey loader arms"
+    },
+    {
+      "path": "Models/GLB format/hatchback-sports.glb",
+      "id": "vehicle/hatchback_sports",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "hatchback",
+        "sports",
+        "coupe",
+        "green",
+        "fast"
+      ],
+      "description": "Green sports hatchback with a low body and a sloping rear window"
+    },
+    {
+      "path": "Models/GLB format/kart-oobi.glb",
+      "id": "vehicle/kart_oobi",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "kart",
+        "go",
+        "racing",
+        "racer",
+        "alien",
+        "driver",
+        "open",
+        "purple"
+      ],
+      "description": "Go-kart with a purple alien driver in a white helmet"
+    },
+    {
+      "path": "Models/GLB format/kart-oodi.glb",
+      "id": "vehicle/kart_oodi",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "kart",
+        "go",
+        "racing",
+        "racer",
+        "alien",
+        "driver",
+        "open",
+        "pink"
+      ],
+      "description": "Go-kart with a pink one-eyed alien driver in a white helmet"
+    },
+    {
+      "path": "Models/GLB format/kart-ooli.glb",
+      "id": "vehicle/kart_ooli",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "kart",
+        "go",
+        "racing",
+        "racer",
+        "alien",
+        "driver",
+        "open",
+        "yellow"
+      ],
+      "description": "Go-kart with a yellow alien driver in a white helmet"
+    },
+    {
+      "path": "Models/GLB format/kart-oopi.glb",
+      "id": "vehicle/kart_oopi",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "kart",
+        "go",
+        "racing",
+        "racer",
+        "alien",
+        "driver",
+        "open",
+        "green"
+      ],
+      "description": "Go-kart with a green alien driver in a white helmet"
+    },
+    {
+      "path": "Models/GLB format/kart-oozi.glb",
+      "id": "vehicle/kart_oozi",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "kart",
+        "go",
+        "racing",
+        "racer",
+        "alien",
+        "driver",
+        "open",
+        "tan",
+        "beige",
+        "visor"
+      ],
+      "description": "Go-kart with a tan driver wearing a dark visor in a white helmet"
+    },
+    {
+      "path": "Models/GLB format/police.glb",
+      "id": "vehicle/police",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "police",
+        "cop",
+        "patrol",
+        "emergency",
+        "sedan",
+        "dark",
+        "white"
+      ],
+      "description": "Police car in dark grey and white with a red and blue light bar on the roof"
+    },
+    {
+      "path": "Models/GLB format/race-future.glb",
+      "id": "vehicle/race_future",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "race",
+        "racing",
+        "racer",
+        "formula",
+        "open",
+        "wheel",
+        "futuristic",
+        "blue"
+      ],
+      "description": "Blue futuristic open-wheel race car with a flat nose wing and a rear wing"
+    },
+    {
+      "path": "Models/GLB format/race.glb",
+      "id": "vehicle/race",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "race",
+        "racing",
+        "racer",
+        "formula",
+        "open",
+        "wheel",
+        "red"
+      ],
+      "description": "Red open-wheel formula race car with front and rear wings"
+    },
+    {
+      "path": "Models/GLB format/sedan-sports.glb",
+      "id": "vehicle/sedan_sports",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "sedan",
+        "sports",
+        "coupe",
+        "spoiler",
+        "red",
+        "fast"
+      ],
+      "description": "Red sports sedan with a low body and a small spoiler on the trunk"
+    },
+    {
+      "path": "Models/GLB format/sedan.glb",
+      "id": "vehicle/sedan",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "sedan",
+        "saloon",
+        "passenger",
+        "red",
+        "family"
+      ],
+      "description": "Red four-door sedan, the standard passenger car"
+    },
+    {
+      "path": "Models/GLB format/suv-luxury.glb",
+      "id": "vehicle/suv_luxury",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "suv",
+        "luxury",
+        "wagon",
+        "estate",
+        "yellow",
+        "orange"
+      ],
+      "description": "Yellow luxury SUV with a long body and a boxy rear"
+    },
+    {
+      "path": "Models/GLB format/suv.glb",
+      "id": "vehicle/suv",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "suv",
+        "offroad",
+        "jeep",
+        "green",
+        "boxy",
+        "dark",
+        "roof"
+      ],
+      "description": "Green boxy SUV with a dark roof and round headlights"
+    },
+    {
+      "path": "Models/GLB format/taxi.glb",
+      "id": "vehicle/taxi",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "taxi",
+        "cab",
+        "yellow",
+        "sedan",
+        "roof",
+        "sign"
+      ],
+      "description": "Yellow taxi sedan with a taxi sign on the roof"
+    },
+    {
+      "path": "Models/GLB format/tractor-police.glb",
+      "id": "vehicle/tractor_police",
+      "tags": [
+        "tractor",
+        "police",
+        "farm",
+        "vehicle",
+        "emergency",
+        "white",
+        "cab",
+        "siren",
+        "car"
+      ],
+      "description": "White police tractor with a light bar on the cab and big rear wheels"
+    },
+    {
+      "path": "Models/GLB format/tractor-shovel.glb",
+      "id": "vehicle/tractor_shovel",
+      "tags": [
+        "tractor",
+        "shovel",
+        "loader",
+        "farm",
+        "vehicle",
+        "green",
+        "plough",
+        "bulldozer",
+        "car"
+      ],
+      "description": "Green tractor with a big shovel blade at the front"
+    },
+    {
+      "path": "Models/GLB format/tractor.glb",
+      "id": "vehicle/tractor",
+      "tags": [
+        "tractor",
+        "farm",
+        "vehicle",
+        "yellow",
+        "cab",
+        "agricultural",
+        "car"
+      ],
+      "description": "Yellow and grey farm tractor with a cab and big rear wheels"
+    },
+    {
+      "path": "Models/GLB format/truck-flat.glb",
+      "id": "vehicle/truck_flat",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "truck",
+        "pickup",
+        "flatbed",
+        "white",
+        "cargo"
+      ],
+      "description": "White pickup truck with an open flat loading bed"
+    },
+    {
+      "path": "Models/GLB format/truck.glb",
+      "id": "vehicle/truck",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "truck",
+        "pickup",
+        "green",
+        "cargo"
+      ],
+      "description": "Green pickup truck with an open cargo bed"
+    },
+    {
+      "path": "Models/GLB format/van.glb",
+      "id": "vehicle/van",
+      "tags": [
+        "car",
+        "vehicle",
+        "automobile",
+        "van",
+        "minivan",
+        "delivery",
+        "blue",
+        "cargo",
+        "roof"
+      ],
+      "description": "Blue panel van with a boxy rear and a raised panel on the roof"
+    },
+    {
+      "path": "Models/GLB format/wheel-dark.glb",
+      "id": "vehicle/wheel_dark",
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "part",
+        "vehicle",
+        "rubber",
+        "dark",
+        "grey",
+        "hub"
+      ],
+      "description": "Black tire with a dark grey hub"
+    },
+    {
+      "path": "Models/GLB format/wheel-default.glb",
+      "id": "vehicle/wheel_default",
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "part",
+        "vehicle",
+        "rubber",
+        "default",
+        "standard",
+        "light",
+        "silver",
+        "hub"
+      ],
+      "description": "Black tire with a light grey hub, the standard car wheel"
+    },
+    {
+      "path": "Models/GLB format/wheel-racing.glb",
+      "id": "vehicle/wheel_racing",
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "part",
+        "vehicle",
+        "rubber",
+        "racing",
+        "race",
+        "orange",
+        "rim"
+      ],
+      "description": "Black racing tire with an orange rim"
+    },
+    {
+      "path": "Models/GLB format/wheel-tractor-back.glb",
+      "id": "vehicle/wheel_tractor_back",
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "part",
+        "vehicle",
+        "rubber",
+        "tractor",
+        "rear",
+        "large",
+        "orange",
+        "rim"
+      ],
+      "description": "Large black rear tractor tire with an orange rim"
+    },
+    {
+      "path": "Models/GLB format/wheel-tractor-dark-back.glb",
+      "id": "vehicle/wheel_tractor_dark_back",
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "part",
+        "vehicle",
+        "rubber",
+        "tractor",
+        "rear",
+        "large",
+        "dark",
+        "grey",
+        "hub"
+      ],
+      "description": "Large black rear tractor tire with a dark grey hub"
+    },
+    {
+      "path": "Models/GLB format/wheel-tractor-dark-front.glb",
+      "id": "vehicle/wheel_tractor_dark_front",
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "part",
+        "vehicle",
+        "rubber",
+        "tractor",
+        "front",
+        "small",
+        "dark",
+        "grey",
+        "hub"
+      ],
+      "description": "Small black front tractor tire with a dark grey hub"
+    },
+    {
+      "path": "Models/GLB format/wheel-tractor-front.glb",
+      "id": "vehicle/wheel_tractor_front",
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "part",
+        "vehicle",
+        "rubber",
+        "tractor",
+        "front",
+        "small",
+        "orange",
+        "rim"
+      ],
+      "description": "Small black front tractor tire with an orange rim"
+    },
+    {
+      "path": "Models/GLB format/wheel-truck.glb",
+      "id": "vehicle/wheel_truck",
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "part",
+        "vehicle",
+        "rubber",
+        "truck",
+        "lorry",
+        "silver",
+        "white",
+        "hub"
+      ],
+      "description": "Black truck tire with a white hub"
+    }
+  ]
+}

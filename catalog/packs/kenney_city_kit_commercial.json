@@ -1,0 +1,715 @@
+{
+  "pack": "kenney_city_kit_commercial",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "City Kit Commercial",
+    "source_url": "https://kenney.nl/assets/city-kit-commercial"
+  },
+  "normalize": {
+    "scale": 6.0,
+    "up": "+y",
+    "forward": "+z"
+  },
+  "files": [
+    {
+      "path": "Models/GLB format/building-a.glb",
+      "id": "building/commercial_a",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "shop",
+        "office",
+        "narrow",
+        "flat",
+        "roof",
+        "grey",
+        "dark",
+        "base",
+        "window"
+      ],
+      "description": "Narrow grey commercial building with a dark ground floor and two window rows under a flat roof"
+    },
+    {
+      "path": "Models/GLB format/building-b.glb",
+      "id": "building/commercial_b",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "shop",
+        "office",
+        "narrow",
+        "flat",
+        "roof",
+        "grey",
+        "dark",
+        "base",
+        "window",
+        "balcony"
+      ],
+      "description": "Narrow grey commercial building with two window rows and small balconies on one side"
+    },
+    {
+      "path": "Models/GLB format/building-c.glb",
+      "id": "building/commercial_c",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "shop",
+        "wide",
+        "low",
+        "flat",
+        "roof",
+        "grey",
+        "dark",
+        "base",
+        "window"
+      ],
+      "description": "Wide low grey commercial building with one large window and a dark base"
+    },
+    {
+      "path": "Models/GLB format/building-d.glb",
+      "id": "building/commercial_d",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "shop",
+        "office",
+        "stepped",
+        "tower",
+        "rooftop",
+        "grey",
+        "window"
+      ],
+      "description": "Stepped grey commercial building with two window rows and a smaller block on the roof"
+    },
+    {
+      "path": "Models/GLB format/building-e.glb",
+      "id": "building/commercial_e",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "shop",
+        "low",
+        "wide",
+        "door",
+        "entrance",
+        "flat",
+        "roof",
+        "grey",
+        "window"
+      ],
+      "description": "Low wide commercial building with a one-storey wing, a taller block and a front door"
+    },
+    {
+      "path": "Models/GLB format/building-f.glb",
+      "id": "building/commercial_f",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "apartment",
+        "flat",
+        "roof",
+        "grey",
+        "dark",
+        "base",
+        "window",
+        "three"
+      ],
+      "description": "Grey commercial building with three rows of paired windows and a dark base"
+    },
+    {
+      "path": "Models/GLB format/building-g.glb",
+      "id": "building/commercial_g",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "apartment",
+        "balcony",
+        "flat",
+        "roof",
+        "grey",
+        "dark",
+        "base",
+        "window",
+        "three"
+      ],
+      "description": "Grey commercial building with three rows of paired windows and small balconies on one side"
+    },
+    {
+      "path": "Models/GLB format/building-h.glb",
+      "id": "building/commercial_h",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "apartment",
+        "dark",
+        "flat",
+        "roof",
+        "window",
+        "two"
+      ],
+      "description": "Commercial building with dark grey upper floors with two rows of windows above a light ground floor"
+    },
+    {
+      "path": "Models/GLB format/building-i.glb",
+      "id": "building/commercial_i",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "apartment",
+        "door",
+        "entrance",
+        "flat",
+        "roof",
+        "grey",
+        "window",
+        "three"
+      ],
+      "description": "Grey commercial building with three rows of three windows, a front door and a dark base"
+    },
+    {
+      "path": "Models/GLB format/building-j.glb",
+      "id": "building/commercial_j",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "apartment",
+        "balcony",
+        "planter",
+        "entrance",
+        "flat",
+        "roof",
+        "window",
+        "four",
+        "tall"
+      ],
+      "description": "Four-storey commercial building with balconies, an entrance with planters and rows of small windows"
+    },
+    {
+      "path": "Models/GLB format/building-k.glb",
+      "id": "building/commercial_k",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "wide",
+        "long",
+        "rooftop",
+        "vent",
+        "flat",
+        "roof",
+        "grey",
+        "window"
+      ],
+      "description": "Wide long commercial building with two rows of windows and a vent on the flat roof"
+    },
+    {
+      "path": "Models/GLB format/building-l.glb",
+      "id": "building/commercial_l",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "tall",
+        "rooftop",
+        "dome",
+        "vent",
+        "flat",
+        "roof",
+        "grey",
+        "window",
+        "five"
+      ],
+      "description": "Tall grey office building with five rows of windows, a dark base and a small dome on the roof"
+    },
+    {
+      "path": "Models/GLB format/building-m.glb",
+      "id": "building/commercial_m",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "tall",
+        "tower",
+        "hotel",
+        "green",
+        "pyramid",
+        "roof",
+        "spire",
+        "window"
+      ],
+      "description": "Tall narrow office tower with rows of small windows, a green pyramid roof and a spire"
+    },
+    {
+      "path": "Models/GLB format/building-n.glb",
+      "id": "building/commercial_n",
+      "tags": [
+        "building",
+        "commercial",
+        "city",
+        "office",
+        "tall",
+        "awning",
+        "ribbon",
+        "rooftop",
+        "window",
+        "modern"
+      ],
+      "description": "Tall office building with long ribbon windows, a small awning and a box on the roof"
+    },
+    {
+      "path": "Models/GLB format/building-skyscraper-a.glb",
+      "id": "building/skyscraper_a",
+      "tags": [
+        "skyscraper",
+        "tower",
+        "glass",
+        "office",
+        "city",
+        "commercial",
+        "building",
+        "tall",
+        "blue",
+        "window"
+      ],
+      "description": "Glass skyscraper with wide blue window bands on every side and a flat roof"
+    },
+    {
+      "path": "Models/GLB format/building-skyscraper-b.glb",
+      "id": "building/skyscraper_b",
+      "tags": [
+        "skyscraper",
+        "tower",
+        "glass",
+        "office",
+        "city",
+        "commercial",
+        "building",
+        "tall",
+        "blue",
+        "window"
+      ],
+      "description": "Slender glass skyscraper with blue window bands and two small blocks on the roof"
+    },
+    {
+      "path": "Models/GLB format/building-skyscraper-c.glb",
+      "id": "building/skyscraper_c",
+      "tags": [
+        "skyscraper",
+        "tower",
+        "glass",
+        "office",
+        "city",
+        "commercial",
+        "building",
+        "tall",
+        "blue",
+        "window",
+        "spire"
+      ],
+      "description": "Tall slim glass skyscraper with blue window bands and a thin spire"
+    },
+    {
+      "path": "Models/GLB format/building-skyscraper-d.glb",
+      "id": "building/skyscraper_d",
+      "tags": [
+        "skyscraper",
+        "tower",
+        "office",
+        "city",
+        "commercial",
+        "building",
+        "tall",
+        "grey",
+        "stripe",
+        "window"
+      ],
+      "description": "Very tall grey skyscraper with three vertical window strips and a flat top"
+    },
+    {
+      "path": "Models/GLB format/building-skyscraper-e.glb",
+      "id": "building/skyscraper_e",
+      "tags": [
+        "skyscraper",
+        "tower",
+        "office",
+        "city",
+        "commercial",
+        "building",
+        "tall",
+        "grey",
+        "stripe",
+        "window"
+      ],
+      "description": "Tall grey skyscraper with dark vertical window strips on its corners"
+    },
+    {
+      "path": "Models/GLB format/detail-awning-wide.glb",
+      "id": "structure/detail_awning_wide",
+      "tags": [
+        "awning",
+        "canopy",
+        "shade",
+        "shop",
+        "storefront",
+        "green",
+        "wide"
+      ],
+      "description": "Wide green shop awning on two thin posts that shades a storefront"
+    },
+    {
+      "path": "Models/GLB format/detail-awning.glb",
+      "id": "structure/detail_awning",
+      "tags": [
+        "awning",
+        "canopy",
+        "shade",
+        "shop",
+        "storefront",
+        "green"
+      ],
+      "description": "Green shop awning on two thin posts that shades a storefront"
+    },
+    {
+      "path": "Models/GLB format/detail-overhang-wide.glb",
+      "id": "structure/detail_overhang_wide",
+      "tags": [
+        "overhang",
+        "canopy",
+        "roof",
+        "ledge",
+        "storefront",
+        "wide",
+        "grey",
+        "awning"
+      ],
+      "description": "Wide grey overhang tray on two thin posts, a flat canopy for a storefront"
+    },
+    {
+      "path": "Models/GLB format/detail-overhang.glb",
+      "id": "structure/detail_overhang",
+      "tags": [
+        "overhang",
+        "canopy",
+        "roof",
+        "ledge",
+        "storefront",
+        "grey",
+        "awning"
+      ],
+      "description": "Grey overhang tray on two thin posts, a flat canopy for a storefront"
+    },
+    {
+      "path": "Models/GLB format/detail-parasol-a.glb",
+      "id": "street/detail_parasol_a",
+      "tags": [
+        "parasol",
+        "umbrella",
+        "sunshade",
+        "table",
+        "cafe",
+        "patio",
+        "terrace",
+        "green",
+        "outdoor"
+      ],
+      "description": "Green cafe parasol above a small round white table"
+    },
+    {
+      "path": "Models/GLB format/detail-parasol-b.glb",
+      "id": "street/detail_parasol_b",
+      "tags": [
+        "parasol",
+        "umbrella",
+        "sunshade",
+        "table",
+        "cafe",
+        "patio",
+        "terrace",
+        "green",
+        "outdoor"
+      ],
+      "description": "Second green cafe parasol above a small round white table, a variant of parasol a"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-a.glb",
+      "id": "building/low_detail_a",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail tower with a plain grey body, a dark glass band in the middle and a flat top"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-b.glb",
+      "id": "building/low_detail_b",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail tall tower with a stepped base and a thin spire on the roof"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-c.glb",
+      "id": "building/low_detail_c",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail tall plain grey tower with a thin spire on the roof"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-d.glb",
+      "id": "building/low_detail_d",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail grey tower in two sections with a thin spire on the roof"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-e.glb",
+      "id": "building/low_detail_e",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail tall grey tower with a slanted top"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-f.glb",
+      "id": "building/low_detail_f",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail stepped tower with three tiers and no windows"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-g.glb",
+      "id": "building/low_detail_g",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail slim grey tower with narrow dark vertical window slits"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-h.glb",
+      "id": "building/low_detail_h",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail grey tower with horizontal dark window bands along the whole height"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-i.glb",
+      "id": "building/low_detail_i",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail grey tower with three tiers, a thin spire and a darker top edge"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-j.glb",
+      "id": "building/low_detail_j",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail tall grey tower with a spire and a dark strip at the base"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-k.glb",
+      "id": "building/low_detail_k",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail tall plain grey block tower with a small box on the roof"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-l.glb",
+      "id": "building/low_detail_l",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail tower with a thin spire and dark vertical window strips"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-m.glb",
+      "id": "building/low_detail_m",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail stepped tower with a spire and a dark window band at the base"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-n.glb",
+      "id": "building/low_detail_n",
+      "tags": [
+        "building",
+        "skyscraper",
+        "tower",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail chunky grey block building with a lighter roof box"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-wide-a.glb",
+      "id": "building/low_detail_wide_a",
+      "tags": [
+        "building",
+        "shop",
+        "office",
+        "wide",
+        "block",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail wide grey building block with one big dark window and a flat roof"
+    },
+    {
+      "path": "Models/GLB format/low-detail-building-wide-b.glb",
+      "id": "building/low_detail_wide_b",
+      "tags": [
+        "building",
+        "shop",
+        "office",
+        "wide",
+        "block",
+        "background",
+        "distant",
+        "low",
+        "detail",
+        "skyline",
+        "filler"
+      ],
+      "description": "Low-detail wide grey building block with dark horizontal window bands"
+    }
+  ]
+}

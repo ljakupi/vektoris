@@ -1,0 +1,1480 @@
+{
+  "pack": "kenney_city_kit_roads",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "City Kit Roads",
+    "source_url": "https://kenney.nl/assets/city-kit-roads"
+  },
+  "normalize": {
+    "scale": 6.0,
+    "up": "+y",
+    "forward": "+z"
+  },
+  "files": [
+    {
+      "path": "Models/GLB format/bridge-pillar-wide.glb",
+      "id": "road/bridge_pillar_wide",
+      "tags": [
+        "bridge",
+        "pillar",
+        "support",
+        "column",
+        "concrete",
+        "road",
+        "wide"
+      ],
+      "description": "Wide grey concrete pillar with a flared foot that supports a road bridge"
+    },
+    {
+      "path": "Models/GLB format/bridge-pillar.glb",
+      "id": "road/bridge_pillar",
+      "tags": [
+        "bridge",
+        "pillar",
+        "support",
+        "column",
+        "concrete",
+        "road",
+        "slim"
+      ],
+      "description": "Slim grey concrete pillar with a flared foot that supports a road bridge"
+    },
+    {
+      "path": "Models/GLB format/construction-barrier.glb",
+      "id": "street/construction_barrier",
+      "tags": [
+        "construction",
+        "barrier",
+        "roadwork",
+        "block",
+        "concrete",
+        "jersey",
+        "street",
+        "grey"
+      ],
+      "description": "Heavy grey concrete roadwork barrier block with sloped sides"
+    },
+    {
+      "path": "Models/GLB format/construction-cone.glb",
+      "id": "street/construction_cone",
+      "tags": [
+        "construction",
+        "cone",
+        "traffic",
+        "roadwork",
+        "pylon",
+        "orange",
+        "street"
+      ],
+      "description": "Orange and white roadwork cone on a square base"
+    },
+    {
+      "path": "Models/GLB format/construction-fence.glb",
+      "id": "street/construction_fence",
+      "tags": [
+        "construction",
+        "fence",
+        "barrier",
+        "roadwork",
+        "rail",
+        "tube",
+        "street"
+      ],
+      "description": "Bent metal tube roadwork fence with two round feet"
+    },
+    {
+      "path": "Models/GLB format/construction-light.glb",
+      "id": "street/construction_light",
+      "tags": [
+        "construction",
+        "light",
+        "roadwork",
+        "warning",
+        "beacon",
+        "post",
+        "orange",
+        "street"
+      ],
+      "description": "Orange and white roadwork warning post with a rounded top on a square base"
+    },
+    {
+      "path": "Models/GLB format/dumpster.glb",
+      "id": "street/dumpster",
+      "tags": [
+        "dumpster",
+        "container",
+        "waste",
+        "trash",
+        "garbage",
+        "bin",
+        "skip",
+        "green",
+        "street"
+      ],
+      "description": "Green waste dumpster with a dark lid and a handle on the side"
+    },
+    {
+      "path": "Models/GLB format/electricity-pole-single.glb",
+      "id": "street/electricity_pole_single",
+      "tags": [
+        "electricity",
+        "power",
+        "utility",
+        "pole",
+        "wire",
+        "cable",
+        "street",
+        "wooden",
+        "single"
+      ],
+      "description": "Single wooden utility pole with a cross arm and two insulators"
+    },
+    {
+      "path": "Models/GLB format/electricity-pole-wide.glb",
+      "id": "street/electricity_pole_wide",
+      "tags": [
+        "electricity",
+        "power",
+        "utility",
+        "pole",
+        "wire",
+        "cable",
+        "street",
+        "wooden",
+        "wide",
+        "pair"
+      ],
+      "description": "Two wooden utility poles far apart joined by two sagging wires"
+    },
+    {
+      "path": "Models/GLB format/electricity-pole.glb",
+      "id": "street/electricity_pole",
+      "tags": [
+        "electricity",
+        "power",
+        "utility",
+        "pole",
+        "wire",
+        "cable",
+        "street",
+        "wooden",
+        "pair"
+      ],
+      "description": "Two wooden utility poles joined by two sagging wires"
+    },
+    {
+      "path": "Models/GLB format/electricity-side-single.glb",
+      "id": "street/electricity_side_single",
+      "tags": [
+        "electricity",
+        "power",
+        "utility",
+        "pole",
+        "wire",
+        "cable",
+        "street",
+        "metal",
+        "grey",
+        "single",
+        "side"
+      ],
+      "description": "Single grey metal utility pole with a side cross arm and two insulators"
+    },
+    {
+      "path": "Models/GLB format/electricity-side-wide.glb",
+      "id": "street/electricity_side_wide",
+      "tags": [
+        "electricity",
+        "power",
+        "utility",
+        "pole",
+        "wire",
+        "cable",
+        "street",
+        "metal",
+        "grey",
+        "wide",
+        "pair",
+        "side"
+      ],
+      "description": "Two grey metal utility poles far apart joined by two sagging wires"
+    },
+    {
+      "path": "Models/GLB format/electricity-side.glb",
+      "id": "street/electricity_side",
+      "tags": [
+        "electricity",
+        "power",
+        "utility",
+        "pole",
+        "wire",
+        "cable",
+        "street",
+        "metal",
+        "grey",
+        "pair",
+        "side"
+      ],
+      "description": "Two grey metal utility poles joined by two sagging wires"
+    },
+    {
+      "path": "Models/GLB format/electricity-wires-wide.glb",
+      "id": "street/electricity_wires_wide",
+      "tags": [
+        "electricity",
+        "power",
+        "wire",
+        "cable",
+        "wide",
+        "street",
+        "part"
+      ],
+      "description": "Wide pair of curved power cables without poles"
+    },
+    {
+      "path": "Models/GLB format/electricity-wires.glb",
+      "id": "street/electricity_wires",
+      "tags": [
+        "electricity",
+        "power",
+        "wire",
+        "cable",
+        "street",
+        "part"
+      ],
+      "description": "Pair of curved power cables without poles"
+    },
+    {
+      "path": "Models/GLB format/light-curved-cross.glb",
+      "id": "street/light_curved_cross",
+      "tags": [
+        "streetlight",
+        "lamp",
+        "lamppost",
+        "light",
+        "street",
+        "pole",
+        "curved",
+        "cross",
+        "four"
+      ],
+      "description": "Street light with a pole and four curved arms in a cross"
+    },
+    {
+      "path": "Models/GLB format/light-curved-double.glb",
+      "id": "street/light_curved_double",
+      "tags": [
+        "streetlight",
+        "lamp",
+        "lamppost",
+        "light",
+        "street",
+        "pole",
+        "curved",
+        "double",
+        "two"
+      ],
+      "description": "Street light with a pole and two curved arms on opposite sides"
+    },
+    {
+      "path": "Models/GLB format/light-curved.glb",
+      "id": "street/light_curved",
+      "tags": [
+        "streetlight",
+        "lamp",
+        "lamppost",
+        "light",
+        "street",
+        "pole",
+        "curved",
+        "single"
+      ],
+      "description": "Street light with a pole and one curved arm"
+    },
+    {
+      "path": "Models/GLB format/light-square-cross.glb",
+      "id": "street/light_square_cross",
+      "tags": [
+        "streetlight",
+        "lamp",
+        "lamppost",
+        "light",
+        "street",
+        "pole",
+        "square",
+        "cross",
+        "four"
+      ],
+      "description": "Street light with a pole and four straight arms in a cross"
+    },
+    {
+      "path": "Models/GLB format/light-square-double.glb",
+      "id": "street/light_square_double",
+      "tags": [
+        "streetlight",
+        "lamp",
+        "lamppost",
+        "light",
+        "street",
+        "pole",
+        "square",
+        "double",
+        "two"
+      ],
+      "description": "Street light with a pole and two straight arms on opposite sides"
+    },
+    {
+      "path": "Models/GLB format/light-square.glb",
+      "id": "street/light_square",
+      "tags": [
+        "streetlight",
+        "lamp",
+        "lamppost",
+        "light",
+        "street",
+        "pole",
+        "square",
+        "single"
+      ],
+      "description": "Street light with a pole and one straight arm"
+    },
+    {
+      "path": "Models/GLB format/road-bend-barrier.glb",
+      "id": "road/road_bend_barrier",
+      "tags": [
+        "road",
+        "bend",
+        "curve",
+        "corner",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Curved barrier strips for a road bend, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-bend-sidewalk.glb",
+      "id": "road/road_bend_sidewalk",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "bend",
+        "curve",
+        "corner",
+        "sidewalk",
+        "pavement"
+      ],
+      "description": "Road bend tile with a curved lane and a wide sidewalk corner"
+    },
+    {
+      "path": "Models/GLB format/road-bend-square-barrier.glb",
+      "id": "road/road_bend_square_barrier",
+      "tags": [
+        "road",
+        "bend",
+        "corner",
+        "square",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Right-angle barrier strips for a square road corner, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-bend-square.glb",
+      "id": "road/road_bend_square",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "bend",
+        "corner",
+        "square",
+        "turn"
+      ],
+      "description": "Road corner tile that turns at a right angle, with lane lines and sidewalks"
+    },
+    {
+      "path": "Models/GLB format/road-bend.glb",
+      "id": "road/road_bend",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "bend",
+        "curve",
+        "corner",
+        "turn",
+        "sidewalk"
+      ],
+      "description": "Road bend tile with a smooth quarter-circle lane and a sidewalk on the outside"
+    },
+    {
+      "path": "Models/GLB format/road-bridge.glb",
+      "id": "road/road_bridge",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "bridge",
+        "overpass",
+        "elevated",
+        "deck",
+        "pillar"
+      ],
+      "description": "Road tile raised on four pillars as a short bridge section"
+    },
+    {
+      "path": "Models/GLB format/road-crossing.glb",
+      "id": "road/road_crossing",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "crossing",
+        "crosswalk",
+        "zebra",
+        "pedestrian",
+        "straight"
+      ],
+      "description": "Straight road tile with a zebra crossing across the lanes"
+    },
+    {
+      "path": "Models/GLB format/road-crossroad-barrier.glb",
+      "id": "road/road_crossroad_barrier",
+      "tags": [
+        "road",
+        "crossroad",
+        "intersection",
+        "junction",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Corner posts and barrier pieces for a four-way crossroad, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-crossroad-line.glb",
+      "id": "road/road_crossroad_line",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "crossroad",
+        "intersection",
+        "junction",
+        "fourway",
+        "lines"
+      ],
+      "description": "Four-way crossroad tile with lane lines running through the junction"
+    },
+    {
+      "path": "Models/GLB format/road-crossroad-path.glb",
+      "id": "road/road_crossroad_path",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "crossroad",
+        "intersection",
+        "junction",
+        "fourway",
+        "crossing",
+        "crosswalk",
+        "zebra"
+      ],
+      "description": "Four-way crossroad tile with zebra crossings on all four sides"
+    },
+    {
+      "path": "Models/GLB format/road-crossroad.glb",
+      "id": "road/road_crossroad",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "crossroad",
+        "intersection",
+        "junction",
+        "fourway"
+      ],
+      "description": "Plain four-way crossroad tile with sidewalk corners"
+    },
+    {
+      "path": "Models/GLB format/road-curve-barrier.glb",
+      "id": "road/road_curve_barrier",
+      "tags": [
+        "road",
+        "curve",
+        "bend",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Curved barrier arcs for a road curve, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-curve-intersection-barrier.glb",
+      "id": "road/road_curve_intersection_barrier",
+      "tags": [
+        "road",
+        "curve",
+        "intersection",
+        "junction",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Barrier pieces for a curve that meets a side road, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-curve-intersection.glb",
+      "id": "road/road_curve_intersection",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "curve",
+        "intersection",
+        "junction",
+        "bend"
+      ],
+      "description": "Road tile with a curve that joins a straight side road at an intersection"
+    },
+    {
+      "path": "Models/GLB format/road-curve-pavement.glb",
+      "id": "road/road_curve_pavement",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "curve",
+        "bend",
+        "corner",
+        "pavement",
+        "sidewalk"
+      ],
+      "description": "Curved road tile with a wide pale pavement on the outer corner"
+    },
+    {
+      "path": "Models/GLB format/road-curve.glb",
+      "id": "road/road_curve",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "curve",
+        "bend",
+        "corner",
+        "turn"
+      ],
+      "description": "Curved road tile with a curved lane, lane lines and a pale pavement on the outside"
+    },
+    {
+      "path": "Models/GLB format/road-driveway-double-barrier.glb",
+      "id": "road/road_driveway_double_barrier",
+      "tags": [
+        "road",
+        "driveway",
+        "double",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Barrier strips along a straight road with a wide gap for a double driveway"
+    },
+    {
+      "path": "Models/GLB format/road-driveway-double.glb",
+      "id": "road/road_driveway_double",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "driveway",
+        "double",
+        "entrance",
+        "straight"
+      ],
+      "description": "Straight road tile with a wide gap in the sidewalk for a double driveway"
+    },
+    {
+      "path": "Models/GLB format/road-driveway-single-barrier.glb",
+      "id": "road/road_driveway_single_barrier",
+      "tags": [
+        "road",
+        "driveway",
+        "single",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Barrier strips along a straight road with a gap for a single driveway"
+    },
+    {
+      "path": "Models/GLB format/road-driveway-single.glb",
+      "id": "road/road_driveway_single",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "driveway",
+        "single",
+        "entrance",
+        "straight"
+      ],
+      "description": "Straight road tile with a gap in the sidewalk for a single driveway"
+    },
+    {
+      "path": "Models/GLB format/road-end-barrier.glb",
+      "id": "road/road_end_barrier",
+      "tags": [
+        "road",
+        "end",
+        "dead",
+        "square",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "U-shaped barrier around a square dead end of a road, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-end-round-barrier.glb",
+      "id": "road/road_end_round_barrier",
+      "tags": [
+        "road",
+        "end",
+        "dead",
+        "round",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Round U-shaped barrier around a rounded dead end of a road, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-end-round.glb",
+      "id": "road/road_end_round",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "end",
+        "dead",
+        "round",
+        "turnaround"
+      ],
+      "description": "Dead-end road tile with a rounded end and a pale kerb"
+    },
+    {
+      "path": "Models/GLB format/road-end.glb",
+      "id": "road/road_end",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "end",
+        "dead",
+        "square"
+      ],
+      "description": "Dead-end road tile with a square end and a pale kerb around it"
+    },
+    {
+      "path": "Models/GLB format/road-intersection-barrier.glb",
+      "id": "road/road_intersection_barrier",
+      "tags": [
+        "road",
+        "intersection",
+        "junction",
+        "tee",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Barrier pieces and corner posts for a T-junction, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-intersection-line.glb",
+      "id": "road/road_intersection_line",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "intersection",
+        "junction",
+        "tee",
+        "lines"
+      ],
+      "description": "T-junction tile with lane lines running through the junction"
+    },
+    {
+      "path": "Models/GLB format/road-intersection-path.glb",
+      "id": "road/road_intersection_path",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "intersection",
+        "junction",
+        "tee",
+        "crossing",
+        "crosswalk",
+        "zebra"
+      ],
+      "description": "T-junction tile with zebra crossings across its three arms"
+    },
+    {
+      "path": "Models/GLB format/road-intersection.glb",
+      "id": "road/road_intersection",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "intersection",
+        "junction",
+        "tee"
+      ],
+      "description": "Plain T-junction road tile with two sidewalk corners"
+    },
+    {
+      "path": "Models/GLB format/road-roundabout-barrier.glb",
+      "id": "road/road_roundabout_barrier",
+      "tags": [
+        "road",
+        "roundabout",
+        "circle",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Curved barrier pieces for a roundabout, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-roundabout.glb",
+      "id": "road/road_roundabout",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "roundabout",
+        "circle",
+        "junction",
+        "intersection"
+      ],
+      "description": "Four-way roundabout tile with a round central island"
+    },
+    {
+      "path": "Models/GLB format/road-side-barrier.glb",
+      "id": "road/road_side_barrier",
+      "tags": [
+        "road",
+        "side",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Two long straight barrier strips for the side road tile, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-side-entry-barrier.glb",
+      "id": "road/road_side_entry_barrier",
+      "tags": [
+        "road",
+        "side",
+        "entry",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Straight and curved barrier strips for a side-entry road, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-side-entry.glb",
+      "id": "road/road_side_entry",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "side",
+        "entry",
+        "straight",
+        "junction"
+      ],
+      "description": "Straight road tile whose kerb curves away on one side to join a side street"
+    },
+    {
+      "path": "Models/GLB format/road-side-exit-barrier.glb",
+      "id": "road/road_side_exit_barrier",
+      "tags": [
+        "road",
+        "side",
+        "exit",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Straight and curved barrier strips for a side-exit road, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-side-exit.glb",
+      "id": "road/road_side_exit",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "side",
+        "exit",
+        "straight",
+        "junction"
+      ],
+      "description": "Straight road tile whose kerb curves away on the other side to leave to a side street"
+    },
+    {
+      "path": "Models/GLB format/road-side.glb",
+      "id": "road/road_side",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "side",
+        "straight",
+        "sidewalk",
+        "edge"
+      ],
+      "description": "Straight road tile with lane lines and a sidewalk strip on one side"
+    },
+    {
+      "path": "Models/GLB format/road-sign-empty-hanging.glb",
+      "id": "street/road_sign_empty_hanging",
+      "tags": [
+        "sign",
+        "street",
+        "post",
+        "empty",
+        "blank",
+        "hanging",
+        "arm",
+        "pole"
+      ],
+      "description": "Blank sign post with a horizontal arm to hang a sign from"
+    },
+    {
+      "path": "Models/GLB format/road-sign-empty.glb",
+      "id": "street/road_sign_empty",
+      "tags": [
+        "sign",
+        "street",
+        "post",
+        "empty",
+        "blank",
+        "pole"
+      ],
+      "description": "Plain empty sign post without a sign plate"
+    },
+    {
+      "path": "Models/GLB format/road-sign-object-stop.glb",
+      "id": "street/road_sign_object_stop",
+      "tags": [
+        "sign",
+        "street",
+        "post",
+        "stop",
+        "octagon",
+        "plate",
+        "part"
+      ],
+      "description": "Octagonal stop sign plate without a post"
+    },
+    {
+      "path": "Models/GLB format/road-sign-object-street.glb",
+      "id": "street/road_sign_object_street",
+      "tags": [
+        "sign",
+        "street",
+        "post",
+        "name",
+        "green",
+        "plate",
+        "part"
+      ],
+      "description": "Green street name sign plate without a post"
+    },
+    {
+      "path": "Models/GLB format/road-sign-object-warning.glb",
+      "id": "street/road_sign_object_warning",
+      "tags": [
+        "sign",
+        "street",
+        "post",
+        "warning",
+        "diamond",
+        "plate",
+        "part"
+      ],
+      "description": "Diamond-shaped warning sign plate without a post"
+    },
+    {
+      "path": "Models/GLB format/road-sign-stop.glb",
+      "id": "street/road_sign_stop",
+      "tags": [
+        "sign",
+        "street",
+        "post",
+        "stop",
+        "octagon",
+        "pole"
+      ],
+      "description": "Octagonal stop sign on a slim post"
+    },
+    {
+      "path": "Models/GLB format/road-sign-street.glb",
+      "id": "street/road_sign_street",
+      "tags": [
+        "sign",
+        "street",
+        "post",
+        "name",
+        "green",
+        "plate",
+        "pole"
+      ],
+      "description": "Green street name sign on a slim post"
+    },
+    {
+      "path": "Models/GLB format/road-sign-warning.glb",
+      "id": "street/road_sign_warning",
+      "tags": [
+        "sign",
+        "street",
+        "post",
+        "warning",
+        "diamond",
+        "pole"
+      ],
+      "description": "Diamond-shaped warning sign on a slim post"
+    },
+    {
+      "path": "Models/GLB format/road-slant-barrier.glb",
+      "id": "road/road_slant_barrier",
+      "tags": [
+        "road",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Two straight barrier strips that follow a road ramp, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-slant-curve-barrier.glb",
+      "id": "road/road_slant_curve_barrier",
+      "tags": [
+        "road",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "curve",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Wavy barrier strips along a curved road ramp, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-slant-curve.glb",
+      "id": "road/road_slant_curve",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "curve",
+        "solid"
+      ],
+      "description": "Two-tile curved road ramp that climbs on a solid wedge"
+    },
+    {
+      "path": "Models/GLB format/road-slant-flat-curve.glb",
+      "id": "road/road_slant_flat_curve",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "curve",
+        "thin"
+      ],
+      "description": "Two-tile curved road ramp as a thin slab without a solid wedge below"
+    },
+    {
+      "path": "Models/GLB format/road-slant-flat-high.glb",
+      "id": "road/road_slant_flat_high",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "high",
+        "thin",
+        "steep"
+      ],
+      "description": "High road ramp as a thin sloped slab without a solid wedge below"
+    },
+    {
+      "path": "Models/GLB format/road-slant-flat.glb",
+      "id": "road/road_slant_flat",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "thin"
+      ],
+      "description": "Low road ramp as a thin sloped slab without a solid wedge below"
+    },
+    {
+      "path": "Models/GLB format/road-slant-high-barrier.glb",
+      "id": "road/road_slant_high_barrier",
+      "tags": [
+        "road",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "high",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Barrier strips along a high road ramp, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-slant-high.glb",
+      "id": "road/road_slant_high",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "high",
+        "solid"
+      ],
+      "description": "High road ramp that climbs on a solid wedge to about three metres"
+    },
+    {
+      "path": "Models/GLB format/road-slant.glb",
+      "id": "road/road_slant",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "slant",
+        "ramp",
+        "slope",
+        "incline",
+        "solid"
+      ],
+      "description": "Low road ramp that climbs on a solid wedge to about a metre and a half"
+    },
+    {
+      "path": "Models/GLB format/road-split-barrier.glb",
+      "id": "road/road_split_barrier",
+      "tags": [
+        "road",
+        "split",
+        "fork",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Barrier strips for a two-tile road split, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-split.glb",
+      "id": "road/road_split",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "split",
+        "fork",
+        "lanes",
+        "wide"
+      ],
+      "description": "Two-tile road where the lanes split apart with a sidewalk strip"
+    },
+    {
+      "path": "Models/GLB format/road-square-barrier.glb",
+      "id": "road/road_square_barrier",
+      "tags": [
+        "road",
+        "square",
+        "plaza",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Square frame of barrier strips around a road square tile, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-square.glb",
+      "id": "road/road_square",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "square",
+        "plaza",
+        "parking",
+        "open"
+      ],
+      "description": "Square tile of plain asphalt with a pale kerb frame, for plazas and parking"
+    },
+    {
+      "path": "Models/GLB format/road-straight-barrier-end.glb",
+      "id": "road/road_straight_barrier_end",
+      "tags": [
+        "road",
+        "straight",
+        "end",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Two short barrier strips that end a straight road, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-straight-barrier-half.glb",
+      "id": "road/road_straight_barrier_half",
+      "tags": [
+        "road",
+        "straight",
+        "half",
+        "short",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Two short barrier strips for a half-length straight road, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-straight-barrier.glb",
+      "id": "road/road_straight_barrier",
+      "tags": [
+        "road",
+        "straight",
+        "barrier",
+        "curb",
+        "kerb",
+        "guardrail",
+        "part"
+      ],
+      "description": "Two long straight barrier strips for a straight road, without the road surface"
+    },
+    {
+      "path": "Models/GLB format/road-straight-half.glb",
+      "id": "road/road_straight_half",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "straight",
+        "half",
+        "short",
+        "lanes"
+      ],
+      "description": "Half-length straight road tile with lane lines and sidewalks"
+    },
+    {
+      "path": "Models/GLB format/road-straight.glb",
+      "id": "road/road_straight",
+      "tags": [
+        "road",
+        "tile",
+        "street",
+        "asphalt",
+        "straight",
+        "lanes",
+        "sidewalk"
+      ],
+      "description": "Straight road tile with lane lines and a sidewalk on each side"
+    },
+    {
+      "path": "Models/GLB format/sign-highway-detailed.glb",
+      "id": "street/sign_highway_detailed",
+      "tags": [
+        "sign",
+        "highway",
+        "gantry",
+        "overhead",
+        "motorway",
+        "board",
+        "street",
+        "pole",
+        "detailed"
+      ],
+      "description": "Highway gantry sign on two poles with two large boards and small extra panels"
+    },
+    {
+      "path": "Models/GLB format/sign-highway-wide.glb",
+      "id": "street/sign_highway_wide",
+      "tags": [
+        "sign",
+        "highway",
+        "gantry",
+        "overhead",
+        "motorway",
+        "board",
+        "street",
+        "pole",
+        "wide"
+      ],
+      "description": "Highway gantry sign on two poles with one wide board"
+    },
+    {
+      "path": "Models/GLB format/sign-highway.glb",
+      "id": "street/sign_highway",
+      "tags": [
+        "sign",
+        "highway",
+        "gantry",
+        "overhead",
+        "motorway",
+        "board",
+        "street",
+        "pole"
+      ],
+      "description": "Highway gantry sign on two poles with two boards side by side"
+    },
+    {
+      "path": "Models/GLB format/tile-high.glb",
+      "id": "road/tile_high",
+      "tags": [
+        "tile",
+        "block",
+        "platform",
+        "raised",
+        "plinth",
+        "solid",
+        "road",
+        "high"
+      ],
+      "description": "Raised square grey block tile, about 1.5 metres high"
+    },
+    {
+      "path": "Models/GLB format/tile-low.glb",
+      "id": "road/tile_low",
+      "tags": [
+        "tile",
+        "slab",
+        "flat",
+        "ground",
+        "pavement",
+        "plain",
+        "road",
+        "low"
+      ],
+      "description": "Thin flat square grey slab tile for paving"
+    },
+    {
+      "path": "Models/GLB format/tile-slant.glb",
+      "id": "road/tile_slant",
+      "tags": [
+        "tile",
+        "ramp",
+        "slope",
+        "incline",
+        "wedge",
+        "solid",
+        "road"
+      ],
+      "description": "Low square grey ramp tile on a solid wedge"
+    },
+    {
+      "path": "Models/GLB format/tile-slantHigh.glb",
+      "id": "road/tile_slant_high",
+      "tags": [
+        "tile",
+        "ramp",
+        "slope",
+        "incline",
+        "wedge",
+        "solid",
+        "road",
+        "high"
+      ],
+      "description": "High square grey ramp tile on a solid wedge"
+    },
+    {
+      "path": "Models/GLB format/traffic-light-hanging.glb",
+      "id": "street/traffic_light_hanging",
+      "tags": [
+        "traffic",
+        "light",
+        "signal",
+        "stoplight",
+        "street",
+        "pole",
+        "hanging",
+        "arm",
+        "overhead"
+      ],
+      "description": "Traffic light on a pole with an arm that holds the light head over the road"
+    },
+    {
+      "path": "Models/GLB format/traffic-light-object-hanging.glb",
+      "id": "street/traffic_light_object_hanging",
+      "tags": [
+        "traffic",
+        "light",
+        "signal",
+        "stoplight",
+        "street",
+        "pole",
+        "hanging",
+        "head",
+        "part"
+      ],
+      "description": "Single traffic light head with a bracket on the side, without a pole"
+    },
+    {
+      "path": "Models/GLB format/traffic-light-object-horizontal.glb",
+      "id": "street/traffic_light_object_horizontal",
+      "tags": [
+        "traffic",
+        "light",
+        "signal",
+        "stoplight",
+        "street",
+        "pole",
+        "horizontal",
+        "head",
+        "part"
+      ],
+      "description": "Single horizontal traffic light head with a side bracket, without a pole"
+    },
+    {
+      "path": "Models/GLB format/traffic-light-object-vertical.glb",
+      "id": "street/traffic_light_object_vertical",
+      "tags": [
+        "traffic",
+        "light",
+        "signal",
+        "stoplight",
+        "street",
+        "pole",
+        "vertical",
+        "head",
+        "part"
+      ],
+      "description": "Single vertical traffic light head with brackets at top and bottom, without a pole"
+    },
+    {
+      "path": "Models/GLB format/traffic-light.glb",
+      "id": "street/traffic_light",
+      "tags": [
+        "traffic",
+        "light",
+        "signal",
+        "stoplight",
+        "street",
+        "pole"
+      ],
+      "description": "Traffic light head with a yellow back on a slim pole with a base"
+    }
+  ]
+}

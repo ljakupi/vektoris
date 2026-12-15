@@ -426,17 +426,22 @@ contain `wooden` and `chair`.
 
 ### Bundled core set
 
-The bundled catalog (`catalog/core/`, all CC0, author Kenney) currently holds 180 models
-from two kits: Kenney *Furniture Kit* (140) and Kenney *City Kit Suburban* (40). IDs are
-`<category>/<name>`; names are the kit's file names in snake_case. All assets are scaled
-to real-world metres. More kits will extend this table.
+The bundled catalog (`catalog/core/`, all CC0, author Kenney) currently holds 366 models
+from five kits: Kenney *Furniture Kit* (140), *City Kit Suburban* (40), *City Kit
+Commercial* (41), *City Kit Roads* (95) and *Car Kit* (50). IDs are `<category>/<name>`;
+names are the kit's file names in snake_case. All assets are scaled to real-world metres;
+the three city kits share one scale (a road tile is 6 m wide, a sedan is 1.9 m wide), so
+roads, buildings, street props and cars fit together. More kits will extend this table.
 
 | Category | Holds | Example IDs |
 |---|---|---|
 | `furniture` | Indoor furniture, appliances, electronics, decor | `furniture/chair`, `furniture/lounge_sofa`, `furniture/bed_double`, `furniture/kitchen_fridge`, `furniture/lamp_round_floor`, `furniture/teddy_bear` |
-| `structure` | Modular building parts: interior walls, floors, doorways, stairs (`interior_*`), garden fences | `structure/interior_doorway`, `structure/interior_wall`, `structure/interior_stairs`, `structure/fence`, `structure/fence_1x2` |
-| `building` | Complete suburban houses `house_a` to `house_u` | `building/house_a`, `building/house_u` |
-| `street` | Street and garden props: paths, driveways, planter | `street/path_long`, `street/driveway_long`, `street/planter` |
+| `structure` | Modular building parts: interior walls, floors, doorways, stairs (`interior_*`), garden fences, shop awnings and overhangs | `structure/interior_doorway`, `structure/interior_wall`, `structure/interior_stairs`, `structure/fence`, `structure/fence_1x2`, `structure/detail_awning` |
+| `building` | Suburban houses `house_a` to `house_u`; commercial buildings `commercial_a` to `commercial_n`, skyscrapers `skyscraper_a` to `skyscraper_e`, and `low_detail_*` towers and blocks (tags `background`, `distant`) for the far distance | `building/house_a`, `building/house_u`, `building/commercial_a`, `building/skyscraper_a`, `building/low_detail_a` |
+| `street` | Street and garden props: paths, driveways, planter; street lights, traffic lights, road signs, cones, barriers, dumpster, utility poles, parasols | `street/path_long`, `street/driveway_long`, `street/planter`, `street/light_square`, `street/traffic_light`, `street/road_sign_stop`, `street/construction_cone`, `street/dumpster`, `street/traffic_cone` |
+| `road` | Road tiles one 6 m cell wide (straight, bends, crossroads, T-junctions, roundabout, crossing, ramps, bridge), `*_barrier` guard strips, bridge pillars, `tile_*` blocks | `road/road_straight`, `road/road_crossroad`, `road/road_roundabout`, `road/road_bridge` |
+| `vehicle` | Cars, trucks, tractors, karts (facing +Z), wheels and car parts (tag `part`) | `vehicle/sedan`, `vehicle/police`, `vehicle/taxi`, `vehicle/firetruck`, `vehicle/wheel_default` |
+| `prop` | Loose props | `prop/cardboard_box` |
 | `nature` | Trees | `nature/tree_poplar_large`, `nature/tree_poplar_small` |
 
 Tip: search with single nouns and a `category` filter (`text: "sofa"`, `category:
