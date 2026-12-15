@@ -8,7 +8,8 @@
 //! Amendments: (1) an object wins a tie with the implicit ground y = 0, ties are compared
 //! within 1e-5 m; (2) below y = 0 the hit may lie up to `TOLERANCE_M` under the object;
 //! (3) a surface above the object's bottom that the object merely straddles (a storage box
-//! under a table top) is not a support.
+//! under a table top) is not a support; (4) neither is something the object carries (a ball in
+//! a tub), and only skipped objects that reach below the object suppress GROUND_FLOATING.
 
 mod common;
 
@@ -804,6 +805,288 @@ fn underside_is_compared_with_the_tolerance() {
         &["bench", "block"],
         0.13,
         "raise bench's position_m[1] to 0.13",
+    );
+}
+
+// ---------------------------------------------------------------------------------------
+// Amendment 4: things carried by the checked object
+// ---------------------------------------------------------------------------------------
+
+/// Adds an object made of boxes, each given as `(size, bottom centre)` relative to
+/// `ground_point_m`. A part of height 0 is a single-sheet plane.
+fn add_parts(
+    ts: &mut TestScene,
+    id: &str,
+    parts: &[([f32; 3], [f32; 3])],
+    ground_point_m: [f32; 3],
+) {
+    let group = add(ts, id, [1.0; 3], ground_point_m);
+    let scene = ts.scene_mut();
+    let placeholder = scene.find_node(&format!("{id}/mesh")).expect("box part");
+    scene.node_mut(placeholder).visible = false;
+    for (i, &(size, at)) in parts.iter().enumerate() {
+        let kind = if size[1] == 0.0 {
+            Primitive::Plane
+        } else {
+            Primitive::Box
+        };
+        let mesh = primitive_mesh(kind, Vec3::from_array(size), GREY).expect("part size");
+        let mesh = scene.add_mesh(mesh);
+        scene
+            .add_node(
+                format!("{id}/part_{i}"),
+                Some(group),
+                Transform::from_translation(Vec3::from_array(at)),
+                Some(mesh),
+            )
+            .expect("part under its group");
+    }
+}
+
+/// Adds an open container `size_m` with walls `wall_m` thick and a floor `floor_m` thick
+/// (0: a single sheet).
+fn add_container(
+    ts: &mut TestScene,
+    id: &str,
+    [sx, sy, sz]: [f32; 3],
+    [wall_m, floor_m]: [f32; 2],
+    ground_point_m: [f32; 3],
+) {
+    let (wx, wz) = ((sx - wall_m) / 2.0, (sz - wall_m) / 2.0);
+    add_parts(
+        ts,
+        id,
+        &[
+            ([sx, floor_m, sz], [0.0; 3]),
+            ([wall_m, sy, sz], [-wx, 0.0, 0.0]),
+            ([wall_m, sy, sz], [wx, 0.0, 0.0]),
+            ([sx, sy, wall_m], [0.0, 0.0, -wz]),
+            ([sx, sy, wall_m], [0.0, 0.0, wz]),
+        ],
+        ground_point_m,
+    );
+}
+
+/// Adds the tub `"tub"`, 2 × 0.6 × 1, with a floor 0.1 m thick. Its centre sample goes
+/// through the floor; its other samples (x = ±0.8, z = ±0.4) lie inside the walls too.
+fn add_tub(ts: &mut TestScene, y: f32) {
+    add_container(ts, "tub", [2.0, 0.6, 1.0], [0.1, 0.1], [0.0, y, 0.0]);
+}
+
+/// Replaces the mesh of the box object `id` by a ball of `diameter_m`.
+fn make_ball(ts: &mut TestScene, id: &str, diameter_m: f32) {
+    let ball = primitive_mesh(Primitive::Sphere, Vec3::splat(diameter_m), GREY).expect("ball size");
+    let scene = ts.scene_mut();
+    let part = scene.find_node(&format!("{id}/mesh")).expect("box part");
+    let ball = scene.add_mesh(ball);
+    scene.node_mut(part).mesh = Some(ball);
+}
+
+// Amendment 4: a box or ball on the tub's floor (0.1): a low one has its top (0.2) under the
+// probe (0.25), the probe starts inside a high one and meets its bottom (0.1). Neither is
+// below the floor's own top + 0.02, so the tub carries it.
+#[test]
+fn content_of_a_tub_is_not_its_support() {
+    for size in [0.1, 0.2, 0.4] {
+        for ball in [false, true] {
+            let mut ts = empty_scene();
+            add_tub(&mut ts, 0.0);
+            add(&mut ts, "thing", [size; 3], [0.03, 0.1, 0.02]);
+            if ball {
+                make_ball(&mut ts, "thing", size);
+            }
+            assert_eq!(check(&ts), [], "size {size}, ball: {ball}");
+        }
+    }
+}
+
+// Amendment 4: a vase on the low board (0.1 to 0.12) of a shelf unit with a higher board.
+#[test]
+fn item_on_a_low_shelf_board_is_not_a_support() {
+    let mut ts = empty_scene();
+    add_parts(
+        &mut ts,
+        "shelf",
+        &[
+            ([0.02, 1.0, 0.4], [-0.49, 0.0, 0.0]),
+            ([0.02, 1.0, 0.4], [0.49, 0.0, 0.0]),
+            ([0.96, 0.02, 0.4], [0.0, 0.1, 0.0]),
+            ([0.96, 0.02, 0.4], [0.0, 0.5, 0.0]),
+        ],
+        [0.0; 3],
+    );
+    add(&mut ts, "vase", [0.1, 0.1, 0.1], [0.02, 0.12, 0.01]);
+    assert_eq!(check(&ts), []);
+}
+
+// Amendment 4: an item in an open carton whose bottom is a single sheet: there is no next own
+// surface above the underside.
+#[test]
+fn item_in_an_open_box_with_a_sheet_bottom_is_not_a_support() {
+    let mut ts = empty_scene();
+    add_container(&mut ts, "carton", [0.8, 0.6, 0.4], [0.01, 0.0], [0.0; 3]);
+    add(&mut ts, "books", [0.3, 0.2, 0.2], [0.02, 0.0, 0.01]);
+    assert_eq!(check(&ts), []);
+}
+
+// Amendment 4: a person on the first step of `stairs` 1.2 × 1 × 1.5: 6 steps of 1/6 m and
+// 0.25 m depth, so the first tread is at 1/6 m over z ∈ [0.5, 0.75].
+#[test]
+fn person_on_the_first_step_is_not_a_support() {
+    let mut ts = empty_scene();
+    add(&mut ts, "stairs", [1.0; 3], [0.0; 3]);
+    let mesh = primitive_mesh(Primitive::Stairs, Vec3::new(1.2, 1.0, 1.5), GREY).expect("stairs");
+    let scene = ts.scene_mut();
+    let part = scene.find_node("stairs/mesh").expect("box part");
+    let mesh = scene.add_mesh(mesh);
+    scene.node_mut(part).mesh = Some(mesh);
+    ts.add_box(
+        "person",
+        ObjectKind::Character,
+        [0.5, 1.7, 0.2],
+        [0.02, 1.0 / 6.0, 0.62],
+        0.0,
+    );
+    assert_eq!(check(&ts), []);
+}
+
+// Amendment 4: the tub and its content raised by 0.3 m. The content is skipped, but its
+// bottom (0.4) is not below the tub's (0.3), so the tub is still reported; the content stands
+// on the tub.
+#[test]
+fn floating_tub_with_content_is_reported() {
+    for ball in [false, true] {
+        let mut ts = empty_scene();
+        add_tub(&mut ts, 0.3);
+        add(&mut ts, "thing", [0.2; 3], [0.03, 0.4, 0.02]);
+        if ball {
+            make_ball(&mut ts, "thing", 0.2);
+        }
+        assert_single(
+            &check(&ts),
+            FLOATING,
+            &["tub"],
+            0.3,
+            "set tub's position_m[1] to 0.00 so it stands on the ground",
+        );
+        ts.add_ground("ground", [20.0, 20.0]);
+        assert_single(
+            &check(&ts),
+            FLOATING,
+            &["tub", "ground"],
+            0.3,
+            "set tub's position_m[1] to 0.00 so it stands on ground",
+        );
+    }
+}
+
+// Amendment 4: a storage box between the legs at the table's own height does not reach below
+// the table, so a table that floats with it is reported (and so is the storage box).
+#[test]
+fn table_floating_with_a_low_object_is_reported() {
+    let mut ts = empty_scene();
+    add_legged_table(&mut ts, CORNER_LEGS, [0.0, 0.3, 0.0]);
+    add_storage(&mut ts, 0.3);
+    for id in ["table", "storage"] {
+        assert_single(
+            &about(&ts, id),
+            FLOATING,
+            &[id],
+            0.3,
+            &format!("set {id}'s position_m[1] to 0.00 so it stands on the ground"),
+        );
+    }
+}
+
+// Amendment 4: one skipped object that reaches below the table is enough to suppress
+// GROUND_FLOATING: the storage box (bottom 0) does, the book on top of it (bottom 0.2, above
+// the table's 0.1) does not.
+#[test]
+fn one_skipped_object_reaching_below_suppresses_floating() {
+    let mut ts = empty_scene();
+    add_legged_table(&mut ts, CORNER_LEGS, [0.0, 0.1, 0.0]);
+    add_storage(&mut ts, 0.0);
+    add(&mut ts, "book", [0.3, 0.1, 0.2], [0.0, 0.2, 0.0]);
+    assert_eq!(check(&ts), []);
+}
+
+// Amendment 4, first branch: the table reaches below a hollow mug (floor 0.01 m, open top)
+// that is 0.05 m deep in its top, so the mug cannot be carrying it.
+#[test]
+fn hollow_mug_in_the_table_top_is_sunk() {
+    let mut ts = empty_scene();
+    add(&mut ts, "table", [1.2, 0.75, 0.8], [0.0; 3]);
+    add_container(
+        &mut ts,
+        "mug",
+        [0.1, 0.12, 0.1],
+        [0.01, 0.01],
+        [0.0, 0.7, 0.0],
+    );
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["mug", "table"],
+        0.05,
+        "raise mug's position_m[1] to 0.75",
+    );
+}
+
+// Amendment 4: skipping the content does not hide a real support: the tub is 0.05 m deep in a
+// platform (top 0.3) and its content stands on the tub's floor (0.35).
+#[test]
+fn tub_with_content_sunk_into_a_platform_is_reported() {
+    let mut ts = empty_scene();
+    add(&mut ts, "platform", [3.0, 0.3, 2.0], [0.0; 3]);
+    add_tub(&mut ts, 0.25);
+    add(&mut ts, "thing", [0.1; 3], [0.03, 0.35, 0.02]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["tub", "platform"],
+        0.05,
+        "raise tub's position_m[1] to 0.30",
+    );
+}
+
+/// The tub at y = 0 and a block from `bottom` to `top` through its floor.
+fn tub_over_block(bottom: f32, top: f32) -> TestScene {
+    let mut ts = empty_scene();
+    add_tub(&mut ts, 0.0);
+    add(
+        &mut ts,
+        "block",
+        [0.4, top - bottom, 0.3],
+        [0.03, bottom, 0.02],
+    );
+    ts
+}
+
+// Amendment 4, first branch: "reaches below" needs more than `TOLERANCE_M`. The block's top
+// (0.15) is above the tub's floor, so only the first branch can accept it.
+#[test]
+fn reaching_below_is_compared_with_the_tolerance() {
+    assert_eq!(about(&tub_over_block(-0.015, 0.15), "tub"), []);
+    assert_single(
+        &about(&tub_over_block(-0.03, 0.15), "tub"),
+        SUNK,
+        &["tub", "block"],
+        0.15,
+        "raise tub's position_m[1] to 0.15",
+    );
+}
+
+// Amendment 4, second branch: the block does not reach below the tub, so its top must lie more
+// than `TOLERANCE_M` inside the tub's floor (top at 0.1).
+#[test]
+fn hit_inside_own_material_is_compared_with_the_tolerance() {
+    assert_eq!(about(&tub_over_block(0.0, 0.085), "tub"), []);
+    assert_single(
+        &about(&tub_over_block(0.0, 0.07), "tub"),
+        SUNK,
+        &["tub", "block"],
+        0.07,
+        "raise tub's position_m[1] to 0.07",
     );
 }
 
