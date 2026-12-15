@@ -2,7 +2,6 @@
 //! [--shading flat|clay] [--no-labels] [--catalog <DIR>] [--json]`: render a shot's
 //! contact sheet and its panels as PNG files.
 
-use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -87,21 +86,11 @@ pub fn run(args: &PreviewArgs) -> anyhow::Result<ExitCode> {
             .map(|(_, _, path)| format!("wrote {}\n", path.display()))
             .collect()
     };
-    let mut stdout = std::io::stdout().lock();
-    let written = stdout
-        .write_all(text.as_bytes())
-        .and_then(|()| stdout.flush());
-    match written {
-        Ok(()) => Ok(ExitCode::from(crate::output::EXIT_OK)),
-        Err(err) => {
-            // Stdout is broken: report on stderr only.
-            let err = anyhow::Error::new(err).context("writing the file list to stdout");
-            let mut stderr = std::io::stderr().lock();
-            // Nothing more can be done if stderr fails as well.
-            let _ = stderr.write_all(crate::output::anyhow_error_text(&err).as_bytes());
-            Ok(ExitCode::from(crate::output::EXIT_ENVIRONMENT))
-        }
-    }
+    Ok(crate::output::write_stdout(
+        &text,
+        &mut std::io::stdout().lock(),
+        &mut std::io::stderr().lock(),
+    ))
 }
 
 /// Creates the output directory and writes the sheet and its panels to `files`.
