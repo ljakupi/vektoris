@@ -1,8 +1,30 @@
 //! Interpenetration: objects do not overlap each other.
+//!
+//! Each object counts as one solid made of the triangles of all its candidate parts (parts
+//! with a shape, except the floor of a room). For every pair of objects whose bounds overlap,
+//! sample lines parallel to the world axes find the stretches inside both objects, and the
+//! depth is the smallest shift along one axis that separates them (see the private modules `depth` and
+//! `spans`).
+//!
+//! parry3d's `contact` and `contains_point` are deliberately not used. `contact` on two
+//! triangle meshes gives the deepest single triangle pair and not the overlap of the solids
+//! (it is 0 for two equal axis-aligned boxes); `contains_point` needs closed parts, which
+//! most catalog models do not have, and it reports objects under a table top as inside it.
+//!
+//! Limits: single sheets (cloth, carton sides) have no inside; an overlap that is small
+//! against the objects can fall between the sample lines; and the depth is measured along
+//! the world axes, so for turned objects it can be larger than the real overlap.
 
-use crate::context::ValidationContext;
-use crate::diagnostic::Diagnostic;
+mod depth;
+mod spans;
+
+use crate::context::{ObjectKind, ValidationContext};
+use crate::diagnostic::{Diagnostic, Severity};
 use crate::validator::Validator;
+use crate::world::ObjectGeometry;
+
+use depth::{PairDepth, Solid, pair_depth};
+use spans::Triangle;
 
 /// Overlap depth up to which touching objects are accepted, metres.
 pub const TOLERANCE_M: f32 = 0.02;
@@ -10,20 +32,134 @@ pub const TOLERANCE_M: f32 = 0.02;
 /// Depth from which an overlap is an error instead of a warning, metres.
 pub const ERROR_DEPTH_M: f32 = 0.10;
 
+const CODE: &str = "OBJECTS_INTERPENETRATE";
+
+/// Catalog categories whose pieces overlap on purpose and are not compared with each other.
+const MODULAR_CATEGORIES: [&str; 2] = ["structure", "road"];
+
 /// Objects (including room walls) do not overlap each other.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Interpenetration;
 
 impl Validator for Interpenetration {
     fn name(&self) -> &'static str {
-        todo!()
+        "interpenetration"
     }
 
     fn codes(&self) -> &'static [&'static str] {
-        todo!()
+        &[CODE]
     }
 
-    fn check(&self, _ctx: &ValidationContext<'_>, _out: &mut Vec<Diagnostic>) {
-        todo!()
+    fn check(&self, ctx: &ValidationContext<'_>, out: &mut Vec<Diagnostic>) {
+        let solids: Vec<(&ObjectGeometry, Solid)> = ctx
+            .world()
+            .objects()
+            .iter()
+            .filter(|o| o.kind != ObjectKind::Ground)
+            .filter_map(|o| solid(o).map(|s| (o, s)))
+            .collect();
+        for (i, (a, solid_a)) in solids.iter().enumerate() {
+            for (b, solid_b) in &solids[i + 1..] {
+                if same_modular_category(ctx, &a.id, &b.id) {
+                    continue;
+                }
+                if let Some(diagnostic) = check_pair(ctx, a, solid_a, b, solid_b) {
+                    out.push(diagnostic);
+                }
+            }
+        }
     }
+}
+
+/// The candidate parts of `object` as one solid; `None` without any.
+fn solid(object: &ObjectGeometry) -> Option<Solid> {
+    let floor = format!("{}/floor", object.id);
+    let parts: Vec<_> = object
+        .parts
+        .iter()
+        .filter(|p| p.has_shape() && !(object.kind == ObjectKind::Room && p.name() == floor))
+        .collect();
+    let bounds = parts
+        .iter()
+        .map(|p| p.bounds())
+        .reduce(|a, b| a.union(&b))?;
+    let triangles = parts
+        .iter()
+        .enumerate()
+        .flat_map(|(index, part)| {
+            let part_index = u32::try_from(index).expect("fewer than 2^32 parts");
+            part.triangles().map(move |t| Triangle {
+                vertices: t.map(|v| [v.x, v.y, v.z].map(f64::from)),
+                part: part_index,
+            })
+        })
+        .collect();
+    Some(Solid {
+        part_names: parts.iter().map(|p| p.name().to_owned()).collect(),
+        triangles,
+        min: bounds.min.to_array().map(f64::from),
+        max: bounds.max.to_array().map(f64::from),
+    })
+}
+
+/// The catalog category of an object (`"structure"` for `structure/wall`).
+fn category<'a>(ctx: &'a ValidationContext<'_>, id: &str) -> Option<&'a str> {
+    let catalog = ctx.object(id)?.catalog.as_ref()?;
+    catalog.id.split_once('/').map(|(category, _)| category)
+}
+
+/// Whether both objects are catalog pieces of one modular category.
+fn same_modular_category(ctx: &ValidationContext<'_>, a: &str, b: &str) -> bool {
+    match (category(ctx, a), category(ctx, b)) {
+        (Some(ca), Some(cb)) => ca == cb && MODULAR_CATEGORIES.contains(&ca),
+        _ => false,
+    }
+}
+
+/// Overlap of two boxes per axis, if it is more than the tolerance on every axis.
+fn overlap_region(a: &Solid, b: &Solid) -> Option<([f64; 3], [f64; 3])> {
+    let min: [f64; 3] = std::array::from_fn(|k| a.min[k].max(b.min[k]));
+    let max: [f64; 3] = std::array::from_fn(|k| a.max[k].min(b.max[k]));
+    (0..3)
+        .all(|k| max[k] - min[k] > f64::from(TOLERANCE_M))
+        .then_some((min, max))
+}
+
+fn check_pair(
+    ctx: &ValidationContext<'_>,
+    a: &ObjectGeometry,
+    solid_a: &Solid,
+    b: &ObjectGeometry,
+    solid_b: &Solid,
+) -> Option<Diagnostic> {
+    let (min, max) = overlap_region(solid_a, solid_b)?;
+    let PairDepth {
+        depth_m,
+        part_a,
+        part_b,
+    } = pair_depth(solid_a, solid_b, min, max)?;
+    // Depths are reported in f32 like every other length.
+    let depth = depth_m as f32;
+    if depth.is_nan() || depth <= TOLERANCE_M {
+        return None;
+    }
+    let severity = if depth >= ERROR_DEPTH_M {
+        Severity::Error
+    } else {
+        Severity::Warning
+    };
+    let depth_m = f64::from(depth);
+    let name_a = &solid_a.part_names[part_a as usize];
+    let name_b = &solid_b.part_names[part_b as usize];
+    Some(
+        Diagnostic::new(
+            CODE,
+            severity,
+            vec![a.id.clone(), b.id.clone()],
+            ctx.time_range(),
+            format!("{name_a} and {name_b} overlap by {depth_m:.2} m"),
+            format!("move {} or {} apart by at least {depth_m:.2} m", a.id, b.id),
+        )
+        .with_detail("depth_m", depth_m),
+    )
 }
