@@ -1,0 +1,114 @@
+{
+  "source": {
+    "repository": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+    "commit": "6927e3f720516e33929f0361d564a2c075f4b3d2"
+  },
+  "note": "Files are copied byte-for-byte from the pinned commit. License, artist, owner and year are copied from each model's metadata.json / LICENSE.md at the same commit.",
+  "models": [
+    {
+      "model": "Triangle",
+      "name": "Triangle",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "artist": "Marco Hutter (https://github.com/javagl/)",
+      "owner": "Public",
+      "year": "2017",
+      "attribution": "\"Triangle\" by Marco Hutter (https://github.com/javagl/), 2017, dedicated to the public domain under CC0 1.0. Source: KhronosGroup/glTF-Sample-Assets, Models/Triangle.",
+      "metadata_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Triangle/metadata.json",
+      "license_file_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Triangle/LICENSE.md",
+      "files": [
+        {
+          "path": "Triangle/Triangle.gltf",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Triangle/glTF/Triangle.gltf",
+          "sha256": "6f4a8a1fbefbac2d0adde0800864279fd98c3f119077380e6840810ed62b6cfc"
+        },
+        {
+          "path": "Triangle/Triangle.bin",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Triangle/glTF/Triangle.bin",
+          "sha256": "898ed7f560dca9907a80c98be57fbbc0f3a092d2e3683b964ffcfa75c549ac62"
+        }
+      ]
+    },
+    {
+      "model": "SimpleMeshes",
+      "name": "Simple Meshes",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "artist": "Marco Hutter (https://github.com/javagl/)",
+      "owner": "Public",
+      "year": "2017",
+      "attribution": "\"Simple Meshes\" by Marco Hutter (https://github.com/javagl/), 2017, dedicated to the public domain under CC0 1.0. Source: KhronosGroup/glTF-Sample-Assets, Models/SimpleMeshes.",
+      "metadata_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/SimpleMeshes/metadata.json",
+      "license_file_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/SimpleMeshes/LICENSE.md",
+      "files": [
+        {
+          "path": "SimpleMeshes/SimpleMeshes.gltf",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/SimpleMeshes/glTF/SimpleMeshes.gltf",
+          "sha256": "9c750a9e6a9ed3ba782b99c733a8280e57e45299b37627c16e9270705aa58342"
+        },
+        {
+          "path": "SimpleMeshes/SimpleMeshes.bin",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/SimpleMeshes/glTF/SimpleMeshes.bin",
+          "sha256": "63b006e58bdbc47206ea303ef2f630139e39a0c52a8454745ff6eb4f32df8365"
+        }
+      ]
+    },
+    {
+      "model": "BoxVertexColors",
+      "name": "Box Vertex Colors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "artist": "Marco Hutter (https://github.com/javagl/)",
+      "owner": "Public",
+      "year": "2023",
+      "attribution": "\"Box Vertex Colors\" by Marco Hutter (https://github.com/javagl/), 2023, dedicated to the public domain under CC0 1.0. Source: KhronosGroup/glTF-Sample-Assets, Models/BoxVertexColors.",
+      "metadata_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BoxVertexColors/metadata.json",
+      "license_file_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BoxVertexColors/LICENSE.md",
+      "files": [
+        {
+          "path": "BoxVertexColors/BoxVertexColors.glb",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BoxVertexColors/glTF-Binary/BoxVertexColors.glb",
+          "sha256": "9c48227f33b0ba2fbcf23b98ebf60d1c8ae0c6e6c5281e0aa3cc58affee10382"
+        }
+      ]
+    },
+    {
+      "model": "Box",
+      "name": "Box",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "artist": "Cesium",
+      "owner": "Cesium",
+      "year": "2017",
+      "attribution": "\"Box\" by Cesium (owner: Cesium), 2017, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode). Source: KhronosGroup/glTF-Sample-Assets, Models/Box. Unmodified.",
+      "metadata_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Box/metadata.json",
+      "license_file_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Box/LICENSE.md",
+      "files": [
+        {
+          "path": "Box/Box.glb",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Box/glTF-Binary/Box.glb",
+          "sha256": "ed52f7192b8311d700ac0ce80644e3852cd01537e4d62241b9acba023da3d54e"
+        }
+      ]
+    },
+    {
+      "model": "OrientationTest",
+      "name": "Orientation Test",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "artist": "Khronos",
+      "owner": "Unknown",
+      "year": "2017",
+      "attribution": "\"Orientation Test\" by Khronos (owner: Unknown), 2017, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode). Source: KhronosGroup/glTF-Sample-Assets, Models/OrientationTest. Unmodified.",
+      "metadata_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/OrientationTest/metadata.json",
+      "license_file_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/OrientationTest/LICENSE.md",
+      "files": [
+        {
+          "path": "OrientationTest/OrientationTest.glb",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/OrientationTest/glTF-Binary/OrientationTest.glb",
+          "sha256": "a91cf448f37de06ab61bc615e123692dd29ac185e6c69e1fdbf1cf53e41045b2"
+        }
+      ]
+    }
+  ]
+}

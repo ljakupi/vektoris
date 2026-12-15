@@ -17,11 +17,12 @@ stills and video with `wgpu`. No GUI, no modelling, no realistic rendering.
 | `cargo test -p <crate> <filter>` | Fast inner loop while working. |
 | `scripts/approve-golden.sh --list` | List pending golden candidates. Approving is **human only** (interactive terminal). |
 | `scripts/check-test-immutability.py <red-sha>` | Fails if tests, gate config or golden references changed since the RED commit. |
-| `scripts/clean-build-cache.sh` | Clear the shared build cache (human only). **Never run `cargo clean`.** |
+| `scripts/clean-build-cache.sh` | Delete the obsolete shared build cache `~/.cargo/build-cache/vektoris` (human only). **Never run `cargo clean`.** |
 
-Builds share one Cargo `build-dir` across all worktrees (`.cargo/config.toml`). Cargo
-locks it, so a build may print "Blocking waiting for file lock": that is another worktree
-building. Wait; do not kill other processes.
+Every checkout and worktree builds into its own `target/`; never share a Cargo
+`build-dir` between worktrees (stale binaries; see `.cargo/config.toml`). The first build
+in a new worktree compiles all dependencies. A build may print "Blocking waiting for file
+lock" (e.g. the package cache): wait; do not kill other processes.
 
 ## Crate boundaries
 
@@ -131,7 +132,7 @@ format) updates `docs/agent-guide.md` in the same pull request. Every `json shot
   `.cargo/`, `.claude/` or this file to make something pass. Silence a lint only with
   `#[expect(lint, reason = "...")]`.
 - Never approve or create golden references, or run `scripts/approve-golden.sh`.
-- Never run `cargo clean`, delete the shared build cache, or kill other processes.
+- Never run `cargo clean`, delete a build cache, or kill other processes.
 - Never push to `main` directly, force-push, rewrite published history, or merge
   without a passing gate after rebasing on the latest `main`.
 - Never add network access outside `vektoris-assets/fetch`, and never download assets

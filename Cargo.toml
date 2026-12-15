@@ -19,14 +19,24 @@ publish = false
 #
 # Note: glam must stay on 0.33 (parry3d 0.31 uses glam 0.33 via glamx 0.3).
 vektoris-testkit = { path = "crates/vektoris-testkit" }
+vektoris-core = { path = "crates/vektoris-core" }
+vektoris-camera = { path = "crates/vektoris-camera" }
+vektoris-assets = { path = "crates/vektoris-assets" }
+vektoris-scene = { path = "crates/vektoris-scene" }
 
 glam = { version = "0.33.12", features = ["serde"] }
+thiserror = "2.0.21"
 
+wgpu = "31.0.1"
+pollster = "1.0.3"
+bytemuck = { version = "1.25.2", features = ["derive"] }
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 serde_json = "1.0.157"
 ron = "0.12.3"
 clap = { version = "4.6.10", features = ["derive"] }
 tempfile = "3.27.0"
+sha2 = "0.11.3"
+gltf = "1.4.1"
 
 [workspace.lints.rust]
 unsafe_code = "deny"
@@ -48,10 +58,10 @@ unused_dependencies = "deny"
 unused_workspace_dependencies = "deny"
 
 [profile.dev]
-# Line tables keep backtraces useful while cutting build-dir size and link time.
+# Line tables keep backtraces useful while cutting target/ size and link time.
 debug = "line-tables-only"
 
 [profile.dev.package."*"]
 # Dependencies (image decoding, glTF parsing, parry) are slow unoptimised; they compile
-# once into the shared build-dir, so the cost is paid rarely.
+# once per worktree (first build), so the cost is paid rarely.
 opt-level = 2
