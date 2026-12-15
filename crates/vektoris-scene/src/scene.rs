@@ -1,10 +1,11 @@
 //! The scene graph: meshes, a node hierarchy, a camera, lights and a background colour.
 
+use crate::generators::Wall;
 use crate::lights::Lights;
 use vektoris_camera::Camera;
 use vektoris_core::color::Srgb8;
 use vektoris_core::geometry::Aabb;
-use vektoris_core::glam::Mat4;
+use vektoris_core::glam::{Mat4, Vec3};
 use vektoris_core::mesh::Mesh;
 use vektoris_core::transform::Transform;
 
@@ -29,6 +30,41 @@ pub struct Node {
     pub mesh: Option<MeshId>,
     /// Whether this node and its subtree are drawn.
     pub visible: bool,
+    /// Role for view-dependent drawing. [`NodeRole::Object`] unless set.
+    pub role: NodeRole,
+}
+
+/// Smallest `dot(outward normal, direction to the viewer)` at which an orthographic view
+/// cuts a wall or ceiling away (≈ 88.9°: edge-on walls stay).
+pub const CUTAWAY_MIN_DOT: f32 = 0.02;
+
+/// What a node is, for view-dependent drawing such as the orthographic cutaway.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum NodeRole {
+    /// Any other node. Always drawn.
+    #[default]
+    Object,
+    /// A room wall (generator part `wall_*`).
+    Wall(Wall),
+    /// A room ceiling (generator part `ceiling`).
+    Ceiling,
+}
+
+impl NodeRole {
+    /// Outward normal in the node's local (room-local) space: North −Z, South +Z,
+    /// East +X, West −X, Ceiling +Y; `None` for `Object`.
+    pub fn outward_normal(self) -> Option<Vec3> {
+        todo!()
+    }
+
+    /// Whether an orthographic view looking along `forward` (world space) cuts this node
+    /// away: its outward normal, transformed by the inverse-transpose of `world`'s upper
+    /// 3×3 and normalised, has `dot(n, -forward.normalize()) > CUTAWAY_MIN_DOT`.
+    /// `false` for `Object`, for a degenerate (zero) transformed normal and for a
+    /// zero or non-finite `forward`.
+    pub fn is_cut_away(self, world: &Mat4, forward: Vec3) -> bool {
+        todo!()
+    }
 }
 
 /// One mesh instance to draw.
@@ -130,6 +166,7 @@ impl Scene {
             local,
             mesh,
             visible: true,
+            role: NodeRole::Object,
         });
         Ok(id)
     }

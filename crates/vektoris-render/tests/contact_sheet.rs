@@ -21,7 +21,9 @@ use vektoris_render::{
     ContactSheet, ContactSheetOptions, GpuContext, PanelKind, RenderError, RenderSettings,
     Renderer, Shading, SheetFrame, render_contact_sheet,
 };
-use vektoris_scene::{Lights, NodeId, Primitive, RoomOptions, Scene, primitive_mesh, room};
+use vektoris_scene::{
+    Lights, NodeId, Primitive, RoomOptions, Scene, primitive_mesh, room, room_part_role,
+};
 use vektoris_testkit::{Tolerance, assert_golden, compare};
 
 const CELL_W: u32 = 320;
@@ -735,7 +737,7 @@ fn room_scene() -> (Scene, BTreeMap<String, NodeId>) {
     for (part, mesh) in room(Vec3::new(4.0, 2.5, 3.0), &[], &RoomOptions::default()).expect("room")
     {
         let mesh = scene.add_mesh(mesh);
-        scene
+        let id = scene
             .add_node(
                 format!("room/{part}"),
                 Some(group),
@@ -743,6 +745,7 @@ fn room_scene() -> (Scene, BTreeMap<String, NodeId>) {
                 Some(mesh),
             )
             .expect("room part");
+        scene.node_mut(id).role = room_part_role(&part);
     }
     objects.insert("room".to_owned(), group);
     add_box(

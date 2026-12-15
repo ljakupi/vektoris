@@ -28,6 +28,7 @@ use vektoris_core::glam::{DVec3, Vec3};
 use vektoris_core::mesh::Mesh;
 
 use super::{GeneratorError, Opening, OpeningKind, RoomOptions, Wall, ground, room};
+use super::{NodeRole, room_part_role};
 
 const EPS: f64 = 1e-4;
 
@@ -964,4 +965,23 @@ fn output_is_deterministic() {
     let g1 = ground([10.0, 20.0], hex("#7d8a6a")).expect("valid ground");
     let g2 = ground([10.0, 20.0], hex("#7d8a6a")).expect("valid ground");
     assert_eq!(g1, g2);
+}
+
+// Issue #121, AC1: room part names map to their roles; every other name is `Object`.
+#[test]
+fn room_part_role_maps_part_names() {
+    let table = [
+        ("wall_north", NodeRole::Wall(Wall::North)),
+        ("wall_south", NodeRole::Wall(Wall::South)),
+        ("wall_east", NodeRole::Wall(Wall::East)),
+        ("wall_west", NodeRole::Wall(Wall::West)),
+        ("ceiling", NodeRole::Ceiling),
+        ("floor", NodeRole::Object),
+        ("mesh", NodeRole::Object),
+        ("", NodeRole::Object),
+        ("wall_up", NodeRole::Object),
+    ];
+    for (part, role) in table {
+        assert_eq!(room_part_role(part), role, "part {part:?}");
+    }
 }
