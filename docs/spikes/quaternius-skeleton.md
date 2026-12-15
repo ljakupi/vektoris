@@ -177,13 +177,15 @@ Foot slide at these speeds is **unmeasured** and a Phase 4 risk for path followi
 ### Clip lists, durations, loop suitability
 
 "pose gap" is the largest rotation difference between the first and last key over all
-channels (degrees): below 2 means the pose closes, so the clip loops without a pop (it says
-nothing about velocity continuity). All 31 clips named `*_Loop` close (<= 1.3 deg). "RM root
-travel" is from the `_RM` file.
+channels (degrees): below 2 means the pose closes, so a loop would have no pop (it says
+nothing about velocity continuity). All 31 clips named `*_Loop` close (<= 1.3 deg). Only
+`*_Loop` clips are intended to loop; Phase 4 ingestion decides this per clip (several
+one-shot or travelling clips, e.g. ClimbUp_1m, Sword_Attack, Sword_Dash, Interact,
+PickUp_Table, Pistol_Shoot, also close). "RM root travel" is from the `_RM` file.
 
 UAL1 (43 clips, 66.2 s):
 
-| clip | duration s | pose gap deg | RM root travel m (+Z) | loops |
+| clip | duration s | pose gap deg | RM root travel m (+Z) | pose closes |
 |---|---|---|---|---|
 | A_TPose | 2.500 | 0.0 | 0 | yes |
 | Crouch_Fwd_Loop | 2.000 | 0.1 | 1.50 | yes |
@@ -229,7 +231,7 @@ UAL1 (43 clips, 66.2 s):
 
 UAL2 (43 clips, 73.2 s; `A_TPose` is the only name shared with UAL1):
 
-| clip | duration s | pose gap deg | RM root travel m (+Z) | loops |
+| clip | duration s | pose gap deg | RM root travel m (+Z) | pose closes |
 |---|---|---|---|---|
 | A_TPose | 2.500 | 0.0 | 0 | yes |
 | Chest_Open | 1.367 | 0.1 | 0 | yes |
