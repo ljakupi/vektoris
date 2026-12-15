@@ -7038,6 +7038,1293 @@
       }
     },
     {
+      "id": "nature/cactus_short",
+      "kind": "prop",
+      "tags": [
+        "cactus",
+        "desert",
+        "plant",
+        "green",
+        "short",
+        "succulent"
+      ],
+      "description": "Short teal-green cactus, 1.6 m tall: one thick prismatic trunk with three short stubby arms",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cactus_short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.007486969,
+          0.15,
+          0.09373388
+        ]
+      },
+      "dimensions_m": [
+        1.0249848,
+        1.599,
+        0.89156884
+      ],
+      "sha256": "81ac9fc4c66eacceaf4aebcb6df3468ea450a2f5081151bb11400282efbc51bd",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/cactus_tall",
+      "kind": "prop",
+      "tags": [
+        "cactus",
+        "desert",
+        "plant",
+        "green",
+        "tall",
+        "succulent"
+      ],
+      "description": "Tall teal-green cactus, 2.25 m tall: one thick prismatic trunk with three long upturned arms",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cactus_tall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.004008919,
+          0.15,
+          0.11118451
+        ]
+      },
+      "dimensions_m": [
+        1.1887498,
+        2.25,
+        1.0172462
+      ],
+      "sha256": "d43a1aca5952e1f8a104d64a0edfec09c39f15102ca6bdc531460dd5a2c53d25",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crop_carrot",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "carrot",
+        "vegetable",
+        "farm",
+        "orange",
+        "root",
+        "garden"
+      ],
+      "description": "Upright carrot: a pointed orange root with a tuft of teal-green leaves on top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crop_carrot.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0294259,
+        1.8582112,
+        1.0294259
+      ],
+      "sha256": "2a3641c609dd837a4feebb4f5c95d4cd43c3046e800acd416f4f6a3b923ba9d8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crop_melon",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "melon",
+        "fruit",
+        "vegetable",
+        "farm",
+        "green",
+        "garden"
+      ],
+      "description": "Round green melon with segmented ribs and a small orange hexagon on top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crop_melon.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2528,
+        1.0439999,
+        1.0849566
+      ],
+      "sha256": "4296c5fc07c4d0707ab11b9d97d2978132f4bf525a00ccd20e463fdcf04a5e5f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crop_pumpkin",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "pumpkin",
+        "vegetable",
+        "farm",
+        "orange",
+        "garden",
+        "harvest"
+      ],
+      "description": "Orange pumpkin with a lobed body and a short green stem",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crop_pumpkin.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3238103,
+        1.00149,
+        1.3558323
+      ],
+      "sha256": "5b4878c5996033629419c26ac32153ce8ac06bbbdac98e4fa8a5cbab98f78077",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crop_turnip",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "turnip",
+        "vegetable",
+        "farm",
+        "white",
+        "root",
+        "garden"
+      ],
+      "description": "White turnip with a tapering root and a tuft of teal-green leaves on top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crop_turnip.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0294259,
+        1.982007,
+        1.0294259
+      ],
+      "sha256": "5e121c6042742497ed02081a7c62fc80aec2191f04e22a57d81d02130689f71d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_bamboo_stage_a",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "bamboo",
+        "plant",
+        "stage",
+        "young",
+        "cane",
+        "green",
+        "farm"
+      ],
+      "description": "Young bamboo, stage A: three short green canes, 1.65 m tall, with a few joints",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_bambooStageA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.020311445,
+          0.15,
+          -0.021671563
+        ]
+      },
+      "dimensions_m": [
+        1.0202837,
+        1.6469998,
+        0.92402333
+      ],
+      "sha256": "7bafbd69c78b1f6b92fe72e8fd6d1b6ea4b25d6af141c0baa85c27b60aa34e41",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_bamboo_stage_b",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "bamboo",
+        "plant",
+        "stage",
+        "grown",
+        "cane",
+        "green",
+        "tall",
+        "farm"
+      ],
+      "description": "Grown bamboo, stage B: three tall green canes, 2.7 m tall, with many joints",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_bambooStageB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.020311445,
+          0.15,
+          -0.021671563
+        ]
+      },
+      "dimensions_m": [
+        1.0202837,
+        2.6699998,
+        0.92402333
+      ],
+      "sha256": "238c4cbeedf747dea96d579cf63301d35bb8709310f0405596c8f988dcc366e6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_corn_stage_a",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "corn",
+        "maize",
+        "plant",
+        "stage",
+        "young",
+        "seedling",
+        "green",
+        "farm"
+      ],
+      "description": "Young corn, stage A: a short thick stalk with a few broad teal-green leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_cornStageA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.912606,
+        1.5,
+        0.912606
+      ],
+      "sha256": "085e2f0501f0f39acc10762cf46449fd962d9ac0630e7fd128cf9aa4a1edcfb5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_corn_stage_b",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "corn",
+        "maize",
+        "plant",
+        "stage",
+        "growing",
+        "stalk",
+        "green",
+        "farm"
+      ],
+      "description": "Growing corn, stage B: a 3 m slender stalk with leaves along it and no cobs",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_cornStageB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.912606,
+        3.0,
+        0.912606
+      ],
+      "sha256": "509cec80fa70356fd65cac01eaf227bc775261ed6f3af426c64eea9b20e7d05c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_corn_stage_c",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "corn",
+        "maize",
+        "plant",
+        "stage",
+        "tall",
+        "stalk",
+        "green",
+        "farm"
+      ],
+      "description": "Tall corn, stage C: a 3.75 m slender stalk with leaves along it and no cobs",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_cornStageC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.912606,
+        3.75,
+        0.912606
+      ],
+      "sha256": "deb8b4b74247fd8dc8834cf0a954c818c76c5da9564b244a6354ec4ab65da059",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_corn_stage_d",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "corn",
+        "maize",
+        "plant",
+        "stage",
+        "ripe",
+        "cob",
+        "tan",
+        "green",
+        "farm"
+      ],
+      "description": "Ripe corn, stage D: a 3.75 m stalk with leaves and tan cobs",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_cornStageD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          2.9802322e-8,
+          0.15,
+          -2.9802322e-8
+        ]
+      },
+      "dimensions_m": [
+        1.3247149,
+        3.75,
+        1.3247149
+      ],
+      "sha256": "d90d9cbba85e99526b254adee638495f914480831ab41d00807378c004c112c3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_dirt_double_row",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "double",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "Two parallel raised strips of brown soil for planting, 3 m long",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtDoubleRow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.092999995
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        2.8140001
+      ],
+      "sha256": "b5c330d81a4efe0944caf5f1d1dd0c0d50227c93f2a4a57ec2425d2c9b7a2d84",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_dirt_double_row_corner",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "double",
+        "corner",
+        "bend",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "Corner of a double soil row: two curved strips of brown soil turning 90 degrees",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtDoubleRowCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.092999995,
+          0.15,
+          0.092999995
+        ]
+      },
+      "dimensions_m": [
+        2.8140001,
+        0.15,
+        2.8140001
+      ],
+      "sha256": "2262ded26251bba82bd056e83dec3c66931d6f90cc677fce2b8f8f50048a5591",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_dirt_double_row_end",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "double",
+        "end",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "End piece of a double soil row: two short strips of brown soil, 1.8 m long",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtDoubleRowEnd.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.6,
+          0.15,
+          0.092999995
+        ]
+      },
+      "dimensions_m": [
+        1.8,
+        0.15,
+        2.8140001
+      ],
+      "sha256": "997b8cc31495742e1ab278bcbf4f49afb4167c2aa5d5cc18422bb044f9d3b27e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_dirt_row",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "single",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "One raised strip of brown soil for planting, 3 m long",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtRow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.093000025
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        1.8599999
+      ],
+      "sha256": "a36752160e42703c0539386bf07260984796dd07674d322ae18c1fc5201b59b2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_dirt_row_corner",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "single",
+        "corner",
+        "bend",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "Corner of a single soil row: one strip of brown soil turning 90 degrees",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtRowCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.33150002,
+          0.15,
+          0.33150002
+        ]
+      },
+      "dimensions_m": [
+        2.337,
+        0.15,
+        2.337
+      ],
+      "sha256": "e1fbad7df11b2e4120df8f4859c4a2278965451dc01bc91b4efd40d3c8c2f99b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_dirt_row_end",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "row",
+        "single",
+        "end",
+        "field",
+        "farm",
+        "brown"
+      ],
+      "description": "End piece of a single soil row: a short strip of brown soil, 1.8 m long",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtRowEnd.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.6,
+          0.15,
+          0.093000025
+        ]
+      },
+      "dimensions_m": [
+        1.8,
+        0.15,
+        1.8599999
+      ],
+      "sha256": "9c65aac1b350fa3bb7a05d651ef1e21961cda0b71706f4d6882c03ba892eb62d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_dirt_single",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "dirt",
+        "soil",
+        "mound",
+        "single",
+        "planting",
+        "farm",
+        "brown"
+      ],
+      "description": "Single round mound of brown soil with a flat top, a spot for one plant",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtSingle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2,
+        0.3,
+        1.0392305
+      ],
+      "sha256": "6d9df48fa8b691a949c053f56977e1134cd917ec7c8a936612d7fa1978dcce1d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_leafs_stage_a",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "leaf",
+        "leaves",
+        "plant",
+        "stage",
+        "young",
+        "green",
+        "farm"
+      ],
+      "description": "Young leaf crop, stage A: a short stem with four broad teal-green leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_leafsStageA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.1681356,
+        1.2812243,
+        1.1681356
+      ],
+      "sha256": "f30d55780aa6668316a272eac8ea908e981d16fea7dc4fd1de4e68aa8170cee2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_leafs_stage_b",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "leaf",
+        "leaves",
+        "plant",
+        "stage",
+        "grown",
+        "green",
+        "farm"
+      ],
+      "description": "Grown leaf crop, stage B: a taller stem, 2 m high, with four broad teal-green leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_leafsStageB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.1681356,
+        2.0312243,
+        1.1681356
+      ],
+      "sha256": "aea4fe9a7943e7b2b7df99dc4fa00b85e34d00ea9b8e1b144504cef25d77b98c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_wheat_stage_a",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "wheat",
+        "grain",
+        "plant",
+        "stage",
+        "young",
+        "green",
+        "farm",
+        "field"
+      ],
+      "description": "Young wheat, stage A: a patch of thin green stalks with small pointed tips",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_wheatStageA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.6188236,
+        1.0048071,
+        1.3400974
+      ],
+      "sha256": "d8c690d473a230741cf4d03fa6a69a405f0ae6a246847a2a72e7f50dd5bebc08",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/crops_wheat_stage_b",
+      "kind": "prop",
+      "tags": [
+        "crop",
+        "wheat",
+        "grain",
+        "plant",
+        "stage",
+        "ripe",
+        "cream",
+        "farm",
+        "field",
+        "harvest"
+      ],
+      "description": "Ripe wheat, stage B: a patch of tall pale cream stalks with pointed ears",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_wheatStageB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.6188236,
+        1.6048069,
+        1.3400974
+      ],
+      "sha256": "589db4d6fe0bd7616c1f1c2f10a335704b2dad5d24638dc08a5b2e5334c68852",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_purple_a",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "purple",
+        "violet",
+        "lavender",
+        "plant",
+        "bloom",
+        "garden",
+        "tulip"
+      ],
+      "description": "Purple tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_purpleA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.074957214,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.47729254,
+        0.72749996,
+        0.5431772
+      ],
+      "sha256": "f6fc34c96a03420a74fe36d4c2d0ec88f15204fcad99cd1416c3c4ecb22e48c4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_purple_b",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "purple",
+        "violet",
+        "lavender",
+        "plant",
+        "bloom",
+        "garden",
+        "wide"
+      ],
+      "description": "Purple flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_purpleB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.07517885,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.6220037,
+        0.62549996,
+        0.7175386
+      ],
+      "sha256": "2afb10cd68a9a7b185fc46110be0da550ea2aef86ef9ac6b7339f217eb4b636a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_purple_c",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "purple",
+        "violet",
+        "lavender",
+        "plant",
+        "bloom",
+        "garden",
+        "bowl"
+      ],
+      "description": "Purple flower with an open bowl-shaped bloom and a white centre, on a stem with leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_purpleC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.042707995,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.54179096,
+        0.5475,
+        0.5431772
+      ],
+      "sha256": "beb85b66766c9943a89a5ee27114d3befe22569db9a6f0b5f8366b687f9c1e42",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_red_a",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "red",
+        "pink",
+        "plant",
+        "bloom",
+        "garden",
+        "tulip"
+      ],
+      "description": "Red tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_redA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.074957214,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.47729254,
+        0.87749994,
+        0.5431772
+      ],
+      "sha256": "171930b7789ddbf735af3745576b5393750beb9133b9ff4a444bb6bb2986c020",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_red_b",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "red",
+        "pink",
+        "plant",
+        "bloom",
+        "garden",
+        "wide"
+      ],
+      "description": "Red flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_redB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.07517885,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.6220037,
+        0.77549994,
+        0.7175386
+      ],
+      "sha256": "1ed430a4ee2be9e86649e1ce22ec23162814a3f8c2ad133117315db19293fc16",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_red_c",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "red",
+        "pink",
+        "plant",
+        "bloom",
+        "garden",
+        "bowl"
+      ],
+      "description": "Red flower with an open bowl-shaped bloom and a white centre, on a stem with leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_redC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.042707995,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.54179096,
+        0.6975,
+        0.5431772
+      ],
+      "sha256": "5a5c9c8572e8f56287ee1f5f836f98ac08e275f31325b4bc91d2832bc142ceb7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_yellow_a",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "yellow",
+        "golden",
+        "plant",
+        "bloom",
+        "garden",
+        "tulip"
+      ],
+      "description": "Yellow tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_yellowA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.074957214,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.47729254,
+        0.5775,
+        0.5431772
+      ],
+      "sha256": "8a3b08cd2ca411c21f9c581d5bda651d78b13c50cba45ad8fa0389398ead6d1d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_yellow_b",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "yellow",
+        "golden",
+        "plant",
+        "bloom",
+        "garden",
+        "wide"
+      ],
+      "description": "Yellow flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_yellowB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.07517885,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.6220037,
+        0.4755,
+        0.7175386
+      ],
+      "sha256": "aaa8707779a5de59f881f80185bc507b35ec3fd5f23a39d6447ef61141dcd4f5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/flower_yellow_c",
+      "kind": "prop",
+      "tags": [
+        "flower",
+        "yellow",
+        "golden",
+        "plant",
+        "bloom",
+        "garden",
+        "bowl"
+      ],
+      "description": "Yellow flower with an open bowl-shaped bloom and a white centre, on a stem with leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_yellowC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.042707995,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.54179096,
+        0.39750004,
+        0.5431772
+      ],
+      "sha256": "4115c017390b3e157466a8719e9e2af6c5385505135e7012982b9410760ba9f3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/grass",
+      "kind": "prop",
+      "tags": [
+        "grass",
+        "clump",
+        "tuft",
+        "blades",
+        "green",
+        "plant",
+        "meadow"
+      ],
+      "description": "Clump of thin teal-green grass blades, 0.76 m tall",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/grass.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.024898797,
+          0.15,
+          -0.12974207
+        ]
+      },
+      "dimensions_m": [
+        1.1432221,
+        0.76199996,
+        1.1765484
+      ],
+      "sha256": "260e41d3e5f2472492ed7b475c5b92a30b13ce2bad408535b5ff50574d4575e7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "nature/grass_clump",
       "kind": "prop",
       "tags": [
@@ -7121,6 +8408,911 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "nature/grass_large",
+      "kind": "prop",
+      "tags": [
+        "grass",
+        "clump",
+        "tuft",
+        "blades",
+        "green",
+        "plant",
+        "meadow",
+        "large"
+      ],
+      "description": "Larger and denser clump of thin teal-green grass blades, 1.2 m wide",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/grass_large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.016071439,
+          0.15,
+          -0.024452984
+        ]
+      },
+      "dimensions_m": [
+        1.2269936,
+        0.76199996,
+        1.2236669
+      ],
+      "sha256": "af49a595624abca7249824eeefb944d4baf974abeeb5b16110d175da3563d6cd",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/grass_leafs",
+      "kind": "prop",
+      "tags": [
+        "grass",
+        "leaf",
+        "leaves",
+        "tuft",
+        "green",
+        "plant",
+        "ground"
+      ],
+      "description": "Small low tuft of a few broad flat teal-green leaves",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/grass_leafs.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.017390907,
+          0.15,
+          -0.014316857
+        ]
+      },
+      "dimensions_m": [
+        0.703458,
+        0.4275,
+        0.77192473
+      ],
+      "sha256": "8bc4c0b17c2e64c34e1acbf7c4a2fd8c04cfcd7155328e61767887b2ced112c7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/grass_leafs_large",
+      "kind": "prop",
+      "tags": [
+        "grass",
+        "leaf",
+        "leaves",
+        "patch",
+        "green",
+        "plant",
+        "ground",
+        "large"
+      ],
+      "description": "Large low patch of many broad flat teal-green leaves, 1.4 m wide",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/grass_leafsLarge.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.010985106,
+          0.15,
+          0.0017756224
+        ]
+      },
+      "dimensions_m": [
+        1.4276915,
+        0.4275,
+        1.4619247
+      ],
+      "sha256": "a68b9b3d9639afaeb4ace840d5a8e3f21ffc4e8afc1eab15566500fbb2bee3e3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/hanging_moss",
+      "kind": "prop",
+      "tags": [
+        "moss",
+        "hanging",
+        "green",
+        "plant",
+        "wall",
+        "cliff",
+        "strip"
+      ],
+      "description": "Thin flat strip of green moss, 1.44 m long, that hangs down a wall or cliff and narrows towards the bottom",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/hanging_moss.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.4475
+        ]
+      },
+      "dimensions_m": [
+        0.47950077,
+        1.4354403,
+        0.10500002
+      ],
+      "sha256": "2124c2d038054f1ea89d470a6095d35c2fbdb2674916db93400ea6ed5f499cb0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/lily_large",
+      "kind": "prop",
+      "tags": [
+        "lily",
+        "pad",
+        "water",
+        "pond",
+        "plant",
+        "flower",
+        "red",
+        "green"
+      ],
+      "description": "Large teal-green lily pad with a notch and a red flower in the middle",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/lily_large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.81558806,
+        0.294,
+        0.94176006
+      ],
+      "sha256": "c8f7080df0ae3166e9d33f523b66360c2ac7556dff36cc9c8ee78b6a676c7db2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/lily_small",
+      "kind": "prop",
+      "tags": [
+        "lily",
+        "pad",
+        "water",
+        "pond",
+        "plant",
+        "leaf",
+        "green"
+      ],
+      "description": "Small teal-green lily pad with a notch and no flower",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/lily_small.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.5663806,
+        0.12,
+        0.654
+      ],
+      "sha256": "38184c9eeb560acabd4d7f1d16852422df056edf0b318c97854c250e048cad3c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/log",
+      "kind": "prop",
+      "tags": [
+        "log",
+        "wood",
+        "wooden",
+        "timber",
+        "trunk",
+        "firewood"
+      ],
+      "description": "Single cut log, 2.1 m long, with a hexagonal cross-section, a hollow pale end and two small knots",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/log.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.02320996,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.701883,
+        0.5196153,
+        2.1299999
+      ],
+      "sha256": "8c8fe8f6adfc03a3c0cd6cb24961ff74be96c2da284d70322f05797d049972d6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/log_large",
+      "kind": "prop",
+      "tags": [
+        "log",
+        "wood",
+        "wooden",
+        "timber",
+        "trunk",
+        "hollow",
+        "large"
+      ],
+      "description": "Large hollow log, 3 m long, with a pale open end and two small knots",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/log_large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.06575796
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.2501583,
+        1.647965
+      ],
+      "sha256": "e7a92369062d491e5a31a163d390e07db04ee573605bbfa84c00660d18896b4c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/log_stack",
+      "kind": "prop",
+      "tags": [
+        "log",
+        "wood",
+        "wooden",
+        "timber",
+        "stack",
+        "pile",
+        "firewood"
+      ],
+      "description": "Stack of three logs: two side by side with one on top, hexagonal ends",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/log_stack.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0370757,
+          0.15000026,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2741514,
+        1.0392306,
+        2.1299999
+      ],
+      "sha256": "90eaae4a01ba1f25c2f0c6d83087e4a7a8fac684f2452615245333968d118d68",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/log_stack_large",
+      "kind": "prop",
+      "tags": [
+        "log",
+        "wood",
+        "wooden",
+        "timber",
+        "stack",
+        "pile",
+        "firewood",
+        "large"
+      ],
+      "description": "Larger stack of five logs: three in the bottom row and two on top, hexagonal ends",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/log_stackLarge.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0232099,
+          0.15000026,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.9018829,
+        1.0392308,
+        2.1299999
+      ],
+      "sha256": "58dc0ce3321b3b57f7b8c5aea47e1a212a5f462822af57a26f9ba5c4d48e65ab",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/mushroom_red",
+      "kind": "prop",
+      "tags": [
+        "mushroom",
+        "red",
+        "fungus",
+        "toadstool",
+        "cap",
+        "forest"
+      ],
+      "description": "Red mushroom with a rounded cap and a short white stem",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/mushroom_red.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.0027368367,
+          0.15,
+          0.015094072
+        ]
+      },
+      "dimensions_m": [
+        0.52190167,
+        0.6084,
+        0.60264
+      ],
+      "sha256": "843e2de43dce78920a5675a67bac4b72f500e6220315e713fe08381642cfc571",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/mushroom_red_group",
+      "kind": "prop",
+      "tags": [
+        "mushroom",
+        "red",
+        "fungus",
+        "toadstool",
+        "group",
+        "cluster",
+        "forest"
+      ],
+      "description": "Group of three red mushrooms of different sizes with white stems",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/mushroom_redGroup.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.004541829,
+          0.15,
+          0.045254067
+        ]
+      },
+      "dimensions_m": [
+        0.80889297,
+        0.751464,
+        0.7625898
+      ],
+      "sha256": "29f02df0589dd2b09e8d2aff6a4662394dac5cfcf1fec701640dcbd6127e0802",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/mushroom_red_tall",
+      "kind": "prop",
+      "tags": [
+        "mushroom",
+        "red",
+        "fungus",
+        "toadstool",
+        "tall",
+        "forest"
+      ],
+      "description": "Red mushroom with a small cap on a long thin white stem",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/mushroom_redTall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.001943171,
+          0.15,
+          0.010716811
+        ]
+      },
+      "dimensions_m": [
+        0.37055016,
+        0.751464,
+        0.4278744
+      ],
+      "sha256": "d982f6c5dce9ca870132448034eced9e84573aeed87e9158e18a3a033124f810",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/mushroom_tan",
+      "kind": "prop",
+      "tags": [
+        "mushroom",
+        "tan",
+        "brown",
+        "fungus",
+        "cap",
+        "forest"
+      ],
+      "description": "Tan mushroom with a wide rounded cap and a short white stem",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/mushroom_tan.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.0027368516,
+          0.15,
+          0.0150940865
+        ]
+      },
+      "dimensions_m": [
+        0.5740918,
+        0.46168908,
+        0.662904
+      ],
+      "sha256": "455cbacdcdac82cc20420c3f21eaba3ff2fbceadb2e13d35a39d52130dba5a80",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/mushroom_tan_group",
+      "kind": "prop",
+      "tags": [
+        "mushroom",
+        "tan",
+        "brown",
+        "fungus",
+        "group",
+        "cluster",
+        "forest"
+      ],
+      "description": "Group of three tan mushrooms of different sizes with white stems",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/mushroom_tanGroup.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.004541829,
+          0.15,
+          0.045254067
+        ]
+      },
+      "dimensions_m": [
+        0.80889297,
+        0.751464,
+        0.7625898
+      ],
+      "sha256": "2dc979485f164d7dce34329096271f44e0c9ea329c104251d94bcfbc8f8fe05e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/mushroom_tan_tall",
+      "kind": "prop",
+      "tags": [
+        "mushroom",
+        "tan",
+        "brown",
+        "fungus",
+        "tall",
+        "forest"
+      ],
+      "description": "Tan mushroom with a small cap on a long thin white stem",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/mushroom_tanTall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.001943171,
+          0.15,
+          0.010716811
+        ]
+      },
+      "dimensions_m": [
+        0.37055016,
+        0.751464,
+        0.4278744
+      ],
+      "sha256": "58d0078e531d6118c0cb39110c77fe3d564398379bb7f2e3f5f572321c0fc4ff",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/plant_bush",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves"
+      ],
+      "description": "Small bush of four broad teal-green leaves spreading from the centre",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/plant_bush.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.188,
+        0.7333307,
+        1.188
+      ],
+      "sha256": "ae7b1beb39e242b13f5f29e3ec23ef21034b814f82297b8aa00a9bf4e1b09590",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/plant_bush_detailed",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "detailed",
+        "spiky"
+      ],
+      "description": "Wide spiky bush made of many narrow pointed teal-green leaves, 1.8 m across",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/plant_bushDetailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8076311,
+        1.0812328,
+        1.8076311
+      ],
+      "sha256": "2e0487020d68ccf664435db9d829c78ae00e6d2785ee3ec10b9f89cc70a10406",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/plant_bush_large",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "large",
+        "ring"
+      ],
+      "description": "Bush of broad teal-green leaves forming a ring around an open centre",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/plant_bushLarge.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.1229299,
+        0.728799,
+        1.0070634
+      ],
+      "sha256": "10e1d9fbf29d96d1d1a56fb2ce25ae66537505101759229afe01ae22c6c45e02",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/plant_bush_large_triangle",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "large",
+        "triangle"
+      ],
+      "description": "Low bush of three broad teal-green leaves arranged in a triangle, 0.5 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/plant_bushLargeTriangle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.14149156,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2230723,
+        0.5079826,
+        1.4122821
+      ],
+      "sha256": "098af3618e20e5a2cb5f6e24a7c67c0a80663f989137d86430bc9e2b1b2d52e4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/plant_bush_small",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "small"
+      ],
+      "description": "Small bush of four pointed teal-green leaves in a star shape",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/plant_bushSmall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.1489315,
+        0.6218775,
+        1.0090268
+      ],
+      "sha256": "a9620a7d1fb165ae68d323676f80dbb2a9e3aafb21110d18d18d90b07026b91d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/plant_bush_triangle",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "bush",
+        "shrub",
+        "green",
+        "leaves",
+        "triangle"
+      ],
+      "description": "Bush of three teal-green leaves arranged in a triangle, 0.9 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/plant_bushTriangle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.16971427,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0932968,
+        0.88661087,
+        1.2407765
+      ],
+      "sha256": "e944e19adda28436fdc63d77019aa490e6591358659a14abea8aa654181fc417",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/plant_flat_short",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "flat",
+        "leaves",
+        "green",
+        "spiky",
+        "short"
+      ],
+      "description": "Short plant made of flat crossed spiky teal-green leaf shapes, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/plant_flatShort.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.83285964,
+        0.7052381,
+        0.83285964
+      ],
+      "sha256": "5885f6bb6ce004eb7ccc887fd30b7671492a94be76ffeb1e64c07c47d6b7bae1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/plant_flat_tall",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "flat",
+        "leaves",
+        "green",
+        "spiky",
+        "tall"
+      ],
+      "description": "Taller plant made of flat crossed spiky teal-green leaf shapes, 0.85 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/plant_flatTall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.81496686,
+        0.8529283,
+        0.81496686
+      ],
+      "sha256": "b192523736f32754788de4dc7a5dcf30a58322b260ec8969120c91432a10b633",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "nature/rock_a",
@@ -7474,6 +9666,274 @@
       ]
     },
     {
+      "id": "nature/stump_old",
+      "kind": "prop",
+      "tags": [
+        "stump",
+        "old",
+        "broken",
+        "tree",
+        "wood",
+        "wooden",
+        "splintered"
+      ],
+      "description": "Old broken tree stump with a flared base, a jagged splintered top and short side stubs",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stump_old.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.052847385,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.069581,
+        0.79949987,
+        1.1129999
+      ],
+      "sha256": "4c2d2da34804c1662c6a776a9d60fe4449e6f6fdd50914bfec7d5cca3e9ceddb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stump_old_tall",
+      "kind": "prop",
+      "tags": [
+        "stump",
+        "old",
+        "broken",
+        "tree",
+        "wood",
+        "wooden",
+        "splintered",
+        "tall"
+      ],
+      "description": "Tall old broken tree stump, 2 m high, with a jagged splintered top and short side stubs",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stump_oldTall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.052847385,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.069581,
+        1.9994999,
+        1.1129999
+      ],
+      "sha256": "8606cbd41c2a11143f083e796668cc413d58ab90cf5e53450fd93e6fcfde48e0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stump_round",
+      "kind": "prop",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "round"
+      ],
+      "description": "Tree stump with a six-sided trunk, a flared base and a pale cut top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stump_round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.963886,
+        0.6195,
+        1.1129999
+      ],
+      "sha256": "e9b0f385f0ef98493ef716a055aa51e0b99efb8445279be7bb8bd83329a4c4af",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stump_round_detailed",
+      "kind": "prop",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "round",
+        "detailed"
+      ],
+      "description": "Tree stump with a six-sided trunk, a flared base, a pale cut top and two short side stubs",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stump_roundDetailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.052847385,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.069581,
+        0.6195,
+        1.1129999
+      ],
+      "sha256": "3017359bd0bdf84fa137f8aca33b31b1a54c3a3f11d36e1d0995868dedd53768",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stump_square",
+      "kind": "prop",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "square"
+      ],
+      "description": "Square-cut tree stump with a flared base, a pale cut top and one short side stub",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stump_square.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.08938025,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0787605,
+        0.9,
+        0.90000004
+      ],
+      "sha256": "bf46b38e2899ee4f2046be166d1cedd157f021a771c4b3ef235aa7de4f56a873",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stump_square_detailed",
+      "kind": "prop",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "square",
+        "detailed",
+        "roots"
+      ],
+      "description": "Square-cut tree stump with a pale cut top and root ridges flaring out from the base",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stump_squareDetailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3199999,
+        0.6,
+        1.3199999
+      ],
+      "sha256": "d84fa1d9c2e57d07669b9e0072f61fb12f83dc8a20786caf9e75818cd4dcbfcc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stump_square_detailed_wide",
+      "kind": "prop",
+      "tags": [
+        "stump",
+        "tree",
+        "wood",
+        "wooden",
+        "cut",
+        "square",
+        "detailed",
+        "roots",
+        "wide"
+      ],
+      "description": "Square-cut tree stump with a pale cut top and wide root ridges spreading 1.9 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stump_squareDetailedWide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.92,
+        0.6,
+        1.92
+      ],
+      "sha256": "fee070370d60a2d6cf5868c3b994b002b2772c35602f6d6b2396b9049d6256c0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "nature/tree_autumn_trunk",
       "kind": "prop",
       "tags": [
@@ -7515,6 +9975,551 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "nature/tree_blocks",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "blocks",
+        "forest",
+        "green"
+      ],
+      "description": "Tree with a crown of stacked boxes on a thin trunk, 3.6 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_blocks.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8000001,
+        3.5550003,
+        1.8000001
+      ],
+      "sha256": "cb74bda3024bbe396c01b3d5b381a93e6d7c73241079868c19ac420ad52e475c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_blocks_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "blocks",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Tree with a crown of stacked boxes on a thin trunk, 3.6 m, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_blocks_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8000001,
+        3.5550003,
+        1.8000001
+      ],
+      "sha256": "fa47040f418e9985c237a670524d0b29e2c01380c76fe1204ad89665b69fa670",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_blocks_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "blocks",
+        "forest",
+        "autumn",
+        "fall",
+        "cream"
+      ],
+      "description": "Tree with a crown of stacked boxes on a thin trunk, 3.6 m, cream-white autumn crown and trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_blocks_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8000001,
+        3.5550003,
+        1.8000001
+      ],
+      "sha256": "0f79f7f11578cfb0e3669468f09c86f0953bceb1b2ced3cb8ed2a2bb4ff2021b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_cone",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "cone",
+        "forest",
+        "green"
+      ],
+      "description": "Tall cone-shaped tree, 4.3 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_cone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.588991,
+        4.2909985,
+        1.588991
+      ],
+      "sha256": "90be4d214ee2cbf79d317677cb87fc11dac9873b73e446b75e8c12825a374272",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_cone_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "cone",
+        "forest",
+        "dark",
+        "brown",
+        "pink"
+      ],
+      "description": "Tall cone-shaped tree, 4.3 m, dusty pink-brown crown and trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_cone_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.588991,
+        4.2909985,
+        1.588991
+      ],
+      "sha256": "b5c22416b8b37cfa9af04b89657a95c10a1ca45ff8e84afff3a19ae5a01c1ade",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_cone_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "cone",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Tall cone-shaped tree, 4.3 m, tan-orange autumn crown on a cream trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_cone_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.588991,
+        4.2909985,
+        1.588991
+      ],
+      "sha256": "bd1d2833ef7a838fc27224c6f4a7cb0bb0680e1896f1c1f122814a8424e4c694",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_default",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "default",
+        "forest",
+        "green"
+      ],
+      "description": "Rounded tree, 5.1 m, with a pointed crown, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_default.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.265,
+        5.123662,
+        1.961547
+      ],
+      "sha256": "562d29638c902de3c7bee465d3a53bb77117efbc392ae04ed894faf6b5dc691d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_default_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "default",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Rounded tree, 5.1 m, with a pointed crown, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_default_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.265,
+        5.123662,
+        1.961547
+      ],
+      "sha256": "f2dc452b8fa98e68e3f892526b7d3f5e8d27d6acf4dd3c6f4b3795d64b879cce",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_default_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "default",
+        "forest",
+        "autumn",
+        "fall",
+        "cream"
+      ],
+      "description": "Rounded tree, 5.1 m, with a pointed crown, cream-white autumn crown and trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_default_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.265,
+        5.123662,
+        1.961547
+      ],
+      "sha256": "f8e90ed7f7771644998a7c361302213af04350150b3ea0631e8384d26506efa2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_detailed",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "detailed",
+        "forest",
+        "green"
+      ],
+      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.02677524,
+          0.15,
+          0.02599585
+        ]
+      },
+      "dimensions_m": [
+        2.5413451,
+        3.997251,
+        2.2848074
+      ],
+      "sha256": "c041daf2f0fb1d49e4325227cbcd58667adbe51e9b55e8c1f0a94b74cc521b3b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_detailed_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "detailed",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_detailed_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.02677524,
+          0.15,
+          0.02599585
+        ]
+      },
+      "dimensions_m": [
+        2.5413451,
+        3.997251,
+        2.2848074
+      ],
+      "sha256": "1e2211dc6483b1d8a32130c3441afa108d4075f0d851825620fba85d2dc6e5d7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_detailed_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "detailed",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, tan-orange autumn crown on a cream trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_detailed_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.02677524,
+          0.15,
+          0.02599585
+        ]
+      },
+      "dimensions_m": [
+        2.5413451,
+        3.997251,
+        2.2848074
+      ],
+      "sha256": "eafa885b824c1ffcf7782e9d4084403130135b6b4ed82c90881b354ae9c987a8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_fat",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "fat",
+        "forest",
+        "green"
+      ],
+      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_fat.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.265,
+        3.4511623,
+        1.961547
+      ],
+      "sha256": "84b262c5dda3a91ac6c95f9d8b23a0ebbb1951d678c0e1375d3e32623cc43ee2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_fat_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "fat",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_fat_darkh.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.265,
+        3.4511623,
+        1.961547
+      ],
+      "sha256": "92674861d2055abeef856c7d7d69f3efcf79b10c13d1a5f780df09d7a289cf39",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_fat_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "fat",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, tan-orange autumn crown on a cream trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_fat_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.265,
+        3.4511623,
+        1.961547
+      ],
+      "sha256": "02fffc9b631a5f5834ac39b600d42ace0c9352fdcd3ed31912b0f6e8e685b660",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "nature/tree_log",
@@ -7604,6 +10609,340 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "nature/tree_oak",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "oak",
+        "forest",
+        "green"
+      ],
+      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_oak.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -1.7881393e-7,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.921662,
+        3.6787198,
+        2.218944
+      ],
+      "sha256": "d7fd8773674928c50c11b66d12c636d49bdcc15a8b1c7fbb98e6f63a3439a3f3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_oak_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "oak",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_oak_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -1.7881393e-7,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.921662,
+        3.6787198,
+        2.218944
+      ],
+      "sha256": "f2c455bb433fe98522d1b9391d5b587e7324176ecaee29ceefe55350a7e3fd47",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_oak_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "oak",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, tan-orange autumn crown on a cream trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_oak_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -1.7881393e-7,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.921662,
+        3.6787198,
+        2.218944
+      ],
+      "sha256": "43a258d17b5428d8ef525a19e30e667caeeb330b6f3cb367a07da12093ff97a1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_palm",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "tall",
+        "straight"
+      ],
+      "description": "Tall palm tree, 4.5 m, with a straight trunk and a crown of teal-green fronds",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_palm.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.8064692,
+        4.5437717,
+        3.0382905
+      ],
+      "sha256": "27bbb23d26ed788d84de6df2f7fab0acc3fe0ff16c7d08cdcfa1fffcb11de324",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_palm_bend",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "bent"
+      ],
+      "description": "Palm tree, 4.1 m, with a trunk that bends in the middle and teal-green fronds",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_palmBend.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.8064692,
+        4.1397324,
+        3.0382905
+      ],
+      "sha256": "8af9dae16ce3c03183f9457996ebdd135167199514e8f4f944ee2bd82828d5c9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_palm_detailed_short",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "detailed",
+        "short"
+      ],
+      "description": "Short palm, 3.4 m, with a kinked trunk and a crown of many teal-green fronds",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_palmDetailedShort.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.0077011585
+        ]
+      },
+      "dimensions_m": [
+        4.3882856,
+        3.3721194,
+        4.3882856
+      ],
+      "sha256": "bc1013aaacca3bdd116ad1cded4f9499f008fe3056e760f3238be05aa21ff9f2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_palm_detailed_tall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "detailed",
+        "tall"
+      ],
+      "description": "Tall palm, 4.3 m, with a kinked trunk and a crown of many teal-green fronds",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_palmDetailedTall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.0077011585
+        ]
+      },
+      "dimensions_m": [
+        4.3882856,
+        4.270401,
+        4.3882856
+      ],
+      "sha256": "2cbea0f9621cde884c63a7b4ad787bda1d051fa27ef3c66b9f2b65328dc53683",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_palm_short",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "short"
+      ],
+      "description": "Short palm, 3.2 m, with a leaning trunk and four big teal-green fronds",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_palmShort.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          5.9604645e-7,
+          0.15,
+          0.007700801
+        ]
+      },
+      "dimensions_m": [
+        3.1029875,
+        3.1686954,
+        3.1029875
+      ],
+      "sha256": "d2526ca31c144a238820aa5c0f6183c5b9cf37fd3cc037932e637cf7c473ba27",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_palm_tall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "palm",
+        "tropical",
+        "beach",
+        "green",
+        "tall"
+      ],
+      "description": "Tall palm, 4.1 m, with a leaning trunk and four big teal-green fronds",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_palmTall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          5.9604645e-7,
+          0.15,
+          0.007700801
+        ]
+      },
+      "dimensions_m": [
+        3.1029875,
+        4.066977,
+        3.1029875
+      ],
+      "sha256": "cbd2c2ea7d0316be7514d44699527c566ce91e0542e8b6c6bf431a155e5655f6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "nature/tree_pine",
@@ -7736,6 +11075,568 @@
       ]
     },
     {
+      "id": "nature/tree_pine_default_a",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "default",
+        "tall",
+        "slender"
+      ],
+      "description": "Slender tiered pine, 4.6 m, with the trunk showing below the crown and a small knot",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineDefaultA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.59588,
+        4.637507,
+        1.59588
+      ],
+      "sha256": "60d8f352fa3659ed275e06cbddfecf8f92c8effe2977c2f2d7b29b6c9b582e46",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_default_b",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "default",
+        "tall",
+        "slender"
+      ],
+      "description": "Slender tiered pine, 4.6 m, the same size as default A with the trunk knot in a slightly different place",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineDefaultB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.59588,
+        4.637224,
+        1.59588
+      ],
+      "sha256": "a752ea5775c6fb17513f764d57ead534f44dfdd85188b842995ac9ba0e7065c1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_ground_a",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "ground",
+        "wide"
+      ],
+      "description": "Broad tiered pine that reaches the ground with no trunk visible, 2.7 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineGroundA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4411532,
+        2.7434058,
+        1.6641
+      ],
+      "sha256": "dfffda4e4f0796076c502561cbf9527245656b7384b67657edc2a45205bbce51",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_ground_b",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "ground",
+        "slender"
+      ],
+      "description": "Slender tiered pine that reaches the ground with no trunk visible, 3.1 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineGroundB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4411532,
+        3.1259015,
+        1.6641
+      ],
+      "sha256": "7af6719bfde2236210093d915e4eceff1e36c4c997259cb3565f149b270a4bfc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_round_a",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "tiers"
+      ],
+      "description": "Pine of widely spaced round tiers with the trunk visible between them, 4.1 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineRoundA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8510565,
+        4.099312,
+        2.1374161
+      ],
+      "sha256": "7dc9711f31585eafdcb965d0649c30af5e19f2def1955f7a915081d30759ef8e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_round_b",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "tiers"
+      ],
+      "description": "Pine of many round tiers with the trunk visible between the upper ones, 3.6 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineRoundB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.031192213,
+          0.15,
+          0.0030481815
+        ]
+      },
+      "dimensions_m": [
+        1.596632,
+        3.5877495,
+        1.8396046
+      ],
+      "sha256": "d4b664a2ac27ffec4125d95dffebed23471595f3a86650a55bcb9ac6b7c54637",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_round_c",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "tall"
+      ],
+      "description": "Dense tiered pine with a very short trunk, 3.8 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineRoundC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4411528,
+        3.7585592,
+        1.6641
+      ],
+      "sha256": "29080a4935bae6b4ab29066f22c99c58f88b23ce4e2f79b4dcbb5e76de73f69d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_round_d",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "wide"
+      ],
+      "description": "Wide dense tiered pine with a very short trunk, 3.25 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineRoundD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4411528,
+        3.24515,
+        1.6641
+      ],
+      "sha256": "a5051944fbfae7900cef8314c4a5d977b6b29bcd4e4ae5dea9d80980e65a411a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_round_e",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "slender"
+      ],
+      "description": "Slender dense tiered pine with a very short trunk, 3.8 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineRoundE.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.59588,
+        3.7639067,
+        1.59588
+      ],
+      "sha256": "39178f614e1b4b2340a5db89cde410e897027a67e28f39ba95359c522d114f23",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_round_f",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "round",
+        "slender"
+      ],
+      "description": "Slender tiered pine with a short trunk and a small knot, 3.8 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineRoundF.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.59588,
+        3.7636247,
+        1.59588
+      ],
+      "sha256": "fbeacc85c719a9e23e0d42f3ceb1cf44cf2537389e3d2141cb0716eefc40317d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_small_a",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "small",
+        "round"
+      ],
+      "description": "Small pine of three broad round tiers on a stubby trunk, 2.9 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineSmallA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.5,
+        2.9016,
+        1.5
+      ],
+      "sha256": "be1a438bbb2e157266c1fb093b775bff8ce3e29a4c8f04aaf9d44c7a4e1f1ff0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_small_b",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "small",
+        "angular"
+      ],
+      "description": "Small angular pine of three tiers with a lopsided tip, 3 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineSmallB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.03221947,
+          0.15,
+          -0.009860337
+        ]
+      },
+      "dimensions_m": [
+        1.1588187,
+        3.025867,
+        1.17585
+      ],
+      "sha256": "59392aa6604adb9dccd4fb76df5ed12ae8ac7d7391eb7e04bc84fffe9f9b36c8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_small_c",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "small",
+        "angular"
+      ],
+      "description": "Small angular pine of three tiers with a lopsided tip, 3.4 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineSmallC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.043984413,
+          0.15,
+          0.05250004
+        ]
+      },
+      "dimensions_m": [
+        1.1588187,
+        3.3692093,
+        1.1758499
+      ],
+      "sha256": "c334c78379b2968b0c198a92b4e429e433c89e1685792b5c6ed730216c8512e3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_small_d",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "small",
+        "angular"
+      ],
+      "description": "Small symmetric angular pine of three tiers on a stubby trunk, 2.9 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineSmallD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.07085,
+        2.866709,
+        1.07085
+      ],
+      "sha256": "5128c47e7dc954b539245968d05fa518c9afa677d740fb11db0813aafadf17ef",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "nature/tree_pine_tall",
       "kind": "prop",
       "tags": [
@@ -7778,6 +11679,439 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "nature/tree_pine_tall_a",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "narrow"
+      ],
+      "description": "Tall pine with a small narrow crown on a long bare trunk, 4.6 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineTallA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.0418711,
+          0.15,
+          0.0061845183
+        ]
+      },
+      "dimensions_m": [
+        1.1588187,
+        4.588818,
+        1.17585
+      ],
+      "sha256": "e0a56eb196d8a64ba86c7304d607136e17e6f9ad748dffcf86bd53b18b91b196",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_tall_a_detailed",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "narrow",
+        "detailed"
+      ],
+      "description": "Tall pine with a small narrow crown on a long trunk with small branch stubs, 4.6 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineTallA_detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.0418711,
+          0.15,
+          0.0061845183
+        ]
+      },
+      "dimensions_m": [
+        1.1588187,
+        4.588818,
+        1.17585
+      ],
+      "sha256": "9ba6337460e718b8baf165b23c02f39455e3d5757b1911505410c46bc88a86b5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_tall_b",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "narrow"
+      ],
+      "description": "Tall pine with a small narrow crown on a long bare trunk, 5.8 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineTallB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.0418711,
+          0.15,
+          0.0061845183
+        ]
+      },
+      "dimensions_m": [
+        1.1588187,
+        5.803818,
+        1.17585
+      ],
+      "sha256": "49b54146351e1e009e97ee592f997a90a16b10c5467baf734d352df1cddec5d1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_tall_b_detailed",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "narrow",
+        "detailed"
+      ],
+      "description": "Tall pine with a small narrow crown on a long trunk with small branch stubs, 5.8 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineTallB_detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.0418711,
+          0.15,
+          0.0061845183
+        ]
+      },
+      "dimensions_m": [
+        1.1588187,
+        5.803818,
+        1.17585
+      ],
+      "sha256": "a26b4434e1592ec1a83f364a54688bb34c48d9521bfccbe63f0cc37b381c4696",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_tall_c",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "wide"
+      ],
+      "description": "Tall pine with a small wide crown on a long bare trunk, 5 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineTallC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4411528,
+        5.0114965,
+        1.6641
+      ],
+      "sha256": "e8b97fa086e1ac9b2a2c84eeb02382df371703c23cfa414571d06e42d4dfea3d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_tall_c_detailed",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "wide",
+        "detailed"
+      ],
+      "description": "Tall pine with a small wide crown on a long trunk with small branch stubs, 5 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineTallC_detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4411528,
+        5.0114965,
+        1.6641
+      ],
+      "sha256": "b538e229a9fb8cbbb579fa2a0df784d5354c8a70faa115fa80f8190f2e6bef47",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_tall_d",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "wide"
+      ],
+      "description": "Tall pine with a small wide crown on a long bare trunk, 6.2 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineTallD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4411528,
+        6.2264967,
+        1.6641
+      ],
+      "sha256": "df5ffca50fc2e39a40bf8315077f6215b0b9fca0d9761b01945bfd59cca3bdd5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_pine_tall_d_detailed",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "forest",
+        "pine",
+        "conifer",
+        "evergreen",
+        "green",
+        "dark",
+        "tall",
+        "wide",
+        "detailed"
+      ],
+      "description": "Tall pine with a small wide crown on a long trunk with small branch stubs, 6.2 m",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_pineTallD_detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4411528,
+        6.2264967,
+        1.6641
+      ],
+      "sha256": "a2fac08d7cb337e7b02c7d7f0d6911aa6fcef97b721da9cffb432b8dc3949e2d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_plateau",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "plateau",
+        "forest",
+        "green"
+      ],
+      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_plateau.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.06686893,
+          0.15,
+          0.0059249997
+        ]
+      },
+      "dimensions_m": [
+        1.8352184,
+        3.7480197,
+        1.9647001
+      ],
+      "sha256": "7f19e347ff28703dd9e5fcce89b920156e291fbdb19331a57cb31a95c73e1322",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_plateau_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "plateau",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_plateau_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.06686893,
+          0.15,
+          0.0059249997
+        ]
+      },
+      "dimensions_m": [
+        1.8352184,
+        3.7480197,
+        1.9647001
+      ],
+      "sha256": "c598155374b71d2edd2cb8b1b63a0ba446b6bac1d2ed430dc3741087ba42d4c3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_plateau_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "plateau",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, tan-orange autumn crown on a cream trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_plateau_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.06686893,
+          0.15,
+          0.0059249997
+        ]
+      },
+      "dimensions_m": [
+        1.8352184,
+        3.7480197,
+        1.9647001
+      ],
+      "sha256": "11b2a1b09c2f90c58b1572a2245e4861d6c0d674147a17d10ccdc12abe1f13ff",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "nature/tree_poplar_large",
@@ -7865,6 +12199,442 @@
           "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
         }
       ]
+    },
+    {
+      "id": "nature/tree_simple",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "simple",
+        "forest",
+        "green"
+      ],
+      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_simple.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.063912,
+        4.5583105,
+        1.2284999
+      ],
+      "sha256": "93891ea740447634930de19c31a7c1c9f4add94122e6db03aca9f75aea32f9d6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_simple_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "simple",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_simple_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.063912,
+        4.5583105,
+        1.2284999
+      ],
+      "sha256": "57bee138b97a1fadd34d06772513f7c3f22fd5905375eae611141e7a49d81f9e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_simple_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "simple",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, tan-orange autumn crown on a cream trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_simple_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.063912,
+        4.5583105,
+        1.2284999
+      ],
+      "sha256": "00e79a1c6bb936a7fecdeeff716ebca00f3914a931d2ec9389b07b0b6f8c3a2d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_small",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "small",
+        "forest",
+        "green"
+      ],
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_small.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.063912,
+        3.3301125,
+        1.2284999
+      ],
+      "sha256": "d26c0eeed65cc681667f50042ef23ec72ce47ae3b39837bfeec170b05ba6ab6a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_small_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "small",
+        "forest",
+        "dark",
+        "brown",
+        "pink"
+      ],
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, dusty pink-brown crown and trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_small_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.063912,
+        3.3301125,
+        1.2284999
+      ],
+      "sha256": "0b29837359378543e906a7d862ace523647c16083589abc120558f187412edca",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_small_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "small",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, tan-orange autumn crown on a cream trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_small_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.063912,
+        3.3301125,
+        1.2284999
+      ],
+      "sha256": "2203da5cdb52ed442760f96916a171628a70575a0a038531bfcaa12173241cb1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_tall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "tall",
+        "forest",
+        "green"
+      ],
+      "description": "Very tall narrow tree on a short trunk, 5.1 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_tall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.1987498,
+        5.0631566,
+        1.384197
+      ],
+      "sha256": "3515a8826044d91e84e011186c86878f62024a487a079b4e32c9ac2e71994411",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_tall_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "tall",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Very tall narrow tree on a short trunk, 5.1 m, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_tall_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.1987498,
+        5.0631566,
+        1.384197
+      ],
+      "sha256": "c764c0f497c752459b59df3bc637e7d595ef767c0a33614b1b2f928a4299629f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_tall_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "tall",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Very tall narrow tree on a short trunk, 5.1 m, tan-orange autumn crown and trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_tall_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.1987498,
+        5.0631566,
+        1.384197
+      ],
+      "sha256": "f6b975c90a0f7486aec70e683aa0dd180c070f94a9ccb8927066be26ea5774e0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_thin",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "thin",
+        "forest",
+        "green"
+      ],
+      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, teal-green crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_thin.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.24830562,
+          0.15,
+          0.17036217
+        ]
+      },
+      "dimensions_m": [
+        2.0413094,
+        4.470894,
+        1.8495675
+      ],
+      "sha256": "f0f1f6861fe0446963d3be216cc628324f538bb0841bc9a8e14140313f64e2f3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_thin_dark",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "thin",
+        "forest",
+        "dark",
+        "green",
+        "blue"
+      ],
+      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, dark blue-teal crown on a brown trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_thin_dark.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.24830562,
+          0.15,
+          0.17036217
+        ]
+      },
+      "dimensions_m": [
+        2.0413094,
+        4.470894,
+        1.8495675
+      ],
+      "sha256": "8f12bf461e38c43866ddfeaa56f77fadaa56425642bcb2e71dcf3c5c74abab47",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/tree_thin_fall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "thin",
+        "forest",
+        "autumn",
+        "fall",
+        "orange"
+      ],
+      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, tan-orange autumn crown on a cream trunk",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_thin_fall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.24830562,
+          0.15,
+          0.17036217
+        ]
+      },
+      "dimensions_m": [
+        2.0413094,
+        4.470894,
+        1.8495675
+      ],
+      "sha256": "0820f6823774030e1ea646e974ab63d532643d3cc24f70a0cfbf898f1ec3b574",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "nature/tree_trunk",
@@ -7995,6 +12765,82 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "prop/bed",
+      "kind": "prop",
+      "tags": [
+        "bed",
+        "cot",
+        "sleeping",
+        "blanket",
+        "pillow",
+        "wooden",
+        "legs"
+      ],
+      "description": "Single bed with a teal blanket and pillow on a cream mattress, standing on crossed wooden legs",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.021858454,
+          0.15,
+          -0.009494603
+        ]
+      },
+      "dimensions_m": [
+        1.0045929,
+        0.8212167,
+        2.2419777
+      ],
+      "sha256": "ed064d4d9e6cf0c87f9146cb38a652d0df5427b60d0486fed190ab74d9510df4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/bed_floor",
+      "kind": "prop",
+      "tags": [
+        "bed",
+        "mattress",
+        "sleeping",
+        "blanket",
+        "pillow",
+        "floor",
+        "flat"
+      ],
+      "description": "Single bed mattress with a teal blanket and pillow lying flat on the ground, no legs",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bed_floor.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.009494603
+        ]
+      },
+      "dimensions_m": [
+        0.960876,
+        0.27615958,
+        2.2419777
+      ],
+      "sha256": "a59c8878186ab180f43e55249184b5c8e6af7d6501f908898202ac14c474a05f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "prop/bedroll",
@@ -8431,6 +13277,44 @@
       ]
     },
     {
+      "id": "prop/campfire_bricks",
+      "kind": "prop",
+      "tags": [
+        "campfire",
+        "fire",
+        "pit",
+        "ring",
+        "bricks",
+        "stone",
+        "grey"
+      ],
+      "description": "Campfire ring of eight pale grey stone bricks laid in an octagon around an empty centre",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/campfire_bricks.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4075999,
+        0.2028,
+        1.4075999
+      ],
+      "sha256": "ecdca761c6c07ee417261140d5449872b7f51f3671df2d536e2a03b65480563f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "prop/campfire_fishing_stand",
       "kind": "prop",
       "tags": [
@@ -8474,6 +13358,44 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "prop/campfire_logs",
+      "kind": "prop",
+      "tags": [
+        "campfire",
+        "fire",
+        "logs",
+        "wood",
+        "wooden",
+        "firewood",
+        "pile"
+      ],
+      "description": "Campfire of eight short light brown logs laid in a star, crossing in the middle",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/campfire_logs.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.87555695,
+        0.18779948,
+        0.87555695
+      ],
+      "sha256": "98d87cdcf9095b94fd348d0946e911dd4ca6c0956bac3318cfd2b0030b86055a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "prop/campfire_pit",
@@ -8520,6 +13442,43 @@
       ]
     },
     {
+      "id": "prop/campfire_planks",
+      "kind": "prop",
+      "tags": [
+        "campfire",
+        "fire",
+        "planks",
+        "wood",
+        "wooden",
+        "pile"
+      ],
+      "description": "Campfire of eight flat light brown planks laid like the spokes of a star",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/campfire_planks.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.05,
+        0.12,
+        1.05
+      ],
+      "sha256": "0d26e842f7f5cb607ad37205e930822656b7c6ba570f9d0ba6b039cea90f8ab7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "prop/campfire_stand",
       "kind": "prop",
       "tags": [
@@ -8562,6 +13521,117 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "prop/campfire_stones",
+      "kind": "prop",
+      "tags": [
+        "campfire",
+        "fire",
+        "pit",
+        "ring",
+        "stones",
+        "rocks",
+        "grey"
+      ],
+      "description": "Campfire ring of many irregular pale grey stones around an empty centre",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/campfire_stones.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.061333597,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.6225137,
+        0.233253,
+        1.5465212
+      ],
+      "sha256": "54869db23243a3f4905bc00bd4cd93b1037b28556ab3ef93e7a893a093791e35",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/canoe",
+      "kind": "prop",
+      "tags": [
+        "canoe",
+        "boat",
+        "wooden",
+        "wood",
+        "watercraft",
+        "paddle"
+      ],
+      "description": "Light brown wooden canoe, 3.45 m long, with a pointed bow and stern, an orange-tan floor and thwart seats",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/canoe.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.90000004,
+        0.5475,
+        3.4499998
+      ],
+      "sha256": "ad9c7a315f55accbce8d1ee3dc853f919f01f97ab4e3096bb235d1815aed6941",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/canoe_paddle",
+      "kind": "prop",
+      "tags": [
+        "paddle",
+        "oar",
+        "canoe",
+        "wooden",
+        "wood"
+      ],
+      "description": "Wooden canoe paddle with a long light brown shaft and a single wide blade",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/canoe_paddle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.119006395
+        ]
+      },
+      "dimensions_m": [
+        0.2301642,
+        0.10831258,
+        1.770576
+      ],
+      "sha256": "7f8e0bc5beacfa1e4ae12f942ab045b1f7a13a04b497859f749bf7999b99d0bd",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "prop/cardboard_box",
@@ -8736,6 +13806,82 @@
       ]
     },
     {
+      "id": "prop/pot_large",
+      "kind": "prop",
+      "tags": [
+        "pot",
+        "planter",
+        "flowerpot",
+        "terracotta",
+        "clay",
+        "garden",
+        "wide"
+      ],
+      "description": "Wide shallow hexagonal terracotta planter pot on a short base",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/pot_large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.6907892,
+        0.6,
+        1.4642665
+      ],
+      "sha256": "57e60214bc6ab1dc3764c9ffe80091ff45f2bfd49fbc313c1b68dcaab1537aef",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/pot_small",
+      "kind": "prop",
+      "tags": [
+        "pot",
+        "planter",
+        "flowerpot",
+        "terracotta",
+        "clay",
+        "garden",
+        "tall"
+      ],
+      "description": "Tall tapering hexagonal terracotta flower pot",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/pot_small.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.97034883,
+        0.8039999,
+        0.8403467
+      ],
+      "sha256": "1141d9e16099c2103f1a177de0cae4ea979a3246439e33074923e4cfe3098df8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "prop/resource_planks",
       "kind": "prop",
       "tags": [
@@ -8908,6 +14054,43 @@
       ]
     },
     {
+      "id": "prop/sign",
+      "kind": "prop",
+      "tags": [
+        "sign",
+        "signpost",
+        "board",
+        "wooden",
+        "wood",
+        "post"
+      ],
+      "description": "Wooden signpost: a blank rectangular board with a recessed panel on a single post",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/sign.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.052500002
+        ]
+      },
+      "dimensions_m": [
+        0.90000004,
+        1.2263114,
+        0.21
+      ],
+      "sha256": "c658c21672ecd63c5d3e53f06f875d68e6509edb1ab7e3b75374df7c61e7dd0c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "prop/signpost",
       "kind": "prop",
       "tags": [
@@ -8994,6 +14177,228 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "prop/statue_block",
+      "kind": "prop",
+      "tags": [
+        "statue",
+        "block",
+        "pedestal",
+        "stone",
+        "cube",
+        "grey"
+      ],
+      "description": "Cube-shaped pale grey stone block, 1.2 m, with a recessed square panel on its sides and a square recess on top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_block.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "sha256": "5caa9f4d0ede962d36f78355b73e59c88e4c978ba4ef44e6df6e52d484c60bac",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/statue_column",
+      "kind": "prop",
+      "tags": [
+        "statue",
+        "column",
+        "pillar",
+        "stone",
+        "grey",
+        "plinth"
+      ],
+      "description": "Tall pale grey stone column on a square plinth, with a recessed panel on the shaft and a wider top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_column.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.90000004,
+        3.0,
+        0.90000004
+      ],
+      "sha256": "5d7f6c8bce8d1dc7ee62b1841376cda331c4359acfa2b9a11dd7e78c14ea9dbb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/statue_column_damaged",
+      "kind": "prop",
+      "tags": [
+        "statue",
+        "column",
+        "pillar",
+        "stone",
+        "grey",
+        "broken",
+        "ruin"
+      ],
+      "description": "Broken stone column: a square plinth with jagged shards of the shaft",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_columnDamaged.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.90000004,
+        2.1,
+        0.90000004
+      ],
+      "sha256": "ce8f21c31ec16ad67759dd171860bd85fd57fc3857963610c4ed8a39c8d91b95",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/statue_head",
+      "kind": "prop",
+      "tags": [
+        "statue",
+        "head",
+        "face",
+        "stone",
+        "grey",
+        "moai"
+      ],
+      "description": "Stone head statue: a tall tapering slab with a brow, a nose and a ring at each side",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_head.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.11163041
+        ]
+      },
+      "dimensions_m": [
+        2.178,
+        3.0,
+        1.6632609
+      ],
+      "sha256": "02a0c58e713176004f9054f6a6181b965e2cc25ff7c77f5d17458b00c270b60e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/statue_obelisk",
+      "kind": "prop",
+      "tags": [
+        "statue",
+        "obelisk",
+        "monument",
+        "stone",
+        "grey"
+      ],
+      "description": "Tall pale grey stone obelisk with a pointed tip on a stepped base",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_obelisk.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.92105603,
+        2.6261914,
+        0.92105603
+      ],
+      "sha256": "e18013044ad6453a1850226be29f63c37d67e0002141f5f6a4d14a46bde69e00",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/statue_ring",
+      "kind": "prop",
+      "tags": [
+        "statue",
+        "ring",
+        "hoop",
+        "stone",
+        "grey",
+        "monument"
+      ],
+      "description": "Stone ring: an upright six-sided hoop on a square plinth",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_ring.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8000001,
+        2.3892305,
+        1.2
+      ],
+      "sha256": "5c62e4165f7a76436faa0b20e98b47d0a9e5021dcbf2a0eef0cdf0912180f02c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "prop/tent",
@@ -9127,6 +14532,160 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "prop/tent_detailed_closed",
+      "kind": "prop",
+      "tags": [
+        "tent",
+        "camp",
+        "canvas",
+        "red",
+        "shelter",
+        "closed",
+        "ropes",
+        "pegs"
+      ],
+      "description": "Large red A-frame tent, 2.6 m wide, with a closed front, wooden pegs and ropes, and a small back window",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tent_detailedClosed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.624784,
+        1.6833925,
+        1.9092
+      ],
+      "sha256": "fe8a2f9033cc87f1ec01b6c18bae7c57b84e787b4b210328ed708a4a3f9bb994",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/tent_detailed_open",
+      "kind": "prop",
+      "tags": [
+        "tent",
+        "camp",
+        "canvas",
+        "red",
+        "shelter",
+        "open",
+        "ropes",
+        "pegs"
+      ],
+      "description": "Large red A-frame tent, 2.6 m wide, with an open front showing the centre pole, pegs, ropes and a back window",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tent_detailedOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.045000017
+        ]
+      },
+      "dimensions_m": [
+        2.624784,
+        1.6833925,
+        1.9992
+      ],
+      "sha256": "d54d9665d07e0ff9680e56731c9f5338fc25d93788504d63b8375f54e6444193",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/tent_small_closed",
+      "kind": "prop",
+      "tags": [
+        "tent",
+        "camp",
+        "canvas",
+        "red",
+        "shelter",
+        "closed",
+        "small"
+      ],
+      "description": "Small red A-frame tent, 1.6 m wide, with a closed front, two ridge poles and a small back window",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tent_smallClosed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.6427999,
+        1.6833925,
+        1.9092
+      ],
+      "sha256": "326bb7909d67a587149be7f048f39257daadc899d80b5f956090571881b096e0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "prop/tent_small_open",
+      "kind": "prop",
+      "tags": [
+        "tent",
+        "camp",
+        "canvas",
+        "red",
+        "shelter",
+        "open",
+        "small"
+      ],
+      "description": "Small red A-frame tent, 1.6 m wide, with an open front showing the centre pole and a back window",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tent_smallOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.045000017
+        ]
+      },
+      "dimensions_m": [
+        1.6427999,
+        1.6833925,
+        1.9992
+      ],
+      "sha256": "d32c3f7a5926de03521a012774316d38e09c27bd6dbae7cefdb01debe003ecdd",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "prop/tool_axe",
@@ -15273,6 +20832,638 @@
       ]
     },
     {
+      "id": "structure/bridge_center_stone",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "stone",
+        "center",
+        "middle",
+        "deck",
+        "rail",
+        "section"
+      ],
+      "description": "Middle section of a pale grey stone bridge: flat deck with a low rail on each side and no end posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_center_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.9,
+        3.0
+      ],
+      "sha256": "f3681603a3d6523f8298da7d4c8d00e653c6028136c3427af07952fa3ca10519",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_center_stone_round",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "stone",
+        "center",
+        "middle",
+        "deck",
+        "rail",
+        "section",
+        "thin"
+      ],
+      "description": "Middle section of a stone bridge, thinner than bridge_center_stone: flat deck, low side rails, no posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_center_stoneRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          -0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.59999996,
+        3.0
+      ],
+      "sha256": "ec0e73f593a3230b9f10bfe69dec5e95c8c031f1a1a81e1a308501ef3a70e68c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_center_wood",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "center",
+        "middle",
+        "deck",
+        "rail",
+        "section"
+      ],
+      "description": "Middle section of a wooden bridge: pale deck with a light brown wooden rail on each side and no end posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_center_wood.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.9,
+        3.0
+      ],
+      "sha256": "ed9ede934d5be5737863713f4648d8ffaca48038d299442a2ae2c3a2b6b79984",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_center_wood_round",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "center",
+        "middle",
+        "deck",
+        "rail",
+        "section",
+        "thin"
+      ],
+      "description": "Middle section of a wooden bridge, thinner, with a grey-blue inset panel in the pale deck and no posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_center_woodRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          -0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.59999996,
+        3.0
+      ],
+      "sha256": "382c95860d1805457a77e43ae1e47cc77d7a05cb5b1921e5e0f44f6627d0e11f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_side_stone",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "stone",
+        "side",
+        "end",
+        "deck",
+        "rail",
+        "post"
+      ],
+      "description": "End section of a stone bridge: deck with side rails and a post at each corner of one end, flat underside",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_side_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.029999971,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.06,
+        1.2,
+        3.12
+      ],
+      "sha256": "2da6236082152f843a29393225be8bbbd28abacf597acc35704c0bb393bc4127",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_side_stone_round",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "stone",
+        "side",
+        "end",
+        "deck",
+        "rail",
+        "post",
+        "arch",
+        "arched",
+        "round"
+      ],
+      "description": "End section of a stone bridge: deck with side rails, two end posts and a shallow arch under the rails",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_side_stoneRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.029999971,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.06,
+        1.3499999,
+        3.12
+      ],
+      "sha256": "26554af65f17af00b12246aa950f267fd940cd0b3973314ee767f6a458687005",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_side_wood",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "side",
+        "end",
+        "deck",
+        "rail",
+        "post"
+      ],
+      "description": "End section of a wooden bridge: deck with light brown rails and a post at each corner of one end",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_side_wood.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.029999971,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.06,
+        1.2,
+        3.12
+      ],
+      "sha256": "3857c2a286d236375dbae209897884eebc379d18e4af39ee8414f2d9511e2c49",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_side_wood_round",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "side",
+        "end",
+        "deck",
+        "rail",
+        "post",
+        "arch",
+        "arched",
+        "round"
+      ],
+      "description": "End section of a wooden bridge with two end posts, a shallow arch under the rails and a grey-blue deck inset",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_side_woodRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.029999971,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.06,
+        1.3499999,
+        3.12
+      ],
+      "sha256": "29a2bd3dc9cf5bf3c9354323a3551ad98a279ad785faa8e22152a313cc4f65cd",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_stone",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "stone",
+        "complete",
+        "rail",
+        "post",
+        "footbridge"
+      ],
+      "description": "Complete pale grey stone bridge, 3.1 m square, with a post at each of the four corners and a flat underside",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.12,
+        1.2,
+        3.12
+      ],
+      "sha256": "b8b311f525ad616fcdebb6463db8b0c7710af58eb45308b54c08bcb290a2315e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_stone_narrow",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "stone",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "narrow"
+      ],
+      "description": "Narrow complete stone bridge, 2.5 m wide, with four corner posts and a flat underside",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_stoneNarrow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.12,
+        1.05,
+        2.52
+      ],
+      "sha256": "ea011dbaa2926013456c001ac93d24be07c2b1bed98fe5b24aae372f68c5ff24",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_stone_round",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "stone",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "arch",
+        "arched",
+        "round"
+      ],
+      "description": "Complete stone bridge, 3.1 m square, with four corner posts and an arch under each side",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_stoneRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.12,
+        1.3499999,
+        3.12
+      ],
+      "sha256": "0b2254c5eb59a5fac2c7185cdc9af8efb941a31f0c0fb5a3fabaeb60c0108b41",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_stone_round_narrow",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "stone",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "arch",
+        "arched",
+        "round",
+        "narrow"
+      ],
+      "description": "Narrow complete stone bridge, 2.5 m wide, with four corner posts and an arch under each side",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_stoneRoundNarrow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.12,
+        1.2,
+        2.52
+      ],
+      "sha256": "b29d3c2a235861651296e5fb4be6bde4f17b3206d452a83cdafe6e4d90dcffda",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_wood",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "complete",
+        "rail",
+        "post",
+        "footbridge"
+      ],
+      "description": "Complete wooden bridge, 3.1 m square, with light brown rails, four corner posts and a flat underside",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_wood.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.12,
+        1.2,
+        3.12
+      ],
+      "sha256": "3da4c208b0f72b7f2ba42db521b62ec4b0278050c75256a6982c40d21aab5701",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_wood_narrow",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "narrow"
+      ],
+      "description": "Narrow complete wooden bridge, 2.5 m wide, with four corner posts and a flat underside",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_woodNarrow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.12,
+        1.05,
+        2.52
+      ],
+      "sha256": "df46d1ba2ae557f3c69850c4faf03bcd16786fff305bce772f5b260e50def351",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_wood_round",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "arch",
+        "arched",
+        "round"
+      ],
+      "description": "Complete wooden bridge, 3.1 m square, with four corner posts, an arch under each side and a grey-blue deck inset",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_woodRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.12,
+        1.3499999,
+        3.12
+      ],
+      "sha256": "3b8593e6f50ae78f0f3f5d51ef5ac4751808fd5cbd462f35d09bbde5388f1034",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/bridge_wood_round_narrow",
+      "kind": "prop",
+      "tags": [
+        "bridge",
+        "wood",
+        "wooden",
+        "complete",
+        "rail",
+        "post",
+        "footbridge",
+        "arch",
+        "arched",
+        "round",
+        "narrow"
+      ],
+      "description": "Narrow complete wooden bridge, 2.5 m wide, with four corner posts, side arches and a grey-blue deck inset",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_woodRoundNarrow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.12,
+        1.2,
+        2.52
+      ],
+      "sha256": "fbd1bfc4601b7b195861ca85cc9d1e7a36f87d6178cdefb0aa887b1d2fe41c24",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "structure/camp_fence",
       "kind": "prop",
       "tags": [
@@ -17189,6 +23380,154 @@
       ]
     },
     {
+      "id": "structure/fence_bend",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "curved",
+        "bend"
+      ],
+      "description": "Curved wooden fence turning about 90 degrees: two curved rails between a post at each end",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_bend.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        3.0
+      ],
+      "sha256": "3f46171bdfbc8878b59216102bf4ac67f7ca35e9b66420604199b3e305321fef",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_bend_center",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "curved",
+        "bend",
+        "post"
+      ],
+      "description": "Curved wooden fence turning about 90 degrees with an extra post in the middle: three posts, two rails",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_bendCenter.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        3.0
+      ],
+      "sha256": "07963bccfd2f69aafdeb5165cfb0b20937cb390b9770a38c9b469ffd0f0dd745",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_corner",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "corner"
+      ],
+      "description": "Wooden fence corner with two straight arms at 90 degrees: two rails per arm and three posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_corner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        3.0
+      ],
+      "sha256": "f37060de68c5680e518183d44e7ac498e0bfe7b04f3fe71e355d8a4670ef83f1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_gate",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "gate",
+        "door"
+      ],
+      "description": "Wooden fence section with a gate: a leaf with an arched top between two posts, rails on both sides",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_gate.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -1.395
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        0.21000004
+      ],
+      "sha256": "34d10d5620179b8a211a01eea837caa828c0782422f0b408e1a5838788888436",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "structure/fence_low",
       "kind": "prop",
       "tags": [
@@ -17229,6 +23568,302 @@
           "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
         }
       ]
+    },
+    {
+      "id": "structure/fence_planks",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "planks"
+      ],
+      "description": "Straight wooden fence: two rails that stick out past the two posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_planks.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -1.43385
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        0.28770006
+      ],
+      "sha256": "2db68f60d24443dbeab05dedd92fcc665d0e21bd261c6a668ea9022a732a06a9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_planks_double",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "planks",
+        "double"
+      ],
+      "description": "Long straight wooden fence: two rails that stick out past the four evenly spaced posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_planksDouble.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -1.4879048
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        0.17959058
+      ],
+      "sha256": "0bbc8fe43f7a1d20de8ff2d687b5b08675beacb431e43ebbb0b1705b9c684f55",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_simple",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "simple"
+      ],
+      "description": "Simple straight wooden fence, 1 m high: two rails between two posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_simple.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -1.395
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        0.21000004
+      ],
+      "sha256": "ecaf6c29532aa9fd305a8ef71df769d60748bd797f2eb1c63bdefc4edb8062a7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_simple_center",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "simple",
+        "post"
+      ],
+      "description": "Straight wooden fence with an extra post in the middle: three posts and two rails",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_simpleCenter.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -1.395
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        0.21000004
+      ],
+      "sha256": "dd2eba4993ee8f3777685ce09a2652a7af4e592604002188f2440da4217c85b5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_simple_diagonal",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "simple",
+        "diagonal"
+      ],
+      "description": "Wooden fence running diagonally across a 3 m tile: two rails between two posts",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_simpleDiagonal.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        3.0
+      ],
+      "sha256": "47529aa3517e4d785e7e5635c1347ab551273a70d094656ebcfbda4fe5167c8a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_simple_diagonal_center",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "simple",
+        "diagonal",
+        "post"
+      ],
+      "description": "Diagonal wooden fence with an extra post in the middle: three posts and two rails",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_simpleDiagonalCenter.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.0350819,
+        3.0
+      ],
+      "sha256": "9b5cfd500250b7310f3cf94e1a395f6730d18bfa9239edc07ee44e12ef792ead",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_simple_high",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "rail",
+        "beam"
+      ],
+      "description": "Single high wooden rail, 1 m above the ground, on two legs; no second rail",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_simpleHigh.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -2.3841858e-7,
+          0.15,
+          -1.395
+        ]
+      },
+      "dimensions_m": [
+        3.1236176,
+        1.0350819,
+        0.3336171
+      ],
+      "sha256": "12fec55c302bdcfc7d67946e8c4bed8d96bcb2a8d42817c3021cc94b7272891e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "structure/fence_simple_low",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "wooden",
+        "wood",
+        "rural",
+        "rail",
+        "beam",
+        "low"
+      ],
+      "description": "Single low wooden rail, 0.6 m above the ground, on two legs; no second rail",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/fence_simpleLow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -2.3841858e-7,
+          0.15,
+          -1.395
+        ]
+      },
+      "dimensions_m": [
+        3.1236176,
+        0.58508193,
+        0.3336171
+      ],
+      "sha256": "f48ce73576b4976da6416f4b4c1e221cb4b617dba6f9f52affda283910f75755",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "structure/floor",
@@ -20256,6 +26891,383 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "terrain/path_stone",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "stone",
+        "stones",
+        "stepping",
+        "walkway",
+        "grey",
+        "straight"
+      ],
+      "description": "Straight 3 m stretch of path made of six separate flat pale grey hexagonal stones",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.030741543
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        1.7298388
+      ],
+      "sha256": "06f2eb4f914df4dd419b7fb33e81059bc0b1a5b941a193b7c9f8ffd8851146c5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/path_stone_circle",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "stone",
+        "stones",
+        "stepping",
+        "circle",
+        "round",
+        "grey"
+      ],
+      "description": "Round patch of seven flat pale grey hexagonal stones: one in the centre and six around it",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_stoneCircle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.7971222,
+        0.15,
+        2.629839
+      ],
+      "sha256": "d3f2044acdaeb7100d82aca702207e9c2f198aa0f03b9aef79a714e3a4a563f5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/path_stone_corner",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "stone",
+        "stones",
+        "stepping",
+        "corner",
+        "bend",
+        "grey"
+      ],
+      "description": "Path corner made of five separate flat pale grey hexagonal stones",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_stoneCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.30382752,
+          0.15,
+          0.25568485
+        ]
+      },
+      "dimensions_m": [
+        2.2148087,
+        0.15,
+        2.3351183
+      ],
+      "sha256": "50f977934adfc20bb70dc647a618a9227516391ac40bfa26e07b4207c5ae222e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/path_stone_end",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "stone",
+        "stones",
+        "stepping",
+        "end",
+        "grey"
+      ],
+      "description": "Path end made of four separate flat pale grey hexagonal stones",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_stoneEnd.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.57264984,
+          0.15,
+          -0.02233392
+        ]
+      },
+      "dimensions_m": [
+        1.8547003,
+        0.15,
+        1.7130235
+      ],
+      "sha256": "0b07fd6ca7e5af705fa3c2e47e4a0453d8a8bdd8ca1d92ccbee8ccc9f5bfb22b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/path_wood",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "wood",
+        "wooden",
+        "planks",
+        "walkway",
+        "boardwalk",
+        "straight"
+      ],
+      "description": "Straight 3 m stretch of path made of five separate light brown wooden planks",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_wood.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        1.5431426
+      ],
+      "sha256": "395f1d5972484f0ba96ef27446cc986b02245b1166c8681e566a3697f6a97688",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/path_wood_corner",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "wood",
+        "wooden",
+        "planks",
+        "walkway",
+        "boardwalk",
+        "corner",
+        "bend"
+      ],
+      "description": "Path corner made of five light brown wooden planks fanned out around the bend",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_woodCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.375,
+          0.15,
+          0.375
+        ]
+      },
+      "dimensions_m": [
+        2.25,
+        0.15,
+        2.25
+      ],
+      "sha256": "0eeda5d33db00f64bab2f192379a5feaac116f9e9ced1b8e3c88a773f393e8c3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/path_wood_end",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "wood",
+        "wooden",
+        "planks",
+        "walkway",
+        "boardwalk",
+        "end"
+      ],
+      "description": "Path end made of three light brown wooden planks",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_woodEnd.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.57772577,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8445485,
+        0.15,
+        1.5431426
+      ],
+      "sha256": "eeab39b94ee4f25f20abeb3932493e9a44eb6e5c10b77121cb97d90b8a028325",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/platform_beach",
+      "kind": "prop",
+      "tags": [
+        "platform",
+        "beach",
+        "sand",
+        "island",
+        "ground",
+        "cream"
+      ],
+      "description": "Flat low platform of pale cream sand with a ragged outline, 2.7 m wide",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/platform_beach.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.004795611,
+          0.15,
+          0.02412057
+        ]
+      },
+      "dimensions_m": [
+        2.6795912,
+        0.24749999,
+        2.1717587
+      ],
+      "sha256": "4fa4a12535983be876098841c2114bfd755a590b0db84251f44a96cbd224bfe5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/platform_grass",
+      "kind": "prop",
+      "tags": [
+        "platform",
+        "grass",
+        "island",
+        "ground",
+        "green",
+        "dirt"
+      ],
+      "description": "Flat low platform with a teal-green grass top and a brown dirt edge, 2.7 m wide",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/platform_grass.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.004795611,
+          0.15,
+          0.02412057
+        ]
+      },
+      "dimensions_m": [
+        2.6795912,
+        0.24749999,
+        2.1717587
+      ],
+      "sha256": "74105fc9912c97e7809264dd69621863e0ddfd6ab92136f05918eda436ee898b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/platform_stone",
+      "kind": "prop",
+      "tags": [
+        "platform",
+        "stone",
+        "rock",
+        "island",
+        "ground",
+        "grey"
+      ],
+      "description": "Flat low platform of pale grey stone with a ragged outline, 2.7 m wide",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/platform_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.004795611,
+          0.15,
+          0.02412057
+        ]
+      },
+      "dimensions_m": [
+        2.6795912,
+        0.24749999,
+        2.1717587
+      ],
+      "sha256": "bfa5a35bbdc94d5719c3e98b1c7688fa8777e2cb6599a3df579d428f4973dc70",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "vehicle/ambulance",
