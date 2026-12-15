@@ -228,10 +228,9 @@ fn run_validators_merges_and_sorts_all_diagnostics() {
     assert_eq!(run_validators(&ctx, &reversed), report);
 }
 
-// AC8: the registry is empty in this issue, and running it gives an empty report.
+// AC8: running the registered validators without required subjects gives an empty report.
 #[test]
-fn default_validators_are_empty_and_give_an_empty_report() {
-    assert!(default_validators().is_empty());
+fn default_validators_give_an_empty_report_without_subjects() {
     let ts = one_box();
     let ctx = ValidationContext::new(ts.input(&[])).expect("valid input");
     let report = run_validators(&ctx, &default_validators());

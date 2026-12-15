@@ -1,0 +1,12 @@
+{
+  "shot": "framing_out_of_frame",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 1280, "height_px": 720 },
+  "set": [
+    { "id": "ground", "generator": "ground", "size_m": [20.0, 0.0, 20.0] },
+    { "id": "subject", "primitive": "box", "size_m": [1.0, 1.0, 1.0], "position_m": [0.0, 0.0, 0.0] }
+  ],
+  "camera": { "position_m": [0.0, 1.5, 5.0], "look_at": [10.0, 1.5, 5.0] },
+  "require_in_frame": ["subject"]
+}

@@ -4,6 +4,7 @@
 
 pub mod context;
 pub mod diagnostic;
+pub mod framing;
 pub mod registry;
 pub mod report;
 pub mod validator;
@@ -13,6 +14,7 @@ pub use context::{
     CatalogInfo, ObjectKind, SceneObject, ValidateError, ValidationContext, ValidationInput,
 };
 pub use diagnostic::{Diagnostic, Severity, TimeRange};
+pub use framing::Framing;
 pub use registry::default_validators;
 pub use report::{Counts, Report};
 pub use validator::{Validator, run_validators};

@@ -1,0 +1,1 @@
+{ "diagnostics": [{ "code": "FRAMING_SUBJECT_OUT_OF_FRAME", "severity": "error", "objects": ["subject"] }] }
