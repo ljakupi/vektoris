@@ -344,10 +344,25 @@ ID. Every entry contains:
 | `sha256` | Hash of the source file; verified, so entries cannot silently change. |
 | `dependencies` | Optional list of `{ "path", "sha256" }`: the external buffers and images the source file references, paths relative to the catalog root, sorted by path. Each is hash-verified. |
 
-Catalog integrity check codes: `MISSING_FILE`, `HASH_MISMATCH` (the source file),
-`DEPENDENCY_MISSING` (a listed dependency file does not exist), `DEPENDENCY_HASH_MISMATCH`
-(a listed dependency changed) and `UNDECLARED_DEPENDENCY` (the glTF references an external
-buffer or image that `dependencies` does not list). Fix by re-ingesting the pack.
+`Catalog::verify()` returns integrity issues sorted by entry ID, then code, then (for the
+`DEPENDENCY_*`, `UNDECLARED_DEPENDENCY` and `PATH_OUTSIDE_CATALOG` codes) by path or raw URI.
+All 13 codes:
+
+| Code | Meaning | Fix |
+|---|---|---|
+| `INVALID_ID` | The entry ID is not `<category>/<name>` in `snake_case`. | Rename the entry. |
+| `DUPLICATE_ID` | Two or more entries share an ID. | Make the IDs unique. |
+| `DISALLOWED_LICENSE` | The license is not `CC0-1.0`. | Replace the asset or fix the recorded license. |
+| `INVALID_NORMALIZATION` | Scale is not finite and > 0, or up/forward are parallel. | Correct the entry's `normalize`. |
+| `MISSING_FILE` | The entry's `file` cannot be read. | Restore the file or re-ingest the pack. |
+| `HASH_MISMATCH` | The source file's SHA-256 differs from the index. | Re-ingest the pack. |
+| `IMPORT_FAILED` | The source file cannot be imported as glTF. | Replace or repair the file. |
+| `DIMENSIONS_MISMATCH` | `dimensions_m` differs from the normalised model by more than 1 mm. | Re-ingest the pack. |
+| `GROUND_POINT_OFFSET` | The normalised ground point is not at the origin (more than 1 mm). | Fix `normalize` or re-ingest. |
+| `DEPENDENCY_MISSING` | A listed dependency file does not exist. | Restore it or re-ingest the pack. |
+| `DEPENDENCY_HASH_MISMATCH` | A listed dependency changed. | Re-ingest the pack. |
+| `UNDECLARED_DEPENDENCY` | The glTF references an external buffer or image that `dependencies` does not list, or that resolves outside the catalog root. | Re-ingest the pack; keep references inside the pack. |
+| `PATH_OUTSIDE_CATALOG` | `file` or a `dependencies[].path` is absolute, empty or escapes the catalog root (`..`). That file is never read, and for `file` no file-based checks run. | Use a path relative to the catalog root. |
 
 Every asset is normalised when loaded: +Y up, facing +Z, in metres, with its ground point
 (centre of the bottom face) at its local origin. Hence `position_m` places the ground

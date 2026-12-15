@@ -1,6 +1,7 @@
 //! The asset catalog: the `index.json` format, loading, entry file resolution and
 //! integrity checks.
 
+use std::collections::BTreeSet;
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 
@@ -10,7 +11,7 @@ use vektoris_core::glam::Vec3;
 use vektoris_core::id::ObjectId;
 
 use crate::gltf_import::{ImportError, ImportedModel, decode_uri, import_gltf, validate_uri};
-use crate::ingest::normalize_relative;
+use crate::ingest::{normalize_relative, slash_path};
 use crate::normalize::Normalization;
 
 /// The contents of a catalog's `index.json`.
@@ -186,7 +187,11 @@ impl Catalog {
             })
     }
 
-    /// Checks every entry; issues are sorted by entry ID, then code.
+    /// Checks every entry.
+    ///
+    /// Issues are sorted by entry ID, then code; within the `DEPENDENCY_*`,
+    /// `UNDECLARED_DEPENDENCY` and `PATH_OUTSIDE_CATALOG` codes of one entry, by path
+    /// (or raw URI for `UNDECLARED_DEPENDENCY`) in byte order.
     pub fn verify(&self) -> Vec<IntegrityIssue> {
         let mut issues = Vec::new();
         for entry in self.entries() {
@@ -207,7 +212,17 @@ impl Catalog {
         let mut declared: Vec<&DependencyFile> = entry.dependencies.iter().collect();
         declared.sort_by(|a, b| a.path.cmp(&b.path));
         for dep in &declared {
-            match std::fs::read(self.root.join(&dep.path)) {
+            let Some(rel) = normalize_relative(Path::new(&dep.path)) else {
+                push(
+                    "PATH_OUTSIDE_CATALOG",
+                    format!(
+                        "entry {id:?}: dependency path {:?} is absolute, empty or outside the catalog root",
+                        dep.path
+                    ),
+                );
+                continue;
+            };
+            match std::fs::read(self.root.join(rel)) {
                 Err(e) => push(
                     "DEPENDENCY_MISSING",
                     format!("entry {id:?}: cannot read dependency {}: {e}", dep.path),
@@ -230,36 +245,37 @@ impl Catalog {
         let Ok(gltf::Gltf { document, .. }) = gltf::Gltf::open(entry_path) else {
             return;
         };
-        let mut uris: Vec<&str> = Vec::new();
+        let mut uris: BTreeSet<&str> = BTreeSet::new();
         for buffer in document.buffers() {
             if let gltf::buffer::Source::Uri(uri) = buffer.source() {
-                uris.push(uri);
+                uris.insert(uri);
             }
         }
         for image in document.images() {
             if let gltf::image::Source::Uri { uri, .. } = image.source() {
-                uris.push(uri);
+                uris.insert(uri);
             }
         }
         let file_dir = Path::new(&entry.file).parent().unwrap_or(Path::new(""));
-        let mut reported: Vec<&str> = Vec::new();
         for uri in uris {
-            if uri.starts_with("data:") || validate_uri(uri).is_err() || reported.contains(&uri) {
+            if uri.starts_with("data:") || validate_uri(uri).is_err() {
                 continue;
             }
             let Ok(decoded) = decode_uri(uri) else {
                 continue;
             };
             let Some(rel) = normalize_relative(&file_dir.join(decoded)) else {
+                push(
+                    "UNDECLARED_DEPENDENCY",
+                    format!(
+                        "entry {id:?}: {} references {uri:?}, which resolves outside the catalog root and cannot be listed in dependencies",
+                        entry.file
+                    ),
+                );
                 continue;
             };
-            let spelled = rel
-                .components()
-                .map(|c| c.as_os_str().to_string_lossy())
-                .collect::<Vec<_>>()
-                .join("/");
+            let spelled = slash_path(&rel);
             if !declared.iter().any(|d| d.path == spelled) {
-                reported.push(uri);
                 push(
                     "UNDECLARED_DEPENDENCY",
                     format!(
@@ -315,6 +331,16 @@ impl Catalog {
             );
         }
 
+        if normalize_relative(Path::new(&entry.file)).is_none() {
+            push(
+                "PATH_OUTSIDE_CATALOG",
+                format!(
+                    "entry {id:?}: file {:?} is absolute, empty or outside the catalog root",
+                    entry.file
+                ),
+            );
+            return;
+        }
         let path = self.entry_path(entry);
         let bytes = match std::fs::read(&path) {
             Ok(b) => b,
