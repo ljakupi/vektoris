@@ -31,6 +31,10 @@ pub struct Shot {
     pub cast: Vec<CastEntry>,
     /// The camera. Required.
     pub camera: CameraSpec,
+    /// IDs of set or cast objects that must be fully visible in the camera view and not
+    /// hidden behind other objects. Optional; default empty.
+    #[serde(default)]
+    pub require_in_frame: Vec<String>,
     /// Lights. Optional; omitted means the default rig.
     pub lighting: Option<LightingSpec>,
     /// Background colour `"#rrggbb"` (sRGB). Optional; default `"#9aa4ad"`.

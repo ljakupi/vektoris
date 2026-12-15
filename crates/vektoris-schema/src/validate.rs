@@ -46,6 +46,7 @@ pub fn validate(shot: &Shot) -> Result<ValidShot, Vec<SchemaIssue>> {
     v.output(shot);
     let ids = v.entries(shot);
     v.camera(shot, &ids);
+    v.frame_subjects(shot, &ids);
     v.lighting(shot);
     if let Some(bg) = &shot.background {
         v.color("background", bg);
@@ -386,6 +387,28 @@ impl Validator {
                 ),
                 "reduce width_m/height_m, move offset_m toward the wall centre or lower sill_m so the opening lies within the wall",
             );
+        }
+    }
+
+    fn frame_subjects(&mut self, shot: &Shot, ids: &BTreeSet<String>) {
+        let mut seen = BTreeSet::new();
+        for (i, id) in shot.require_in_frame.iter().enumerate() {
+            let path = format!("require_in_frame[{i}]");
+            if !ids.contains(id) {
+                self.add(
+                    &path,
+                    "UNKNOWN_FRAME_SUBJECT",
+                    format!("require_in_frame names {id:?}, which is not a set or cast ID"),
+                    "use the ID of an existing set or cast entry",
+                );
+            } else if !seen.insert(id.as_str()) {
+                self.add(
+                    &path,
+                    "DUPLICATE_FRAME_SUBJECT",
+                    format!("subject {id:?} is listed more than once"),
+                    "list each subject once",
+                );
+            }
         }
     }
 
