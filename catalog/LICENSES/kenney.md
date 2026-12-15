@@ -11,3 +11,6 @@ file is bundled unchanged under `catalog/core/kenney/<staging folder>/`.
 |---|---|---|---|
 | Furniture Kit 2.0 | `kenney_furniture_kit` | https://kenney.nl/assets/furniture-kit | 140 |
 | City Kit Suburban 2.0 | `kenney_city_kit_suburban` | https://kenney.nl/assets/city-kit-suburban | 40 |
+| City Kit Commercial 2.1 | `kenney_city_kit_commercial` | https://kenney.nl/assets/city-kit-commercial | 41 |
+| City Kit Roads 2.2 | `kenney_city_kit_roads` | https://kenney.nl/assets/city-kit-roads | 95 |
+| Car Kit 3.1 | `kenney_car_kit` | https://kenney.nl/assets/car-kit | 50 |

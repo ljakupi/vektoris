@@ -27,6 +27,10 @@ name = "catalog_core_set"
 path = "catalog_core_set.rs"
 
 [[test]]
+name = "catalog_city"
+path = "catalog_city.rs"
+
+[[test]]
 name = "agent_guide"
 path = "agent_guide.rs"
 
