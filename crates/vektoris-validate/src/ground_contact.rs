@@ -112,9 +112,17 @@ fn check_object(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> Option<
         height_m: 0.0,
         object: None,
     });
-    let mut skipped_any = false;
+    let mut skipped_below = false;
 
     for (x, z) in footprint_samples(b.min, b.max) {
+        // The hit at `h` lies inside the object's own material: its next own surface above
+        // the underside `u` is above `h`.
+        let inside_own_material = |u: f32, h: f32| {
+            let from = Vec3::new(x, u + 1e-4, z);
+            world
+                .cast_ray(from, Vec3::Y, b.max.y - from.y + TOLERANCE_M, &own)
+                .is_some_and(|next| from.y + next.distance_m > h + TOLERANCE_M)
+        };
         let mut skipped: Vec<String> = Vec::new();
         loop {
             let filter = |o: &ObjectGeometry| o.id != id && !skipped.contains(&o.id);
@@ -126,18 +134,26 @@ fn check_object(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> Option<
             let supports_anything = world
                 .object(&hit.object_id)
                 .is_some_and(|o| matches!(o.kind, ObjectKind::Room | ObjectKind::Ground));
+            let reaches_below = world
+                .object(&hit.object_id)
+                .and_then(|o| o.bounds)
+                .is_some_and(|hb| hb.min.y < y_min - TOLERANCE_M);
             let accepted = h <= y_min + TOLERANCE_M || supports_anything || {
                 // The surface is above the object's bottom: it counts only if the object
-                // has its underside below it at this sample (it stands in or on it).
+                // has its underside below it at this sample (it stands in or on it), and
+                // the object does not merely carry the hit object.
                 let from = Vec3::new(x, y_min - TOLERANCE_M, z);
                 let reach = b.max.y - from.y;
                 world
                     .cast_ray(from, Vec3::Y, reach, &own)
-                    .is_some_and(|up| from.y + up.distance_m < h - TOLERANCE_M)
+                    .map(|up| from.y + up.distance_m)
+                    .is_some_and(|u| {
+                        u < h - TOLERANCE_M && (reaches_below || inside_own_material(u, h))
+                    })
             };
             if !accepted {
                 skipped.push(hit.object_id);
-                skipped_any = true;
+                skipped_below |= reaches_below;
                 continue;
             }
             // Below ground, only surfaces near the object's bottom count.
@@ -164,7 +180,7 @@ fn check_object(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> Option<
     objects.extend(support.object.clone());
 
     if gap > TOLERANCE_M {
-        if skipped_any {
+        if skipped_below {
             // The object may stand on a skipped surface through thin legs.
             return None;
         }
