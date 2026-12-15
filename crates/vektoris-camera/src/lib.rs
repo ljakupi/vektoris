@@ -4,6 +4,10 @@
 
 pub mod camera;
 pub mod lens;
+pub mod ortho;
+pub mod view;
 
 pub use camera::{Camera, CameraError, Projection};
 pub use lens::Lens;
+pub use ortho::{MIN_HALF_HEIGHT_M, OrthoCamera};
+pub use view::View;

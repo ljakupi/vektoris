@@ -1,7 +1,7 @@
 //! The previz mesh pass: draws a [`Scene`] from its camera with flat or clay shading,
 //! a depth buffer and 4× MSAA.
 
-use vektoris_camera::Camera;
+use vektoris_camera::{Camera, View};
 use vektoris_core::color::{LinearRgb, Srgb8};
 use vektoris_core::glam::{Mat3, Mat4};
 use vektoris_scene::Scene;
@@ -200,6 +200,22 @@ impl Renderer {
         }
         let resolve = with_error_scopes(device, || self.record(ctx, scene, settings))?;
         readback(ctx, &resolve, width_px, height_px)
+    }
+
+    /// Renders `scene` from `view` (its camera is ignored).
+    ///
+    /// # Errors
+    /// [`RenderError::InvalidSize`] if a side is 0 or above the device limit; other
+    /// [`RenderError`]s for GPU failures.
+    pub fn render_view(
+        &mut self,
+        ctx: &GpuContext,
+        scene: &Scene,
+        view: &View,
+        settings: &RenderSettings,
+    ) -> Result<image::RgbaImage, RenderError> {
+        let _ = (ctx, scene, view, settings);
+        todo!("issue #32: Renderer::render_view")
     }
 
     /// Creates the targets, records the pass and submits it; returns the resolved texture.
