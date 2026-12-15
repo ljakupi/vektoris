@@ -46,12 +46,13 @@ use a primitive stand-in or request an asset (section 7).
 3. **Validate** it with `vektoris validate shot.json --json` (section 9): schema errors and
    spatial diagnostics come back with a code, the field or objects involved, and a suggested
    fix (section 8). Fix and repeat.
-4. **Preview**: stills and a contact sheet (camera view, top-down plan, side elevation).
+4. **Preview** with `vektoris preview shot.json --out preview/` (section 9): a contact sheet
+   of camera views, a top-down plan and a side elevation. It does not run the validators.
 5. **Render** the full shot to PNG frames (and MP4 when `ffmpeg` is installed).
 
 Every step is stateless: one file in, one result out.
 
-*Commands for steps 4–5: not yet available (CLI in #34, #54; MCP in #56).*
+*Command for step 5: not yet available (CLI in #54; MCP in #56).*
 
 ## 3. Conventions
 
@@ -581,7 +582,7 @@ failure gives exactly one report. Codes are never renamed or removed.
 | `GPU_ERROR` | The GPU failed while rendering or reading back. | none | Retry; use a smaller output size. |
 | `IO_ERROR` | An image could not be written. | none | Check the output path. |
 | `NO_FRAMES` | A contact sheet was requested with no frames ("a contact sheet needs at least one frame"). | none | Request at least one preview frame. |
-| `INVALID_TIME` | The requested time is not finite or outside `[0, duration_s)`. | `time_s`, `duration_s` | Use a time within the shot. |
+| `INVALID_TIME` | A requested time (`render` still or `preview` `--time`) is not finite or outside `[0, duration_s)`, or no preview time was given. | `time_s`, `duration_s` | Use a time within the shot. |
 | `VALIDATION_INPUT_INVALID` | The validator input built from the shot was rejected (duplicate object, unknown subject, empty output size or time range). Unreachable for shots that pass schema validation. | none (the reason is in `message`) | Report this; it indicates an internal inconsistency. |
 
 ## 9. Command-line interface
@@ -633,7 +634,41 @@ validators ran) `report`:
 Exit codes: `0` no `error` diagnostics (warnings and infos do not fail), `1` errors to fix
 (error diagnostics or an input that cannot be validated), `2` environment failure.
 
-*Not yet available:* `preview` (#34) and `render` (#54).
+**`vektoris preview <shot> --out DIR [--time S]... [--cell-width PX] [--shading flat|clay] [--no-labels] [--catalog DIR] [--json]`**
+renders a contact sheet of the shot and writes it as PNG files. It does not run the validators:
+it shows whatever the shot describes, so a broken shot is still previewable (use `validate`
+for diagnostics).
+
+| Argument | Default | Meaning |
+|---|---|---|
+| `--out DIR` | required | Output directory, created if missing. |
+| `--time S` | `0` | Time in seconds of a camera panel, in `[0, duration_s)`; repeat for several panels (`--time 0 --time 1.5`). |
+| `--cell-width PX` | `480` | Width of each panel in pixels; the height follows the shot's output aspect ratio. |
+| `--shading` | `flat` | `flat` (per-face colours) or `clay` (uniform grey). |
+| `--no-labels` | labels on | Omit object labels on plan and elevation. |
+| `--catalog DIR` | bundled | Catalog directory. |
+| `--json` | off | One JSON document on stdout instead of text. |
+
+Layout: camera panels (one per `--time`, in that order) on top, each captioned with its time;
+below them the plan (top view, north = -Z up) and the elevation (seen from +X, -Z to the
+right). Plan and elevation label every object with its shot ID and show the camera as a red
+marker with its field-of-view lines. In this version scenes are static, so every time shows the
+same scene.
+
+Files written (existing files with the same names are overwritten, nothing else is touched):
+`contact_sheet.png` (the whole sheet), `camera_00.png`, `camera_01.png`, ... (one per time, in
+`--time` order), `plan.png`, `elevation.png`. Text output: one line `wrote <path>` per file in
+that order. With `--json`:
+
+```json
+{"ok": true, "files": [{"kind": "contact_sheet", "path": "preview/contact_sheet.png"}, {"kind": "camera", "time_s": 0.0, "path": "preview/camera_00.png"}, {"kind": "plan", "path": "preview/plan.png"}, {"kind": "elevation", "path": "preview/elevation.png"}]}
+```
+
+Errors use the envelope above; exit `1` for shot problems including `INVALID_TIME` (a time
+outside the shot), `2` for GPU failures or files that cannot be written (`OUTPUT_WRITE_FAILED`).
+If the shot fails, no output directory is created.
+
+*Not yet available:* `render` (#54).
 
 ## 10. MCP tools
 
