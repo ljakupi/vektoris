@@ -189,15 +189,22 @@ Full text: [`docs/conventions.md`](conventions.md). Summary:
 
 ### 5.3 Characters
 
-- **Standard skeleton:** the Quaternius universal humanoid rig. Every catalog character
-  and motion clip uses it, so any clip plays on any character with no retargeting.
-  **Assumption to verify** (Phase 2 spike): base characters and the animation library
-  share bone names, hierarchy and rest pose.
+- **Standard skeleton:** the Quaternius universal humanoid rig (65 joints, `root` to
+  `ball_leaf_*`, library rest pose as the reference). Every catalog character and motion
+  clip uses it. **Verified** (spike #24, `docs/spikes/quaternius-skeleton.md`): bone names,
+  hierarchy and joint order are identical across all characters and clips, so clips bind by
+  joint name with no bone mapping. The rest pose is **not** shared (proportions differ by
+  up to 0.16 m, world rest rotations by up to 14 degrees), so a clip is applied through a
+  light pose adaptation: constant translation and scale channels are dropped (stripping
+  them from the clip files at ingestion is approved; rotations, pelvis translation and the
+  RM root translation where used are kept), pelvis translation is scaled by hip height,
+  rotations optionally as deltas from the library rest. There is no IK retargeting.
 - **Catalog characters:** Quaternius Universal Base Characters (free edition), clay
-  shading. No child body type: v1 scales the teen model; a child proxy is a later
-  addition.
-- **Built-in mannequin:** one neutral clay figure on the standard skeleton, always
-  available as the fallback.
+  shading: one adult male and one adult female (Superhero Male/Female). Teen and child
+  are uniform scale presets of these; there is no dedicated child body.
+- **Built-in mannequin:** the neutral mesh from the Universal Animation Library on the
+  standard skeleton, always available as the fallback. Its rest pose is the clip
+  reference.
 - Characters with other skeletons are static props until mapped to the standard.
 - Out of scope for v1: faces, fingers, clothing, hair, non-humanoid rigs.
 
@@ -423,7 +430,8 @@ The first two need an LLM evaluation harness (Phase 6).
 
 ### Known gaps to track
 
-- No child body type in the base characters.
+- No dedicated teen or child body: v1 has one adult male and one adult female, with teen
+  and child as uniform scale presets.
 - Clip libraries are game-oriented; everyday actions are thin.
 - Part of each Quaternius pack is in a paid edition (excluded for now).
 - No non-humanoid characters in v1.
