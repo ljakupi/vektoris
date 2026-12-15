@@ -123,9 +123,11 @@ In the worktree:
    `Cargo.toml`, `tests/Cargo.toml`, `docs/agent-guide.md` → resolve only when both sides
    are clearly additive (keep both); anything else, or any doubt → `git rebase --abort`
    and **Flag** (reason: rebase conflict; list files).
-2. Find the rebased RED commit: `git log --format=%H --grep='^\[RED #<n>\]' origin/main..HEAD | tail -1`
-   (spikes: use `origin/main`). Run `scripts/check-test-immutability.py <that sha>`;
-   non-zero → **Flag**.
+2. Find the rebased RED commit: `git log --format=%H --grep='^\[RED #<n>\]' origin/main..HEAD | head -1`
+   (spikes: use `origin/main`). This is the **newest** RED commit: after a RED send-back
+   or an owner-authorised RED redo there are several, and only the newest is the baseline
+   that GREEN worked against (the oldest would flag the later RED commit's own test
+   changes). Run `scripts/check-test-immutability.py <that sha>`; non-zero → **Flag**.
 3. `scripts/gate.sh` — **mandatory, without** `VEKTORIS_GOLDEN_PENDING`. This is the only
    protection for `main`. Non-zero → **Flag** (paste the tail of the output).
 4. `BASE=$(git rev-parse origin/main)`; `git push -u origin <branch>`.
