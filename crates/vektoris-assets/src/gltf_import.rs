@@ -131,8 +131,40 @@ pub fn import_gltf(path: &Path) -> Result<ImportedModel, ImportError> {
 /// Returns [`ImportError::InvalidUri`] for a malformed `%` escape or percent-decoded
 /// bytes that are not UTF-8.
 pub(crate) fn validate_uri(uri: &str) -> Result<(), ImportError> {
-    let _ = uri;
-    todo!("validate_uri (#78)")
+    let invalid = || ImportError::InvalidUri {
+        uri: uri.to_owned(),
+    };
+    if uri.starts_with("data:") {
+        return Ok(());
+    }
+    let bytes = uri.as_bytes();
+    let mut decoded = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' {
+            let hi = bytes.get(i + 1).copied().ok_or_else(invalid)?;
+            let lo = bytes.get(i + 2).copied().ok_or_else(invalid)?;
+            if !hi.is_ascii_hexdigit() || !lo.is_ascii_hexdigit() {
+                return Err(invalid());
+            }
+            decoded.push((hex_value(hi) << 4) | hex_value(lo));
+            i += 3;
+        } else {
+            decoded.push(bytes[i]);
+            i += 1;
+        }
+    }
+    std::str::from_utf8(&decoded).map_err(|_| invalid())?;
+    Ok(())
+}
+
+/// Value of an ASCII hex digit; the caller has checked `is_ascii_hexdigit`.
+fn hex_value(b: u8) -> u8 {
+    match b {
+        b'0'..=b'9' => b - b'0',
+        b'a'..=b'f' => b - b'a' + 10,
+        _ => b - b'A' + 10,
+    }
 }
 
 /// Required extensions that change how geometry is encoded, which we cannot decode.
