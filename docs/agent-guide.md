@@ -201,9 +201,22 @@ lighting) so consecutive shots stay consistent.
 
 ## 6. Asset catalog
 
-*Not yet available (#15, #16, #18).* This section will describe catalog entries (ID,
-tags, description, real-world dimensions, license), the bundled core set, and how to
-search.
+The catalog (`catalog/index.json`, `format_version` 1) lists the assets you can place by
+ID. Every entry contains:
+
+| Field | Meaning |
+|---|---|
+| `id` | `"<category>/<name>"`, both `snake_case` (e.g. `"furniture/chair"`). |
+| `tags`, `description` | What the asset is, for search. |
+| `dimensions_m` | Real-world size `[x, y, z]` in metres of the normalised model. |
+| `license` | SPDX identifier (only `CC0-1.0` is allowed), author, source name and URL. |
+| `sha256` | Hash of the source file; verified, so entries cannot silently change. |
+
+Every asset is normalised when loaded: +Y up, facing +Z, in metres, with its ground point
+(centre of the bottom face) at its local origin. Hence `position_m` places the ground
+point of an asset, and sizes are real-world metres, not arbitrary units.
+
+*Not yet available (#16, #18).* Catalog search and the bundled core set.
 
 ## 7. Asset requests
 

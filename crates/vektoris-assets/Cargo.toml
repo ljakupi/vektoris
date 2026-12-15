@@ -13,6 +13,9 @@ publish.workspace = true
 vektoris-core.workspace = true
 thiserror.workspace = true
 gltf.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
 
 [dev-dependencies]
 vektoris-testkit.workspace = true

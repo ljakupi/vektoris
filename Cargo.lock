@@ -1433,6 +1433,9 @@ name = "vektoris-assets"
 version = "0.1.0"
 dependencies = [
  "gltf",
+ "serde",
+ "serde_json",
+ "sha2",
  "tempfile",
  "thiserror",
  "vektoris-core",
@@ -1520,6 +1523,7 @@ dependencies = [
  "ron",
  "serde_json",
  "sha2",
+ "vektoris-assets",
  "vektoris-testkit",
 ]
 

@@ -1,7 +1,9 @@
 //! Catalog invariants that hold from day one: the bundled core set stays within its
 //! size budget, and the index and registry files are well-formed JSON.
-//! Per-entry checks (license, hash, dimensions) are added by the catalog issues.
+//! The real catalog loads and passes every per-entry integrity check (license, hash,
+//! dimensions; issue #15).
 
+use vektoris_assets::catalog::Catalog;
 use vektoris_testkit::paths::workspace_root;
 
 /// Bundled core set budget. The core set is committed to plain git (no LFS),
@@ -35,4 +37,17 @@ fn index_and_registries_are_valid_json_with_expected_shape() {
         );
         assert!(value[key].is_array(), "{file}: missing array `{key}`");
     }
+}
+
+// #15 AC1: the repository's `catalog/` loads with `Catalog::load` and verifies clean.
+#[test]
+fn repository_catalog_loads_and_verifies_clean() {
+    let root = workspace_root().join("catalog");
+    let catalog = match Catalog::load(&root) {
+        Ok(c) => c,
+        Err(e) => panic!("{}: {e}", root.display()),
+    };
+    assert_eq!(catalog.index().format_version, 1, "format_version");
+    let issues = catalog.verify();
+    assert!(issues.is_empty(), "catalog integrity issues: {issues:#?}");
 }
