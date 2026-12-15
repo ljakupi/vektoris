@@ -1,7 +1,6 @@
 //! `vektoris validate <SHOT> [--json] [--catalog <DIR>]`: load, build and validate a
 //! shot and print its diagnostics.
 
-use std::io::Write;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -23,8 +22,8 @@ pub struct ValidateArgs {
 /// Validates the shot of `args` and prints the report (text or `--json` envelope).
 ///
 /// Exit code: [`report_exit_code`] when validators ran; otherwise the code of
-/// `output::report_error`. A failure to write to stdout is reported with
-/// `output::report_anyhow`, as JSON when `--json` is set.
+/// `output::report_error`. A failure to write to stdout is reported on stderr only, with
+/// exit code 2 (`output::write_stdout`), also with `--json`.
 ///
 /// # Errors
 ///
@@ -40,16 +39,15 @@ pub fn run(args: &ValidateArgs) -> anyhow::Result<ExitCode> {
             } else {
                 report.to_text()
             };
-            let mut stdout = std::io::stdout().lock();
-            let written = stdout
-                .write_all(text.as_bytes())
-                .and_then(|()| stdout.flush());
-            match written {
-                Ok(()) => Ok(ExitCode::from(report_exit_code(&report))),
-                Err(err) => {
-                    let err = anyhow::Error::new(err).context("writing the report to stdout");
-                    Ok(crate::output::report_anyhow(&err, args.json))
-                }
+            let written = crate::output::write_stdout(
+                &text,
+                &mut std::io::stdout().lock(),
+                &mut std::io::stderr().lock(),
+            );
+            if written == ExitCode::from(crate::output::EXIT_OK) {
+                Ok(ExitCode::from(report_exit_code(&report)))
+            } else {
+                Ok(written)
             }
         }
         Err(err) => Ok(crate::output::report_error(&err, args.json)),

@@ -602,7 +602,8 @@ documents one.
 `error {code}: {message}`. With `--json` (commands that support it), stdout holds one
 document: `{"ok": false, "errors": [{"code": "...", "message": "...", "details": {...}}]}`.
 `code`, `message` and `details` are the error reports of section 8. A CLI-only failure to
-write an output file uses the code `OUTPUT_WRITE_FAILED`.
+write an output file or to write to stdout uses the code `OUTPUT_WRITE_FAILED`; a broken
+stdout is reported as a text line on stderr only, also with `--json`.
 
 **`vektoris schema [shot]`** prints the JSON Schema of a shot file to stdout and exits 0. The
 output is identical to `docs/schema/shot.schema.json` (section 4.7). `shot` is the default and
@@ -644,7 +645,7 @@ for diagnostics).
 | `--out DIR` | required | Output directory, created if missing. |
 | `--time S` | `0` | Time in seconds of a camera panel, in `[0, duration_s)`; repeat for several panels (`--time 0 --time 1.5`). |
 | `--cell-width PX` | `480` | Width of each panel in pixels; the height follows the shot's output aspect ratio. |
-| `--shading` | `flat` | `flat` (per-face colours) or `clay` (uniform grey). |
+| `--shading` | `flat` | `flat` (per-face colours) or `clay` (one neutral clay colour, sRGB `#b9b2a6`). |
 | `--no-labels` | labels on | Omit object labels on plan and elevation. |
 | `--catalog DIR` | bundled | Catalog directory. |
 | `--json` | off | One JSON document on stdout instead of text. |
@@ -666,7 +667,8 @@ that order. With `--json`:
 
 Errors use the envelope above; exit `1` for shot problems including `INVALID_TIME` (a time
 outside the shot), `2` for GPU failures or files that cannot be written (`OUTPUT_WRITE_FAILED`).
-If the shot fails, no output directory is created.
+If the shot fails, no output directory is created. If writing a file fails, the files
+already written stay in the directory; rerunning overwrites them.
 
 *Not yet available:* `render` (#54).
 

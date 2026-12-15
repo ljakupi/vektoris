@@ -24,10 +24,13 @@ pub enum SchemaKind {
 /// # Errors
 ///
 /// None today; the `Result` keeps the signature shared with the other subcommands.
-#[expect(clippy::print_stdout, reason = "CLI output")]
 pub fn run(args: &SchemaArgs) -> anyhow::Result<ExitCode> {
-    match args.kind {
-        SchemaKind::Shot => print!("{}", vektoris::shot_json_schema_string()),
-    }
-    Ok(ExitCode::from(crate::output::EXIT_OK))
+    let text = match args.kind {
+        SchemaKind::Shot => vektoris::shot_json_schema_string(),
+    };
+    Ok(crate::output::write_stdout(
+        &text,
+        &mut std::io::stdout().lock(),
+        &mut std::io::stderr().lock(),
+    ))
 }

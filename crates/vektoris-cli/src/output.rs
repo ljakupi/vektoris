@@ -71,8 +71,8 @@ const ANYHOW_CODE: &str = "OUTPUT_WRITE_FAILED";
 
 /// Reports a CLI-level failure and returns [`EXIT_ENVIRONMENT`].
 ///
-/// Only failures to write output files may reach this function: it always uses the code
-/// `OUTPUT_WRITE_FAILED`.
+/// For failures to write output files only: it always uses the code `OUTPUT_WRITE_FAILED`.
+/// Failures to write to stdout go through [`write_stdout`], which never writes to stdout.
 #[expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI output")]
 pub fn report_anyhow(err: &anyhow::Error, json: bool) -> ExitCode {
     if json {
@@ -81,6 +81,27 @@ pub fn report_anyhow(err: &anyhow::Error, json: bool) -> ExitCode {
         eprint!("{}", anyhow_error_text(err));
     }
     ExitCode::from(EXIT_ENVIRONMENT)
+}
+
+/// Writes `text` to `out` and flushes it. Returns [`EXIT_OK`] on success.
+///
+/// If the write fails, writes one `error OUTPUT_WRITE_FAILED: …` line to `err_out`
+/// (a failure there is ignored) and returns [`EXIT_ENVIRONMENT`]. Never writes the
+/// error to `out`, also with `--json`: a broken stdout cannot carry the envelope.
+pub fn write_stdout(
+    text: &str,
+    out: &mut dyn std::io::Write,
+    err_out: &mut dyn std::io::Write,
+) -> ExitCode {
+    match out.write_all(text.as_bytes()).and_then(|()| out.flush()) {
+        Ok(()) => ExitCode::from(EXIT_OK),
+        Err(err) => {
+            let err = anyhow::Error::new(err).context("writing to stdout");
+            // Nothing more can be done if stderr fails as well.
+            let _ = err_out.write_all(anyhow_error_text(&err).as_bytes());
+            ExitCode::from(EXIT_ENVIRONMENT)
+        }
+    }
 }
 
 #[cfg(test)]
