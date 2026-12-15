@@ -24,13 +24,12 @@ pub fn exit_code_for(err: &vektoris::Error) -> ExitCode {
 /// The `--json` error envelope `{"ok": false, "errors": [ErrorReport, …]}` for `err`,
 /// as one JSON document.
 pub fn error_json(err: &vektoris::Error) -> String {
-    envelope(&err.report())
+    envelope(&serde_json::json!(err.report()))
 }
 
-/// Serialises the envelope for `reports`.
-fn envelope(reports: &[vektoris::ErrorReport]) -> String {
-    let value = serde_json::json!({ "ok": false, "errors": reports });
-    value.to_string()
+/// Serialises the envelope `{"ok": false, "errors": errors}`.
+fn envelope(errors: &serde_json::Value) -> String {
+    serde_json::json!({ "ok": false, "errors": errors }).to_string()
 }
 
 /// The plain-text error output for `err`: one line `error {code}: {message}` per report.
@@ -53,23 +52,33 @@ pub fn report_error(err: &vektoris::Error, json: bool) -> ExitCode {
     exit_code_for(err)
 }
 
-/// Reports a CLI-level failure (for example a file that cannot be written) with the code
-/// `OUTPUT_WRITE_FAILED`, in the same envelope, and returns [`EXIT_ENVIRONMENT`].
+/// The `--json` envelope for a CLI-level failure `err`, with the code `OUTPUT_WRITE_FAILED`.
+pub fn anyhow_error_json(err: &anyhow::Error) -> String {
+    envelope(&serde_json::json!([{
+        "code": ANYHOW_CODE,
+        "message": format!("{err:#}"),
+        "details": {},
+    }]))
+}
+
+/// The plain-text line for a CLI-level failure `err`.
+pub fn anyhow_error_text(err: &anyhow::Error) -> String {
+    format!("error {ANYHOW_CODE}: {err:#}\n")
+}
+
+/// Error code of CLI-level failures.
+const ANYHOW_CODE: &str = "OUTPUT_WRITE_FAILED";
+
+/// Reports a CLI-level failure and returns [`EXIT_ENVIRONMENT`].
+///
+/// Only failures to write output files may reach this function: it always uses the code
+/// `OUTPUT_WRITE_FAILED`.
 #[expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI output")]
 pub fn report_anyhow(err: &anyhow::Error, json: bool) -> ExitCode {
-    let message = format!("{err:#}");
     if json {
-        let value = serde_json::json!({
-            "ok": false,
-            "errors": [{
-                "code": "OUTPUT_WRITE_FAILED",
-                "message": message,
-                "details": {},
-            }],
-        });
-        println!("{value}");
+        println!("{}", anyhow_error_json(err));
     } else {
-        eprintln!("error OUTPUT_WRITE_FAILED: {message}");
+        eprint!("{}", anyhow_error_text(err));
     }
     ExitCode::from(EXIT_ENVIRONMENT)
 }

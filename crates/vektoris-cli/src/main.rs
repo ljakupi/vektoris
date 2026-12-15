@@ -6,6 +6,7 @@
 
 use std::process::ExitCode;
 
+use clap::error::ContextKind;
 use clap::{CommandFactory, Parser, Subcommand};
 
 #[expect(
@@ -49,7 +50,8 @@ fn main() -> ExitCode {
 /// Reports a clap parse error and returns its exit code.
 ///
 /// Help and version requests go to stdout with exit 0. Real usage errors go to stderr
-/// with exit 2; clap omits the usage line for invalid values, so it is added then.
+/// with exit 2; clap omits the usage line for some kinds (such as invalid values), so the
+/// usage of the failed subcommand is added then.
 #[expect(clippy::print_stderr, reason = "CLI output")]
 fn usage_error(err: &clap::Error) -> ExitCode {
     if !err.use_stderr() {
@@ -61,9 +63,26 @@ fn usage_error(err: &clap::Error) -> ExitCode {
     }
     let text = err.to_string();
     eprint!("{text}");
-    if !text.contains("Usage") {
-        let usage = Cli::command().render_usage();
-        eprintln!("\n{usage}");
+    if err.get(ContextKind::Usage).is_none() {
+        eprintln!("\n{}", failed_command_usage());
     }
     ExitCode::from(output::EXIT_ENVIRONMENT)
+}
+
+/// The usage of the subcommand named on the command line (first argument that names
+/// one), or of the root command when there is none.
+fn failed_command_usage() -> clap::builder::StyledStr {
+    let mut root = Cli::command();
+    // `build` propagates the binary name, so the usage reads `vektoris schema [KIND]`.
+    root.build();
+    let sub = std::env::args()
+        .skip(1)
+        .find(|arg| root.find_subcommand(arg).is_some());
+    match sub {
+        Some(name) => match root.find_subcommand_mut(&name) {
+            Some(cmd) => cmd.render_usage(),
+            None => root.render_usage(),
+        },
+        None => root.render_usage(),
+    }
 }
