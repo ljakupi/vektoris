@@ -34,7 +34,7 @@ camera    → core                                 (lens model, view/projection,
 scene     → core, schema, assets, anim, camera   (scene graph, primitives, generators, evaluation)
 validate  → core, scene (+ parry3d)              (validators, diagnostics)
 render    → core, scene, camera (+ wgpu, pollster, bytemuck, image)
-vektoris  → all library crates                   (public facade, re-exports only)
+vektoris  → all library crates (+ image, thiserror) (public facade: re-exports, thin entry points)
 cli, mcp  → vektoris                             (binaries; anyhow, clap / rmcp, tokio)
 testkit   (dev-dependency only)                  (golden images, fixture paths)
 ```
