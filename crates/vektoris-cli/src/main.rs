@@ -10,6 +10,7 @@ use clap::error::ContextKind;
 use clap::{CommandFactory, Parser, Subcommand};
 
 mod output;
+mod preview;
 mod schema;
 mod validate;
 
@@ -29,7 +30,8 @@ enum Command {
     Schema(schema::SchemaArgs),
     /// Validate a shot and print its diagnostics.
     Validate(validate::ValidateArgs),
-    // Preview (#34) is added by its issue
+    /// Render a shot's contact sheet (camera panels, plan, elevation) as PNG files.
+    Preview(preview::PreviewArgs),
 }
 
 fn main() -> ExitCode {
@@ -40,6 +42,7 @@ fn main() -> ExitCode {
     let result = match &cli.command {
         Command::Schema(args) => schema::run(args),
         Command::Validate(args) => validate::run(args),
+        Command::Preview(args) => preview::run(args),
     };
     match result {
         Ok(code) => code,
