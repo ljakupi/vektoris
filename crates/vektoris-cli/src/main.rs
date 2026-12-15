@@ -15,6 +15,7 @@ use clap::{CommandFactory, Parser, Subcommand};
 )]
 mod output;
 mod schema;
+mod validate;
 
 /// Vektoris: AI-first headless 3D composition, animation and previz.
 #[derive(Debug, Parser)]
@@ -30,7 +31,9 @@ struct Cli {
 enum Command {
     /// Print the JSON Schema of a document kind.
     Schema(schema::SchemaArgs),
-    // Validate (#33), Preview (#34) are added by their issues
+    /// Validate a shot and print its diagnostics.
+    Validate(validate::ValidateArgs),
+    // Preview (#34) is added by its issue
 }
 
 fn main() -> ExitCode {
@@ -40,6 +43,7 @@ fn main() -> ExitCode {
     };
     let result = match &cli.command {
         Command::Schema(args) => schema::run(args),
+        Command::Validate(args) => validate::run(args),
     };
     match result {
         Ok(code) => code,
