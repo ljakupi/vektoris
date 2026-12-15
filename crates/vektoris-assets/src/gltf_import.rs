@@ -90,6 +90,16 @@ pub fn import_gltf(path: &Path) -> Result<ImportedModel, ImportError> {
             return Err(ImportError::RequiredExtension(ext.to_owned()));
         }
     }
+    for buffer in document.buffers() {
+        if let gltf::buffer::Source::Uri(uri) = buffer.source() {
+            validate_uri(uri)?;
+        }
+    }
+    for image in document.images() {
+        if let gltf::image::Source::Uri { uri, .. } = image.source() {
+            validate_uri(uri)?;
+        }
+    }
     let base = path.parent();
     let buffers = gltf::import_buffers(&document, base, blob).map_err(convert)?;
     let scene = document
@@ -113,6 +123,16 @@ pub fn import_gltf(path: &Path) -> Result<ImportedModel, ImportError> {
         importer.model.roots.push(index);
     }
     Ok(importer.model)
+}
+
+/// Ok if `uri` is a `data:` URI or percent-decodes to valid UTF-8.
+///
+/// # Errors
+/// Returns [`ImportError::InvalidUri`] for a malformed `%` escape or percent-decoded
+/// bytes that are not UTF-8.
+pub(crate) fn validate_uri(uri: &str) -> Result<(), ImportError> {
+    let _ = uri;
+    todo!("validate_uri (#78)")
 }
 
 /// Required extensions that change how geometry is encoded, which we cannot decode.
@@ -267,4 +287,14 @@ pub enum ImportError {
     /// Mesh data was rejected by core mesh validation.
     #[error("invalid mesh data: {0}")]
     InvalidMesh(MeshError),
+    /// An external buffer or image URI is not valid: a malformed `%` escape, or
+    /// percent-decoded bytes that are not UTF-8.
+    #[error("invalid URI {uri:?}: malformed percent escape or not UTF-8 after decoding")]
+    InvalidUri {
+        /// The URI exactly as written in the file.
+        uri: String,
+    },
 }
+
+#[cfg(test)]
+mod tests;
