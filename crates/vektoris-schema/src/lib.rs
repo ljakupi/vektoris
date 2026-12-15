@@ -8,6 +8,7 @@
 pub mod asset_ref;
 pub mod camera;
 pub mod error;
+pub mod json_schema;
 pub mod lighting;
 pub mod parse;
 pub mod set;
@@ -18,6 +19,7 @@ pub mod validate;
 pub use asset_ref::AssetRef;
 pub use camera::{CameraSpec, LookAt};
 pub use error::{Format, SchemaError};
+pub use json_schema::{shot_json_schema, shot_json_schema_string};
 pub use lighting::{AmbientSpec, LightSpec, LightingSpec};
 pub use parse::{parse_json, parse_path, parse_ron};
 pub use set::{CastEntry, GeneratorKind, Opening, OpeningKind, PrimitiveKind, SetEntry, Wall};

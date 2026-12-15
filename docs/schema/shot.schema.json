@@ -1,0 +1,611 @@
+{
+  "$defs": {
+    "AmbientSpec": {
+      "additionalProperties": false,
+      "description": "Uniform ambient light.",
+      "properties": {
+        "color": {
+          "description": "Colour `\"#rrggbb\"` (sRGB). Required.",
+          "type": "string"
+        },
+        "intensity": {
+          "description": "Intensity multiplier (unitless). Required.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "color",
+        "intensity"
+      ],
+      "type": "object"
+    },
+    "AssetRef": {
+      "description": "Asset reference: `catalog:<category>/<name>` or `file:<path>` (path relative to the shot file).",
+      "pattern": "^(catalog:[^/]+/[^/]+|file:.+)$",
+      "type": "string"
+    },
+    "CameraSpec": {
+      "additionalProperties": false,
+      "description": "A static camera: position, aim and a physical lens.",
+      "properties": {
+        "aperture_f": {
+          "description": "Aperture as an f-number (recorded, not rendered). Optional.",
+          "format": "float",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "far_m": {
+          "default": 500.0,
+          "description": "Far clip plane in metres. Default 500.",
+          "format": "float",
+          "type": "number"
+        },
+        "focal_length_mm": {
+          "default": 35.0,
+          "description": "Focal length in millimetres. Default 35.",
+          "format": "float",
+          "type": "number"
+        },
+        "focus_distance_m": {
+          "description": "Focus distance in metres (recorded, not rendered). Optional.",
+          "format": "float",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "look_at": {
+          "$ref": "#/$defs/LookAt",
+          "description": "What the camera looks at: a point `[x, y, z]` in metres or an object ID. Required."
+        },
+        "near_m": {
+          "default": 0.05000000074505806,
+          "description": "Near clip plane in metres. Default 0.05.",
+          "format": "float",
+          "type": "number"
+        },
+        "position_m": {
+          "description": "Camera position in metres `[x, y, z]`. Required.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "sensor_mm": {
+          "default": [
+            36.0,
+            24.0
+          ],
+          "description": "Sensor size `[width, height]` in millimetres. Default `[36, 24]` (full frame).",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "position_m",
+        "look_at"
+      ],
+      "type": "object"
+    },
+    "CastEntry": {
+      "additionalProperties": false,
+      "description": "A character or other actor placed in the shot.",
+      "properties": {
+        "asset": {
+          "$ref": "#/$defs/AssetRef",
+          "description": "Asset: `catalog:<category>/<name>` or `file:<path>` (relative to the shot file). Required."
+        },
+        "id": {
+          "description": "Object ID, snake_case, unique in the shot. Required.",
+          "type": "string"
+        },
+        "position_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "description": "Ground point position in metres `[x, y, z]`. Default `[0, 0, 0]`.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "rotation_deg": {
+          "description": "Rotation in degrees, intrinsic XYZ `[x, y, z]`. Optional, default [0, 0, 0].",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "scale": {
+          "default": 1.0,
+          "description": "Uniform scale factor. Default 1.",
+          "format": "float",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "description": "Rotation about +Y in degrees, counter-clockwise seen from above. Optional, default 0.",
+          "format": "float",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "asset"
+      ],
+      "type": "object"
+    },
+    "GeneratorKind": {
+      "description": "Built-in procedural generators.",
+      "oneOf": [
+        {
+          "const": "room",
+          "description": "Room with floor, walls and optional openings.",
+          "type": "string"
+        },
+        {
+          "const": "ground",
+          "description": "Ground plane.",
+          "type": "string"
+        }
+      ]
+    },
+    "LightSpec": {
+      "description": "A light source, tagged by `type`.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A directional light (like the sun).",
+          "properties": {
+            "color": {
+              "default": "#ffffff",
+              "description": "Colour `\"#rrggbb\"` (sRGB). Default `\"#ffffff\"`.",
+              "type": "string"
+            },
+            "direction": {
+              "description": "Direction the light travels `[x, y, z]`; need not be normalised. Required.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "intensity": {
+              "description": "Intensity multiplier (unitless). Required.",
+              "format": "float",
+              "type": "number"
+            },
+            "type": {
+              "const": "directional",
+              "description": "Variant tag; always `directional` for this variant.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "direction",
+            "intensity"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "LightingSpec": {
+      "additionalProperties": false,
+      "description": "Lighting of a shot. Omitted lighting means the default rig (ambient 0.25 grey and one\nwhite directional key light, intensity 0.8, travelling along `[-0.4, -1.0, -0.3]`).",
+      "properties": {
+        "ambient": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AmbientSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ambient light. Optional."
+        },
+        "lights": {
+          "default": [],
+          "description": "Lights, tagged by `type`. Default empty.",
+          "items": {
+            "$ref": "#/$defs/LightSpec"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "LookAt": {
+      "anyOf": [
+        {
+          "description": "A point `[x, y, z]` in metres.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "description": "The ID of a set or cast object.",
+          "type": "string"
+        }
+      ],
+      "description": "Camera aim: a point in metres or the ID of an object in the shot."
+    },
+    "Opening": {
+      "additionalProperties": false,
+      "description": "A door or window opening in a room wall.\n\nWalls: north = −Z, south = +Z, east = +X, west = −X (seen from inside the room).",
+      "properties": {
+        "height_m": {
+          "description": "Opening height in metres. Required.",
+          "format": "float",
+          "type": "number"
+        },
+        "kind": {
+          "$ref": "#/$defs/OpeningKind",
+          "description": "Door or window. Required."
+        },
+        "offset_m": {
+          "default": 0.0,
+          "description": "Offset of the opening centre from the wall centre, in metres. Default 0.",
+          "format": "float",
+          "type": "number"
+        },
+        "sill_m": {
+          "description": "Height of the bottom edge above the floor in metres. Default: door 0.0, window 0.9.",
+          "format": "float",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "wall": {
+          "$ref": "#/$defs/Wall",
+          "description": "Wall that holds the opening. Required."
+        },
+        "width_m": {
+          "description": "Opening width in metres. Required.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "wall",
+        "kind",
+        "width_m",
+        "height_m"
+      ],
+      "type": "object"
+    },
+    "OpeningKind": {
+      "description": "Kind of wall opening.",
+      "oneOf": [
+        {
+          "const": "door",
+          "description": "Door (default sill 0.0 m).",
+          "type": "string"
+        },
+        {
+          "const": "window",
+          "description": "Window (default sill 0.9 m).",
+          "type": "string"
+        }
+      ]
+    },
+    "Output": {
+      "additionalProperties": false,
+      "description": "Output image size in pixels.",
+      "properties": {
+        "height_px": {
+          "description": "Image height in pixels. Default 720.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width_px": {
+          "description": "Image width in pixels. Default 1280.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width_px",
+        "height_px"
+      ],
+      "type": "object"
+    },
+    "PrimitiveKind": {
+      "description": "Built-in primitive shapes.",
+      "oneOf": [
+        {
+          "const": "box",
+          "description": "Axis-aligned box.",
+          "type": "string"
+        },
+        {
+          "const": "plane",
+          "description": "Flat plane.",
+          "type": "string"
+        },
+        {
+          "const": "cylinder",
+          "description": "Upright cylinder.",
+          "type": "string"
+        },
+        {
+          "const": "sphere",
+          "description": "Sphere.",
+          "type": "string"
+        },
+        {
+          "const": "capsule",
+          "description": "Upright capsule.",
+          "type": "string"
+        },
+        {
+          "const": "wedge",
+          "description": "Wedge (ramp).",
+          "type": "string"
+        },
+        {
+          "const": "stairs",
+          "description": "Straight stairs.",
+          "type": "string"
+        }
+      ]
+    },
+    "SetEntry": {
+      "additionalProperties": false,
+      "description": "A static scene element. Exactly one of `asset`, `primitive` or `generator` is the\nsource (checked by semantic validation).",
+      "properties": {
+        "asset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Asset source: `catalog:<category>/<name>` or `file:<path>` (relative to the shot file). Optional; exactly one source."
+        },
+        "color": {
+          "description": "Colour `\"#rrggbb\"` (sRGB); primitives and generators only. Optional.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeneratorKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Generator source (room, ground). Optional; exactly one source."
+        },
+        "id": {
+          "description": "Object ID, snake_case, unique in the shot. Required.",
+          "type": "string"
+        },
+        "openings": {
+          "default": [],
+          "description": "Door and window openings; rooms only. Default empty.",
+          "items": {
+            "$ref": "#/$defs/Opening"
+          },
+          "type": "array"
+        },
+        "position_m": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "description": "Ground point position in metres `[x, y, z]`. Default `[0, 0, 0]`.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "primitive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PrimitiveKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Primitive source (box, plane, cylinder, ...). Optional; exactly one source."
+        },
+        "rotation_deg": {
+          "description": "Rotation in degrees, intrinsic XYZ `[x, y, z]`. Optional, default [0, 0, 0].",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "scale": {
+          "default": 1.0,
+          "description": "Uniform scale factor. Default 1.",
+          "format": "float",
+          "type": "number"
+        },
+        "size_m": {
+          "description": "Size in metres `[x, y, z]` for primitives and generators. Required for primitives and generators.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "yaw_deg": {
+          "description": "Rotation about +Y in degrees, counter-clockwise seen from above. Optional, default 0.",
+          "format": "float",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "Wall": {
+      "description": "Room wall: north = −Z, south = +Z, east = +X, west = −X.",
+      "oneOf": [
+        {
+          "const": "north",
+          "description": "Wall on the −Z side.",
+          "type": "string"
+        },
+        {
+          "const": "south",
+          "description": "Wall on the +Z side.",
+          "type": "string"
+        },
+        {
+          "const": "east",
+          "description": "Wall on the +X side.",
+          "type": "string"
+        },
+        {
+          "const": "west",
+          "description": "Wall on the −X side.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One shot: a fixed-length piece of animation rendered from a single shot file.",
+  "properties": {
+    "background": {
+      "description": "Background colour `\"#rrggbb\"` (sRGB). Optional; default `\"#9aa4ad\"`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "camera": {
+      "$ref": "#/$defs/CameraSpec",
+      "description": "The camera. Required."
+    },
+    "cast": {
+      "default": [],
+      "description": "Characters and other actors. Optional; default empty.",
+      "items": {
+        "$ref": "#/$defs/CastEntry"
+      },
+      "type": "array"
+    },
+    "duration_s": {
+      "description": "Length of the shot in seconds. Required.",
+      "format": "double",
+      "type": "number"
+    },
+    "format_version": {
+      "default": 1,
+      "description": "Version of the shot file format. Optional; default 1.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "fps": {
+      "description": "Frames per second (integer). Required.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "lighting": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LightingSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Lights. Optional; omitted means the default rig."
+    },
+    "output": {
+      "$ref": "#/$defs/Output",
+      "default": {
+        "height_px": 720,
+        "width_px": 1280
+      },
+      "description": "Output image size. Optional; default 1280×720 pixels."
+    },
+    "set": {
+      "default": [],
+      "description": "Static scene elements: catalog props, primitives and generators. Optional; default empty.",
+      "items": {
+        "$ref": "#/$defs/SetEntry"
+      },
+      "type": "array"
+    },
+    "shot": {
+      "description": "Shot ID, snake_case (for example `kitchen_intro`). Required.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "shot",
+    "duration_s",
+    "fps",
+    "camera"
+  ],
+  "title": "Shot",
+  "type": "object"
+}
