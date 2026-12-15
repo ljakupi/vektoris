@@ -1,0 +1,1124 @@
+{
+  "pack": "kenney_survival_kit",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "Survival Kit",
+    "source_url": "https://kenney.nl/assets/survival-kit"
+  },
+  "normalize": {
+    "scale": 2.6,
+    "up": "+y",
+    "forward": "+z"
+  },
+  "files": [
+    {
+      "path": "Models/GLB format/barrel.glb",
+      "id": "prop/barrel",
+      "tags": [
+        "barrel",
+        "drum",
+        "container",
+        "orange",
+        "lid",
+        "closed",
+        "camp"
+      ],
+      "description": "Orange barrel with a grey-blue middle band and a closed lid with a small bung"
+    },
+    {
+      "path": "Models/GLB format/barrel-open.glb",
+      "id": "prop/barrel_open",
+      "tags": [
+        "barrel",
+        "drum",
+        "container",
+        "open",
+        "orange",
+        "camp"
+      ],
+      "description": "Orange barrel with a grey-blue middle band and an open top"
+    },
+    {
+      "path": "Models/GLB format/bedroll.glb",
+      "id": "prop/bedroll",
+      "tags": [
+        "bedroll",
+        "sleeping",
+        "bag",
+        "bed",
+        "mat",
+        "camp",
+        "orange"
+      ],
+      "description": "Orange sleeping bag with a small pillow lying flat on a tan mat"
+    },
+    {
+      "path": "Models/GLB format/bedroll-frame.glb",
+      "id": "prop/bedroll_frame",
+      "tags": [
+        "bedroll",
+        "frame",
+        "stand",
+        "wooden",
+        "wood",
+        "rack",
+        "camp"
+      ],
+      "description": "Bare wooden frame of two crossed-stick ends joined by a long pole"
+    },
+    {
+      "path": "Models/GLB format/bedroll-packed.glb",
+      "id": "prop/bedroll_packed",
+      "tags": [
+        "bedroll",
+        "rolled",
+        "packed",
+        "sleeping",
+        "bag",
+        "camp",
+        "orange"
+      ],
+      "description": "Rolled-up orange sleeping bag tied with two tan straps, lying on its side"
+    },
+    {
+      "path": "Models/GLB format/bottle.glb",
+      "id": "prop/bottle",
+      "tags": [
+        "bottle",
+        "glass",
+        "green",
+        "cork",
+        "drink"
+      ],
+      "description": "Green glass bottle with a grey label band and a brown cork"
+    },
+    {
+      "path": "Models/GLB format/bottle-large.glb",
+      "id": "prop/bottle_large",
+      "tags": [
+        "bottle",
+        "glass",
+        "brown",
+        "cork",
+        "drink",
+        "large"
+      ],
+      "description": "Wider brown bottle with a grey label band and a cork"
+    },
+    {
+      "path": "Models/GLB format/box.glb",
+      "id": "prop/box",
+      "tags": [
+        "box",
+        "crate",
+        "cardboard",
+        "package",
+        "container",
+        "cube"
+      ],
+      "description": "Closed cardboard box, a cube with a light tape strip across the top"
+    },
+    {
+      "path": "Models/GLB format/box-large.glb",
+      "id": "prop/box_large",
+      "tags": [
+        "box",
+        "crate",
+        "cardboard",
+        "package",
+        "container",
+        "large",
+        "long"
+      ],
+      "description": "Closed long cardboard box with a light tape strip across the top"
+    },
+    {
+      "path": "Models/GLB format/box-large-open.glb",
+      "id": "prop/box_large_open",
+      "tags": [
+        "box",
+        "crate",
+        "cardboard",
+        "container",
+        "open",
+        "large",
+        "long"
+      ],
+      "description": "Long cardboard box with its lid flaps open and a grey label on one side"
+    },
+    {
+      "path": "Models/GLB format/box-open.glb",
+      "id": "prop/box_open",
+      "tags": [
+        "box",
+        "crate",
+        "cardboard",
+        "container",
+        "open",
+        "cube"
+      ],
+      "description": "Cube-shaped cardboard box with its lid flaps open and a grey label on one side"
+    },
+    {
+      "path": "Models/GLB format/bucket.glb",
+      "id": "prop/bucket",
+      "tags": [
+        "bucket",
+        "pail",
+        "container",
+        "grey",
+        "metal",
+        "handle"
+      ],
+      "description": "Grey-blue metal bucket with an orange-brown arched handle"
+    },
+    {
+      "path": "Models/GLB format/campfire-fishing-stand.glb",
+      "id": "prop/campfire_fishing_stand",
+      "tags": [
+        "campfire",
+        "fishing",
+        "stand",
+        "rack",
+        "wooden",
+        "wood",
+        "pole",
+        "camp"
+      ],
+      "description": "Wooden rack of two crossed-stick supports joined by a horizontal pole"
+    },
+    {
+      "path": "Models/GLB format/campfire-pit.glb",
+      "id": "prop/campfire_pit",
+      "tags": [
+        "campfire",
+        "fire",
+        "pit",
+        "stones",
+        "logs",
+        "firepit",
+        "camp"
+      ],
+      "description": "Ring of tan stones around crossed unlit logs, a campfire pit without flames"
+    },
+    {
+      "path": "Models/GLB format/campfire-stand.glb",
+      "id": "prop/campfire_stand",
+      "tags": [
+        "campfire",
+        "stand",
+        "spit",
+        "frame",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden frame of two forked posts carrying a horizontal bar"
+    },
+    {
+      "path": "Models/GLB format/chest.glb",
+      "id": "prop/chest",
+      "tags": [
+        "chest",
+        "treasure",
+        "box",
+        "wooden",
+        "wood",
+        "trunk",
+        "storage",
+        "closed"
+      ],
+      "description": "Closed wooden chest with an arched lid, a grey clasp at the front and hinges at the back"
+    },
+    {
+      "path": "Models/GLB format/fence.glb",
+      "id": "structure/camp_fence",
+      "tags": [
+        "fence",
+        "barrier",
+        "rail",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden fence section of two posts joined by two horizontal rails"
+    },
+    {
+      "path": "Models/GLB format/fence-doorway.glb",
+      "id": "structure/camp_fence_doorway",
+      "tags": [
+        "fence",
+        "doorway",
+        "door",
+        "gate",
+        "opening",
+        "entrance",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden fence section with a doorway opening framed by double posts and a top beam"
+    },
+    {
+      "path": "Models/GLB format/fence-fortified.glb",
+      "id": "structure/camp_fence_fortified",
+      "tags": [
+        "fence",
+        "fortified",
+        "palisade",
+        "barrier",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden fence section with vertical planks between the posts, a palisade"
+    },
+    {
+      "path": "Models/GLB format/fish.glb",
+      "id": "prop/fish",
+      "tags": [
+        "fish",
+        "orange",
+        "food",
+        "animal"
+      ],
+      "description": "Small orange fish with fins"
+    },
+    {
+      "path": "Models/GLB format/fish-large.glb",
+      "id": "prop/fish_large",
+      "tags": [
+        "fish",
+        "grey",
+        "food",
+        "animal",
+        "large"
+      ],
+      "description": "Larger grey-blue fish with red fins"
+    },
+    {
+      "path": "Models/GLB format/floor.glb",
+      "id": "structure/camp_floor",
+      "tags": [
+        "floor",
+        "deck",
+        "platform",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Square wooden plank floor tile resting on cross beams"
+    },
+    {
+      "path": "Models/GLB format/floor-hole.glb",
+      "id": "structure/camp_floor_hole",
+      "tags": [
+        "floor",
+        "deck",
+        "hole",
+        "hatch",
+        "opening",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden plank floor tile with a rectangular hole in the middle"
+    },
+    {
+      "path": "Models/GLB format/floor-old.glb",
+      "id": "structure/camp_floor_old",
+      "tags": [
+        "floor",
+        "deck",
+        "old",
+        "worn",
+        "planks",
+        "uneven",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Old wooden plank floor tile with uneven, slightly tilted planks"
+    },
+    {
+      "path": "Models/GLB format/grass.glb",
+      "id": "nature/grass_clump",
+      "tags": [
+        "grass",
+        "clump",
+        "plant",
+        "tuft",
+        "green"
+      ],
+      "description": "Small clump of green grass blades"
+    },
+    {
+      "path": "Models/GLB format/grass-large.glb",
+      "id": "nature/grass_clump_large",
+      "tags": [
+        "grass",
+        "clump",
+        "plant",
+        "tuft",
+        "green",
+        "large"
+      ],
+      "description": "Large wide clump of many green grass blades"
+    },
+    {
+      "path": "Models/GLB format/metal-panel.glb",
+      "id": "structure/camp_metal_panel",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "wide",
+        "grey"
+      ],
+      "description": "Wide corrugated grey metal sheet"
+    },
+    {
+      "path": "Models/GLB format/metal-panel-narrow.glb",
+      "id": "structure/camp_metal_panel_narrow",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "narrow",
+        "grey"
+      ],
+      "description": "Narrow corrugated grey metal sheet, half the width of the wide one"
+    },
+    {
+      "path": "Models/GLB format/metal-panel-screws.glb",
+      "id": "structure/camp_metal_panel_screws",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "screws",
+        "red"
+      ],
+      "description": "Wide corrugated metal sheet with a rust-red face and four screws"
+    },
+    {
+      "path": "Models/GLB format/metal-panel-screws-half.glb",
+      "id": "structure/camp_metal_panel_screws_half",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "screws",
+        "half",
+        "low",
+        "grey"
+      ],
+      "description": "Low wide grey corrugated metal sheet with four screws, half height"
+    },
+    {
+      "path": "Models/GLB format/metal-panel-screws-narrow.glb",
+      "id": "structure/camp_metal_panel_screws_narrow",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "screws",
+        "narrow",
+        "grey"
+      ],
+      "description": "Narrow tall grey corrugated metal sheet with four screws"
+    },
+    {
+      "path": "Models/GLB format/patch-grass.glb",
+      "id": "terrain/patch_grass",
+      "tags": [
+        "patch",
+        "grass",
+        "ground",
+        "green",
+        "flat",
+        "lawn"
+      ],
+      "description": "Flat irregular green grass patch on the ground"
+    },
+    {
+      "path": "Models/GLB format/patch-grass-large.glb",
+      "id": "terrain/patch_grass_large",
+      "tags": [
+        "patch",
+        "grass",
+        "ground",
+        "green",
+        "flat",
+        "lawn",
+        "large"
+      ],
+      "description": "Larger flat irregular green grass patch on the ground"
+    },
+    {
+      "path": "Models/GLB format/resource-planks.glb",
+      "id": "prop/resource_planks",
+      "tags": [
+        "planks",
+        "wood",
+        "boards",
+        "lumber",
+        "resource",
+        "pile",
+        "wooden"
+      ],
+      "description": "Loose pile of tan wooden planks"
+    },
+    {
+      "path": "Models/GLB format/resource-stone.glb",
+      "id": "prop/resource_stone",
+      "tags": [
+        "stone",
+        "rock",
+        "resource",
+        "pile",
+        "hexagonal"
+      ],
+      "description": "Two small tan hexagonal stone chunks, a stone resource"
+    },
+    {
+      "path": "Models/GLB format/resource-stone-large.glb",
+      "id": "prop/resource_stone_large",
+      "tags": [
+        "stone",
+        "rock",
+        "resource",
+        "pile",
+        "hexagonal",
+        "large"
+      ],
+      "description": "Pile of several tan hexagonal stone chunks"
+    },
+    {
+      "path": "Models/GLB format/resource-wood.glb",
+      "id": "prop/resource_wood",
+      "tags": [
+        "wood",
+        "branch",
+        "stick",
+        "log",
+        "resource",
+        "wooden"
+      ],
+      "description": "Single tan-brown branch with a forked end, a wood resource"
+    },
+    {
+      "path": "Models/GLB format/rock-a.glb",
+      "id": "nature/rock_a",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "grey",
+        "cluster"
+      ],
+      "description": "Grey rock cluster with a tall hexagonal column beside low boulders"
+    },
+    {
+      "path": "Models/GLB format/rock-b.glb",
+      "id": "nature/rock_b",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "grey",
+        "cluster",
+        "wide"
+      ],
+      "description": "Grey rock cluster of several boulders around a taller central column"
+    },
+    {
+      "path": "Models/GLB format/rock-c.glb",
+      "id": "nature/rock_c",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "grey",
+        "cluster",
+        "tall"
+      ],
+      "description": "Tall grey rock cluster, the tallest of the three grey rocks"
+    },
+    {
+      "path": "Models/GLB format/rock-flat.glb",
+      "id": "nature/rock_flat",
+      "tags": [
+        "rock",
+        "stone",
+        "slab",
+        "flat",
+        "rocky",
+        "sand",
+        "tan"
+      ],
+      "description": "Wide low flat tan rock slab with an irregular two-lobed top and a few small stones"
+    },
+    {
+      "path": "Models/GLB format/rock-flat-grass.glb",
+      "id": "nature/rock_flat_grass",
+      "tags": [
+        "rock",
+        "stone",
+        "slab",
+        "flat",
+        "grass",
+        "grassy",
+        "green",
+        "tan"
+      ],
+      "description": "Wide low flat tan rock slab with a green grass top"
+    },
+    {
+      "path": "Models/GLB format/rock-sand-a.glb",
+      "id": "nature/rock_sand_a",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "sand",
+        "sandy",
+        "tan",
+        "cluster"
+      ],
+      "description": "Sandy tan rock cluster with a tall column beside low boulders"
+    },
+    {
+      "path": "Models/GLB format/rock-sand-b.glb",
+      "id": "nature/rock_sand_b",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "sand",
+        "sandy",
+        "tan",
+        "cluster",
+        "wide"
+      ],
+      "description": "Sandy tan rock cluster of several boulders around a taller central column"
+    },
+    {
+      "path": "Models/GLB format/rock-sand-c.glb",
+      "id": "nature/rock_sand_c",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "sand",
+        "sandy",
+        "tan",
+        "cluster",
+        "tall"
+      ],
+      "description": "Tall sandy tan rock cluster, the tallest of the three sandy rocks"
+    },
+    {
+      "path": "Models/GLB format/signpost.glb",
+      "id": "prop/signpost",
+      "tags": [
+        "signpost",
+        "sign",
+        "post",
+        "wooden",
+        "wood",
+        "direction",
+        "arrow"
+      ],
+      "description": "Wooden post with two arrow boards pointing in opposite directions"
+    },
+    {
+      "path": "Models/GLB format/signpost-single.glb",
+      "id": "prop/signpost_single",
+      "tags": [
+        "signpost",
+        "sign",
+        "post",
+        "wooden",
+        "wood",
+        "direction",
+        "arrow"
+      ],
+      "description": "Wooden post with a single arrow board"
+    },
+    {
+      "path": "Models/GLB format/structure.glb",
+      "id": "structure/camp_shelter",
+      "tags": [
+        "shelter",
+        "frame",
+        "hut",
+        "wooden",
+        "wood",
+        "posts",
+        "camp"
+      ],
+      "description": "Open wooden shelter frame of four posts and rails, without floor or roof"
+    },
+    {
+      "path": "Models/GLB format/structure-canvas.glb",
+      "id": "structure/camp_shelter_canvas",
+      "tags": [
+        "shelter",
+        "frame",
+        "canvas",
+        "cloth",
+        "orange",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden shelter frame with an orange canvas sheet stretched across the top"
+    },
+    {
+      "path": "Models/GLB format/structure-floor.glb",
+      "id": "structure/camp_shelter_floor",
+      "tags": [
+        "shelter",
+        "frame",
+        "floor",
+        "deck",
+        "platform",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden shelter frame with a plank floor deck on top"
+    },
+    {
+      "path": "Models/GLB format/structure-metal.glb",
+      "id": "structure/camp_shelter_metal",
+      "tags": [
+        "shelter",
+        "frame",
+        "metal",
+        "grey",
+        "posts",
+        "camp"
+      ],
+      "description": "Open grey metal shelter frame of four posts on footings, with rails"
+    },
+    {
+      "path": "Models/GLB format/structure-metal-doorway.glb",
+      "id": "structure/camp_shelter_metal_doorway",
+      "tags": [
+        "shelter",
+        "metal",
+        "doorway",
+        "door",
+        "opening",
+        "frame",
+        "grey",
+        "camp"
+      ],
+      "description": "Grey metal shelter wall with a doorway opening framed by a lintel"
+    },
+    {
+      "path": "Models/GLB format/structure-metal-floor.glb",
+      "id": "structure/camp_shelter_metal_floor",
+      "tags": [
+        "shelter",
+        "metal",
+        "floor",
+        "deck",
+        "plate",
+        "grey",
+        "camp"
+      ],
+      "description": "Grey metal shelter frame with a steel floor plate with four screws"
+    },
+    {
+      "path": "Models/GLB format/structure-metal-roof.glb",
+      "id": "structure/camp_shelter_metal_roof",
+      "tags": [
+        "shelter",
+        "metal",
+        "roof",
+        "corrugated",
+        "red",
+        "camp"
+      ],
+      "description": "Grey metal shelter frame with a sloped rust-red corrugated roof sheet"
+    },
+    {
+      "path": "Models/GLB format/structure-metal-wall.glb",
+      "id": "structure/camp_shelter_metal_wall",
+      "tags": [
+        "shelter",
+        "metal",
+        "wall",
+        "frame",
+        "grey",
+        "camp"
+      ],
+      "description": "Grey metal shelter wall frame of two posts and two horizontal rails"
+    },
+    {
+      "path": "Models/GLB format/structure-roof.glb",
+      "id": "structure/camp_shelter_roof",
+      "tags": [
+        "shelter",
+        "frame",
+        "roof",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden shelter frame with a sloped plank roof"
+    },
+    {
+      "path": "Models/GLB format/tent.glb",
+      "id": "prop/tent",
+      "tags": [
+        "tent",
+        "frame",
+        "shelter",
+        "wooden",
+        "wood",
+        "camp",
+        "aframe"
+      ],
+      "description": "Bare wooden A-frame tent frame with crossbars and no canvas"
+    },
+    {
+      "path": "Models/GLB format/tent-canvas.glb",
+      "id": "prop/tent_canvas",
+      "tags": [
+        "tent",
+        "canvas",
+        "cloth",
+        "shelter",
+        "orange",
+        "camp",
+        "aframe"
+      ],
+      "description": "Wooden A-frame tent with orange canvas over both sloping sides"
+    },
+    {
+      "path": "Models/GLB format/tent-canvas-half.glb",
+      "id": "prop/tent_canvas_half",
+      "tags": [
+        "tent",
+        "canvas",
+        "cloth",
+        "shelter",
+        "orange",
+        "camp",
+        "aframe",
+        "half"
+      ],
+      "description": "Wooden A-frame tent with orange canvas on one sloping side only"
+    },
+    {
+      "path": "Models/GLB format/tool-axe.glb",
+      "id": "prop/tool_axe",
+      "tags": [
+        "axe",
+        "tool",
+        "hatchet",
+        "steel",
+        "wooden",
+        "wood",
+        "blade"
+      ],
+      "description": "Single-bladed axe with a grey steel head and a plain wooden handle"
+    },
+    {
+      "path": "Models/GLB format/tool-axe-upgraded.glb",
+      "id": "prop/tool_axe_upgraded",
+      "tags": [
+        "axe",
+        "tool",
+        "steel",
+        "metal",
+        "upgraded",
+        "double",
+        "blade"
+      ],
+      "description": "Upgraded double-bladed steel axe with a dark metal handle and a brown grip"
+    },
+    {
+      "path": "Models/GLB format/tool-hammer.glb",
+      "id": "prop/tool_hammer",
+      "tags": [
+        "hammer",
+        "tool",
+        "sledge",
+        "steel",
+        "wooden",
+        "wood"
+      ],
+      "description": "Hammer with a grey block head and a plain wooden handle"
+    },
+    {
+      "path": "Models/GLB format/tool-hammer-upgraded.glb",
+      "id": "prop/tool_hammer_upgraded",
+      "tags": [
+        "hammer",
+        "tool",
+        "sledge",
+        "steel",
+        "metal",
+        "upgraded"
+      ],
+      "description": "Upgraded hammer with a larger grey head and a dark metal handle with a brown grip"
+    },
+    {
+      "path": "Models/GLB format/tool-hoe.glb",
+      "id": "prop/tool_hoe",
+      "tags": [
+        "hoe",
+        "tool",
+        "farming",
+        "garden",
+        "steel",
+        "wooden",
+        "wood"
+      ],
+      "description": "Hoe with a small grey head, a flat blade at one side and a long wooden handle"
+    },
+    {
+      "path": "Models/GLB format/tool-hoe-upgraded.glb",
+      "id": "prop/tool_hoe_upgraded",
+      "tags": [
+        "hoe",
+        "tool",
+        "farming",
+        "garden",
+        "steel",
+        "metal",
+        "upgraded"
+      ],
+      "description": "Upgraded hoe with a dark metal handle and a brown grip"
+    },
+    {
+      "path": "Models/GLB format/tool-pickaxe.glb",
+      "id": "prop/tool_pickaxe",
+      "tags": [
+        "pickaxe",
+        "pick",
+        "tool",
+        "mining",
+        "steel",
+        "wooden",
+        "wood"
+      ],
+      "description": "Pickaxe with a pointed grey steel head and a plain wooden handle"
+    },
+    {
+      "path": "Models/GLB format/tool-pickaxe-upgraded.glb",
+      "id": "prop/tool_pickaxe_upgraded",
+      "tags": [
+        "pickaxe",
+        "pick",
+        "tool",
+        "mining",
+        "steel",
+        "metal",
+        "upgraded"
+      ],
+      "description": "Upgraded pickaxe with a dark metal handle and a brown grip"
+    },
+    {
+      "path": "Models/GLB format/tool-shovel.glb",
+      "id": "prop/tool_shovel",
+      "tags": [
+        "shovel",
+        "spade",
+        "tool",
+        "digging",
+        "steel",
+        "wooden",
+        "wood"
+      ],
+      "description": "Shovel with a grey rounded blade, a wooden handle and a small grip at the end"
+    },
+    {
+      "path": "Models/GLB format/tool-shovel-upgraded.glb",
+      "id": "prop/tool_shovel_upgraded",
+      "tags": [
+        "shovel",
+        "spade",
+        "tool",
+        "digging",
+        "steel",
+        "metal",
+        "upgraded"
+      ],
+      "description": "Upgraded shovel with a dark metal handle, brown grip and a collar under the blade"
+    },
+    {
+      "path": "Models/GLB format/tree.glb",
+      "id": "nature/tree_pine",
+      "tags": [
+        "tree",
+        "pine",
+        "conifer",
+        "evergreen",
+        "fir",
+        "green"
+      ],
+      "description": "Green pine tree with tiered conical foliage and a short brown trunk"
+    },
+    {
+      "path": "Models/GLB format/tree-autumn.glb",
+      "id": "nature/tree_pine_autumn",
+      "tags": [
+        "tree",
+        "pine",
+        "conifer",
+        "autumn",
+        "orange",
+        "fall"
+      ],
+      "description": "Pine tree with orange autumn foliage and a short trunk"
+    },
+    {
+      "path": "Models/GLB format/tree-autumn-tall.glb",
+      "id": "nature/tree_pine_autumn_tall",
+      "tags": [
+        "tree",
+        "pine",
+        "conifer",
+        "autumn",
+        "orange",
+        "fall",
+        "tall"
+      ],
+      "description": "Pine tree with orange autumn foliage on a taller bare trunk"
+    },
+    {
+      "path": "Models/GLB format/tree-autumn-trunk.glb",
+      "id": "nature/tree_autumn_trunk",
+      "tags": [
+        "tree",
+        "trunk",
+        "stump",
+        "autumn",
+        "wood",
+        "broken"
+      ],
+      "description": "Short broken tree stump with a jagged rim and a pale cut top"
+    },
+    {
+      "path": "Models/GLB format/tree-log.glb",
+      "id": "nature/tree_log",
+      "tags": [
+        "log",
+        "tree",
+        "trunk",
+        "fallen",
+        "wood",
+        "timber",
+        "branch"
+      ],
+      "description": "Long fallen log with two small branch stubs"
+    },
+    {
+      "path": "Models/GLB format/tree-log-small.glb",
+      "id": "nature/tree_log_small",
+      "tags": [
+        "log",
+        "tree",
+        "trunk",
+        "fallen",
+        "wood",
+        "timber",
+        "branch",
+        "short"
+      ],
+      "description": "Shorter fallen log with two small branch stubs"
+    },
+    {
+      "path": "Models/GLB format/tree-tall.glb",
+      "id": "nature/tree_pine_tall",
+      "tags": [
+        "tree",
+        "pine",
+        "conifer",
+        "evergreen",
+        "fir",
+        "green",
+        "tall"
+      ],
+      "description": "Green tiered pine tree on a taller bare trunk"
+    },
+    {
+      "path": "Models/GLB format/tree-trunk.glb",
+      "id": "nature/tree_trunk",
+      "tags": [
+        "tree",
+        "trunk",
+        "stump",
+        "wood",
+        "broken",
+        "brown"
+      ],
+      "description": "Short broken tree stump in brown wood with a jagged rim and a tan cut top"
+    },
+    {
+      "path": "Models/GLB format/workbench.glb",
+      "id": "prop/workbench",
+      "tags": [
+        "workbench",
+        "bench",
+        "table",
+        "work",
+        "wooden",
+        "wood",
+        "hammer"
+      ],
+      "description": "Wooden workbench with a hammer and a curled tan sheet on top"
+    },
+    {
+      "path": "Models/GLB format/workbench-anvil.glb",
+      "id": "prop/workbench_anvil",
+      "tags": [
+        "workbench",
+        "anvil",
+        "smithy",
+        "forge",
+        "table",
+        "iron",
+        "hammer"
+      ],
+      "description": "Small wooden table carrying a grey iron anvil and a hammer"
+    },
+    {
+      "path": "Models/GLB format/workbench-grind.glb",
+      "id": "prop/workbench_grind",
+      "tags": [
+        "workbench",
+        "grinder",
+        "grindstone",
+        "wheel",
+        "sharpening",
+        "wooden",
+        "wood"
+      ],
+      "description": "Wooden frame holding a grey grinding wheel"
+    }
+  ]
+}

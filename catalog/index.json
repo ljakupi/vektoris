@@ -7038,6 +7038,748 @@
       }
     },
     {
+      "id": "nature/grass_clump",
+      "kind": "prop",
+      "tags": [
+        "grass",
+        "clump",
+        "plant",
+        "tuft",
+        "green"
+      ],
+      "description": "Small clump of green grass blades",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/grass.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          1.4901161e-8
+        ]
+      },
+      "dimensions_m": [
+        0.60966355,
+        0.37049997,
+        0.66900146
+      ],
+      "sha256": "f9430602f076fad8f67b396008ba412fc0c073a93eb8c863ec0944564cbda93d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/grass_clump_large",
+      "kind": "prop",
+      "tags": [
+        "grass",
+        "clump",
+        "plant",
+        "tuft",
+        "green",
+        "large"
+      ],
+      "description": "Large wide clump of many green grass blades",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/grass-large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2373325,
+        0.37049997,
+        1.2670014
+      ],
+      "sha256": "68d23ba79b8b8c7a8fc5da6c4b688cce6d9a739720fbf9c3134e5388e91d6f07",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/rock_a",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "grey",
+        "cluster"
+      ],
+      "description": "Grey rock cluster with a tall hexagonal column beside low boulders",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/rock-a.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.05826378,
+          -0.0,
+          -0.035551757
+        ]
+      },
+      "dimensions_m": [
+        1.4434725,
+        1.0210199,
+        1.616106
+      ],
+      "sha256": "343bab63ea4c51a5b6c881a9d546f165789cfc26e1f60c517d59e4baa384c82a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/rock_b",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "grey",
+        "cluster",
+        "wide"
+      ],
+      "description": "Grey rock cluster of several boulders around a taller central column",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/rock-b.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.101236165,
+          3.4826585e-16,
+          -0.019272685
+        ]
+      },
+      "dimensions_m": [
+        2.1700692,
+        1.0883808,
+        1.8842403
+      ],
+      "sha256": "f0f4eec72f18722dee56f799c6045953835a91856929dff6fb71331602b12c2e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/rock_c",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "grey",
+        "cluster",
+        "tall"
+      ],
+      "description": "Tall grey rock cluster, the tallest of the three grey rocks",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/rock-c.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.027436525,
+          -1.173106e-16,
+          0.016514838
+        ]
+      },
+      "dimensions_m": [
+        2.0376577,
+        1.326,
+        1.4713757
+      ],
+      "sha256": "a0f2e78460acfc4e02e029065472360f2e491c389d6e82f02837e3ed643b9d75",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/rock_flat",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "stone",
+        "slab",
+        "flat",
+        "rocky",
+        "sand",
+        "tan"
+      ],
+      "description": "Wide low flat tan rock slab with an irregular two-lobed top and a few small stones",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/rock-flat.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.008312583,
+          -0.0,
+          0.041808963
+        ]
+      },
+      "dimensions_m": [
+        4.6446247,
+        0.50699997,
+        3.764382
+      ],
+      "sha256": "350f6440743ed400728d8889d711e0eb3eed56e8d7389e386352d9d98411a49d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/rock_flat_grass",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "stone",
+        "slab",
+        "flat",
+        "grass",
+        "grassy",
+        "green",
+        "tan"
+      ],
+      "description": "Wide low flat tan rock slab with a green grass top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/rock-flat-grass.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.008312583,
+          -0.0,
+          0.041808963
+        ]
+      },
+      "dimensions_m": [
+        4.6446247,
+        0.58702093,
+        3.764382
+      ],
+      "sha256": "1e14dbd2603467f607f7a099aa40a7b8abfdb6fcbd63b7c06bb746bdd085ecac",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/rock_sand_a",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "sand",
+        "sandy",
+        "tan",
+        "cluster"
+      ],
+      "description": "Sandy tan rock cluster with a tall column beside low boulders",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/rock-sand-a.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.05826378,
+          -0.0,
+          -0.13394934
+        ]
+      },
+      "dimensions_m": [
+        1.4434725,
+        1.0210199,
+        1.2596096
+      ],
+      "sha256": "df5e623e23d5d16ea24a754cbd4af5dbd086d4a2481566bf4abb05df0ac88be0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/rock_sand_b",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "sand",
+        "sandy",
+        "tan",
+        "cluster",
+        "wide"
+      ],
+      "description": "Sandy tan rock cluster of several boulders around a taller central column",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/rock-sand-b.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.054986715,
+          -0.0,
+          -0.0799216
+        ]
+      },
+      "dimensions_m": [
+        2.0775704,
+        1.1663808,
+        2.0526104
+      ],
+      "sha256": "55fbc0ebb6c6cba3e62ac2592117b0033d0e4a90a3863b24339d5dcf1d347090",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/rock_sand_c",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "sand",
+        "sandy",
+        "tan",
+        "cluster",
+        "tall"
+      ],
+      "description": "Tall sandy tan rock cluster, the tallest of the three sandy rocks",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/rock-sand-c.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.027436525,
+          3.5193181e-16,
+          0.05834809
+        ]
+      },
+      "dimensions_m": [
+        2.0376577,
+        1.326,
+        1.4796169
+      ],
+      "sha256": "386d4b6729871288c7a4805f98c049089daeb5943656364131012edb92f8d5ee",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/tree_autumn_trunk",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "trunk",
+        "stump",
+        "autumn",
+        "wood",
+        "broken"
+      ],
+      "description": "Short broken tree stump with a jagged rim and a pale cut top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tree-autumn-trunk.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.52,
+        0.67815566,
+        0.52
+      ],
+      "sha256": "72815ab1b66d91c3f00f309d3715a10a3b202ef8fc86bef35ad6722a47d01aed",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/tree_log",
+      "kind": "prop",
+      "tags": [
+        "log",
+        "tree",
+        "trunk",
+        "fallen",
+        "wood",
+        "timber",
+        "branch"
+      ],
+      "description": "Long fallen log with two small branch stubs",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tree-log.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0069201887,
+          0.27470323,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.64866656,
+        0.72055584,
+        2.6
+      ],
+      "sha256": "bd358e55e63a75bd54bea1e4b40ed362baa937ce8e503f2aa2370a5a1d9da11c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/tree_log_small",
+      "kind": "prop",
+      "tags": [
+        "log",
+        "tree",
+        "trunk",
+        "fallen",
+        "wood",
+        "timber",
+        "branch",
+        "short"
+      ],
+      "description": "Shorter fallen log with two small branch stubs",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tree-log-small.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.64866656,
+        0.72055584,
+        1.6899998
+      ],
+      "sha256": "5b416addc4cb01d9d6ad30ec282606a8fefb018043d3253d5e42c1e353aab3c8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/tree_pine",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "pine",
+        "conifer",
+        "evergreen",
+        "fir",
+        "green"
+      ],
+      "description": "Green pine tree with tiered conical foliage and a short brown trunk",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tree.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.012604833,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4374307,
+        3.6685266,
+        1.3682151
+      ],
+      "sha256": "7f8c2381a747882fc4fb534dcf803002f2cc925aa400f1328b24bd5576c3dca0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/tree_pine_autumn",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "pine",
+        "conifer",
+        "autumn",
+        "orange",
+        "fall"
+      ],
+      "description": "Pine tree with orange autumn foliage and a short trunk",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tree-autumn.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.012604833,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4374307,
+        3.6685266,
+        1.3682151
+      ],
+      "sha256": "1945b56b6a17e57ade4f14716fac40d53c3c322e8855c3825d40825845bbfd92",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/tree_pine_autumn_tall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "pine",
+        "conifer",
+        "autumn",
+        "orange",
+        "fall",
+        "tall"
+      ],
+      "description": "Pine tree with orange autumn foliage on a taller bare trunk",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tree-autumn-tall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.012604833,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4374307,
+        4.4485264,
+        1.3682151
+      ],
+      "sha256": "4d06aab26b6a4decf3888d637b6d3bb5199ecace33cb914fac1afdc2718ab2f9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "nature/tree_pine_tall",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "pine",
+        "conifer",
+        "evergreen",
+        "fir",
+        "green",
+        "tall"
+      ],
+      "description": "Green tiered pine tree on a taller bare trunk",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tree-tall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.012604833,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4374307,
+        4.4485264,
+        1.3682151
+      ],
+      "sha256": "c4822d1c6fc127701b2f7958c3e97c779103d6beaa19925ba439c99092ccea4c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
       "id": "nature/tree_poplar_large",
       "kind": "prop",
       "tags": [
@@ -7125,6 +7867,703 @@
       ]
     },
     {
+      "id": "nature/tree_trunk",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "trunk",
+        "stump",
+        "wood",
+        "broken",
+        "brown"
+      ],
+      "description": "Short broken tree stump in brown wood with a jagged rim and a tan cut top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tree-trunk.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.52,
+        0.67815566,
+        0.52
+      ],
+      "sha256": "4f833d091adbae0af77ab78783e4717b53a918c512c59e46612936ea42f22b8f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/barrel",
+      "kind": "prop",
+      "tags": [
+        "barrel",
+        "drum",
+        "container",
+        "orange",
+        "lid",
+        "closed",
+        "camp"
+      ],
+      "description": "Orange barrel with a grey-blue middle band and a closed lid with a small bung",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/barrel.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.6149,
+        0.8944,
+        0.6149
+      ],
+      "sha256": "3a0d12f6bdd1badd361f64ce0fbbf878a4ccfc2de8ff1ac4ed4c1aea2a9ee04a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/barrel_open",
+      "kind": "prop",
+      "tags": [
+        "barrel",
+        "drum",
+        "container",
+        "open",
+        "orange",
+        "camp"
+      ],
+      "description": "Orange barrel with a grey-blue middle band and an open top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/barrel-open.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.6149,
+        0.8944,
+        0.6149
+      ],
+      "sha256": "f24ab1c5ab3685fc758f7e7298bf4f255f039fc6dfc7463711fbe90c4c011a41",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/bedroll",
+      "kind": "prop",
+      "tags": [
+        "bedroll",
+        "sleeping",
+        "bag",
+        "bed",
+        "mat",
+        "camp",
+        "orange"
+      ],
+      "description": "Orange sleeping bag with a small pillow lying flat on a tan mat",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/bedroll.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          0.13,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.8070399,
+        0.324584,
+        1.5797131
+      ],
+      "sha256": "2ad9baa2d800845195c7c92bd8423b0d99519530dee0afd3bd0ac4b2e255d728",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/bedroll_frame",
+      "kind": "prop",
+      "tags": [
+        "bedroll",
+        "frame",
+        "stand",
+        "wooden",
+        "wood",
+        "rack",
+        "camp"
+      ],
+      "description": "Bare wooden frame of two crossed-stick ends joined by a long pole",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/bedroll-frame.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.70784324,
+        0.38405102,
+        1.5797131
+      ],
+      "sha256": "e1b311123e23b7bc5b724a818baaa45aab8401599781564aa4b0621aefcfcfbf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/bedroll_packed",
+      "kind": "prop",
+      "tags": [
+        "bedroll",
+        "rolled",
+        "packed",
+        "sleeping",
+        "bag",
+        "camp",
+        "orange"
+      ],
+      "description": "Rolled-up orange sleeping bag tied with two tan straps, lying on its side",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/bedroll-packed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.67704,
+        0.23316798,
+        0.23316798
+      ],
+      "sha256": "980c222917e8564c68aa184af025d701612c7395e8ad8ef55b5b00785637a98f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/bottle",
+      "kind": "prop",
+      "tags": [
+        "bottle",
+        "glass",
+        "green",
+        "cork",
+        "drink"
+      ],
+      "description": "Green glass bottle with a grey label band and a brown cork",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/bottle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.13699135,
+        0.40005848,
+        0.15818399
+      ],
+      "sha256": "23f847b8812838830df686fb8b472fa225693a3b85c526f2796f7b0790831a9a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/bottle_large",
+      "kind": "prop",
+      "tags": [
+        "bottle",
+        "glass",
+        "brown",
+        "cork",
+        "drink",
+        "large"
+      ],
+      "description": "Wider brown bottle with a grey label band and a cork",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/bottle-large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.18836313,
+        0.37405846,
+        0.217503
+      ],
+      "sha256": "be7c0c52633c76bb7d00fd23878726d40651e5b38a87f2d4c4a03b0b2ead749a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/box",
+      "kind": "prop",
+      "tags": [
+        "box",
+        "crate",
+        "cardboard",
+        "package",
+        "container",
+        "cube"
+      ],
+      "description": "Closed cardboard box, a cube with a light tape strip across the top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/box.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "sha256": "346eebd23986793b992ca6e05e9f98d6f5db96a9bfa3aa7c8360ac8b7920def8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/box_large",
+      "kind": "prop",
+      "tags": [
+        "box",
+        "crate",
+        "cardboard",
+        "package",
+        "container",
+        "large",
+        "long"
+      ],
+      "description": "Closed long cardboard box with a light tape strip across the top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/box-large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.65,
+        0.65,
+        1.3
+      ],
+      "sha256": "69b4052f32b7b27e5d2ee27041b091a07d4a2dd4d877168a701607a97609f0f6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/box_large_open",
+      "kind": "prop",
+      "tags": [
+        "box",
+        "crate",
+        "cardboard",
+        "container",
+        "open",
+        "large",
+        "long"
+      ],
+      "description": "Long cardboard box with its lid flaps open and a grey label on one side",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/box-large-open.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.65,
+        0.79625,
+        1.3
+      ],
+      "sha256": "b9a243c7c9aaaf211251ba6ad74f3221bd233613d91e228d7207200db01f40f7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/box_open",
+      "kind": "prop",
+      "tags": [
+        "box",
+        "crate",
+        "cardboard",
+        "container",
+        "open",
+        "cube"
+      ],
+      "description": "Cube-shaped cardboard box with its lid flaps open and a grey label on one side",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/box-open.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.65,
+        0.79625,
+        0.65
+      ],
+      "sha256": "2169e2291052ef9c378af4d6736df3fcff4ebca8fc39cbcdb4b7ad6accdff568",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/bucket",
+      "kind": "prop",
+      "tags": [
+        "bucket",
+        "pail",
+        "container",
+        "grey",
+        "metal",
+        "handle"
+      ],
+      "description": "Grey-blue metal bucket with an orange-brown arched handle",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/bucket.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.3747255,
+        0.49936274,
+        0.3747255
+      ],
+      "sha256": "ff173908480929067cd634d5edfedba038428f1503db487521492975fa5c8274",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/campfire_fishing_stand",
+      "kind": "prop",
+      "tags": [
+        "campfire",
+        "fishing",
+        "stand",
+        "rack",
+        "wooden",
+        "wood",
+        "pole",
+        "camp"
+      ],
+      "description": "Wooden rack of two crossed-stick supports joined by a horizontal pole",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/campfire-fishing-stand.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0257,
+        0.7175999,
+        0.6584934
+      ],
+      "sha256": "7bb233454f69921f0eecfd8b5122eb19f0aae0d3740daa58075deab8cde461de",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/campfire_pit",
+      "kind": "prop",
+      "tags": [
+        "campfire",
+        "fire",
+        "pit",
+        "stones",
+        "logs",
+        "firepit",
+        "camp"
+      ],
+      "description": "Ring of tan stones around crossed unlit logs, a campfire pit without flames",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/campfire-pit.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.7221983,
+        0.28357026,
+        0.70000273
+      ],
+      "sha256": "a78ce38de408456649146077e1917d70bb39f7c87c3c7370276d809d2409b0ab",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/campfire_stand",
+      "kind": "prop",
+      "tags": [
+        "campfire",
+        "stand",
+        "spit",
+        "frame",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden frame of two forked posts carrying a horizontal bar",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/campfire-stand.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.066,
+        0.73059994,
+        0.32357207
+      ],
+      "sha256": "12fe58a0aa3f73bc4cc0a817f4e8bfa331bb304703384852ca38b38ab38ee5ea",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
       "id": "prop/cardboard_box",
       "kind": "prop",
       "tags": [
@@ -7165,6 +8604,1097 @@
         {
           "path": "core/kenney/kenney_car_kit/Models/GLB format/Textures/colormap.png",
           "sha256": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5"
+        }
+      ]
+    },
+    {
+      "id": "prop/chest",
+      "kind": "prop",
+      "tags": [
+        "chest",
+        "treasure",
+        "box",
+        "wooden",
+        "wood",
+        "trunk",
+        "storage",
+        "closed"
+      ],
+      "description": "Closed wooden chest with an arched lid, a grey clasp at the front and hinges at the back",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/chest.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.015112504
+        ]
+      },
+      "dimensions_m": [
+        0.67704,
+        0.66869783,
+        0.707265
+      ],
+      "sha256": "84b03023e425cc1f96c6d0b0f352608be9e8e01b112790e6b00b8651bf84379b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/fish",
+      "kind": "prop",
+      "tags": [
+        "fish",
+        "orange",
+        "food",
+        "animal"
+      ],
+      "description": "Small orange fish with fins",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/fish.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.5326316,
+        0.27644858,
+        0.1697397
+      ],
+      "sha256": "274842585f064b42baa84cb4ec086c8613971726a16acd5c955d2bf90dabe6c2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/fish_large",
+      "kind": "prop",
+      "tags": [
+        "fish",
+        "grey",
+        "food",
+        "animal",
+        "large"
+      ],
+      "description": "Larger grey-blue fish with red fins",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/fish-large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          0.000054375574,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.79894733,
+        0.41467285,
+        0.25460956
+      ],
+      "sha256": "c8fc10fdf493cc21751bd5846ea5639268ecc064a82f3a050ee915fdbe2c45e3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/resource_planks",
+      "kind": "prop",
+      "tags": [
+        "planks",
+        "wood",
+        "boards",
+        "lumber",
+        "resource",
+        "pile",
+        "wooden"
+      ],
+      "description": "Loose pile of tan wooden planks",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/resource-planks.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -5.9604645e-8
+        ]
+      },
+      "dimensions_m": [
+        0.96964663,
+        0.24335998,
+        1.6274805
+      ],
+      "sha256": "d3804257474a3baab7ac067be91de5c3d6d18d5803775dc876cb6d9442c30873",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/resource_stone",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "resource",
+        "pile",
+        "hexagonal"
+      ],
+      "description": "Two small tan hexagonal stone chunks, a stone resource",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/resource-stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.42988572,
+        0.27767998,
+        0.3697627
+      ],
+      "sha256": "c0ad4ecc890f99dc7c62da067824e31de0f0515de4437e73d8690136bd06e3c0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/resource_stone_large",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "resource",
+        "pile",
+        "hexagonal",
+        "large"
+      ],
+      "description": "Pile of several tan hexagonal stone chunks",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/resource-stone-large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.4901161e-8,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.9776753,
+        0.41651997,
+        0.87600946
+      ],
+      "sha256": "6faf73c4998d253f944c0f2372cbd770b2780dd45248221537bf9983d55e0323",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/resource_wood",
+      "kind": "prop",
+      "tags": [
+        "wood",
+        "branch",
+        "stick",
+        "log",
+        "resource",
+        "wooden"
+      ],
+      "description": "Single tan-brown branch with a forked end, a wood resource",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/resource-wood.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.53303045,
+        0.16233361,
+        0.22645673
+      ],
+      "sha256": "1d5f559da9432f89bd323731ef76b60372e0deb261a96d0da8d5af570c485d80",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/signpost",
+      "kind": "prop",
+      "tags": [
+        "signpost",
+        "sign",
+        "post",
+        "wooden",
+        "wood",
+        "direction",
+        "arrow"
+      ],
+      "description": "Wooden post with two arrow boards pointing in opposite directions",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/signpost.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.013562515,
+          -0.0,
+          -0.009071138
+        ]
+      },
+      "dimensions_m": [
+        0.55671704,
+        1.196208,
+        0.11174228
+      ],
+      "sha256": "6d33757888c4ec9249610266ca8d60532b1138ae28fd37e93fa843ec4856fd25",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/signpost_single",
+      "kind": "prop",
+      "tags": [
+        "signpost",
+        "sign",
+        "post",
+        "wooden",
+        "wood",
+        "direction",
+        "arrow"
+      ],
+      "description": "Wooden post with a single arrow board",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/signpost-single.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.020694628,
+          -0.0,
+          -0.009071138
+        ]
+      },
+      "dimensions_m": [
+        0.5424528,
+        1.196208,
+        0.11174228
+      ],
+      "sha256": "ca011990b4e1a48240bb78edeb4b6f3b1bf7265dcc6500a5268fc8de1a54262c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tent",
+      "kind": "prop",
+      "tags": [
+        "tent",
+        "frame",
+        "shelter",
+        "wooden",
+        "wood",
+        "camp",
+        "aframe"
+      ],
+      "description": "Bare wooden A-frame tent frame with crossbars and no canvas",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tent.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          4.842877e-9,
+          -0.014300048
+        ]
+      },
+      "dimensions_m": [
+        1.4579816,
+        1.2775577,
+        1.4586
+      ],
+      "sha256": "2c1c5fcc213929af0904a84921084361599ffab5077423a44d3d72a81d8c87c6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tent_canvas",
+      "kind": "prop",
+      "tags": [
+        "tent",
+        "canvas",
+        "cloth",
+        "shelter",
+        "orange",
+        "camp",
+        "aframe"
+      ],
+      "description": "Wooden A-frame tent with orange canvas over both sloping sides",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tent-canvas.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          4.842877e-9,
+          -0.014300048
+        ]
+      },
+      "dimensions_m": [
+        1.4579817,
+        1.2775577,
+        1.4586
+      ],
+      "sha256": "efc4bca46a22e4cc4fe391aeafba161c24bc39bfa75e192c57eaacaf686f9717",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tent_canvas_half",
+      "kind": "prop",
+      "tags": [
+        "tent",
+        "canvas",
+        "cloth",
+        "shelter",
+        "orange",
+        "camp",
+        "aframe",
+        "half"
+      ],
+      "description": "Wooden A-frame tent with orange canvas on one sloping side only",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tent-canvas-half.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          2.9802322e-8,
+          4.842877e-9,
+          -0.014300048
+        ]
+      },
+      "dimensions_m": [
+        1.4579816,
+        1.2775577,
+        1.4586
+      ],
+      "sha256": "f6e12c0de280a9d5e93e27652a3e80ea620374865a6053dbe6fd5fb7eaca9d93",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_axe",
+      "kind": "prop",
+      "tags": [
+        "axe",
+        "tool",
+        "hatchet",
+        "steel",
+        "wooden",
+        "wood",
+        "blade"
+      ],
+      "description": "Single-bladed axe with a grey steel head and a plain wooden handle",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-axe.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.041791182,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.2976631,
+        0.66559994,
+        0.0804102
+      ],
+      "sha256": "de5c6cc51cdb5bcfad8bd7128b7ff0e37a34e6f4f8deddec82bb8634c25cc20d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_axe_upgraded",
+      "kind": "prop",
+      "tags": [
+        "axe",
+        "tool",
+        "steel",
+        "metal",
+        "upgraded",
+        "double",
+        "blade"
+      ],
+      "description": "Upgraded double-bladed steel axe with a dark metal handle and a brown grip",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-axe-upgraded.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.38124546,
+        0.66559994,
+        0.103999995
+      ],
+      "sha256": "18ffed02c818a25bc0a87609ccebdf3c55e238131efa2c50bdd6991fc6a2d8f2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_hammer",
+      "kind": "prop",
+      "tags": [
+        "hammer",
+        "tool",
+        "sledge",
+        "steel",
+        "wooden",
+        "wood"
+      ],
+      "description": "Hammer with a grey block head and a plain wooden handle",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-hammer.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.23399998,
+        0.39904797,
+        0.103999995
+      ],
+      "sha256": "9b27f03c26dabd49a7ea358615e63fe65e1c3d0157887d4ee1ecdfa1f0e688f3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_hammer_upgraded",
+      "kind": "prop",
+      "tags": [
+        "hammer",
+        "tool",
+        "sledge",
+        "steel",
+        "metal",
+        "upgraded"
+      ],
+      "description": "Upgraded hammer with a larger grey head and a dark metal handle with a brown grip",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-hammer-upgraded.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.30185997,
+        0.47988564,
+        0.13416
+      ],
+      "sha256": "68a3d4330b79e027d0667e6426d4999fd0b818b84514ea0f3f76e7efaa5e7d57",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_hoe",
+      "kind": "prop",
+      "tags": [
+        "hoe",
+        "tool",
+        "farming",
+        "garden",
+        "steel",
+        "wooden",
+        "wood"
+      ],
+      "description": "Hoe with a small grey head, a flat blade at one side and a long wooden handle",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-hoe.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.06999283,
+          -0.0,
+          -7.450581e-9
+        ]
+      },
+      "dimensions_m": [
+        0.22039588,
+        0.624,
+        0.1844102
+      ],
+      "sha256": "5286bd677d5cf5266ac1a8f06ef034e1d30d442c4387bfc1b7e0dea6bcb34686",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_hoe_upgraded",
+      "kind": "prop",
+      "tags": [
+        "hoe",
+        "tool",
+        "farming",
+        "garden",
+        "steel",
+        "metal",
+        "upgraded"
+      ],
+      "description": "Upgraded hoe with a dark metal handle and a brown grip",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-hoe-upgraded.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.064095385,
+          -0.0,
+          -3.7252903e-9
+        ]
+      },
+      "dimensions_m": [
+        0.23219077,
+        0.624,
+        0.2364102
+      ],
+      "sha256": "5eeb272214900705e2a147ca2500e233b629e5dc6fc53ffc82f29534fda4378a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_pickaxe",
+      "kind": "prop",
+      "tags": [
+        "pickaxe",
+        "pick",
+        "tool",
+        "mining",
+        "steel",
+        "wooden",
+        "wood"
+      ],
+      "description": "Pickaxe with a pointed grey steel head and a plain wooden handle",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-pickaxe.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.46438152,
+        0.624,
+        0.100619994
+      ],
+      "sha256": "2b77a238b8666338094d83fc5561984643c335c49ccacd9e0e0a50fb2849c542",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_pickaxe_upgraded",
+      "kind": "prop",
+      "tags": [
+        "pickaxe",
+        "pick",
+        "tool",
+        "mining",
+        "steel",
+        "metal",
+        "upgraded"
+      ],
+      "description": "Upgraded pickaxe with a dark metal handle and a brown grip",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-pickaxe-upgraded.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.46438152,
+        0.624,
+        0.103999995
+      ],
+      "sha256": "3a42ad099f37fc064e5c87c7331a4ef96e12b100d6c2e6dc69241085a94c2105",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_shovel",
+      "kind": "prop",
+      "tags": [
+        "shovel",
+        "spade",
+        "tool",
+        "digging",
+        "steel",
+        "wooden",
+        "wood"
+      ],
+      "description": "Shovel with a grey rounded blade, a wooden handle and a small grip at the end",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-shovel.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.1844102,
+        0.75399995,
+        0.0804102
+      ],
+      "sha256": "20abb2420f0215c59694287207b7a6324114552b9f59846ab2a2673e3a7c1147",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/tool_shovel_upgraded",
+      "kind": "prop",
+      "tags": [
+        "shovel",
+        "spade",
+        "tool",
+        "digging",
+        "steel",
+        "metal",
+        "upgraded"
+      ],
+      "description": "Upgraded shovel with a dark metal handle, brown grip and a collar under the blade",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/tool-shovel-upgraded.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.007102551
+        ]
+      },
+      "dimensions_m": [
+        0.23641019,
+        0.75399995,
+        0.1182051
+      ],
+      "sha256": "85c0afbca34cb4f274cae75eb4a75714b5d377cde74fca8595350500ac750289",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/workbench",
+      "kind": "prop",
+      "tags": [
+        "workbench",
+        "bench",
+        "table",
+        "work",
+        "wooden",
+        "wood",
+        "hammer"
+      ],
+      "description": "Wooden workbench with a hammer and a curled tan sheet on top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/workbench.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.03900002,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.8466965,
+        0.7451358,
+        0.7686964
+      ],
+      "sha256": "bf72d2d535fa29127e5078a6c4c2023a74fa5cd7d02d91ad550e897e088e1dc8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/workbench_anvil",
+      "kind": "prop",
+      "tags": [
+        "workbench",
+        "anvil",
+        "smithy",
+        "forge",
+        "table",
+        "iron",
+        "hammer"
+      ],
+      "description": "Small wooden table carrying a grey iron anvil and a hammer",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/workbench-anvil.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.035127833,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.83895206,
+        0.8729499,
+        0.7686964
+      ],
+      "sha256": "a6253df726c1eba7cbaddf7e31cd5a4adfac31309894bf647e4b803d9d75c275",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "prop/workbench_grind",
+      "kind": "prop",
+      "tags": [
+        "workbench",
+        "grinder",
+        "grindstone",
+        "wheel",
+        "sharpening",
+        "wooden",
+        "wood"
+      ],
+      "description": "Wooden frame holding a grey grinding wheel",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/workbench-grind.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.67704,
+        0.7325126,
+        0.855465
+      ],
+      "sha256": "93aa1468ee12b16bd2a554e65eab2beebe7e14cf52ed5a35a9530c6123292773",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
     },
@@ -12013,6 +14543,1756 @@
       ]
     },
     {
+      "id": "structure/barricade_doorway_a",
+      "kind": "prop",
+      "tags": [
+        "barricade",
+        "door",
+        "doorway",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed"
+      ],
+      "description": "Two wooden planks nailed across a doorway, with nail heads on the inner face",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/barricade-doorway-a.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          2.9802322e-8,
+          0.41492996,
+          0.037499998
+        ]
+      },
+      "dimensions_m": [
+        1.2557967,
+        1.4601814,
+        0.07500007
+      ],
+      "sha256": "0d8bc73f2cf7912b6a60affaa706c99774af7cb72c15f91dfd66870a5bf2add0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/barricade_doorway_b",
+      "kind": "prop",
+      "tags": [
+        "barricade",
+        "door",
+        "doorway",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed"
+      ],
+      "description": "Four slanted wooden planks nailed across a doorway",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/barricade-doorway-b.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          0.48820975,
+          0.037499998
+        ]
+      },
+      "dimensions_m": [
+        1.2555455,
+        1.583461,
+        0.07500007
+      ],
+      "sha256": "8ecba71a19f506eedb3ff2d16b2b74975c9d1cac0d238bdbb8bee39467dd43f7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/barricade_doorway_c",
+      "kind": "prop",
+      "tags": [
+        "barricade",
+        "door",
+        "doorway",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed",
+        "crossed"
+      ],
+      "description": "Four slanted planks crossed by two upright boards, nailed across a doorway",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/barricade-doorway-c.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          0.5656624,
+          0.049999997
+        ]
+      },
+      "dimensions_m": [
+        1.2555455,
+        1.747198,
+        0.10000007
+      ],
+      "sha256": "7152f57e742e44d1904f92fa2cb6d80294010527d0ebfb8c4891e706e01050d4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/barricade_window_a",
+      "kind": "prop",
+      "tags": [
+        "barricade",
+        "window",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed"
+      ],
+      "description": "Two wooden planks nailed across a window",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/barricade-window-a.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          2.9802322e-8,
+          -0.08507005,
+          0.037499998
+        ]
+      },
+      "dimensions_m": [
+        1.2557967,
+        0.9601813,
+        0.07500007
+      ],
+      "sha256": "aeed11a3206b3a9f8821578dceac248a3f1f40f56d04b0bfbc1c490e5efef621",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/barricade_window_b",
+      "kind": "prop",
+      "tags": [
+        "barricade",
+        "window",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed"
+      ],
+      "description": "Four slanted wooden planks nailed across a window",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/barricade-window-b.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.011790264,
+          0.037499998
+        ]
+      },
+      "dimensions_m": [
+        1.2555455,
+        1.083461,
+        0.07500007
+      ],
+      "sha256": "a2e923d6927483825286922635c00c87dcddb94089cb2332ae41fba34b64606e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/barricade_window_c",
+      "kind": "prop",
+      "tags": [
+        "barricade",
+        "window",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed",
+        "crossed"
+      ],
+      "description": "Slanted planks crossed by two upright boards, nailed across a window",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/barricade-window-c.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          0.12610684,
+          0.049999997
+        ]
+      },
+      "dimensions_m": [
+        1.2555455,
+        1.3559346,
+        0.10000007
+      ],
+      "sha256": "c5124b3b5a5507e63ae5b7c6cc8b5f5ca8e932c523f2ab58e530309663bb49c5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "low"
+      ],
+      "description": "Straight low ledge strip with an overhanging lip along its top, for a roof edge",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.14999996
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        0.3,
+        0.20000008
+      ],
+      "sha256": "1128c29d8489992aa382ff003b0dce5bbd26f5b65a06af374dc2863a304f71be",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_corner",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "low"
+      ],
+      "description": "Low ledge strip turning a square 90 degree corner",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-corner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.100000024,
+          -1.680831e-25,
+          -0.100000024
+        ]
+      },
+      "dimensions_m": [
+        2.2,
+        0.3,
+        2.2
+      ],
+      "sha256": "0b296873a91cd9a6c338a615ede88d0a57cd00d985cb78bd7a159c3dfcaafa89",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_corner_diagonal",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "diagonal",
+        "low"
+      ],
+      "description": "Low ledge strip turning a corner with a 45 degree diagonal cut",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-corner-diagonal.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.100000024,
+          -8.5518465e-18,
+          -0.100000024
+        ]
+      },
+      "dimensions_m": [
+        2.2,
+        0.3,
+        2.2
+      ],
+      "sha256": "6d60c6ca38f1e2cc66574c0f8ed1a318a54437745c18920edd741bb73c16b248",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_corner_round",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "round",
+        "curved",
+        "low"
+      ],
+      "description": "Low ledge strip turning a corner in a curved quarter-circle",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-corner-round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.100000024,
+          1.5367736e-9,
+          -0.100000024
+        ]
+      },
+      "dimensions_m": [
+        2.2,
+        0.3,
+        2.2
+      ],
+      "sha256": "52f12a281e219a649ae7acf05cbbb7a76457255d9d48a305b899f5ee541e5f82",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_corner_small",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "small",
+        "low"
+      ],
+      "description": "Low ledge corner with shorter arms than the standard corner",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-corner-small.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.5999999,
+          -1.680831e-25,
+          -0.6
+        ]
+      },
+      "dimensions_m": [
+        1.2,
+        0.3,
+        1.2
+      ],
+      "sha256": "b009ef4641843135c32a4879f34bc26725ad08604819b5046f71c3614b92c70f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_high",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "high",
+        "tall"
+      ],
+      "description": "Straight higher ledge strip with an overhanging lip along its top",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-high.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.14999996
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        0.5,
+        0.20000008
+      ],
+      "sha256": "a86799d9cfea44e812c6c472f39e7420d3ecfe44b3e27513b6dff9c9d7187ca6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_high_corner",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "high",
+        "tall"
+      ],
+      "description": "Higher ledge strip turning a square 90 degree corner",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-high-corner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.100000024,
+          -2.2559732e-17,
+          -0.100000024
+        ]
+      },
+      "dimensions_m": [
+        2.2,
+        0.5,
+        2.2
+      ],
+      "sha256": "5a37f52697f845c5efd1c89d460a55543dcdcd60313b2fc49ea6b7a8a5fee86d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_high_corner_diagonal",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "diagonal",
+        "high",
+        "tall"
+      ],
+      "description": "Higher ledge strip turning a corner with a 45 degree diagonal cut",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-high-corner-diagonal.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.100000024,
+          -0.0,
+          -0.100000024
+        ]
+      },
+      "dimensions_m": [
+        2.2,
+        0.5,
+        2.2
+      ],
+      "sha256": "79a5c0ca94017060709570de429dd2036ab4ac9ccf82d173405d803b6307b780",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_high_corner_round",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "round",
+        "curved",
+        "high",
+        "tall"
+      ],
+      "description": "Higher ledge strip turning a corner in a curved quarter-circle",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-high-corner-round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.100000024,
+          1.5367736e-9,
+          -0.100000024
+        ]
+      },
+      "dimensions_m": [
+        2.2,
+        0.5,
+        2.2
+      ],
+      "sha256": "031e7b42baab4442a2c18b145ec38bf74bbf9a6ce3458735d9f5a149f30f72f4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/border_high_corner_small",
+      "kind": "prop",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "small",
+        "high",
+        "tall"
+      ],
+      "description": "Higher ledge corner with shorter arms than the standard corner",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/border-high-corner-small.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.5999999,
+          -2.2559732e-17,
+          -0.6
+        ]
+      },
+      "dimensions_m": [
+        1.2,
+        0.5,
+        1.2
+      ],
+      "sha256": "a3320faa75264e1034d961f2fadbf585a2562316d00c57f37c0679a8845b3f19",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_fence",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "barrier",
+        "rail",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden fence section of two posts joined by two horizontal rails",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/fence.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.594386
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        1.3454137,
+        0.11122805
+      ],
+      "sha256": "5d8050e39c8b83b5835ea38b9b17429b4a03e289b566a1db771b7e1d9c6e4050",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_fence_doorway",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "doorway",
+        "door",
+        "gate",
+        "opening",
+        "entrance",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden fence section with a doorway opening framed by double posts and a top beam",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/fence-doorway.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.594386
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        1.3454138,
+        0.12513149
+      ],
+      "sha256": "f52756aa5150704dba49ef4d4d179a20dfd333e4ce9a914a5e9b0088cf2db933",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_fence_fortified",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "fortified",
+        "palisade",
+        "barrier",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden fence section with vertical planks between the posts, a palisade",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/fence-fortified.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.58108044
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        1.3454137,
+        0.13783908
+      ],
+      "sha256": "c50f420e9ebf0f1383a9f95766d47f377b19852651760b8223219cc2be850ece",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_floor",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "deck",
+        "platform",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Square wooden plank floor tile resting on cross beams",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/floor.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.013903499,
+          -0.0,
+          -0.008640051
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        0.13311999,
+        1.3
+      ],
+      "sha256": "f55838210cf23836db136de661ac260f7f667c277ed134a0faa8c2ca811db9ac",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_floor_hole",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "deck",
+        "hole",
+        "hatch",
+        "opening",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden plank floor tile with a rectangular hole in the middle",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/floor-hole.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.013903499,
+          -0.0,
+          -0.008640051
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        0.17368,
+        1.3
+      ],
+      "sha256": "2969344bdaef5b481d91a656064a61a7819d12859278ec7d62c21f075582eef4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_floor_old",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "deck",
+        "old",
+        "worn",
+        "planks",
+        "uneven",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Old wooden plank floor tile with uneven, slightly tilted planks",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/floor-old.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.013903499,
+          -0.0,
+          -0.008640051
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        0.13311999,
+        1.3
+      ],
+      "sha256": "a66581f16641c7da6c67de84f64c36c35c5b18367640e44aada5a9c6a62487aa",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_metal_panel",
+      "kind": "prop",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "wide",
+        "grey"
+      ],
+      "description": "Wide corrugated grey metal sheet",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/metal-panel.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        1.3,
+        0.13
+      ],
+      "sha256": "834d387590b599c68d8b7ef0e35410adbf53f5b5abafc82cd24df04a8d3c03c2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_metal_panel_narrow",
+      "kind": "prop",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "narrow",
+        "grey"
+      ],
+      "description": "Narrow corrugated grey metal sheet, half the width of the wide one",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/metal-panel-narrow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.65,
+        1.3,
+        0.13
+      ],
+      "sha256": "48a1589691274a4c6280a2873900e714e0f8f5e7c8ef877096af7bf56c2797d0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_metal_panel_screws",
+      "kind": "prop",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "screws",
+        "red"
+      ],
+      "description": "Wide corrugated metal sheet with a rust-red face and four screws",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/metal-panel-screws.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.016250003
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        1.3,
+        0.1625
+      ],
+      "sha256": "c7b5bcea3aa19ebbcfdbfdc2d52cbb0120176f798186b137231d3f9102e75932",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_metal_panel_screws_half",
+      "kind": "prop",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "screws",
+        "half",
+        "low",
+        "grey"
+      ],
+      "description": "Low wide grey corrugated metal sheet with four screws, half height",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/metal-panel-screws-half.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.016250003
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        0.65,
+        0.1625
+      ],
+      "sha256": "eb8834be52b9766a6a553799dfacaaff63e7fac191b9392c154725ff102faa91",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_metal_panel_screws_narrow",
+      "kind": "prop",
+      "tags": [
+        "metal",
+        "panel",
+        "sheet",
+        "corrugated",
+        "wall",
+        "screws",
+        "narrow",
+        "grey"
+      ],
+      "description": "Narrow tall grey corrugated metal sheet with four screws",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/metal-panel-screws-narrow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.016250003
+        ]
+      },
+      "dimensions_m": [
+        0.65,
+        1.3,
+        0.1625
+      ],
+      "sha256": "0ff152364e2982565acbe699d38e68056191990b99dcf52186a115919faa6ffd",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "frame",
+        "hut",
+        "wooden",
+        "wood",
+        "posts",
+        "camp"
+      ],
+      "description": "Open wooden shelter frame of four posts and rails, without floor or roof",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -2.9802322e-8,
+          -0.0,
+          2.9802322e-8
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "sha256": "2ff24b6e283bc687c04cd3e0341049e34ce10fe2394a9856af89226a72eebd9d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter_canvas",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "frame",
+        "canvas",
+        "cloth",
+        "orange",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden shelter frame with an orange canvas sheet stretched across the top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure-canvas.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -2.9802322e-8,
+          -0.0,
+          2.9802322e-8
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "sha256": "f450f215599f8962b63737825c7d55d7be498742551ba21e5633d6459b194134",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter_floor",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "frame",
+        "floor",
+        "deck",
+        "platform",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden shelter frame with a plank floor deck on top",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure-floor.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          2.9802322e-8,
+          -0.0,
+          5.9604645e-8
+        ]
+      },
+      "dimensions_m": [
+        1.3000002,
+        1.4265338,
+        1.3
+      ],
+      "sha256": "43271d5b1f55c0c832408293454e49c04d8d5d2ed41acdfb9de7fc9d26a5a275",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter_metal",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "frame",
+        "metal",
+        "grey",
+        "posts",
+        "camp"
+      ],
+      "description": "Open grey metal shelter frame of four posts on footings, with rails",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure-metal.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          2.346212e-16,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3921174,
+        1.3,
+        1.3921174
+      ],
+      "sha256": "36ec4b3e71bb02822f839fa4baf68295b5078aa778a81282c4a4e9348fa56ee5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter_metal_doorway",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "metal",
+        "doorway",
+        "door",
+        "opening",
+        "frame",
+        "grey",
+        "camp"
+      ],
+      "description": "Grey metal shelter wall with a doorway opening framed by a lintel",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure-metal-doorway.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          2.346212e-16,
+          0.5804825
+        ]
+      },
+      "dimensions_m": [
+        1.3921174,
+        1.3454138,
+        0.23115236
+      ],
+      "sha256": "c91e83d64cc0991e73758fe722618e07b0c282894f7a3f4b9040209a6d006b9e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter_metal_floor",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "metal",
+        "floor",
+        "deck",
+        "plate",
+        "grey",
+        "camp"
+      ],
+      "description": "Grey metal shelter frame with a steel floor plate with four screws",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure-metal-floor.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          3.5193181e-16,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3,
+        1.3324999,
+        1.3
+      ],
+      "sha256": "bdc18745841626540c9b47163e963df437dc2baf1c3f68da38d50bc4a2259cb1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter_metal_roof",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "metal",
+        "roof",
+        "corrugated",
+        "red",
+        "camp"
+      ],
+      "description": "Grey metal shelter frame with a sloped rust-red corrugated roof sheet",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure-metal-roof.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.004205793,
+          2.346212e-16,
+          5.9604645e-8
+        ]
+      },
+      "dimensions_m": [
+        1.4149203,
+        1.3,
+        1.4300001
+      ],
+      "sha256": "7dbcfa227640df53dcd2f54dd9198413b78d5cd26f3ea062c9371be4284709f3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter_metal_wall",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "metal",
+        "wall",
+        "frame",
+        "grey",
+        "camp"
+      ],
+      "description": "Grey metal shelter wall frame of two posts and two horizontal rails",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure-metal-wall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          2.346212e-16,
+          0.5804825
+        ]
+      },
+      "dimensions_m": [
+        1.3921174,
+        1.3,
+        0.23115236
+      ],
+      "sha256": "7577a371dde174ba48b59187f3ce0ed2dd9e20c1cca130f38cecafe2d485f5fb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/camp_shelter_roof",
+      "kind": "prop",
+      "tags": [
+        "shelter",
+        "frame",
+        "roof",
+        "planks",
+        "wooden",
+        "wood",
+        "camp"
+      ],
+      "description": "Wooden shelter frame with a sloped plank roof",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/structure-roof.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.01175198,
+          -0.0,
+          -2.9802322e-8
+        ]
+      },
+      "dimensions_m": [
+        1.3922238,
+        1.7086755,
+        1.4348218
+      ],
+      "sha256": "645e0454780d0b07084e3d5ffc6c5b164742f62b07b810e1cb838897c7ca83ac",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "structure/column",
+      "kind": "prop",
+      "tags": [
+        "column",
+        "pillar",
+        "post",
+        "support",
+        "square"
+      ],
+      "description": "Square pillar with a white plinth at the foot, as high as a wall",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/column.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.5,
+        2.4,
+        0.5
+      ],
+      "sha256": "f2bbc1799caa57c433f18b4b35ed69b9a464285eefe2c291cec04b8a01795f30",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/column_thin",
+      "kind": "prop",
+      "tags": [
+        "column",
+        "pillar",
+        "post",
+        "support",
+        "square",
+        "thin",
+        "slim"
+      ],
+      "description": "Slim square pillar with a white plinth at the foot",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/column-thin.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.4,
+        2.4,
+        0.4
+      ],
+      "sha256": "37cfd995746888acfd15d6f226f7ddda83257707b6d21793f38fbe851a958daf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/column_wide",
+      "kind": "prop",
+      "tags": [
+        "column",
+        "pillar",
+        "post",
+        "support",
+        "square",
+        "wide",
+        "thick"
+      ],
+      "description": "Wide square pillar with a white plinth at the foot",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/column-wide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.7,
+        2.4,
+        0.7
+      ],
+      "sha256": "9cc036176e9b23aeb906dbae798c24b19fc6a1a64879ccbc6e0c7ea6514ca910",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
       "id": "structure/detail_awning",
       "kind": "prop",
       "tags": [
@@ -12185,6 +16465,399 @@
         {
           "path": "core/kenney/kenney_city_kit_commercial/Models/GLB format/Textures/colormap.png",
           "sha256": "191bec3889aaaca5018380038fecc129ebb5c2182879a099b7b538b3fa050b5d"
+        }
+      ]
+    },
+    {
+      "id": "structure/detail_pipe",
+      "kind": "prop",
+      "tags": [
+        "pipe",
+        "vent",
+        "chimney",
+        "detail",
+        "roof",
+        "cap"
+      ],
+      "description": "Short round roof vent pipe with a flared cap on top",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/detail-pipe.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.43415996,
+        0.42768,
+        0.43415996
+      ],
+      "sha256": "d380dc7c5b7960ad537633bede26420ca311afa7b453827bf9e4032ca52d724f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/door_rotate_round_a",
+      "kind": "prop",
+      "tags": [
+        "door",
+        "doorway",
+        "arched",
+        "round",
+        "red",
+        "entrance"
+      ],
+      "description": "Arched red door with a plain face, lever handles and two hinges",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/door-rotate-round-a.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.43749997,
+          -6.203926e-17,
+          -3.7252903e-8
+        ]
+      },
+      "dimensions_m": [
+        0.9249999,
+        2.1,
+        0.24999999
+      ],
+      "sha256": "515022ca7d40003b1b15e72707f4c325ba866dc83f15c28cb67eb310a99d150e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/door_rotate_round_b",
+      "kind": "prop",
+      "tags": [
+        "door",
+        "doorway",
+        "arched",
+        "round",
+        "white",
+        "grey",
+        "entrance"
+      ],
+      "description": "Arched pale grey door with a raised arched panel, lever handles and hinges",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/door-rotate-round-b.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.43749997,
+          -6.203926e-17,
+          -3.7252903e-8
+        ]
+      },
+      "dimensions_m": [
+        0.9249999,
+        2.1,
+        0.24999999
+      ],
+      "sha256": "50ac6d5a0697df107ab93d7fed1a9fc93db0efee0691b39dc20e4a66d5ea01d5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/door_rotate_round_c",
+      "kind": "prop",
+      "tags": [
+        "door",
+        "doorway",
+        "arched",
+        "round",
+        "brown",
+        "wooden",
+        "wood",
+        "entrance"
+      ],
+      "description": "Arched brown wooden door with raised panels, lever handles and hinges",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/door-rotate-round-c.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.43749997,
+          -6.203926e-17,
+          -3.7252903e-8
+        ]
+      },
+      "dimensions_m": [
+        0.9249999,
+        2.1,
+        0.24999999
+      ],
+      "sha256": "04b11d1fc420e9417933a9fdac293f726e31521d5cf257d40254e2870ecb4540",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/door_rotate_round_d",
+      "kind": "prop",
+      "tags": [
+        "door",
+        "doorway",
+        "arched",
+        "round",
+        "blue",
+        "window",
+        "glass",
+        "entrance"
+      ],
+      "description": "Arched blue-grey door with a glass window in the upper part and a panel below",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/door-rotate-round-d.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.43749997,
+          -6.203926e-17,
+          -3.7252903e-8
+        ]
+      },
+      "dimensions_m": [
+        0.9249999,
+        2.1,
+        0.24999999
+      ],
+      "sha256": "b96337ec6d8625ac5c12e588e4dc18b65bdbfee574ceacfcb8b9d0e0ac245423",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/door_rotate_square_a",
+      "kind": "prop",
+      "tags": [
+        "door",
+        "doorway",
+        "square",
+        "red",
+        "entrance"
+      ],
+      "description": "Rectangular red door with a grey panel at the bottom, lever handles and hinges",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/door-rotate-square-a.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.43749997,
+          6.203926e-17,
+          -3.7252903e-8
+        ]
+      },
+      "dimensions_m": [
+        0.9249999,
+        2.1,
+        0.24999999
+      ],
+      "sha256": "12675fba53441fb556772f8dadbfcb88bb2deb8c6d0e3d47f0c86bc364721918",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/door_rotate_square_b",
+      "kind": "prop",
+      "tags": [
+        "door",
+        "doorway",
+        "square",
+        "white",
+        "grey",
+        "entrance"
+      ],
+      "description": "Rectangular pale grey door with a raised panel, lever handles and hinges",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/door-rotate-square-b.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.43749997,
+          6.203926e-17,
+          -3.7252903e-8
+        ]
+      },
+      "dimensions_m": [
+        0.9249999,
+        2.1,
+        0.24999999
+      ],
+      "sha256": "9c43202aa52df169a12e7141de732bcbe5d5a918ebcda30d2b46ec097b9e126f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/door_rotate_square_c",
+      "kind": "prop",
+      "tags": [
+        "door",
+        "doorway",
+        "square",
+        "brown",
+        "wooden",
+        "wood",
+        "entrance"
+      ],
+      "description": "Rectangular brown wooden door with two raised panels, lever handles and hinges",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/door-rotate-square-c.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.43749997,
+          6.203926e-17,
+          -3.7252903e-8
+        ]
+      },
+      "dimensions_m": [
+        0.9249999,
+        2.1,
+        0.24999999
+      ],
+      "sha256": "473c4fa9686ec4130da14a5a9b2edb93e62360abe28c02794a84a88bf6771362",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/door_rotate_square_d",
+      "kind": "prop",
+      "tags": [
+        "door",
+        "doorway",
+        "square",
+        "blue",
+        "window",
+        "glass",
+        "entrance"
+      ],
+      "description": "Rectangular blue-grey door with a glass window in the upper part and a panel below",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/door-rotate-square-d.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.43749997,
+          6.203926e-17,
+          -3.7252903e-8
+        ]
+      },
+      "dimensions_m": [
+        0.9249999,
+        2.1,
+        0.24999999
+      ],
+      "sha256": "8bf778f0f30313714b489d7d337a64ba82a58383817608b55654b7b4d204a49b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
         }
       ]
     },
@@ -12554,6 +17227,437 @@
         {
           "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
           "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/floor",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "ground",
+        "white"
+      ],
+      "description": "Flat pale square floor slab",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/floor.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        0.1,
+        2.0
+      ],
+      "sha256": "fbe8e907e502381db5d9f87676ef9e34522e35fc95a401a754d3e4984819338b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/floor_corner_diagonal",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "corner",
+        "diagonal",
+        "white"
+      ],
+      "description": "Pale floor slab with one corner cut off diagonally",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/floor-corner-diagonal.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        0.1,
+        2.0
+      ],
+      "sha256": "c5545600a4e3ff1991278b25d3b442ab110388405e1236fb15546af57f8275e3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/floor_corner_round",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "corner",
+        "round",
+        "curved",
+        "white"
+      ],
+      "description": "Pale floor slab with one corner rounded in a quarter circle",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/floor-corner-round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        0.1,
+        2.0
+      ],
+      "sha256": "df7bf069181fa70006435cd7493686aaaf8dfb288ef4749c2cc0b36319245a55",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/floor_half",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "half",
+        "white"
+      ],
+      "description": "Pale floor slab of half the width of a full tile",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/floor-half.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        0.1,
+        1.0
+      ],
+      "sha256": "473c1d7035e3b218bdfdb5cac859b9764f41736e26b69e4f5be02d581ba9b943",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/floor_quarter",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "quarter",
+        "small",
+        "white"
+      ],
+      "description": "Pale floor slab a quarter of the size of a full tile",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/floor-quarter.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.5,
+          -0.0,
+          1.4901161e-8
+        ]
+      },
+      "dimensions_m": [
+        1.0,
+        0.1,
+        1.0
+      ],
+      "sha256": "24d9a4c42f65ff50ba33f77a48220c1576d9b42dae62284ffecfaed3609bef00",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/gutter_vertical",
+      "kind": "prop",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "vertical"
+      ],
+      "description": "Slim vertical drainpipe with two collar rings",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/gutter-vertical.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.30823922,
+        2.0,
+        0.30823922
+      ],
+      "sha256": "a567911e30388348e5e79f386cedcec45522c3975aa17cccd7c4b61ebc16f6f4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/gutter_vertical_bottom",
+      "kind": "prop",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "elbow",
+        "bottom",
+        "bend"
+      ],
+      "description": "Elbow at the foot of a drainpipe that bends out to a sideways outlet",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/gutter-vertical-bottom.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.04999999,
+          0.3,
+          3.7252903e-9
+        ]
+      },
+      "dimensions_m": [
+        0.3,
+        0.3,
+        0.20000002
+      ],
+      "sha256": "8f324e680d03a3d6f4935dec9fd387a9e0b437a64b58f4e973eaa1ab97e91de9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/gutter_vertical_short",
+      "kind": "prop",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "vertical",
+        "short"
+      ],
+      "description": "Short vertical drainpipe with one collar ring",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/gutter-vertical-short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.30823922,
+        1.0,
+        0.30823922
+      ],
+      "sha256": "2622d66539025e033c9d49aa2f0abd680e7e9336e8a85b867ba587b85464a121",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/gutter_vertical_top",
+      "kind": "prop",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "elbow",
+        "top",
+        "bend"
+      ],
+      "description": "Elbow at the top of a drainpipe that bends toward a sideways opening",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/gutter-vertical-top.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.04999999,
+          -0.0,
+          -3.7252903e-9
+        ]
+      },
+      "dimensions_m": [
+        0.3,
+        0.3,
+        0.20000002
+      ],
+      "sha256": "d98105c4acee213b253d636d7ea2e3e1034ac41315a1f80e433e59e8a5cc34c1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/gutter_vertical_wall",
+      "kind": "prop",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "vertical",
+        "wall",
+        "tall"
+      ],
+      "description": "Tall vertical drainpipe as high as a wall, with two collar rings",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/gutter-vertical-wall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.30823922,
+        2.4,
+        0.30823922
+      ],
+      "sha256": "e7f9dcf78a67a55116b869e397e9335444d17a75c7252b7c75d1adda93434dc1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
         }
       ]
     },
@@ -13285,6 +18389,1873 @@
         "source_name": "Furniture Kit",
         "source_url": "https://kenney.nl/assets/furniture-kit"
       }
+    },
+    {
+      "id": "structure/plating",
+      "kind": "prop",
+      "tags": [
+        "plating",
+        "siding",
+        "cladding",
+        "corrugated",
+        "metal",
+        "panel"
+      ],
+      "description": "Square metal siding panel with horizontal ribs on its outer face",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/plating.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.49999997,
+          -0.0,
+          2.9802322e-8
+        ]
+      },
+      "dimensions_m": [
+        0.99999994,
+        1.0,
+        0.100000076
+      ],
+      "sha256": "0889b56a906c82a30e42d61fa3ae0a766188e0a681d47def0c61c0185e43347b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/plating_detailed",
+      "kind": "prop",
+      "tags": [
+        "plating",
+        "siding",
+        "cladding",
+        "corrugated",
+        "metal",
+        "panel",
+        "bolts",
+        "detailed"
+      ],
+      "description": "Square ribbed metal siding panel with four bolt heads on the back",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/plating-detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.49999997,
+          -0.0,
+          0.012500031
+        ]
+      },
+      "dimensions_m": [
+        0.99999994,
+        1.0,
+        0.12500007
+      ],
+      "sha256": "88b22db6c01138a4946b8fa05d60b9632854c9b4b594ba4efc75f86c4b7671b9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/plating_detailed_wide",
+      "kind": "prop",
+      "tags": [
+        "plating",
+        "siding",
+        "cladding",
+        "corrugated",
+        "metal",
+        "panel",
+        "bolts",
+        "detailed",
+        "wide"
+      ],
+      "description": "Wide ribbed metal siding panel with four bolt heads on the back",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/plating-detailed-wide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.012500001
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        1.0,
+        0.12500013
+      ],
+      "sha256": "bb99ba099a93e43269bb6c16db8d2944cb58ef5190393f32cadb42a1de1f034d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/plating_wide",
+      "kind": "prop",
+      "tags": [
+        "plating",
+        "siding",
+        "cladding",
+        "corrugated",
+        "metal",
+        "panel",
+        "wide"
+      ],
+      "description": "Wide metal siding panel with horizontal ribs on its outer face",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/plating-wide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        1.0,
+        0.100000136
+      ],
+      "sha256": "a257871403fa58c079520f3f470347ca36f77a1356248d238f0b22eb6b03c55c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/roof_flat_center",
+      "kind": "prop",
+      "tags": [
+        "roof",
+        "flat",
+        "slab",
+        "center",
+        "middle",
+        "dark"
+      ],
+      "description": "Flat dark grey roof slab with no edge, for the middle of a roof",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/roof-flat-center.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        0.1,
+        2.0
+      ],
+      "sha256": "8c4fc6fe46640b1f69818b668c8c3ecca03c9df6cacc698073774c716fac4a1f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/roof_flat_corner",
+      "kind": "prop",
+      "tags": [
+        "roof",
+        "flat",
+        "corner",
+        "edge",
+        "parapet",
+        "dark"
+      ],
+      "description": "Flat dark roof slab with a raised pale edge along two sides forming a corner",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/roof-flat-corner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.100000024,
+          2.7071677e-15,
+          -0.100000024
+        ]
+      },
+      "dimensions_m": [
+        2.2,
+        0.4,
+        2.2
+      ],
+      "sha256": "63172494beada870666874be756316c0937dec15286b7acc44fbf6f42ae17709",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/roof_flat_corner_inner",
+      "kind": "prop",
+      "tags": [
+        "roof",
+        "flat",
+        "corner",
+        "inner",
+        "edge",
+        "dark",
+        "block"
+      ],
+      "description": "Flat dark roof slab with a small pale block at one corner",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/roof-flat-corner-inner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.099999905,
+          -0.0,
+          -0.099999964
+        ]
+      },
+      "dimensions_m": [
+        2.1999998,
+        0.5,
+        2.1999998
+      ],
+      "sha256": "773025e18a74a87018bf4040d61d83b6a7a0cb0fd51e3ed780318c7917acdbd8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/roof_flat_patch",
+      "kind": "prop",
+      "tags": [
+        "roof",
+        "flat",
+        "patch",
+        "cover",
+        "dark"
+      ],
+      "description": "Small dark grey roof patch with rounded corners",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/roof-flat-patch.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.1,
+        0.05,
+        1.1
+      ],
+      "sha256": "d49f58ab9ee3e0be152a9756c39b397e877bc6a12dbd7ed3d5364bdf0d64752d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/roof_flat_patch_large",
+      "kind": "prop",
+      "tags": [
+        "roof",
+        "flat",
+        "patch",
+        "cover",
+        "dark",
+        "large"
+      ],
+      "description": "Larger dark grey roof patch with rounded corners",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/roof-flat-patch-large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.6,
+        0.05,
+        1.6
+      ],
+      "sha256": "e4c462d08650278c0046a95413c36ef85eb47ada630628cc5b5c3649d3ee6484",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/roof_flat_side",
+      "kind": "prop",
+      "tags": [
+        "roof",
+        "flat",
+        "side",
+        "edge",
+        "parapet",
+        "dark"
+      ],
+      "description": "Flat dark roof slab with a raised pale edge along one side",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/roof-flat-side.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.099999905
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        0.4,
+        2.1999998
+      ],
+      "sha256": "34f1603e07bf7158f547d56f94a2c749dcef88f025466ea7d8324949d3209e28",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/roof_flat_square",
+      "kind": "prop",
+      "tags": [
+        "roof",
+        "flat",
+        "square",
+        "rim",
+        "frame",
+        "skylight",
+        "opening",
+        "dark"
+      ],
+      "description": "Pale square rim framing a recessed dark square in the middle of a roof",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/roof-flat-square.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.3945153,
+        0.4,
+        2.3945153
+      ],
+      "sha256": "f9c96d5bfa9523c6629c89c5ffb89b5afc594fef219ab4ec9e10b7c7693825c7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/stairs_center",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "center",
+        "spine",
+        "long"
+      ],
+      "description": "Long open staircase with treads on a single central spine, no risers or sides",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/stairs-center.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -3.1583625e-16,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.5,
+        1.3000001
+      ],
+      "sha256": "0f34d1cc7a401b9da4301d685b6c1c2d78702dfed8799007863a88ba51aa05f0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/stairs_center_short",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "center",
+        "spine",
+        "short"
+      ],
+      "description": "Half-height open staircase with treads on a single central spine",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/stairs-center-short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.99999994,
+          -3.1583625e-16,
+          5.9604645e-8
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        1.3000001,
+        1.3
+      ],
+      "sha256": "2ea7e4253ae510d8bca19354d5bf237fd2513c09b7637634fb6ed37f52984e43",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/stairs_closed",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "closed",
+        "solid",
+        "long"
+      ],
+      "description": "Long solid staircase with risers and a filled side",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/stairs-closed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -3.609557e-16,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.5,
+        1.3000001
+      ],
+      "sha256": "5eba10401fb44492db82bec91e344e307533efa1dd15c0439cf38145dedab8cf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/stairs_closed_short",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "closed",
+        "solid",
+        "short"
+      ],
+      "description": "Half-height solid staircase with risers and a filled side",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/stairs-closed-short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.99999994,
+          -2.857566e-16,
+          5.9604645e-8
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        1.3000001,
+        1.3
+      ],
+      "sha256": "53a79347445187d56cab4fbd97d433dc996ac0cd0f1f905d0c7fae33c5252f57",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/stairs_open",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "long"
+      ],
+      "description": "Long open staircase of treads without risers, on thin side supports",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/stairs-open.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.5,
+        1.3000001
+      ],
+      "sha256": "70eefbb88b7f9597d687efdb3245e8f68b593c0b3be1f5dcebac4adce2f7cc47",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/stairs_open_short",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "short"
+      ],
+      "description": "Half-height open staircase of treads without risers",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/stairs-open-short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.99999994,
+          -0.0,
+          5.9604645e-8
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        1.3000001,
+        1.3
+      ],
+      "sha256": "1f44e89733a58321c28261bf7f1f78aa36f54e366b2d071a597de0b0d2a947a9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/stairs_sides",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "rails",
+        "stringers",
+        "red",
+        "long"
+      ],
+      "description": "Long open staircase with two red side rails",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/stairs-sides.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          1.4438228e-15,
+          -2.9802322e-8
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.55,
+        1.5
+      ],
+      "sha256": "dfcc73a19a4e60cf7b5233c49132718c78bf5fe89432a4b75a16dd979a0cf977",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/stairs_sides_short",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "rails",
+        "stringers",
+        "red",
+        "short"
+      ],
+      "description": "Half-height open staircase with two red side rails",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/stairs-sides-short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.99999994,
+          3.864899e-15,
+          2.9802322e-8
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        1.3499999,
+        1.5
+      ],
+      "sha256": "530924c1011c4ecbade32a9208292129366b4ae9d6549eab2c0e9a8b4783d2c0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "panel",
+        "plain",
+        "solid",
+        "grey"
+      ],
+      "description": "Plain grey wall panel, as high as a room",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        2.4,
+        0.10000015
+      ],
+      "sha256": "769a02a70327132ba864c04299631c65fb08e96e01e1796ba73ddf7f44679a36",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_corner",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "corner",
+        "square",
+        "plain",
+        "grey"
+      ],
+      "description": "Two plain walls meeting at a square 90 degree corner",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-corner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        2.4,
+        2.0
+      ],
+      "sha256": "8a9dd91cdd10e2ed76908a2b5f77451c0d4530550328836a7bd9dc0771dd41d2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_corner_column",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "corner",
+        "column",
+        "pillar",
+        "square",
+        "grey"
+      ],
+      "description": "Two walls meeting at a corner with a square column on the outer edge",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-corner-column.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.037499905,
+          -0.0,
+          -0.037499964
+        ]
+      },
+      "dimensions_m": [
+        2.0749998,
+        2.4,
+        2.0749998
+      ],
+      "sha256": "41a014fe20aebd2ee7d5e162680d129c4ec8c7ff4cad8dc9a4a793ace597239c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_corner_column_bottom",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "corner",
+        "column",
+        "pillar",
+        "plinth",
+        "base",
+        "grey"
+      ],
+      "description": "Wall corner with an outer column that has a white plinth at its foot",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-corner-column-bottom.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.06249994,
+          -0.0,
+          -0.0625
+        ]
+      },
+      "dimensions_m": [
+        2.125,
+        2.4,
+        2.125
+      ],
+      "sha256": "f1b05f555041c45b36c489be280d27c88e0e38773701c54f42641ef39de57565",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_corner_column_small",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "corner",
+        "column",
+        "pillar",
+        "small",
+        "grey"
+      ],
+      "description": "Smaller wall corner with a square column on the outer edge",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-corner-column-small.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.53887105,
+          -0.0,
+          -0.53749996
+        ]
+      },
+      "dimensions_m": [
+        1.0777423,
+        2.4,
+        1.0749999
+      ],
+      "sha256": "df87b34452da8178d6b73877e1351f467b1d9ffdd86e0f1235573ba247fdc7ea",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_corner_column_small_bottom",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "corner",
+        "column",
+        "pillar",
+        "plinth",
+        "base",
+        "small",
+        "grey"
+      ],
+      "description": "Smaller wall corner with an outer column and a white plinth at its foot",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-corner-column-small-bottom.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          0.5624999,
+          -0.0,
+          -0.5625
+        ]
+      },
+      "dimensions_m": [
+        1.125,
+        2.4,
+        1.125
+      ],
+      "sha256": "6631fcce3338bc9e2be2cce0b802c96612bd6fe26a1d44e71d70f0c56a25d8f9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_corner_diagonal",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "corner",
+        "diagonal",
+        "chamfer",
+        "grey"
+      ],
+      "description": "Two walls joined by a 45 degree diagonal wall at the corner",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-corner-diagonal.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        2.4,
+        2.0
+      ],
+      "sha256": "c6fe02f00fddcad1c13a5b5ee14d367fdd48c685ed304263bc04e4541a6484a3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_corner_round",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "corner",
+        "round",
+        "curved",
+        "grey"
+      ],
+      "description": "Curved wall turning a corner in a quarter circle",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-corner-round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        2.4,
+        2.0
+      ],
+      "sha256": "e374557954a754459c4941ea50d1cd9828f99ca863e9a92f2acd98d0a116e906",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_doorway_round",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "doorway",
+        "door",
+        "opening",
+        "arched",
+        "round"
+      ],
+      "description": "Wall with an arched doorway opening and a pale trim",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-doorway-round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        2.4,
+        0.20000005
+      ],
+      "sha256": "4ab09a9817ec7400a5b3b3724c0612f3935a2aeb925f2cbdffdd7e403814d413",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_doorway_square",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "doorway",
+        "door",
+        "opening",
+        "square"
+      ],
+      "description": "Wall with a rectangular doorway opening and a pale trim",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-doorway-square.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          7.2191144e-15,
+          -1.4901161e-8
+        ]
+      },
+      "dimensions_m": [
+        2.0,
+        2.4,
+        0.20000021
+      ],
+      "sha256": "5fc3ab4d17545ffcca24d73a77589d6f4816d2bd21b29614be3e0819c97f0410",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_doorway_wide_round",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "doorway",
+        "door",
+        "opening",
+        "arched",
+        "round",
+        "wide",
+        "double"
+      ],
+      "description": "Double-width wall with a wide arched doorway opening",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-doorway-wide-round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.4,
+        0.20000017
+      ],
+      "sha256": "88bb60fe71b2fb91ea796b2bca12999eabd06368d9e331fd8cdf64b8d9039bec",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_doorway_wide_square",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "doorway",
+        "door",
+        "opening",
+        "square",
+        "wide",
+        "double"
+      ],
+      "description": "Double-width wall with a wide rectangular doorway opening",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-doorway-wide-square.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          6.8581585e-15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        4.0,
+        2.4,
+        0.20000057
+      ],
+      "sha256": "4d95dbe33a03b4e5624c6040f4e87610a3b6b6e2f5ad1c798867eca655534996",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_half",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "panel",
+        "plain",
+        "narrow",
+        "half",
+        "grey"
+      ],
+      "description": "Plain grey wall panel of half the width",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-half.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.99999994,
+        2.4,
+        0.10000009
+      ],
+      "sha256": "bc68a006ee810f57c268aded426ae082689c307c1633bb169c32f7105382671e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_low",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "panel",
+        "plain",
+        "low",
+        "short",
+        "grey"
+      ],
+      "description": "Plain grey wall panel of half the height",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-low.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          9.313226e-9
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        1.2,
+        0.10000013
+      ],
+      "sha256": "21954aa215ae8243126be5a7aff9a48552134c399e1b16c9d46f807ae20b8ca3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_window_round",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "window",
+        "arched",
+        "round",
+        "glass"
+      ],
+      "description": "Wall with an arched window with a pale frame",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-window-round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        2.4,
+        0.20000005
+      ],
+      "sha256": "90152d5acc8c1dfdeb5fb175fce3fa174f4279265140a2d0c2c59cd5099550b2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_window_round_detailed",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "window",
+        "arched",
+        "round",
+        "glass",
+        "detailed",
+        "bar"
+      ],
+      "description": "Wall with an arched window with a frame and a horizontal glazing bar",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-window-round-detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        2.4,
+        0.20000005
+      ],
+      "sha256": "e3ec8623a825c91bc2669e66d3db7abaa099867641ef48329afb64ddf63dd1c8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_window_square",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "window",
+        "square",
+        "glass"
+      ],
+      "description": "Wall with a rectangular window with a pale frame",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-window-square.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        2.4,
+        0.20000005
+      ],
+      "sha256": "099d332de4c632cb03692140f9a4004b5d6508cea6a7e3a80268564976cc8b7e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_window_square_detailed",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "window",
+        "square",
+        "glass",
+        "detailed",
+        "bar"
+      ],
+      "description": "Wall with a rectangular window with a frame and a horizontal glazing bar",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-window-square-detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.9999999,
+        2.4,
+        0.20000005
+      ],
+      "sha256": "5ae5b2636977c0d7fb4943853356ee11bb4e5dbfaf699b40a389366271669caa",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_window_wide_round",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "window",
+        "round",
+        "rounded",
+        "wide",
+        "glass",
+        "double"
+      ],
+      "description": "Double-width wall with a wide window with rounded top corners",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-window-wide-round.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          1.8626451e-8
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.4,
+        0.20000017
+      ],
+      "sha256": "7c52c3a489a380b71ca53f6832e1fcb7e242b6e9fb0600389c3f5cbb64bcd4e2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_window_wide_round_detailed",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "window",
+        "round",
+        "rounded",
+        "wide",
+        "glass",
+        "detailed",
+        "bars",
+        "double"
+      ],
+      "description": "Double-width wall with a wide rounded window divided by glazing bars",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-window-wide-round-detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          1.8626451e-8
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.4,
+        0.20000017
+      ],
+      "sha256": "dc6fdce83e3b28a95b8d89cfb339c416d8ad61f658880e384dd07ee3833bbcf6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_window_wide_square",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "window",
+        "square",
+        "wide",
+        "glass",
+        "double"
+      ],
+      "description": "Double-width wall with a wide rectangular window",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-window-wide-square.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.4,
+        0.20000017
+      ],
+      "sha256": "7561a3279b2ff0e2ea21e25e3db5f285a8f204683e8d0148cdd1de5cf1ea9624",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "structure/wall_window_wide_square_detailed",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "window",
+        "square",
+        "wide",
+        "glass",
+        "detailed",
+        "bars",
+        "double"
+      ],
+      "description": "Double-width wall with a wide rectangular window divided by glazing bars",
+      "file": "core/kenney/kenney_building_kit/Models/GLB format/wall-window-wide-square-detailed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+x",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.9999998,
+        2.4,
+        0.20000017
+      ],
+      "sha256": "5890f4c4989a066117c062664fc6e41a5a9c455ccf8d63f50c4e7660bbf38b38",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Building Kit",
+        "source_url": "https://kenney.nl/assets/building-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_building_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
+        }
+      ]
+    },
+    {
+      "id": "terrain/patch_grass",
+      "kind": "prop",
+      "tags": [
+        "patch",
+        "grass",
+        "ground",
+        "green",
+        "flat",
+        "lawn"
+      ],
+      "description": "Flat irregular green grass patch on the ground",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/patch-grass.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.1200001,
+        0.0,
+        3.1200001
+      ],
+      "sha256": "ae22da8e00dfdf5c12969d9dc27bd0fad70d1c5dc2a8b32f8cf441833f0d203c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
+    },
+    {
+      "id": "terrain/patch_grass_large",
+      "kind": "prop",
+      "tags": [
+        "patch",
+        "grass",
+        "ground",
+        "green",
+        "flat",
+        "lawn",
+        "large"
+      ],
+      "description": "Larger flat irregular green grass patch on the ground",
+      "file": "core/kenney/kenney_survival_kit/Models/GLB format/patch-grass-large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.6,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.6399999,
+        0.0,
+        3.1200001
+      ],
+      "sha256": "458f467382babd3f0d075a8bef781119c8fead62f806366a274cbc0e7e65b3a1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Survival Kit",
+        "source_url": "https://kenney.nl/assets/survival-kit"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_survival_kit/Models/GLB format/Textures/colormap.png",
+          "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
+        }
+      ]
     },
     {
       "id": "vehicle/ambulance",
