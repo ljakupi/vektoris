@@ -186,7 +186,7 @@ impl Error {
                 "INVALID_TIME",
                 json!({ "time_s": time_s, "duration_s": duration_s }),
             ),
-            Self::Validate(_) => todo!("#98: VALIDATION_INPUT_INVALID"),
+            Self::Validate(_) => ("VALIDATION_INPUT_INVALID", json!({})),
         };
         vec![ErrorReport {
             code: code.to_owned(),

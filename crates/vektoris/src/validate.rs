@@ -5,10 +5,14 @@ use std::path::{Path, PathBuf};
 
 use vektoris_assets::catalog::Catalog;
 use vektoris_scene::BuiltScene;
-use vektoris_schema::ValidShot;
-use vektoris_validate::{Report, ValidationInput};
+use vektoris_schema::{AssetRef, GeneratorKind, ValidShot};
+use vektoris_validate::{
+    CatalogInfo, ObjectKind, Report, SceneObject, TimeRange, ValidationContext, ValidationInput,
+    default_validators, run_validators,
+};
 
 use crate::error::Error;
+use crate::shot::build_shot;
 
 /// Options for [`validate_shot`].
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -24,17 +28,79 @@ pub struct ValidateOptions {
 /// (`Error::AssetsMissing`), build errors (`Error::Build`); never for diagnostics, which
 /// are returned in the `Report`.
 pub fn validate_shot(path: &Path, options: &ValidateOptions) -> Result<Report, Error> {
-    let _ = (path, options);
-    todo!("#98: validate_shot")
+    let (shot, built) = build_shot(path, options.catalog.as_deref())?;
+    let catalog = match options.catalog.as_deref() {
+        Some(dir) => Catalog::load(dir),
+        None => Catalog::bundled(),
+    }
+    .map_err(Error::Catalog)?;
+    let input = validation_input(&shot, &built, &catalog);
+    let ctx = ValidationContext::new(input)?;
+    Ok(run_validators(&ctx, &default_validators()))
 }
 
-/// Maps a validated shot and its built scene to validator input (see issue #98 for the
-/// rules).
+/// Maps a validated shot and its built scene to validator input: one object per set and
+/// cast entry (kind from the entry, scale from the shot, catalog facts for `catalog:`
+/// assets), `require_in_frame` in shot order, the output size and the whole shot as the
+/// time range `[0, duration_s)`.
 pub fn validation_input<'a>(
     shot: &ValidShot,
     built: &'a BuiltScene,
     catalog: &Catalog,
 ) -> ValidationInput<'a> {
-    let _ = (shot, built, catalog);
-    todo!("#98: validation_input")
+    let data = shot.shot();
+    let catalog_info = |asset: &AssetRef| match asset {
+        AssetRef::Catalog { category, name } => {
+            let id = format!("{category}/{name}");
+            catalog.get(&id).map(|entry| CatalogInfo {
+                id,
+                tags: entry.tags.clone(),
+                dimensions_m: entry.dimensions_m,
+            })
+        }
+        AssetRef::File(_) => None,
+    };
+    let mut objects = Vec::with_capacity(data.set.len() + data.cast.len());
+    for entry in &data.set {
+        let Some(&node) = built.objects.get(&entry.id) else {
+            continue;
+        };
+        let (kind, catalog) = match (&entry.asset, entry.primitive, entry.generator) {
+            (Some(asset), _, _) => (ObjectKind::Prop, catalog_info(asset)),
+            (None, Some(_), _) => (ObjectKind::Primitive, None),
+            (None, None, Some(GeneratorKind::Room)) => (ObjectKind::Room, None),
+            (None, None, Some(GeneratorKind::Ground)) => (ObjectKind::Ground, None),
+            (None, None, None) => continue,
+        };
+        objects.push(SceneObject {
+            id: entry.id.clone(),
+            node,
+            kind,
+            scale: entry.scale,
+            catalog,
+        });
+    }
+    for entry in &data.cast {
+        let Some(&node) = built.objects.get(&entry.id) else {
+            continue;
+        };
+        objects.push(SceneObject {
+            id: entry.id.clone(),
+            node,
+            kind: ObjectKind::Character,
+            scale: entry.scale,
+            catalog: catalog_info(&entry.asset),
+        });
+    }
+    objects.sort_by(|a, b| a.id.cmp(&b.id));
+    ValidationInput {
+        scene: &built.scene,
+        objects,
+        required_in_frame: data.require_in_frame.clone(),
+        output_px: [data.output.width_px, data.output.height_px],
+        time_range: TimeRange {
+            from_s: 0.0,
+            to_s: data.duration_s,
+        },
+    }
 }
