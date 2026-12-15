@@ -2,8 +2,9 @@
 
 use std::collections::BTreeMap;
 
-use vektoris_camera::Camera;
-use vektoris_schema::CameraSpec;
+use vektoris_camera::{Camera, Lens};
+use vektoris_core::glam::Vec3;
+use vektoris_schema::{CameraSpec, LookAt};
 
 use crate::build::BuildError;
 use crate::scene::{NodeId, Scene};
@@ -24,6 +25,51 @@ pub fn camera_from_spec(
     objects: &BTreeMap<String, NodeId>,
     scene: &Scene,
 ) -> Result<Camera, BuildError> {
-    let _ = (spec, objects, scene);
-    todo!("#22: camera from the shot's camera spec")
+    let lens = Lens {
+        focal_length_mm: spec.focal_length_mm,
+        sensor_mm: spec.sensor_mm,
+        near_m: spec.near_m,
+        far_m: spec.far_m,
+    };
+    lens.validate()?;
+    let target = match &spec.look_at {
+        LookAt::Point(point) => Vec3::from_array(*point),
+        LookAt::Object(id) => object_center(id, objects, scene),
+    };
+    Ok(Camera::look_at(
+        Vec3::from_array(spec.position_m),
+        target,
+        lens,
+    )?)
+}
+
+/// The centre of the world bounds of the drawn meshes below the object's group node, or
+/// the group node's world position when none is drawn.
+fn object_center(id: &str, objects: &BTreeMap<String, NodeId>, scene: &Scene) -> Vec3 {
+    // A validated shot only references existing objects; fall back to the origin otherwise.
+    let Some(&group) = objects.get(id) else {
+        return Vec3::ZERO;
+    };
+    scene
+        .draw_list()
+        .iter()
+        .filter(|item| is_within(scene, item.node, group))
+        .map(|item| scene.mesh(item.mesh).bounds().transformed(&item.world))
+        .reduce(|a, b| a.union(&b))
+        .map_or_else(
+            || scene.world_matrix(group).transform_point3(Vec3::ZERO),
+            |bounds| bounds.center(),
+        )
+}
+
+/// Whether `node` is `group` or one of its descendants.
+fn is_within(scene: &Scene, node: NodeId, group: NodeId) -> bool {
+    let mut current = Some(node);
+    while let Some(id) = current {
+        if id == group {
+            return true;
+        }
+        current = scene.node(id).parent;
+    }
+    false
 }
