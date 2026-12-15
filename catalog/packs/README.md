@@ -61,8 +61,9 @@ ignored.
 Every model of a Kenney kit becomes one catalog entry (`catalog/core/kenney/<pack>/`).
 Manifests: `kenney_furniture_kit.json` (140 models), `kenney_city_kit_suburban.json`
 (40 models), `kenney_city_kit_commercial.json` (41), `kenney_city_kit_roads.json` (95),
-`kenney_car_kit.json` (50), `kenney_survival_kit.json` (80), `kenney_building_kit.json` (79). Later catalog issues add their kits with the same rules and
-append a row to `catalog/LICENSES/kenney.md`.
+`kenney_car_kit.json` (50), `kenney_survival_kit.json` (80), `kenney_building_kit.json`
+(79). Later catalog issues add their kits with the same rules and append a row to
+`catalog/LICENSES/kenney.md`.
 
 ### IDs and categories
 
@@ -82,20 +83,20 @@ append a row to `catalog/LICENSES/kenney.md`.
   -> `building/low_detail_wide_<x>`. City Kit Roads: `tile-slantHigh` ->
   `road/tile_slant_high`. Car Kit: `cone`, `cone-flat` -> `street/traffic_cone`,
   `street/traffic_cone_flat`; `box` -> `prop/cardboard_box` (`prop/box` stays free for the
-  Survival Kit). Survival Kit: `fence*`, `floor*`, `metal-panel*` -> `structure/camp_<name>`;
-  `structure` -> `structure/camp_shelter`, `structure-<x>` -> `structure/camp_shelter_<x>`;
-  `grass` -> `nature/grass_clump`, `grass-large` -> `nature/grass_clump_large`; `tree`,
-  `tree-tall`, `tree-autumn`, `tree-autumn-tall` -> `nature/tree_pine`, `tree_pine_tall`,
-  `tree_pine_autumn`, `tree_pine_autumn_tall`; other `tree-*` and `rock-*` ->
-  `nature/<name>`; `patch-grass*` -> `terrain/patch_grass*`; everything else -> `prop/<name>`.
-  Building Kit: every file -> `structure/<name>`.
+  Survival Kit). Survival Kit: `fence*`, `floor*`, `metal-panel*` ->
+  `structure/camp_<name>`; `structure` -> `structure/camp_shelter`, `structure-<x>` ->
+  `structure/camp_shelter_<x>`; `grass` -> `nature/grass_clump`, `grass-large` ->
+  `nature/grass_clump_large`; `tree`, `tree-tall`, `tree-autumn`, `tree-autumn-tall` ->
+  `nature/tree_pine`, `tree_pine_tall`, `tree_pine_autumn`, `tree_pine_autumn_tall`; other
+  `tree-*` and `rock-*` -> `nature/<name>`; `patch-grass*` -> `terrain/patch_grass*`;
+  everything else -> `prop/<name>`. Building Kit: every file -> `structure/<name>`.
 - Categories: `furniture` (indoor furniture, appliances, electronics, decor), `structure`
   (modular building parts: walls, floors, doorways, doors, windows, stairs, fences,
   gates, bridges), `building` (complete buildings), `street` (urban street props and
   paving, street furniture, signs, lights, poles, cones), `nature` (trees, plants, rocks),
   `road` (road, bridge and tile pieces), `vehicle` (cars, trucks, tractors, karts, wheels
-  and car parts); `prop` (loose props: camp gear, tools, containers, tents), `terrain` (flat ground
-  patches); later `food`, `kitchenware`.
+  and car parts); `prop` (loose props: camp gear, tools, containers, tents), `terrain`
+  (flat ground patches); later `food`, `kitchenware`.
 - Furniture Kit room pieces (`wall*`, `floor*`, `doorway*`, `paneling`, `stairs*`) are
   `structure/interior_<name>`; the plain names `structure/wall`, `structure/floor_half`,
   ... stay free for the Building Kit.
@@ -145,10 +146,10 @@ corner columns and plinths sit on the +X/+Z outer corner, the siding ribs of `pl
 overhanging lip of `border*` and the parapets of `roof_flat_*` are on +X), while the nails
 of `barricade_*` and the bolts of `plating_detailed*` are on the -X (inner) face. With
 `forward: +x` walls run along X and their outside faces +Z. Windows, doorways and doors are
-the same on both faces. After normalisation the only pieces whose
-detail faces -Z are the barricades (planks and nails) and the bolt heads of
-`plating_detailed*`: that is the inner side, as in a house seen from the front. The Survival Kit stays `+z` (the `chest` clasp is on +Z, the hinges on
--Z; most other pieces are symmetric).
+the same on both faces. After normalisation the only pieces whose detail faces -Z are the
+barricades (planks and nails) and the bolt heads of `plating_detailed*`: that is the inner
+side, as in a house seen from the front. The Survival Kit stays `+z` (the `chest` clasp is
+on +Z, the hinges on -Z; most other pieces are symmetric).
 
 #### Scale: Furniture Kit
 
@@ -232,6 +233,9 @@ modular `camp_*` pieces form a grid of 0.5 raw units = 1.3 m per cell.
 Allowed range from wall and door: about 0.96-1.09. **Chosen: 1.0** (the kit is already in
 metres; a module is 2 m wide, "wide" pieces 4 m). **Forward axis: `+x`**, reasoning above.
 Every file is grounded on the centre of its own bounding box, so pieces that are
-off-centre in the source (barricades, `border*`, `roof_flat_side/corner/corner_inner`,
-`floor_quarter`, gutter elbows, stairs) lose that offset; the agent guide §6 gives the
-offsets to restore their place.
+off-centre in the source lose that offset. The agent guide §6 gives, for each of them, the
+position that restores its place next to its neighbour: `wall_corner*` (including the
+column variants), `border*`, `barricade_*`, `roof_flat_side`, `roof_flat_corner*`,
+`floor_quarter`, `stairs_*_short` and the gutter elbows. The Survival Kit has the same
+effect for `camp_fence*`, `camp_shelter_metal_wall` and `camp_shelter_metal_doorway`.
+Zero-thickness `terrain/patch_grass*` needs `y = 0.01` over a ground.

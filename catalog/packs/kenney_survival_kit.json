@@ -543,10 +543,9 @@
         "boulder",
         "grey",
         "cluster",
-        "low",
         "wide"
       ],
-      "description": "Low wide grey rock cluster of several blocky boulders"
+      "description": "Grey rock cluster of several boulders around a taller central column"
     },
     {
       "path": "Models/GLB format/rock-c.glb",
@@ -573,7 +572,7 @@
         "sand",
         "tan"
       ],
-      "description": "Wide low flat tan rock slab with a hexagonal top and a few small stones"
+      "description": "Wide low flat tan rock slab with an irregular two-lobed top and a few small stones"
     },
     {
       "path": "Models/GLB format/rock-flat-grass.glb",
@@ -615,10 +614,9 @@
         "sandy",
         "tan",
         "cluster",
-        "low",
         "wide"
       ],
-      "description": "Low wide sandy tan rock cluster of several blocky boulders"
+      "description": "Sandy tan rock cluster of several boulders around a taller central column"
     },
     {
       "path": "Models/GLB format/rock-sand-c.glb",
@@ -1076,9 +1074,9 @@
         "stump",
         "wood",
         "broken",
-        "tan"
+        "brown"
       ],
-      "description": "Short broken tree stump in tan wood with a jagged rim"
+      "description": "Short broken tree stump in brown wood with a jagged rim and a tan cut top"
     },
     {
       "path": "Models/GLB format/workbench.glb",
@@ -1092,7 +1090,7 @@
         "wood",
         "hammer"
       ],
-      "description": "Wooden workbench with a hammer and a plank on top"
+      "description": "Wooden workbench with a hammer and a curled tan sheet on top"
     },
     {
       "path": "Models/GLB format/workbench-anvil.glb",

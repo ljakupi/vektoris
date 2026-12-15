@@ -441,7 +441,7 @@ real-world size (a fence 1.35 m, a barrel 0.9 m) and the Building Kit already is
 | Category | Holds | Example IDs |
 |---|---|---|
 | `furniture` | Indoor furniture, appliances, electronics, decor | `furniture/chair`, `furniture/lounge_sofa`, `furniture/bed_double`, `furniture/kitchen_fridge`, `furniture/lamp_round_floor`, `furniture/teddy_bear` |
-| `structure` | Modular building parts, in three families that do not fit each other: Furniture Kit interior walls, floors, doorways, stairs (`interior_*`); Survival Kit camp pieces (`camp_*`: fences, floor tiles, metal panels, wooden and metal shelter frames `camp_shelter*`); Building Kit parts (no prefix: walls, window walls, doorways, doors, corners, columns, floors, stairs, roof slabs, borders, gutters, siding `plating*`, `barricade_*`). Also garden fences and shop awnings and overhangs | `structure/interior_doorway`, `structure/interior_wall`, `structure/fence`, `structure/detail_awning`, `structure/camp_fence`, `structure/camp_shelter`, `structure/wall`, `structure/wall_window_square`, `structure/wall_doorway_square`, `structure/door_rotate_square_a`, `structure/stairs_open`, `structure/roof_flat_center` |
+| `structure` | Modular building parts, in three families that do not fit each other: Furniture Kit interior walls, floors, doorways, stairs (`interior_*`); Survival Kit camp pieces (`camp_*`: fences, floor tiles, metal panels, wooden and metal shelter frames `camp_shelter*`); Building Kit parts (`wall*`, `door_rotate_*`, `floor*`, `stairs_*`, `roof_flat_*`, `border*`, `column*`, `gutter_vertical*`, `plating*`, `barricade_*`, `detail_pipe`). Also garden fences and shop awnings and overhangs | `structure/interior_doorway`, `structure/interior_wall`, `structure/fence`, `structure/detail_awning`, `structure/camp_fence`, `structure/camp_shelter`, `structure/wall`, `structure/wall_window_square`, `structure/wall_doorway_square`, `structure/door_rotate_square_a`, `structure/stairs_open`, `structure/roof_flat_center` |
 | `building` | Suburban houses `house_a` to `house_u`; commercial buildings `commercial_a` to `commercial_n`, skyscrapers `skyscraper_a` to `skyscraper_e`, and `low_detail_*` towers and blocks (tags `background`, `distant`) for the far distance | `building/house_a`, `building/house_u`, `building/commercial_a`, `building/skyscraper_a`, `building/low_detail_a` |
 | `street` | Street and garden props: paths, driveways, planter; street lights, traffic lights, road signs, cones, barriers, dumpster, utility poles, parasols | `street/path_long`, `street/driveway_long`, `street/planter`, `street/light_square`, `street/traffic_light`, `street/road_sign_stop`, `street/construction_cone`, `street/dumpster`, `street/traffic_cone` |
 | `road` | Road tiles on a 6 m grid (straight, bends, crossroads, T-junctions, roundabout, crossing, ramps, bridge), `*_barrier` guard strips, bridge pillars, `tile_*` blocks. Larger pieces span 2-3 cells (`road_curve` 12 x 12 m, `road_split` 6 x 12 m, `road_slant_curve` 12 x 6 m, `road_roundabout` 18 x 18 m); read `dimensions_m` | `road/road_straight`, `road/road_crossroad`, `road/road_roundabout`, `road/road_bridge` |
@@ -473,34 +473,59 @@ Facing and directions (at `yaw_deg: 0`):
 
 **Survival Kit** (`prop/*`, `nature/*`, `terrain/*`, `structure/camp_*`): faces **+Z** (the
 `prop/chest` clasp is at the front; most pieces are symmetric). `structure/camp_*` pieces
-share a grid of 1.3 m; the thin ones (`camp_fence*`, `camp_metal_panel*`,
-`camp_shelter_metal_wall`, `camp_shelter_metal_doorway`) belong on the edge of a shelter
-frame: at `yaw_deg: 0` put them 0.6 m behind the frame (`z` of the frame minus 0.6).
+share a grid of 1.3 m. Every file is placed by the centre of its own bounding box, so the
+pieces that sit at the edge of a shelter frame in the kit need an offset: at `yaw_deg: 0`,
+for a frame (`camp_shelter*`) at `position_m` `(x, y, z)`, put `camp_fence` and
+`camp_fence_doorway` at `z - 0.59`, `camp_fence_fortified`, `camp_shelter_metal_wall` and
+`camp_shelter_metal_doorway` at `z - 0.58` (same `x`, `y`). `camp_metal_panel*` and the other
+frame pieces are centred and need no offset. `terrain/patch_grass*` has zero thickness and
+z-fights with a ground at `y = 0`: place it at `y: 0.01`.
 
-**Building Kit** (`structure/*` without prefix): at `yaw_deg: 0` walls, window walls,
-doorways, floors and roofs run along **X** and their outside faces **+Z**; a wall is
-2.0 m wide, a `wall_*wide*` piece 4.0 m, `wall_half` 1.0 m. `wall_window_*`,
-`wall_doorway_*` and `door_rotate_*` look the same from both faces; the door
-(0.93 m wide, closed) has its hinges at +X and fits the doorway of the same `position_m`.
+**Building Kit**: the `structure/` IDs `barricade_*`, `border*`, `column*`, `detail_pipe`,
+`door_rotate_*`, `floor*`, `gutter_vertical*`, `plating*`, `roof_flat_*`, `stairs_*` and
+`wall*` (the Furniture Kit's are `interior_*`; `fence*` and `detail_awning` belong to other
+kits). At `yaw_deg: 0` walls, window walls, doorways, floors and roofs run along **X** and
+their outside faces **+Z**; a wall is 2.0 m wide and 2.4 m high, a `wall_*wide*` piece 4.0 m,
+`wall_half` 1.0 m. `wall_window_*`, `wall_doorway_*` and `door_rotate_*` look the same from
+both faces; the window glass is an opaque pane in the middle of the wall. Doors are closed,
+0.93 m wide, with the hinges at +X, and fit the doorway of the same `position_m`:
+`door_rotate_square_*` fits `wall_doorway_square`, `door_rotate_round_*` fits
+`wall_doorway_round`; no door fits `wall_doorway_wide_*` (its opening is far wider than a door).
+
 Every file is placed by the centre of its own bounding box, so off-centre pieces need an
-offset (checked in `vektoris preview` against `wall` at `z = 0`):
+offset. All values were checked in `vektoris preview` against a 2.0 m `wall` (or `border`)
+at `(xn, 0, zn)` and give a continuous facade at `yaw_deg: 0`:
 
-- `wall_corner*`: the outer corner is at -X, +Z. Put the piece 0.95 m behind the facade
-  line (`z` of the walls minus 0.95) and 2.0 m left of the next wall piece: its arm along X
-  continues the facade.
-- `barricade_*`: planks and nails face -Z (the inside); `z` = wall `z` minus 0.04. Height
-  `y` for `wall_window_square`: `barricade_window_a` 0.82, `_b` 0.76, `_c` 0.62; for
-  `wall_doorway_square`: `barricade_doorway_a` 0.32, `_b` 0.26, `_c` 0.18.
-- `border*`: a ledge outside the wall; `z` = wall `z` plus 0.15; `y` 0 for a base, 2.1 for
-  a top cornice (a `border` is 0.3 m high, `border_high` 0.5 m).
-- `roof_flat_center` is a 2.0 x 2.0 slab; put it at `y: 2.4` on 2.4 m walls. For a neighbouring
-  `roof_flat_side` (raised edge at +Z) use the slab centre with `z` plus 0.1. For
-  `roof_flat_corner` and `roof_flat_corner_inner` (raised edge or block at the -X, +Z corner)
-  use the slab centre with `x` minus 0.1 and `z` plus 0.1.
-- `stairs_*` climb towards **-X** (the high end is at -X); use `yaw_deg: 180` to climb
-  towards +X. `*_short` are half height.
-- `gutter_vertical_bottom` leads out to +X, `gutter_vertical_top` opens towards -X.
-- `plating*` has its ribs on +Z and bolts (detailed) on -Z.
+| Piece | x | y | z |
+|---|---|---|---|
+| `wall_corner`, `_round`, `_diagonal` (left end; the outer corner is at -X, +Z) | `xn - 2.0` | 0 | `zn - 0.95` |
+| `wall_corner_column` | `xn - 2.0375` | 0 | `zn - 0.9125` |
+| `wall_corner_column_bottom` | `xn - 2.0625` | 0 | `zn - 0.8875` |
+| `wall_corner_column_small` | `xn - 1.539` | 0 | `zn - 0.4125` |
+| `wall_corner_column_small_bottom` | `xn - 1.5625` | 0 | `zn - 0.3875` |
+| any `wall_corner*` as the right end: `yaw_deg: 90` | mirror: `xn + `the value above | 0 | same as above |
+| `border`, `border_high` (a ledge outside the wall) | `xn` | 0 (base), 2.1 or 1.9 (top cornice on a 2.4 m wall) | `zn + 0.15` |
+| `border_corner`, `_diagonal`, `_round`, `border_high_corner`, `_diagonal`, `_round` (left of a `border` at `xn`) | `xn - 2.1` | as the border | `zn - 0.85` |
+| `border_corner_small`, `border_high_corner_small` | `xn - 1.6` | as the border | `zn - 0.35` |
+| `barricade_window_a`, `_b`, on the inside (nails face -Z) | `xn` | 0.82, 0.76 | `zn - 0.04` |
+| `barricade_window_c`, on the inside | `xn` | 0.62 | `zn - 0.06` |
+| `barricade_window_a`, `_b`, on the outside: `yaw_deg: 180` | `xn` | 0.82, 0.76 | `zn + 0.04` |
+| `barricade_window_c`, on the outside: `yaw_deg: 180` | `xn` | 0.62 | `zn + 0.06` |
+| `barricade_doorway_a`, `_b`, `_c` (on the inside; visible from both sides) | `xn` | 0.32, 0.26, 0.18 | `zn - 0.04` (`_c`: `zn - 0.06`) |
+| `roof_flat_side` (raised edge at +Z), next to a `roof_flat_center` slab at `(xs, ys, zs)` | `xs` | `ys` | `zs + 0.1` |
+| `roof_flat_corner`, `roof_flat_corner_inner` (corner at -X, +Z) | `xs - 0.1` | `ys` | `zs + 0.1` |
+| `floor_quarter` (covers the +X half of a `floor_half` at `xh`) | `xh + 0.5` | as the floor | same |
+| `stairs_*_short` (covers the low, +X half of a long stair at `xl`) | `xl + 1.0` | as the stair | same |
+| `gutter_vertical_bottom` (elbow below a pipe at `(xp, yp, zp)`, outlet to +X) | `xp + 0.05` | `yp - 0.3` | `zp` |
+| `gutter_vertical_top` (elbow on a pipe whose top is at `yt`, opens to -X) | `xp - 0.05` | `yt` | `zp` |
+
+Notes: a `wall_corner*` left of a `*wide*` piece moves 1.0 m further to -X (`xn` is the centre of
+that piece, which is 4.0 m wide), left of a `wall_half` 0.5 m less. A `roof_flat_center` goes
+at `y: 2.4` on 2.4 m walls. The window glass is opaque, so a barricade on the inside of a
+window cannot be seen from +Z; use the outside variant to show it from the front.
+`border` is 0.3 m high, `border_high` 0.5 m. Stairs climb towards **-X** (`yaw_deg: 180` to
+climb towards +X); `*_short` are half height. `plating*` has its ribs on +Z and the bolts of
+the `_detailed` ones on -Z.
 
 ```json shot
 {
@@ -513,11 +538,11 @@ offset (checked in `vektoris preview` against `wall` at `z = 0`):
     { "id": "doorway", "asset": "catalog:structure/wall_doorway_square", "position_m": [-2.0, 0.0, 0.0] },
     { "id": "door", "asset": "catalog:structure/door_rotate_square_a", "position_m": [-2.0, 0.0, 0.0] },
     { "id": "window", "asset": "catalog:structure/wall_window_square", "position_m": [0.0, 0.0, 0.0] },
-    { "id": "boards", "asset": "catalog:structure/barricade_window_a", "position_m": [0.0, 0.82, -0.04] },
+    { "id": "boards", "asset": "catalog:structure/barricade_window_a", "position_m": [0.0, 0.82, 0.04], "yaw_deg": 180.0 },
     { "id": "wall", "asset": "catalog:structure/wall", "position_m": [2.0, 0.0, 0.0] },
     { "id": "roof", "asset": "catalog:structure/roof_flat_center", "position_m": [0.0, 2.4, -1.0] }
   ],
-  "camera": { "position_m": [0.0, 1.8, 9.0], "look_at": [-1.0, 1.2, 0.0], "focal_length_mm": 28.0 }
+  "camera": { "position_m": [0.0, 5.0, 9.0], "look_at": [-1.0, 1.2, 0.0], "focal_length_mm": 28.0 }
 }
 ```
 
