@@ -76,17 +76,17 @@ The dependency graph is layered and acyclic. Arrows mean "depends on".
 
 ```
 vektoris-core      ← glam 0.33, serde, thiserror
-vektoris-schema    → core            (+ serde_json, ron, schemars)
+vektoris-schema    → core            (+ serde_json, ron, schemars, serde_path_to_error)
 vektoris-assets    → core            (+ gltf, sha2; network only behind feature `fetch`)
 vektoris-anim      → core
 vektoris-camera    → core
 vektoris-scene     → core, schema, assets, anim, camera
-vektoris-validate  → core, scene     (+ parry3d)
+vektoris-validate  → core, scene, camera (+ parry3d)
 vektoris-render    → core, scene, camera (+ wgpu, pollster, bytemuck, image)
-vektoris           → all library crates (public facade, re-exports)
-vektoris-cli       → vektoris        (+ clap, anyhow)        binary `vektoris`
+vektoris           → all library crates (+ image, thiserror)  (public facade, re-exports)
+vektoris-cli       → vektoris        (+ clap, anyhow, serde, serde_json)  binary `vektoris`
 vektoris-mcp       → vektoris        (+ rmcp, tokio, anyhow) binary `vektoris-mcp`
-vektoris-testkit   ← image, serde    (dev-dependency only: golden images, fixture paths)
+vektoris-testkit   ← image, serde, serde_json, thiserror (dev-dependency only: golden images, fixture paths)
 tests/ (vektoris-tests)              workspace-level tests and test data
 ```
 
@@ -101,6 +101,9 @@ Rules:
   scene never enable it, so "no network during rendering" holds at build time.
 - **Schema types are plain data** (arrays of `f32`, strings, enums). Conversion into
   `glam` types happens in `scene`. This keeps the JSON Schema clean.
+- `validate → camera` is an owner decision (2026-12-15, #25): the framing validator
+  projects through `vektoris_camera::Camera`. Layering is unchanged, since validate
+  already reached camera through scene.
 - These rules are enforced by `tests/boundaries.rs`.
 
 ### Library versions (verified December 2026)
@@ -162,9 +165,11 @@ Full text: [`docs/conventions.md`](conventions.md). Summary:
   furniture and street props, starter clips. The **full catalog** is published as
   hash-pinned release assets of this repository under `catalog-v<N>` tags, and downloads
   on first use to the user cache directory.
-- **Catalog index (`catalog/index.json`):** ID, tags, description, real-world dimensions,
-  bounding box, pivot and ground point, forward axis, license, source, source URL, content
-  hash (SHA-256), and for seats a seat anchor.
+- **Catalog index (`catalog/index.json`):** ID, kind, tags, description, source file and
+  location (bundled or downloaded), normalisation (scale, up and forward axes, offset;
+  the ground point ends at the origin), real-world dimensions, license (with author,
+  source and source URL), content hash (SHA-256) and hash-pinned dependency files. Seat
+  anchors for seats are planned (Phase 4).
 - **Search:** deterministic token and tag scoring over ID, tags and description; filters
   by category; ranked results with dimensions. No embeddings in v1.
 - **Asset requests:** when nothing fits, a structured "asset missing" result with
@@ -237,7 +242,10 @@ Full text: [`docs/conventions.md`](conventions.md). Summary:
 - **Previz pass:** flat or clay shading, soft shadows (shadow map + PCF), clear
   silhouettes.
 - **Preview stills:** camera view at chosen times, top-down plan, side elevation,
-  combined into one contact sheet.
+  combined into one contact sheet with captions, object labels and a camera marker on
+  plan and elevation (#32, #100, `vektoris preview` #34). Preview does not run the
+  validators (owner decision, 2026-12-15). Scenes are static in Phase 3, so every chosen
+  time shows the same scene; the times become meaningful with motion in Phase 4.
 - **Optional depth pass** (linear metres, 16-bit PNG).
 - **Output:** PNG frames always. With `ffmpeg` on the PATH, also MP4 (H.264). Without it
   the frames are the deliverable and the result says so.
@@ -245,15 +253,27 @@ Full text: [`docs/conventions.md`](conventions.md). Summary:
 ### 5.9 Spatial validators
 
 Run before rendering. Each diagnostic has a stable `code`, `severity`
-(`error`/`warning`/`info`), object IDs, time range, a message and a suggested fix, as JSON
-and as text.
+(`error`/`warning`/`info`), object IDs, time range, a message, a suggested fix and
+numeric details, as JSON and as text.
 
-- **Framing:** required subjects in frame and not cropped.
-- **Camera clearance:** camera path never enters geometry.
-- **Line of sight:** subject not hidden behind other objects.
+**Time ranges.** Scenes are static in Phase 3, so the validators check one evaluated
+scene and every diagnostic covers the whole shot, `[0, duration_s)`. Time ranges
+shorter than the shot become meaningful with motion in Phase 4 (per-frame evaluation).
+
+- **Framing:** required subjects in frame and not cropped. The subjects are the shot's
+  `require_in_frame` list (planned in Phase 3, #97); omitted means an empty list, so
+  nothing is checked unless the agent names subjects.
+- **Camera clearance:** the camera is not inside, below or too close to geometry. Phase 3
+  checks the one static camera position; camera paths are checked with camera moves
+  (Phase 5).
+- **Line of sight:** required subjects (`require_in_frame`) not hidden behind other
+  objects.
 - **Ground contact:** nothing floating or sunk.
 - **Interpenetration:** objects and characters do not overlap.
-- **Scale sanity:** sizes plausible against catalog dimensions and a reference table.
+- **Scale sanity:** the height of each catalog object is checked against a reference
+  height table per class (chair, door, person, …), and catalog scale factors far from 1
+  are reported (#31). Catalog sizes are already real-world, so a check of world size
+  against `dimensions_m × scale` would always pass and is not done.
 - **Motion sanity (Phase 4):** walking speed matches clip, no teleporting.
 
 ### 5.10 Agent interface
@@ -268,7 +288,9 @@ and as text.
 
 ## 6. Shot file sketch
 
-Illustrative; the Phase 2 schema issues define the exact fields.
+The exact, current fields are documented in `docs/agent-guide.md` §4 and in the JSON
+Schema (`docs/schema/shot.schema.json`). A static shot in the merged schema (the catalog
+IDs are examples):
 
 ```json
 {
@@ -284,19 +306,42 @@ Illustrative; the Phase 2 schema issues define the exact fields.
   "cast": [
     { "id": "hero", "asset": "catalog:characters/regular_female", "position_m": [-2.0, 0.0, 1.5] }
   ],
+  "camera": {
+    "position_m": [2.0, 1.5, 1.6],
+    "look_at": "hero",
+    "focal_length_mm": 35
+  }
+}
+```
+
+`look_at` is an object ID (`"hero"`) or a point `[x, y, z]` in metres. Omitted
+`lighting` means the default rig; `lighting` takes `ambient` and `lights` (directional).
+
+Planned additions, illustrative (not accepted by the schema yet; unknown fields are
+rejected):
+
+```json
+{
+  "require_in_frame": ["hero"],
   "actions": [
     { "who": "hero", "clip": "walk", "path_m": [[-2.0, 0.0, 1.5], [0.6, 0.0, 0.8]], "from_s": 0, "to_s": 4 },
     { "who": "hero", "clip": "sit", "seat": "chair_1", "from_s": 4, "to_s": 6 }
   ],
   "camera": {
-    "focal_length_mm": 35,
-    "move": { "type": "dolly", "from_m": [3.0, 1.5, 3.0], "to_m": [2.0, 1.4, 2.2] },
-    "look_at": { "target": "hero" }
+    "move": { "type": "dolly", "from_m": [2.0, 1.5, 1.6], "to_m": [1.5, 1.4, 1.2] },
+    "look_at": "hero",
+    "focal_length_mm": 35
   },
-  "lighting": { "preset": "day_interior" },
-  "require_in_frame": ["hero"]
+  "lighting": { "preset": "day_interior" }
 }
 ```
+
+- `require_in_frame` (Phase 3, #97): IDs of set or cast objects that framing and line of
+  sight check. Optional; omitted means an empty list.
+- `actions` (Phase 4): clips, paths and seat anchors.
+- `camera.move` (Phase 5): replaces `position_m`; `look_at` overrides the move's
+  orientation when present.
+- `lighting.preset` (Phase 5): named light presets.
 
 ---
 
@@ -344,8 +389,8 @@ The first two need an LLM evaluation harness (Phase 6).
 |---|---|---|
 | 1. Foundations | Core conventions and types (units, transforms, CPU mesh, AABB); lens model and look-at camera; headless `wgpu` device and offscreen target with readback; glTF static meshes with hierarchy and base colours; flat/clay shading with directional + ambient light; PNG output; conformance sample set | Sample glTF scenes render and match approved references |
 | 2. Schema and catalog | Shot schema (JSON and RON) with field-path errors; JSON Schema export; catalog index, search, normalisation rules; core set from Kenney (and Quaternius props); primitives; room generator; scene builder (shot → scene); still rendering from a shot; docs examples validated against the schema; end-to-end test harness; skeleton compatibility spike | A static scene is composed from a shot file using catalog IDs only and renders |
-| 3. Validators and previews | Diagnostics model; framing, clearance, line-of-sight, ground-contact, interpenetration and scale validators on `parry3d`; contact sheets (camera, plan, elevation); CLI `validate`, `preview`, `schema` | Known-bad scenes produce the expected diagnostics |
-| 4. Characters and motion | Standard rig, skinning, base characters, mannequin, clip playback, blending, path following, seat anchors, motion-sanity validator; validators extended to skinned characters | A character walks a path and sits, with no visible skinning errors |
+| 3. Validators and previews | Diagnostics model; `require_in_frame` shot field; framing, clearance, line-of-sight, ground-contact, interpenetration and scale validators on `parry3d`; `validate_shot` and the validator case harness; orthographic plan and elevation views; contact sheets (camera, plan, elevation); CLI `validate`, `preview`, `schema`. Scenes are static, so diagnostics cover the whole shot | Known-bad scenes produce the expected diagnostics |
+| 4. Characters and motion | Standard rig, skinning, base characters, mannequin, clip playback, blending, path following, seat anchors, motion-sanity validator; validators extended to skinned characters; per-frame evaluation, so diagnostics get time ranges shorter than the shot | A character walks a path and sits, with no visible skinning errors |
 | 5. Camera, lighting, video | Camera moves, framing helpers, light presets, shadows, `ffmpeg` encoding, depth pass, Blender numeric ground truth, CLI `render` | A full animated shot renders to video and matches the Blender ground truth |
 | 6. Agent interface | MCP server, full-catalog release and first-use download, asset request and approval flow, sequence files, LLM evaluation harness, agent-guide completeness | An LLM composes and renders a three-shot sequence using only the guide |
 
@@ -367,6 +412,10 @@ The first two need an LLM evaluation harness (Phase 6).
 | Fallback character | Built-in clay mannequin on the standard skeleton |
 | Video | PNG frames always; MP4 through `ffmpeg` when installed |
 | Collision queries | `parry3d` (shares glam 0.33) |
+| Validate → camera | Allowed (2026-12-15): `validate → core, scene, camera (+ parry3d)` |
+| Required subjects | `require_in_frame`, default empty: framing and line of sight check only listed IDs (2026-12-15) |
+| Phase 3 time ranges | Static scenes: diagnostics cover the whole shot; shorter ranges with motion in Phase 4 (2026-12-15) |
+| Preview | `vektoris preview` does not run the validators (2026-12-15) |
 | Golden images | Reference machine only; human approval; issue pauses before merge |
 | CI | None; `scripts/gate.sh` locally |
 | Parallel development | At most 2 issues at once; one `target/` per worktree (a shared `build-dir` served stale binaries) |
