@@ -3,12 +3,13 @@
 
 use vektoris_camera::Camera;
 use vektoris_core::color::{LinearRgb, Srgb8};
-use vektoris_core::glam::Mat4;
+use vektoris_core::glam::{Mat3, Mat4};
 use vektoris_scene::Scene;
 use wgpu::util::DeviceExt;
 
 use crate::context::GpuContext;
 use crate::error::RenderError;
+use crate::gpu_error::with_error_scopes;
 use crate::mesh_cache::{MeshCache, Vertex};
 use crate::readback::readback;
 
@@ -171,6 +172,13 @@ impl Renderer {
 
     /// Renders `scene` from `scene.camera` with aspect `width_px / height_px`.
     ///
+    /// Light directions are normalised on the CPU, so only their direction matters; a zero
+    /// direction contributes no light. Ambient light is unaffected.
+    ///
+    /// Normals use the cofactor matrix of the world transform's upper 3x3, which is finite
+    /// for every transform. A node flattened to a plane keeps the plane's normal; when the
+    /// transform has rank below 2 the shader falls back to +Y in world space.
+    ///
     /// # Errors
     /// [`RenderError::InvalidSize`] if a side is 0 or above the device limit; other
     /// [`RenderError`]s for GPU failures.
@@ -250,7 +258,7 @@ impl Renderer {
             };
             draws.push(DrawData {
                 world: item.world.to_cols_array_2d(),
-                normal: item.world.inverse().transpose().to_cols_array_2d(),
+                normal: normal_matrix(&item.world),
                 color: [color.r, color.g, color.b, 1.0],
             });
         }
@@ -276,7 +284,10 @@ impl Renderer {
             .directional
             .iter()
             .map(|l| LightData {
-                direction: [l.direction.x, l.direction.y, l.direction.z, 0.0],
+                direction: {
+                    let d = l.direction.normalize_or_zero();
+                    [d.x, d.y, d.z, 0.0]
+                },
                 color: [
                     l.color.r * l.intensity,
                     l.color.g * l.intensity,
@@ -387,16 +398,15 @@ fn view_projection(camera: &Camera, aspect: f32) -> Mat4 {
     camera.projection_matrix(aspect) * camera.view_matrix()
 }
 
-/// Runs `f` inside validation and out-of-memory error scopes and turns a captured GPU
-/// error into [`RenderError::Gpu`].
-fn with_error_scopes<T>(device: &wgpu::Device, f: impl FnOnce() -> T) -> Result<T, RenderError> {
-    let validation = device.push_error_scope(wgpu::ErrorFilter::Validation);
-    let memory = device.push_error_scope(wgpu::ErrorFilter::OutOfMemory);
-    let value = f();
-    let memory_error = pollster::block_on(memory.pop());
-    let validation_error = pollster::block_on(validation.pop());
-    match validation_error.or(memory_error) {
-        Some(e) => Err(RenderError::Gpu(e.to_string())),
-        None => Ok(value),
-    }
+/// Normal matrix for `world`: the cofactor matrix of its upper 3x3 (`det * inverse-transpose`),
+/// padded to 4x4. Same direction as the inverse transpose after normalisation, but defined
+/// for singular matrices (zero when the rank is below 2).
+fn normal_matrix(world: &Mat4) -> [[f32; 4]; 4] {
+    let m = Mat3::from_mat4(*world);
+    let cofactor = Mat3::from_cols(
+        m.y_axis.cross(m.z_axis),
+        m.z_axis.cross(m.x_axis),
+        m.x_axis.cross(m.y_axis),
+    );
+    Mat4::from_mat3(cofactor).to_cols_array_2d()
 }
