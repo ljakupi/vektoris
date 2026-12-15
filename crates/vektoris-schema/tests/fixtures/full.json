@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "shot": "kitchen_intro",
+  "duration_s": 4.5,
+  "fps": 24,
+  "output": { "width_px": 1920, "height_px": 1080 },
+  "set": [
+    {
+      "id": "kitchen",
+      "generator": "room",
+      "size_m": [5.0, 2.75, 4.0],
+      "color": "#d8d2c4",
+      "openings": [
+        { "wall": "south", "kind": "door", "offset_m": 0.5, "width_m": 0.9, "height_m": 2.1 },
+        { "wall": "east", "kind": "window", "width_m": 1.2, "height_m": 1.0, "sill_m": 1.0 }
+      ]
+    },
+    {
+      "id": "counter",
+      "primitive": "box",
+      "size_m": [2.0, 0.9, 0.6],
+      "color": "#8a6f4e",
+      "position_m": [0.0, 0.0, -1.5],
+      "rotation_deg": [0.0, 15.0, 0.0],
+      "scale": 1.25
+    },
+    {
+      "id": "chair",
+      "asset": "catalog:furniture/chair_wood_01",
+      "position_m": [1.0, 0.0, 0.5],
+      "yaw_deg": 90.0
+    }
+  ],
+  "cast": [
+    {
+      "id": "robot",
+      "asset": "file:props/robot.glb",
+      "position_m": [-1.5, 0.0, 1.0],
+      "yaw_deg": -45.0,
+      "scale": 0.5
+    }
+  ]
+}

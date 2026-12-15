@@ -23,6 +23,7 @@ fn allowed_normal() -> BTreeMap<&'static str, BTreeSet<&'static str>> {
                 "serde_json",
                 "ron",
                 "schemars",
+                "serde_path_to_error",
                 "thiserror",
             ],
         ),
