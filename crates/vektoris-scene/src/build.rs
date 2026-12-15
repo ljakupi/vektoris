@@ -8,7 +8,7 @@ use serde::Serialize;
 use vektoris_assets::catalog::{Catalog, CatalogError};
 use vektoris_assets::gltf_import::{ImportError, import_gltf};
 use vektoris_assets::search::{SearchHit, SearchQuery};
-use vektoris_camera::{Camera, Lens};
+use vektoris_camera::{Camera, CameraError, Lens};
 use vektoris_core::color::{LinearRgb, Srgb8};
 use vektoris_core::glam::{Quat, Vec3};
 use vektoris_core::mesh::Mesh;
@@ -383,6 +383,10 @@ pub enum BuildError {
     /// The scene graph rejected a node.
     #[error(transparent)]
     Scene(#[from] SceneError),
+    /// The shot's camera cannot be built: an invalid lens, or the camera is positioned at
+    /// its look-at target.
+    #[error("camera: {0}")]
+    Camera(#[from] CameraError),
 }
 
 /// A catalog ID that does not exist, with search candidates.
