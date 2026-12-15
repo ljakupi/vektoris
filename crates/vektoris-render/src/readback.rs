@@ -169,3 +169,6 @@ pub fn save_png(image: &image::RgbaImage, path: &Path) -> Result<(), RenderError
         .save_with_format(path, image::ImageFormat::Png)
         .map_err(|e| RenderError::Io(format!("{}: {e}", path.display())))
 }
+
+#[cfg(test)]
+mod tests;
