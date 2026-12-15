@@ -83,5 +83,25 @@ pub fn report_anyhow(err: &anyhow::Error, json: bool) -> ExitCode {
     ExitCode::from(EXIT_ENVIRONMENT)
 }
 
+/// Writes `text` to `out` and flushes it. Returns [`EXIT_OK`] on success.
+///
+/// If the write fails, writes one `error OUTPUT_WRITE_FAILED: …` line to `err_out`
+/// (a failure there is ignored) and returns [`EXIT_ENVIRONMENT`]. Never writes the
+/// error to `out`, also with `--json`: a broken stdout cannot carry the envelope.
+#[cfg_attr(
+    not(test),
+    expect(
+        dead_code,
+        reason = "RED stub of issue #127, used by the subcommands at GREEN"
+    )
+)]
+pub fn write_stdout(
+    _text: &str,
+    _out: &mut dyn std::io::Write,
+    _err_out: &mut dyn std::io::Write,
+) -> ExitCode {
+    todo!("issue #127")
+}
+
 #[cfg(test)]
 mod tests;

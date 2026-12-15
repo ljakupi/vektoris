@@ -1,16 +1,20 @@
-//! Unit tests of the shared CLI output helpers (issue #35, AC5).
+//! Unit tests of the shared CLI output helpers (issue #35, AC5; issue #127, AC1, AC2, AC4).
 //!
 //! Expected values come from the issue: `Render` → exit 2, every other error → exit 1;
 //! the `--json` envelope is `{"ok": false, "errors": [ErrorReport, …]}` with the
 //! reports of `vektoris::Error::report()` (#23); text output is one line
 //! `error {code}: {message}` per report.
 
+use std::io::{self, Write};
 use std::process::ExitCode;
 
 use serde_json::Value;
 use vektoris::{Error, MissingAsset, RenderError, SchemaIssue};
 
-use super::{EXIT_ENVIRONMENT, EXIT_INPUT, EXIT_OK, error_json, error_text, exit_code_for};
+use super::{
+    EXIT_ENVIRONMENT, EXIT_INPUT, EXIT_OK, anyhow_error_json, anyhow_error_text, error_json,
+    error_text, exit_code_for, write_stdout,
+};
 
 fn render_error() -> Error {
     Error::Render(RenderError::NoAdapter("no adapter found".to_owned()))
@@ -145,4 +149,131 @@ fn error_text_is_one_line_per_report() {
     let lines: Vec<&str> = text.lines().collect();
     assert_eq!(lines, expected);
     assert!(lines[0].starts_with("error INVALID_ID: "));
+}
+
+/// A writer whose `write` always fails with `BrokenPipe`, like a closed stdout.
+#[derive(Default)]
+struct BrokenWriter {
+    write_calls: usize,
+}
+
+impl Write for BrokenWriter {
+    fn write(&mut self, _buf: &[u8]) -> io::Result<usize> {
+        self.write_calls += 1;
+        Err(io::ErrorKind::BrokenPipe.into())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+/// A writer that accepts bytes but fails when they are flushed, like a buffered stdout.
+#[derive(Default)]
+struct BrokenOnFlush {
+    written: Vec<u8>,
+}
+
+impl Write for BrokenOnFlush {
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        self.written.extend_from_slice(buf);
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Err(io::ErrorKind::BrokenPipe.into())
+    }
+}
+
+/// Asserts that `err_out` is exactly one `OUTPUT_WRITE_FAILED` line about stdout.
+fn assert_stdout_failure_line(err_out: &[u8]) {
+    let text = std::str::from_utf8(err_out).expect("the error line is UTF-8");
+    assert_eq!(text.lines().count(), 1, "one line expected: {text:?}");
+    assert!(text.ends_with('\n'), "line is not terminated: {text:?}");
+    assert!(
+        text.starts_with("error OUTPUT_WRITE_FAILED: "),
+        "wrong prefix: {text:?}"
+    );
+    assert!(
+        text.contains("writing to stdout"),
+        "missing context: {text:?}"
+    );
+}
+
+// #127 AC1: the text reaches `out`, `err_out` stays empty, exit 0.
+#[test]
+fn write_stdout_writes_text_and_returns_0() {
+    let mut out = Vec::new();
+    let mut err_out = Vec::new();
+    let code = write_stdout("abc\n", &mut out, &mut err_out);
+    assert_eq!(out, b"abc\n");
+    assert!(err_out.is_empty(), "unexpected error output: {err_out:?}");
+    assert_eq!(code, ExitCode::from(0));
+}
+
+// #127 AC2: a broken `out` gives exit 2 and one line on `err_out`; after the failed
+// write nothing more is written to `out`.
+#[test]
+fn write_stdout_reports_a_broken_pipe_on_err_out_only() {
+    let mut out = BrokenWriter::default();
+    let mut err_out = Vec::new();
+    let code = write_stdout("abc\n", &mut out, &mut err_out);
+    assert_eq!(code, ExitCode::from(2));
+    assert_stdout_failure_line(&err_out);
+    assert_eq!(out.write_calls, 1, "`out` was written to after the error");
+}
+
+// #127 AC2 (the helper flushes): a failure that only shows on flush is reported as well,
+// and the error does not go to `out`.
+#[test]
+fn write_stdout_reports_a_flush_failure() {
+    let mut out = BrokenOnFlush::default();
+    let mut err_out = Vec::new();
+    let code = write_stdout("abc\n", &mut out, &mut err_out);
+    assert_eq!(code, ExitCode::from(2));
+    assert_stdout_failure_line(&err_out);
+    assert_eq!(
+        out.written, b"abc\n",
+        "only the text may be written to `out`"
+    );
+}
+
+// #127 AC2: if `err_out` fails as well there is no panic and the exit code is still 2.
+#[test]
+fn write_stdout_survives_a_broken_err_out() {
+    let mut out = BrokenWriter::default();
+    let mut err_out = BrokenWriter::default();
+    let code = write_stdout("abc\n", &mut out, &mut err_out);
+    assert_eq!(code, ExitCode::from(2));
+    assert!(err_out.write_calls > 0, "the error was never reported");
+}
+
+/// The CLI-level failure of #127 AC4: cause `boom`, context `writing x`.
+fn cli_failure() -> anyhow::Error {
+    anyhow::anyhow!("boom").context("writing x")
+}
+
+// #127 AC4: the envelope of a CLI-level failure, with the whole context chain.
+#[test]
+fn anyhow_error_json_is_the_output_write_failed_envelope() {
+    assert_eq!(
+        parse_envelope(&anyhow_error_json(&cli_failure())),
+        serde_json::json!({
+            "ok": false,
+            "errors": [{
+                "code": "OUTPUT_WRITE_FAILED",
+                "message": "writing x: boom",
+                "details": {},
+            }],
+        })
+    );
+}
+
+// #127 AC4: the text form is exactly one terminated line.
+#[test]
+fn anyhow_error_text_is_one_line() {
+    assert_eq!(
+        anyhow_error_text(&cli_failure()),
+        "error OUTPUT_WRITE_FAILED: writing x: boom\n"
+    );
 }
