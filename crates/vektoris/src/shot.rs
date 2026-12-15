@@ -51,7 +51,7 @@ impl Default for ShotStillOptions {
 /// `options.time_s` is not finite or outside `[0, duration_s)`; [`Error::Render`] if
 /// rendering fails. See [`Error::report`] for the stable codes.
 pub fn render_shot_still(path: &Path, options: &ShotStillOptions) -> Result<RgbaImage, Error> {
-    let (shot, built) = build_shot(path, options.catalog.as_deref())?;
+    let (shot, built, _catalog) = build_shot(path, options.catalog.as_deref())?;
     let data = shot.shot();
     let duration_s = data.duration_s;
     if !(options.time_s.is_finite() && options.time_s >= 0.0 && options.time_s < duration_s) {
@@ -73,11 +73,12 @@ pub fn render_shot_still(path: &Path, options: &ShotStillOptions) -> Result<Rgba
 /// Loads the shot at `path`, loads the catalog (`catalog_dir`, or the bundled one) and
 /// builds the shot's scene; `file:` assets resolve relative to the shot's directory.
 ///
-/// Shared by [`render_shot_still`] and later entry points (validation, preview).
+/// Returns the catalog used for the build so callers read the same index. Shared by
+/// [`render_shot_still`] and the validation entry point.
 pub(crate) fn build_shot(
     path: &Path,
     catalog_dir: Option<&Path>,
-) -> Result<(ValidShot, BuiltScene), Error> {
+) -> Result<(ValidShot, BuiltScene, Catalog), Error> {
     let shot = load_shot(path)?;
     let catalog = match catalog_dir {
         Some(dir) => Catalog::load(dir),
@@ -86,5 +87,5 @@ pub(crate) fn build_shot(
     .map_err(Error::Catalog)?;
     let shot_dir = path.parent().unwrap_or_else(|| Path::new(""));
     let built = build_scene(&shot, &catalog, shot_dir)?;
-    Ok((shot, built))
+    Ok((shot, built, catalog))
 }

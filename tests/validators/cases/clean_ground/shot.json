@@ -1,0 +1,12 @@
+{
+  "shot": "clean_ground",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 320, "height_px": 240 },
+  "set": [
+    { "id": "ground", "generator": "ground", "size_m": [20.0, 0.0, 20.0] },
+    { "id": "box", "primitive": "box", "size_m": [1.0, 1.0, 1.0], "position_m": [0.0, 0.0, 0.0] }
+  ],
+  "camera": { "position_m": [3.0, 1.5, 4.0], "look_at": "box" },
+  "require_in_frame": ["box"]
+}

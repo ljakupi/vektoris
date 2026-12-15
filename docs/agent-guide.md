@@ -473,9 +473,60 @@ exactly one source, the size, field and opening checks of that entry are skipped
 | `ZERO_LIGHT_DIRECTION` | `lighting.lights[i].direction` | Direction length <= 1e-6. | Use a non-zero direction. |
 
 ### 8.2 Spatial validators
-*Not yet available (Phase 3: #25–#31; motion in #45).* Framing, camera clearance, line of
-sight, ground contact, interpenetration, scale sanity, motion sanity: what each checks,
-its diagnostic codes and how to fix them.
+Validators run after the schema check (§8.1) and the scene build. A shot with schema
+errors or missing assets reports those (§7, §8.1, §8.3) and is not validated spatially.
+Diagnostics are not errors of the call: a validated shot always returns a report, which
+may be empty.
+
+**Diagnostic fields.**
+
+| Field | Meaning |
+|---|---|
+| `code` | Stable `SCREAMING_SNAKE_CASE` code, listed in the table below. |
+| `severity` | `error`: the shot is wrong, fix it. `warning`: probably wrong. `info`: a hint. |
+| `objects` | Shot object IDs (set and cast) the diagnostic is about. |
+| `time_range` | `from_s`, `to_s` in seconds, half-open `[from_s, to_s)`. Currently always the whole shot (`0` to `duration_s`); motion is evaluated per frame later. |
+| `message` | What is wrong, with the measured values. |
+| `fix` | What to change. |
+| `details` | Numbers with unit-suffixed keys, for example `gap_m`. |
+
+Diagnostics are sorted by time, severity (errors first), code, then objects. Report
+format (JSON):
+
+```json
+{
+  "diagnostics": [
+    {
+      "code": "GROUND_FLOATING",
+      "severity": "warning",
+      "objects": ["crate"],
+      "time_range": { "from_s": 0.0, "to_s": 2.0 },
+      "message": "...",
+      "fix": "...",
+      "details": { "gap_m": 0.3 }
+    }
+  ],
+  "errors": 0,
+  "warnings": 1,
+  "infos": 0
+}
+```
+
+Text format, one line per diagnostic, then the counts:
+
+```text
+warning GROUND_FLOATING [crate] 0.000-2.000 s: <message> Fix: <fix>
+0 errors, 1 warnings, 0 infos
+```
+
+**`require_in_frame`.** The shot's top-level `require_in_frame` lists object IDs that
+must be visible. The framing and line-of-sight validators use it as their list of
+subjects; without it they have nothing to check.
+
+**Codes.** One row per diagnostic code.
+
+| Code | Validator | Severity | Meaning | How to fix |
+|---|---|---|---|---|
 
 ### 8.3 Error reports
 Every failure that is not a spatial diagnostic is reported as a list of reports
@@ -505,6 +556,7 @@ failure gives exactly one report. Codes are never renamed or removed.
 | `GPU_ERROR` | The GPU failed while rendering or reading back. | none | Retry; use a smaller output size. |
 | `IO_ERROR` | An image could not be written. | none | Check the output path. |
 | `INVALID_TIME` | The requested time is not finite or outside `[0, duration_s)`. | `time_s`, `duration_s` | Use a time within the shot. |
+| `VALIDATION_INPUT_INVALID` | The validator input built from the shot was rejected (duplicate object, unknown subject, empty output size or time range). Unreachable for shots that pass schema validation. | none (the reason is in `message`) | Report this; it indicates an internal inconsistency. |
 
 ## 9. Command-line interface
 
