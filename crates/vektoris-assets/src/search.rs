@@ -47,16 +47,89 @@ impl Catalog {
 /// Searches an index: filters, scores and ranks entries (score descending, then ID
 /// ascending), truncated to the query limit.
 pub fn search_index(index: &CatalogIndex, query: &SearchQuery) -> Vec<SearchHit> {
-    let _ = (index, tokenize(&query.text));
-    todo!("search_index")
+    let limit = query.limit.unwrap_or(DEFAULT_LIMIT).min(MAX_LIMIT);
+    let mut query_tokens: Vec<String> = Vec::new();
+    for token in tokenize(&query.text) {
+        if !query_tokens.contains(&token) {
+            query_tokens.push(token);
+        }
+    }
+    let has_filter = query.kind.is_some() || query.category.is_some() || !query.tags.is_empty();
+    if query_tokens.is_empty() && !has_filter {
+        return Vec::new();
+    }
+
+    let mut hits: Vec<SearchHit> = Vec::new();
+    for entry in &index.entries {
+        if query.kind.is_some_and(|k| k != entry.kind) {
+            continue;
+        }
+        let (category, name) = entry.id.split_once('/').unwrap_or(("", &entry.id));
+        if query.category.as_deref().is_some_and(|c| c != category) {
+            continue;
+        }
+        if !query.tags.iter().all(|t| entry.tags.contains(t)) {
+            continue;
+        }
+        let name_tokens = tokenize(name);
+        let tag_tokens: Vec<String> = entry.tags.iter().flat_map(|t| tokenize(t)).collect();
+        let desc_tokens = tokenize(&entry.description);
+
+        let mut score = 0;
+        let mut matched_tokens = Vec::new();
+        for token in &query_tokens {
+            let mut s = 0;
+            if name_tokens.contains(token) {
+                s += 3;
+            }
+            if tag_tokens.contains(token) {
+                s += 2;
+            }
+            if desc_tokens.contains(token) {
+                s += 1;
+            }
+            if s > 0 {
+                score += s;
+                matched_tokens.push(token.clone());
+            }
+        }
+        if !query_tokens.is_empty() && score == 0 {
+            continue;
+        }
+        hits.push(SearchHit {
+            id: entry.id.clone(),
+            score,
+            dimensions_m: entry.dimensions_m,
+            description: entry.description.clone(),
+            tags: entry.tags.clone(),
+            matched_tokens,
+        });
+    }
+    hits.sort_by(|a, b| b.score.cmp(&a.score).then_with(|| a.id.cmp(&b.id)));
+    hits.truncate(limit);
+    hits
 }
+
+/// Default number of hits.
+const DEFAULT_LIMIT: usize = 10;
+/// Maximum number of hits.
+const MAX_LIMIT: usize = 100;
 
 /// Lowercases, splits on non-alphanumerics, drops tokens shorter than 2 characters and
 /// strips one trailing `s` from tokens longer than 3 characters. Keeps order and
 /// duplicates.
 fn tokenize(text: &str) -> Vec<String> {
-    let _ = text;
-    todo!("tokenize")
+    text.to_lowercase()
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|t| t.chars().count() >= 2)
+        .map(|t| {
+            if t.chars().count() > 3 {
+                t.strip_suffix('s').unwrap_or(t).to_string()
+            } else {
+                t.to_string()
+            }
+        })
+        .collect()
 }
 
 #[cfg(test)]
