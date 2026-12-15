@@ -280,9 +280,8 @@ Camera moves and framing helpers are not yet available (#47, #48).
 
 `require_in_frame` is an optional top-level array of `set`/`cast` IDs (default empty)
 naming the subjects that must be fully visible in the camera view and not hidden behind
-other objects. Order is kept. The list is checked by the framing validator (§8.2) and, once
-it is available (#28), by the line-of-sight validator; known, unique IDs are checked
-against the shot (§8.1).
+other objects. Order is kept. The list is checked by the framing and line-of-sight
+validators (§8.2); known, unique IDs are checked against the shot (§8.1).
 
 ```json shot
 {
@@ -560,11 +559,20 @@ subjects; without it they have nothing to check.
 | `CAMERA_INSIDE_OBJECT` | `camera_clearance` | error | The camera position is inside a closed part of an object, for example a box, a table or a wall slab of a room (the message names the part, e.g. `room/wall_north`). One diagnostic per object, in ID order; `objects` has the ID. The inside of a room is not inside anything. No details. | Move the camera out of the object. |
 | `CAMERA_BELOW_GROUND` | `camera_clearance` | error | `camera.position_m[1]` is more than 0.001 m below `0`, the ground level, whether or not the shot has a `ground` object. `objects` is empty. `details`: `height_m` (the camera's y). | Raise `camera.position_m[1]` above 0. |
 | `CAMERA_TOO_CLOSE` | `camera_clearance` | warning | The camera is less than 0.25 m from the nearest surface. `ground` objects do not count (low-angle shots over the ground are fine), and neither do objects the camera is inside (reported as `CAMERA_INSIDE_OBJECT`). At most one diagnostic, for the nearest object (ties: smaller ID). `details`: `distance_m`. | Move the camera at least 0.25 m away from the object. |
+| `LINE_OF_SIGHT_BLOCKED` | `line_of_sight` | error | Other objects hide a `require_in_frame` subject: the camera sees less than 0.2 of its sample points. `visible_fraction` is the share of the subject's in-frame sample points (up to 64 of its vertices) that the camera can see along a straight line; blocked points are counted only if a surface of another object lies between the camera and the point. `objects` is the subject followed by the blockers (the objects that hide at least one sample point), sorted by ID. `details`: `visible_fraction` (0..1), `samples` (number of in-frame sample points). | Move the camera or the blockers so the camera sees the subject, or raise the camera to look over them. |
+| `LINE_OF_SIGHT_PARTLY_BLOCKED` | `line_of_sight` | warning | Same check; the visible fraction is at least 0.2 but below 0.6. `objects` and `details` as for `LINE_OF_SIGHT_BLOCKED`. | Same as for `LINE_OF_SIGHT_BLOCKED`. |
 
 The framing validator checks only the IDs in `require_in_frame` (§4.5). It uses the
 subject's actual geometry (its projected vertices), so a camera that frames the subject
 with some border is never reported. A subject without visible geometry (for example a
 hidden one) is not reported. At most one framing diagnostic is reported per subject.
+
+The line-of-sight validator also checks only the IDs in `require_in_frame`. It casts a ray
+from the camera to each sample point that is inside the image and between `near_m` and
+`far_m`; the subject's own geometry never blocks, and surfaces within 0.01 m of the sample
+point (such as the ground under a box) are ignored. A subject with no sample point in the
+image is not reported here (framing reports it). At most one line-of-sight diagnostic is
+reported per subject.
 
 ### 8.3 Error reports
 Every failure that is not a spatial diagnostic is reported as a list of reports
