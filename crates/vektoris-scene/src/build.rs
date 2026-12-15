@@ -8,7 +8,7 @@ use serde::Serialize;
 use vektoris_assets::catalog::{Catalog, CatalogError};
 use vektoris_assets::gltf_import::{ImportError, import_gltf};
 use vektoris_assets::search::{SearchHit, SearchQuery};
-use vektoris_camera::{Camera, Lens};
+use vektoris_camera::{Camera, CameraError, Lens};
 use vektoris_core::color::{LinearRgb, Srgb8};
 use vektoris_core::glam::{Quat, Vec3};
 use vektoris_core::mesh::Mesh;
@@ -18,6 +18,8 @@ use vektoris_schema::{
     self as schema, AssetRef, GeneratorKind, PrimitiveKind, SetEntry, Shot, ValidShot,
 };
 
+use crate::build_camera::camera_from_spec;
+use crate::build_lights::lights_from_spec;
 use crate::generators::{GeneratorError, OpeningKind, RoomOptions, Wall, ground, room};
 use crate::primitives::{Primitive, PrimitiveError, primitive_mesh};
 use crate::scene::{NodeId, Scene, SceneError};
@@ -25,7 +27,7 @@ use crate::scene::{NodeId, Scene, SceneError};
 /// A scene built from a shot, with the group node of every shot object.
 #[derive(Debug, Clone)]
 pub struct BuiltScene {
-    /// The scene; its camera is a placeholder framing all objects.
+    /// The scene with the shot's camera, lights and background.
     pub scene: Scene,
     /// Shot object ID (set and cast) to the object's group node.
     pub objects: BTreeMap<String, NodeId>,
@@ -133,18 +135,12 @@ pub fn build_scene(
         objects.insert(entry.id.to_owned(), group);
     }
 
-    if let Some(bounds) = scene.bounds() {
-        let aspect = shot_data.output.width_px as f32 / shot_data.output.height_px as f32;
-        // A framing error keeps the placeholder camera; the shot's camera is applied later.
-        if let Ok(camera) = Camera::fit_to_bounds(
-            &bounds,
-            Vec3::new(1.0, 0.6, 1.4),
-            Lens::default(),
-            aspect,
-            1.15,
-        ) {
-            scene.camera = camera;
-        }
+    scene.camera = camera_from_spec(&shot_data.camera, &objects, &scene)?;
+    scene.lights = lights_from_spec(shot_data.lighting.as_ref());
+    if let Some(background) = &shot_data.background
+        && let Ok(color) = background.parse::<Srgb8>()
+    {
+        scene.background = color;
     }
     Ok(BuiltScene { scene, objects })
 }
@@ -383,6 +379,10 @@ pub enum BuildError {
     /// The scene graph rejected a node.
     #[error(transparent)]
     Scene(#[from] SceneError),
+    /// The shot's camera cannot be built: an invalid lens, or the camera is positioned at
+    /// its look-at target.
+    #[error("camera: {0}")]
+    Camera(#[from] CameraError),
 }
 
 /// A catalog ID that does not exist, with search candidates.

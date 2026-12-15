@@ -269,14 +269,21 @@ for a primitive or the ground, and `"{id}/floor"`, `"{id}/wall_north"`, ... for 
 | `aperture_f` | number | f-number | none | Recorded, not rendered. |
 | `focus_distance_m` | number | m | none | Recorded, not rendered. |
 
-A `look_at` of any other type is an error at `camera.look_at`. Camera moves and framing
+A `look_at` object ID resolves to the centre of that object's world bounds (the union
+of the bounds of its drawn meshes); an object with no drawn mesh resolves to its ground
+point (`position_m`). A camera positioned exactly at its target is an error
+(`DegenerateLookAt`; move the camera or change the target). A `look_at` of any other
+type is an error at `camera.look_at`. Camera moves and framing
 helpers are not yet available (#47, #48).
 
 ### 4.6 Lighting and background
 
 `lighting` is optional. Omitted lighting means the default rig: ambient light of
 linear grey 0.25, and one white directional light, intensity 0.8, travelling along
-`[-0.4, -1.0, -0.3]`.
+normalize(`[-0.4, -1.0, -0.3]`). If `lighting` is present, the ambient light is black
+unless `ambient` is given (the final ambient colour is its linear colour times its
+intensity), and only the listed lights are used; empty `lights` with no `ambient` renders
+black surfaces.
 
 | Field | Type | Unit | Default | Meaning |
 |---|---|---|---|---|
