@@ -26,7 +26,6 @@ vektoris-scene = { path = "crates/vektoris-scene" }
 
 glam = { version = "0.33.12", features = ["serde"] }
 thiserror = "2.0.21"
-serde = { version = "1.0.230", features = ["derive"] }
 
 wgpu = "31.0.1"
 pollster = "1.0.3"
