@@ -279,7 +279,34 @@ Every asset is normalised when loaded: +Y up, facing +Z, in metres, with its gro
 (centre of the bottom face) at its local origin. Hence `position_m` places the ground
 point of an asset, and sizes are real-world metres, not arbitrary units.
 
-*Not yet available (#16, #18).* Catalog search and the bundled core set.
+### Searching the catalog
+
+`Catalog::search(&SearchQuery) -> Vec<SearchHit>` (the CLI command arrives in Phase 3).
+
+| Query field | Type | Default | Meaning |
+|---|---|---|---|
+| `text` | string | `""` | Free text, e.g. `"wooden chair"`. |
+| `kind` | `prop` or none | none | Keep only entries of this kind. |
+| `category` | string or none | none | Exact ID category (the part before `/`), e.g. `"furniture"`. |
+| `tags` | list of strings | `[]` | Entry must have every listed tag (exact match). |
+| `limit` | integer or none | 10 | Maximum hits; capped at 100. |
+
+Tokens: lowercase, split on non-alphanumerics, tokens shorter than 2 characters dropped,
+one trailing `s` stripped from tokens longer than 3 characters (`chairs` becomes `chair`).
+No synonyms or fuzzy matching: `wooden` does not match `wood`.
+
+Score per distinct query token: +3 if it equals a token of the ID name part (after the
+`/`), +2 if it equals a token of a tag, +1 if it equals a token of the description. An
+entry needs at least one matching token. Hits are sorted by score descending, then ID
+ascending. With empty text and at least one filter, all entries passing the filters are
+returned with score 0, sorted by ID; empty text and no filters returns nothing.
+
+Each hit has `id`, `score`, `dimensions_m` (metres, so you can choose without loading
+geometry), `description`, `tags` and `matched_tokens`. Example: `"wooden chair"` with
+`category: "furniture"` ranks `furniture/chair_wood_01` first when its tags or description
+contain `wooden` and `chair`.
+
+*Not yet available (#18).* The bundled core set.
 
 ## 7. Asset requests
 
