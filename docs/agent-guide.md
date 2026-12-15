@@ -280,8 +280,9 @@ Camera moves and framing helpers are not yet available (#47, #48).
 
 `require_in_frame` is an optional top-level array of `set`/`cast` IDs (default empty)
 naming the subjects that must be fully visible in the camera view and not hidden behind
-other objects. Order is kept. The list is checked by the framing and line-of-sight validators
-(§8.2, not yet available: #26, #28); for now only known, unique IDs are checked.
+other objects. Order is kept. The list is checked by the framing validator (§8.2) and, once
+it is available (#28), by the line-of-sight validator; known, unique IDs are checked
+against the shot (§8.1).
 
 ```json shot
 {
@@ -553,6 +554,14 @@ subjects; without it they have nothing to check.
 
 | Code | Validator | Severity | Meaning | How to fix |
 |---|---|---|---|---|
+| `FRAMING_SUBJECT_OUT_OF_FRAME` | `framing` | error | A `require_in_frame` subject is not visible: it is behind the camera, beyond `far_m`, or its projected box lies entirely outside the image (touching the edge counts as inside). No details. | Aim the camera at it (`camera.look_at`: its ID) or move the camera so it is in view. |
+| `FRAMING_SUBJECT_CROPPED` | `framing` | warning | Part of the subject is closer than `near_m`, beyond `far_m`, or its projected box extends more than 0.5 px past an image edge. `details`: `visible_fraction` (0..1, share of the projected box inside the image). | Move the camera back, use a shorter `focal_length_mm`, or aim closer to the centre of the subject. |
+| `FRAMING_SUBJECT_TOO_SMALL` | `framing` | info | The subject is fully in view but spans less than 2 % of the image width and of the image height. `details`: `screen_fraction` (the larger of the two). | Move the camera closer or use a longer `focal_length_mm`. |
+
+The framing validator checks only the IDs in `require_in_frame` (§4.5). It uses the
+subject's actual geometry (its projected vertices), so a camera that frames the subject
+with some border is never reported. A subject without visible geometry (for example a
+hidden one) is not reported. At most one framing diagnostic is reported per subject.
 
 ### 8.3 Error reports
 Every failure that is not a spatial diagnostic is reported as a list of reports
