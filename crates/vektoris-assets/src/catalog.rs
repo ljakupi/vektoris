@@ -159,9 +159,15 @@ impl Catalog {
         self.index.entries.iter().find(|e| e.id == id)
     }
 
-    /// Absolute path of an entry's file.
+    /// Absolute path of an entry's file: the catalog root joined with `file` after
+    /// lexical normalisation (`.` and `name/..` removed). A `file` that is absolute,
+    /// empty or escapes the root is joined unchanged; `verify()` reports it as
+    /// `PATH_OUTSIDE_CATALOG`.
     pub fn entry_path(&self, entry: &CatalogEntry) -> PathBuf {
-        self.root.join(&entry.file)
+        match normalize_relative(Path::new(&entry.file)) {
+            Some(rel) => self.root.join(rel),
+            None => self.root.join(&entry.file),
+        }
     }
 
     /// Imports an entry's file and applies its normalisation.
@@ -256,7 +262,11 @@ impl Catalog {
                 uris.insert(uri);
             }
         }
-        let file_dir = Path::new(&entry.file).parent().unwrap_or(Path::new(""));
+        let normalized_file = normalize_relative(Path::new(&entry.file));
+        let file_dir = normalized_file
+            .as_deref()
+            .and_then(Path::parent)
+            .unwrap_or(Path::new(""));
         for uri in uris {
             if uri.starts_with("data:") || validate_uri(uri).is_err() {
                 continue;
@@ -326,7 +336,7 @@ impl Catalog {
             push(
                 "INVALID_NORMALIZATION",
                 format!(
-                    "entry {id:?}: scale must be finite and > 0 and up/forward must not be parallel"
+                    "entry {id:?}: scale must be a finite number > 0 and up/forward must not be parallel"
                 ),
             );
         }
