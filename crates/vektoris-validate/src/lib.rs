@@ -1,3 +1,19 @@
 //! Spatial validators (framing, clearance, line of sight, ground contact, interpenetration, scale, motion) built on parry3d, with structured diagnostics.
 //!
 //! See `CLAUDE.md` for crate boundaries and `docs/PLAN.md` for the roadmap.
+
+pub mod context;
+pub mod diagnostic;
+pub mod registry;
+pub mod report;
+pub mod validator;
+pub mod world;
+
+pub use context::{
+    CatalogInfo, ObjectKind, SceneObject, ValidateError, ValidationContext, ValidationInput,
+};
+pub use diagnostic::{Diagnostic, Severity, TimeRange};
+pub use registry::default_validators;
+pub use report::{Counts, Report};
+pub use validator::{Validator, run_validators};
+pub use world::{CollisionWorld, Hit, ObjectGeometry, Part};

@@ -57,6 +57,9 @@ fn allowed_normal() -> BTreeMap<&'static str, BTreeSet<&'static str>> {
             &[
                 "vektoris-core",
                 "vektoris-scene",
+                // #25 (owner decision 2026-12-15): framing needs `Camera::project`,
+                // validator tests build `Scene::new(Camera::look_at(..))`.
+                "vektoris-camera",
                 "parry3d",
                 "serde",
                 "thiserror",

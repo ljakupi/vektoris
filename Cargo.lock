@@ -1545,6 +1545,14 @@ dependencies = [
 [[package]]
 name = "vektoris-validate"
 version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
+ "vektoris-camera",
+ "vektoris-core",
+ "vektoris-scene",
+]
 
 [[package]]
 name = "version_check"
