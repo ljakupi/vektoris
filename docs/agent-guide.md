@@ -162,8 +162,9 @@ Generators:
   interior is centred on the room's ground point in x and z. Walls are 0.1 m thick and
   stand **outside** the interior (inner faces at `x = ±size_x/2`, `z = ±size_z/2`), meet
   at the corners and reach exactly `y = size_y`. A floor slab 0.1 m thick lies below
-  `y = 0`. There is no ceiling unless one is requested (default off, so top-down views
-  see inside). Default colours: floor `#8a8a84`, walls `#c9c4b8`, ceiling `#d9d6cf`.
+  `y = 0`. Rooms have no ceiling (a shot file cannot request one), so top-down views see
+  inside. Default colours: floor `#8a8a84`, walls `#c9c4b8`; a `color` on the entry
+  replaces both.
 - Parts are named `floor`, `wall_north`, `wall_south`, `wall_east`, `wall_west` (and
   `ceiling`), so validators and diagnostics can address them.
 - `ground`: a horizontal plane of x by z metres at `y = 0`, centred on the origin; default
@@ -187,7 +188,23 @@ negative, `offset_m ± width_m/2` stays within the wall's interior length (`size
 north/south, `size_z` for east/west; touching the edge is allowed) and
 `sill_m + height_m` is at most `size_y`. Openings on the same wall must not overlap;
 touching edges are allowed. Otherwise generation fails with an `opening outside wall` or
-`overlapping openings` error naming the opening index(es).
+`overlapping openings` error naming the opening index(es). Overlapping openings are not
+checked by `validate`; they are reported when the scene is built, as an error naming the
+object ID and the opening indices. The same holds for a capsule shorter than its diameter
+and for stairs with more than 10,000 steps.
+
+**Placement.** Every set and cast entry gets the root transform
+`T(position_m) · R · S(scale)`, where `R` comes from `yaw_deg` or `rotation_deg`
+(intrinsic XYZ; one of them, default no rotation). Rotation and scale act about the
+ground point, so `position_m` is where the object's ground point ends up. Cast entries
+are static props until Phase 4. Primitive colour defaults to `#b9b2a6`, ground to
+`#7d8a6a`.
+
+**Files and names.** A `file:` asset is a glTF file relative to the shot file's
+directory. It is imported with scale 1, +Y up, +Z forward, and moved so the centre of the
+bottom of its bounds is the ground point. Each object gets a node named by its ID; its
+parts are named `"{id}/..."`: glTF node names (`"{id}/node_k"` when unnamed), `"{id}/mesh"`
+for a primitive or the ground, and `"{id}/floor"`, `"{id}/wall_north"`, ... for rooms.
 
 ```json shot
 {
@@ -367,9 +384,16 @@ contain `wooden` and `chair`.
 
 ## 7. Asset requests
 
-*Not yet available (#21 for the "asset missing" result; download and approval flow in
-#58, #59).* When no catalog entry fits, Vektoris reports the missing asset with the
-closest candidates; downloads happen only after the caller approves them.
+When a shot references catalog IDs that do not exist, building the scene fails with one
+*asset missing* result that lists **all** of them. Each entry has `object_id` (the shot
+object), `reference` (as written, e.g. `"catalog:furniture/crate_wood_02"`) and up to 5
+`candidates`: catalog search hits (see "Searching the catalog") for the ID's name part
+(`_` read as a space) within the ID's category. Pick a candidate and replace the
+reference, or ask for the asset to be added. Downloads and the approval flow are not yet
+available (#58, #59); they will only happen after the caller approves them.
+
+A missing or unreadable `file:` asset is a separate error naming the object ID and the
+resolved path.
 
 ## 8. Errors and validators
 
