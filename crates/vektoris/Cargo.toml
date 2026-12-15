@@ -16,6 +16,7 @@ vektoris-core.workspace = true
 vektoris-schema.workspace = true
 vektoris-scene.workspace = true
 vektoris-render.workspace = true
+vektoris-validate.workspace = true
 image.workspace = true
 thiserror.workspace = true
 serde.workspace = true

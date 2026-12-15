@@ -25,7 +25,8 @@ vektoris-assets = { path = "crates/vektoris-assets" }
 vektoris-scene = { path = "crates/vektoris-scene" }
 vektoris-schema = { path = "crates/vektoris-schema" }
 vektoris-render = { path = "crates/vektoris-render" }
-vektoris = { path = "crates/vektoris" }
+vektoris-validate = { path = "crates/vektoris-validate" }
+vektoris ={ path = "crates/vektoris" }
 
 glam = { version = "0.33.12", features = ["serde"] }
 thiserror = "2.0.21"

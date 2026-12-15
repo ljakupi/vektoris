@@ -49,6 +49,9 @@ pub enum Error {
         /// The shot duration in seconds.
         duration_s: f64,
     },
+    /// The validator input built from the shot was rejected.
+    #[error(transparent)]
+    Validate(#[from] vektoris_validate::ValidateError),
 }
 
 impl From<LoadError> for Error {
@@ -183,6 +186,7 @@ impl Error {
                 "INVALID_TIME",
                 json!({ "time_s": time_s, "duration_s": duration_s }),
             ),
+            Self::Validate(_) => todo!("#98: VALIDATION_INPUT_INVALID"),
         };
         vec![ErrorReport {
             code: code.to_owned(),

@@ -1,0 +1,13 @@
+{
+  "shot": "clean_room",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 320, "height_px": 240 },
+  "set": [
+    { "id": "room", "generator": "room", "size_m": [5.0, 2.7, 4.0] },
+    { "id": "table", "primitive": "box", "size_m": [1.2, 0.75, 0.8], "position_m": [0.0, 0.0, 0.0] },
+    { "id": "chair", "primitive": "box", "size_m": [0.45, 0.9, 0.45], "position_m": [0.0, 0.0, 0.9] }
+  ],
+  "camera": { "position_m": [0.0, 1.6, 1.8], "look_at": "table" },
+  "require_in_frame": ["table"]
+}

@@ -10,7 +10,7 @@ use std::path::PathBuf;
 use serde_json::json;
 use vektoris::{
     BuildError, CameraError, CatalogError, Error, ErrorReport, ImportError, MissingAsset,
-    RenderError, SceneError, SchemaError, SchemaIssue, SearchHit,
+    RenderError, SceneError, SchemaError, SchemaIssue, SearchHit, ValidateError,
 };
 use vektoris_camera::{Camera, Lens};
 use vektoris_core::Transform;
@@ -20,10 +20,11 @@ use vektoris_scene::generators::GeneratorError;
 use vektoris_scene::primitives::{Primitive, PrimitiveError};
 use vektoris_schema::{Format, LoadError};
 
-/// The 18 fixed `ErrorReport` codes of issue #23 (owner decision 2026-12-15: stable public
+/// The 18 fixed `ErrorReport` codes of issue #23, plus `VALIDATION_INPUT_INVALID` (#98)
+/// (owner decision 2026-12-15: stable public
 /// interface). `Error::Invalid` uses the schema codes of guide §8.1 instead. Issues that
 /// add codes extend this list at their RED step.
-const ALL_CODES: [&str; 18] = [
+const ALL_CODES: [&str; 19] = [
     "SHOT_UNREADABLE",
     "SHOT_PARSE_ERROR",
     "ASSET_MISSING",
@@ -42,6 +43,7 @@ const ALL_CODES: [&str; 18] = [
     "GPU_ERROR",
     "IO_ERROR",
     "INVALID_TIME",
+    "VALIDATION_INPUT_INVALID",
 ];
 
 // ---------------------------------------------------------------------------------------
@@ -356,6 +358,14 @@ fn single_report_cases() -> Vec<(&'static str, Error, &'static str, serde_json::
             "INVALID_TIME",
             json!({ "time_s": 2.5, "duration_s": 2.0 }),
         ),
+        (
+            "Validate",
+            Error::Validate(ValidateError::DuplicateObject {
+                id: "crate".to_owned(),
+            }),
+            "VALIDATION_INPUT_INVALID",
+            json!({}),
+        ),
     ]
 }
 
@@ -506,7 +516,7 @@ fn assets_missing_gives_one_report_per_asset_with_serialised_details() {
     }
 }
 
-// AC4: the hand-made errors cover exactly the 18 fixed codes.
+// AC4: the hand-made errors cover exactly the 19 fixed codes.
 #[test]
 fn table_cases_cover_exactly_the_fixed_codes() {
     let mut seen: BTreeSet<String> = single_report_cases()

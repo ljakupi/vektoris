@@ -1594,6 +1594,7 @@ dependencies = [
  "vektoris-scene",
  "vektoris-schema",
  "vektoris-testkit",
+ "vektoris-validate",
 ]
 
 [[package]]
