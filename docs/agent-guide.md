@@ -278,8 +278,8 @@ helpers are not yet available (#47, #48).
 
 `require_in_frame` is an optional top-level array of `set`/`cast` IDs (default empty)
 naming the subjects that must be fully visible in the camera view and not hidden behind
-other objects. Order is kept. It is only declared and checked for known, unique IDs here;
-the framing validators that test visibility are not yet available (#25).
+other objects. Order is kept. The list is checked by the framing and line-of-sight validators
+(§8.2, not yet available: #26, #28); for now only known, unique IDs are checked.
 
 ```json shot
 {
@@ -466,7 +466,7 @@ exactly one source, the size, field and opening checks of that entry are skipped
 | `INVALID_LENS` | `camera.focal_length_mm`, `camera.sensor_mm`, `camera.near_m`, `camera.far_m` | Value <= 0, or `near_m >= far_m` (reported at `camera.near_m`). | Use positive values with near < far. |
 | `UNKNOWN_LOOK_AT_TARGET` | `camera.look_at` | Object ID not in set or cast. | Use an existing ID or a point. |
 | `UNKNOWN_FRAME_SUBJECT` | `require_in_frame[i]` | Entry is not a set or cast ID. | Use the ID of an existing set or cast entry. |
-| `DUPLICATE_FRAME_SUBJECT` | `require_in_frame[i]` | ID already listed earlier (every later occurrence is reported). | List each subject once. |
+| `DUPLICATE_FRAME_SUBJECT` | `require_in_frame[i]` | ID already listed earlier (every later occurrence is reported) (unknown IDs are reported as UNKNOWN_FRAME_SUBJECT at every occurrence). | List each subject once. |
 | `ZERO_LIGHT_DIRECTION` | `lighting.lights[i].direction` | Direction length <= 1e-6. | Use a non-zero direction. |
 
 ### 8.2 Spatial validators
