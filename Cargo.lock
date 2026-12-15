@@ -1654,6 +1654,7 @@ dependencies = [
  "vektoris-camera",
  "vektoris-core",
  "vektoris-scene",
+ "vektoris-testkit",
  "wgpu",
 ]
 

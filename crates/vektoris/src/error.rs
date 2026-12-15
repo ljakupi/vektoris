@@ -181,6 +181,7 @@ impl Error {
                 }
                 RenderError::Readback(_) | RenderError::Gpu(_) => ("GPU_ERROR", json!({})),
                 RenderError::Io(_) => ("IO_ERROR", json!({})),
+                RenderError::NoFrames => ("NO_FRAMES", json!({})),
             },
             Self::InvalidTime { time_s, duration_s } => (
                 "INVALID_TIME",

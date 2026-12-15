@@ -555,6 +555,7 @@ failure gives exactly one report. Codes are never renamed or removed.
 | `GPU_UNAVAILABLE` | No usable GPU adapter or device. | none | Run on a machine with a GPU. |
 | `GPU_ERROR` | The GPU failed while rendering or reading back. | none | Retry; use a smaller output size. |
 | `IO_ERROR` | An image could not be written. | none | Check the output path. |
+| `NO_FRAMES` | A contact sheet was requested with no frames ("a contact sheet needs at least one frame"). | none | Request at least one preview frame. |
 | `INVALID_TIME` | The requested time is not finite or outside `[0, duration_s)`. | `time_s`, `duration_s` | Use a time within the shot. |
 | `VALIDATION_INPUT_INVALID` | The validator input built from the shot was rejected (duplicate object, unknown subject, empty output size or time range). Unreachable for shots that pass schema validation. | none (the reason is in `message`) | Report this; it indicates an internal inconsistency. |
 
