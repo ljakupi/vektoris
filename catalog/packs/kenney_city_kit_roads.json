@@ -370,7 +370,7 @@
         "sidewalk",
         "pavement"
       ],
-      "description": "Road bend tile with a curved lane and a wide sidewalk corner"
+      "description": "Road bend tile with a curved lane and a wide pale sidewalk filling the outer corner"
     },
     {
       "path": "Models/GLB format/road-bend-square-barrier.glb",
@@ -431,9 +431,10 @@
         "overpass",
         "elevated",
         "deck",
-        "pillar"
+        "pillar",
+        "underpass"
       ],
-      "description": "Road tile raised on four pillars as a short bridge section"
+      "description": "Road tile raised on four pillars as a bridge deck, with a second road tile at ground level beneath"
     },
     {
       "path": "Models/GLB format/road-crossing.glb",
@@ -465,7 +466,7 @@
         "guardrail",
         "part"
       ],
-      "description": "Corner posts and barrier pieces for a four-way crossroad, without the road surface"
+      "description": "Four small corner posts for a four-way crossroad, without the road surface"
     },
     {
       "path": "Models/GLB format/road-crossroad-line.glb",
@@ -576,7 +577,7 @@
         "pavement",
         "sidewalk"
       ],
-      "description": "Curved road tile with a wide pale pavement on the outer corner"
+      "description": "Curved road tile with wide pale pavement on both sides of the curve"
     },
     {
       "path": "Models/GLB format/road-curve.glb",
@@ -606,7 +607,7 @@
         "guardrail",
         "part"
       ],
-      "description": "Barrier strips along a straight road with a wide gap for a double driveway"
+      "description": "Barrier strips along a straight road with a gap on each side for two driveways, without the road surface"
     },
     {
       "path": "Models/GLB format/road-driveway-double.glb",
@@ -621,7 +622,7 @@
         "entrance",
         "straight"
       ],
-      "description": "Straight road tile with a wide gap in the sidewalk for a double driveway"
+      "description": "Straight road tile with a gap in the sidewalk on each side for two driveways"
     },
     {
       "path": "Models/GLB format/road-driveway-single-barrier.glb",
@@ -893,7 +894,7 @@
         "sidewalk",
         "edge"
       ],
-      "description": "Straight road tile with lane lines and a sidewalk strip on one side"
+      "description": "Straight road tile with sidewalks on both sides and a carriageway that is wider on one side"
     },
     {
       "path": "Models/GLB format/road-sign-empty-hanging.glb",
@@ -929,13 +930,13 @@
       "tags": [
         "sign",
         "street",
-        "post",
         "stop",
         "octagon",
         "plate",
-        "part"
+        "part",
+        "red"
       ],
-      "description": "Octagonal stop sign plate without a post"
+      "description": "Red octagonal stop sign plate without a post"
     },
     {
       "path": "Models/GLB format/road-sign-object-street.glb",
@@ -943,7 +944,6 @@
       "tags": [
         "sign",
         "street",
-        "post",
         "name",
         "green",
         "plate",
@@ -957,13 +957,13 @@
       "tags": [
         "sign",
         "street",
-        "post",
         "warning",
         "diamond",
         "plate",
-        "part"
+        "part",
+        "orange"
       ],
-      "description": "Diamond-shaped warning sign plate without a post"
+      "description": "Orange diamond warning sign plate without a post"
     },
     {
       "path": "Models/GLB format/road-sign-stop.glb",
@@ -974,9 +974,10 @@
         "post",
         "stop",
         "octagon",
-        "pole"
+        "pole",
+        "red"
       ],
-      "description": "Octagonal stop sign on a slim post"
+      "description": "Red octagonal stop sign on a slim post"
     },
     {
       "path": "Models/GLB format/road-sign-street.glb",
@@ -990,7 +991,7 @@
         "plate",
         "pole"
       ],
-      "description": "Green street name sign on a slim post"
+      "description": "Green street name sign with two plates at right angles on a slim post"
     },
     {
       "path": "Models/GLB format/road-sign-warning.glb",
@@ -1001,9 +1002,10 @@
         "post",
         "warning",
         "diamond",
-        "pole"
+        "pole",
+        "orange"
       ],
-      "description": "Diamond-shaped warning sign on a slim post"
+      "description": "Orange diamond warning sign on a slim post"
     },
     {
       "path": "Models/GLB format/road-slant-barrier.glb",
@@ -1031,14 +1033,14 @@
         "ramp",
         "slope",
         "incline",
-        "curve",
         "barrier",
         "curb",
         "kerb",
         "guardrail",
-        "part"
+        "part",
+        "wave"
       ],
-      "description": "Wavy barrier strips along a curved road ramp, without the road surface"
+      "description": "Wavy barrier strips along an S-shaped road ramp, without the road surface"
     },
     {
       "path": "Models/GLB format/road-slant-curve.glb",
@@ -1052,10 +1054,10 @@
         "ramp",
         "slope",
         "incline",
-        "curve",
-        "solid"
+        "solid",
+        "wave"
       ],
-      "description": "Two-tile curved road ramp that climbs on a solid wedge"
+      "description": "Two-tile road ramp, straight in plan with a smooth S-shaped slope on a solid wedge"
     },
     {
       "path": "Models/GLB format/road-slant-flat-curve.glb",
@@ -1069,10 +1071,10 @@
         "ramp",
         "slope",
         "incline",
-        "curve",
-        "thin"
+        "thin",
+        "wave"
       ],
-      "description": "Two-tile curved road ramp as a thin slab without a solid wedge below"
+      "description": "Two-tile road ramp, straight in plan with a smooth S-shaped slope as a thin slab"
     },
     {
       "path": "Models/GLB format/road-slant-flat-high.glb",
@@ -1172,7 +1174,7 @@
         "guardrail",
         "part"
       ],
-      "description": "Barrier strips for a two-tile road split, without the road surface"
+      "description": "Curved barrier strips for the fork of the road split tile, without the road surface"
     },
     {
       "path": "Models/GLB format/road-split.glb",
@@ -1187,7 +1189,7 @@
         "lanes",
         "wide"
       ],
-      "description": "Two-tile road where the lanes split apart with a sidewalk strip"
+      "description": "Road tile 6 by 12 m where the carriageway forks into two branches around a small round island"
     },
     {
       "path": "Models/GLB format/road-square-barrier.glb",
@@ -1305,9 +1307,10 @@
         "board",
         "street",
         "pole",
-        "detailed"
+        "detailed",
+        "green"
       ],
-      "description": "Highway gantry sign on two poles with two large boards and small extra panels"
+      "description": "Highway gantry sign on two poles with two green boards and small extra panels"
     },
     {
       "path": "Models/GLB format/sign-highway-wide.glb",
@@ -1321,9 +1324,10 @@
         "board",
         "street",
         "pole",
-        "wide"
+        "wide",
+        "green"
       ],
-      "description": "Highway gantry sign on two poles with one wide board"
+      "description": "Highway gantry sign on two poles with one wide green board"
     },
     {
       "path": "Models/GLB format/sign-highway.glb",
@@ -1336,9 +1340,10 @@
         "motorway",
         "board",
         "street",
-        "pole"
+        "pole",
+        "green"
       ],
-      "description": "Highway gantry sign on two poles with two boards side by side"
+      "description": "Highway gantry sign on two poles with two green boards side by side"
     },
     {
       "path": "Models/GLB format/tile-high.glb",
@@ -1413,7 +1418,7 @@
         "arm",
         "overhead"
       ],
-      "description": "Traffic light on a pole with an arm that holds the light head over the road"
+      "description": "Traffic light on a pole with an arm that holds the lamp head out over the road"
     },
     {
       "path": "Models/GLB format/traffic-light-object-hanging.glb",
@@ -1424,12 +1429,11 @@
         "signal",
         "stoplight",
         "street",
-        "pole",
         "hanging",
         "head",
         "part"
       ],
-      "description": "Single traffic light head with a bracket on the side, without a pole"
+      "description": "Single traffic light head with red, amber and green lamps and a side bracket, without a pole"
     },
     {
       "path": "Models/GLB format/traffic-light-object-horizontal.glb",
@@ -1440,7 +1444,6 @@
         "signal",
         "stoplight",
         "street",
-        "pole",
         "horizontal",
         "head",
         "part"
@@ -1456,7 +1459,6 @@
         "signal",
         "stoplight",
         "street",
-        "pole",
         "vertical",
         "head",
         "part"
@@ -1472,9 +1474,12 @@
         "signal",
         "stoplight",
         "street",
-        "pole"
+        "pole",
+        "red",
+        "green",
+        "amber"
       ],
-      "description": "Traffic light head with a yellow back on a slim pole with a base"
+      "description": "Traffic light head with red, amber and green lamps on a slim pole with a base"
     }
   ]
 }

@@ -124,6 +124,16 @@ their relative sizes). The three city kits share one grid (road tile 1.0), so Ci
 Commercial and City Kit Roads use exactly the suburban factor; cars are measured
 against the roads.
 
+#### Forward axis
+
+All Kenney packs use `"up": "+y"`. `forward` is the direction the front of the model
+faces in the source file: `+z` for every pack except **City Kit Commercial, which uses
+`-z`** (its shop fronts, entrances and low-detail fronts face -Z in the source, so they
+face +Z after normalisation). The Suburban houses also front -Z in the source but are
+kept at `+z` (a later issue changes that); signs, traffic lights and highway gantries face
+-X in the source (one `forward` per pack cannot fix that). Symmetric commercial pieces
+(awnings, overhangs, parasols) are unaffected.
+
 #### Scale: Furniture Kit
 
 | Reference | Raw height | Target | Result at 2.1 |

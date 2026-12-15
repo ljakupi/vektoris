@@ -14,21 +14,20 @@
         "flat",
         "roof",
         "grey",
-        "dark",
-        "base",
-        "window"
+        "window",
+        "shopfront"
       ],
-      "description": "Narrow grey commercial building with a dark ground floor and two window rows under a flat roof",
+      "description": "Narrow grey commercial building with a glass shopfront, two window rows above and a flat roof",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-a.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -2.3841858e-7,
+          2.3841858e-7,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -63,22 +62,21 @@
         "flat",
         "roof",
         "grey",
-        "dark",
-        "base",
         "window",
-        "balcony"
+        "balcony",
+        "shopfront"
       ],
-      "description": "Narrow grey commercial building with two window rows and small balconies on one side",
+      "description": "Narrow grey commercial building with a shopfront, two window rows and small balconies on the sides",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-b.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -1.1920929e-7,
+          1.1920929e-7,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -113,21 +111,22 @@
         "flat",
         "roof",
         "grey",
-        "dark",
-        "base",
-        "window"
+        "window",
+        "door",
+        "planter",
+        "entrance"
       ],
-      "description": "Wide low grey commercial building with one large window and a dark base",
+      "description": "Low grey commercial building with a door and planter at the front, several windows and a plain back",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-c.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -2.3841858e-7,
+          2.3841858e-7,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -162,19 +161,22 @@
         "tower",
         "rooftop",
         "grey",
-        "window"
+        "window",
+        "shopfront",
+        "terrace",
+        "planter"
       ],
-      "description": "Stepped grey commercial building with two window rows and a smaller block on the roof",
+      "description": "Stepped grey commercial building with a shopfront, two window rows and a roof block with a terrace",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-d.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -1.1920929e-7,
+          1.1920929e-7,
           -0.0,
-          7.1525574e-7
+          -7.1525574e-7
         ]
       },
       "dimensions_m": [
@@ -211,19 +213,22 @@
         "flat",
         "roof",
         "grey",
-        "window"
+        "window",
+        "awning",
+        "green",
+        "shopfront"
       ],
-      "description": "Low wide commercial building with a one-storey wing, a taller block and a front door",
+      "description": "Low wide commercial building with a green awning, a one-storey wing and a taller block with shop windows",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-e.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          -7.1525574e-7
+          7.1525574e-7
         ]
       },
       "dimensions_m": [
@@ -257,22 +262,24 @@
         "flat",
         "roof",
         "grey",
-        "dark",
-        "base",
         "window",
-        "three"
+        "awning",
+        "green",
+        "planter",
+        "shopfront",
+        "four"
       ],
-      "description": "Grey commercial building with three rows of paired windows and a dark base",
+      "description": "Grey commercial building with four rows of paired windows above a shop with a green awning and a planter",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-f.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          -7.1525574e-7
+          7.1525574e-7
         ]
       },
       "dimensions_m": [
@@ -307,22 +314,23 @@
         "flat",
         "roof",
         "grey",
-        "dark",
-        "base",
         "window",
-        "three"
+        "three",
+        "awning",
+        "yellow",
+        "shopfront"
       ],
-      "description": "Grey commercial building with three rows of paired windows and small balconies on one side",
+      "description": "Grey commercial building with a yellow shop awning, three window rows and balconies on one side",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-g.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          -5.9604645e-7
+          5.9604645e-7
         ]
       },
       "dimensions_m": [
@@ -357,19 +365,22 @@
         "flat",
         "roof",
         "window",
-        "two"
+        "two",
+        "awning",
+        "green",
+        "shopfront"
       ],
-      "description": "Commercial building with dark grey upper floors with two rows of windows above a light ground floor",
+      "description": "Commercial building with dark grey upper floors and two window rows above a green shop awning",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-h.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          5.9604645e-7
+          -5.9604645e-7
         ]
       },
       "dimensions_m": [
@@ -406,19 +417,22 @@
         "roof",
         "grey",
         "window",
-        "three"
+        "awning",
+        "yellow",
+        "shopfront",
+        "four"
       ],
-      "description": "Grey commercial building with three rows of three windows, a front door and a dark base",
+      "description": "Grey commercial building with four window rows above a shop with a yellow awning, and a rear door",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-i.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -1.1920929e-7,
+          1.1920929e-7,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -456,7 +470,8 @@
         "roof",
         "window",
         "four",
-        "tall"
+        "tall",
+        "shopfront"
       ],
       "description": "Four-storey commercial building with balconies, an entrance with planters and rows of small windows",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-j.glb",
@@ -464,9 +479,9 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -2.3841858e-7,
+          2.3841858e-7,
           -0.0,
           -0.0
         ]
@@ -505,19 +520,22 @@
         "flat",
         "roof",
         "grey",
-        "window"
+        "window",
+        "awning",
+        "yellow",
+        "shopfront"
       ],
-      "description": "Wide long commercial building with two rows of windows and a vent on the flat roof",
+      "description": "Wide long commercial building with a yellow shop awning, two window rows and a vent on the flat roof",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-k.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -2.3841858e-7,
+          2.3841858e-7,
           -0.0,
-          5.9604645e-7
+          -5.9604645e-7
         ]
       },
       "dimensions_m": [
@@ -555,19 +573,23 @@
         "roof",
         "grey",
         "window",
-        "five"
+        "five",
+        "awning",
+        "green",
+        "shopfront",
+        "four"
       ],
-      "description": "Tall grey office building with five rows of windows, a dark base and a small dome on the roof",
+      "description": "Tall grey office building with four window rows above a dark shop floor with a green awning",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-l.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -612,11 +634,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          -5.9604645e-7
+          5.9604645e-7
         ]
       },
       "dimensions_m": [
@@ -651,17 +673,22 @@
         "ribbon",
         "rooftop",
         "window",
-        "modern"
+        "modern",
+        "hospital",
+        "pharmacy",
+        "medical",
+        "clinic",
+        "cross"
       ],
-      "description": "Tall office building with long ribbon windows, a small awning and a box on the roof",
+      "description": "Tall office building with long ribbon windows, a green medical cross, a small awning and a roof box",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-n.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -2.3841858e-7,
+          2.3841858e-7,
           -0.0,
           -0.0
         ]
@@ -1702,13 +1729,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail tower with a plain grey body, a dark glass band in the middle and a flat top",
+      "description": "Low-detail tower with tall dark window panels on its lower two thirds and a plain light top",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-a.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1748,13 +1775,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail tall tower with a stepped base and a thin spire on the roof",
+      "description": "Low-detail tall tower on a two-tier base with a thin spire and a dark band at the foot",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-b.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1794,13 +1821,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail tall plain grey tower with a thin spire on the roof",
+      "description": "Low-detail tall slim tower with a thin spire and a dark window strip on its front edge",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-c.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1840,13 +1867,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail grey tower in two sections with a thin spire on the roof",
+      "description": "Low-detail grey tower in two sections with a box and a thin spire on the roof",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-d.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1892,7 +1919,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1938,7 +1965,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1978,13 +2005,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail slim grey tower with narrow dark vertical window slits",
+      "description": "Low-detail slim grey tower with a narrow dark window strip up its middle",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-g.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2030,7 +2057,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2070,13 +2097,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail grey tower with three tiers, a thin spire and a darker top edge",
+      "description": "Low-detail grey tower with three tiers, a thin spire and a dark window strip",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-i.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2116,15 +2143,15 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail tall grey tower with a spire and a dark strip at the base",
+      "description": "Low-detail tall plain grey tower with a small roof vent and a dark strip at the base",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-j.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -5.9604645e-8,
+          5.9604645e-8,
           -0.0,
           -0.0
         ]
@@ -2162,13 +2189,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail tall plain grey block tower with a small box on the roof",
+      "description": "Low-detail tall plain grey tower with a dark strip at the base",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-k.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2208,13 +2235,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail tower with a thin spire and dark vertical window strips",
+      "description": "Low-detail slim tower with a thin spire and a dark vertical window strip",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-l.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2254,13 +2281,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail stepped tower with a spire and a dark window band at the base",
+      "description": "Low-detail stepped tower with a thin spire and a dark window panel at the base",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-m.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2306,7 +2333,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2348,13 +2375,13 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail wide grey building block with one big dark window and a flat roof",
+      "description": "Low-detail wide grey block with one big dark window on each long side and a flat roof",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/low-detail-building-wide-a.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2402,7 +2429,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -2443,15 +2470,15 @@
         "blue",
         "window"
       ],
-      "description": "Glass skyscraper with wide blue window bands on every side and a flat roof",
+      "description": "Glass skyscraper with wide blue window bands, a dark ground floor and a flat roof with two vents",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-skyscraper-a.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          0.000002861023,
+          -0.000002861023,
           -0.0,
           -0.0
         ]
@@ -2490,15 +2517,15 @@
         "blue",
         "window"
       ],
-      "description": "Slender glass skyscraper with blue window bands and two small blocks on the roof",
+      "description": "Slender glass skyscraper with blue window bands and a plain flat roof",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-skyscraper-b.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          0.0000042915344,
+          -0.0000042915344,
           -0.0,
           -0.0
         ]
@@ -2535,20 +2562,19 @@
         "building",
         "tall",
         "blue",
-        "window",
-        "spire"
+        "window"
       ],
-      "description": "Tall slim glass skyscraper with blue window bands and a thin spire",
+      "description": "Glass skyscraper with blue window bands, a block on the roof and a small vent",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-skyscraper-c.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          8.34465e-7,
+          -8.34465e-7,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -2581,21 +2607,21 @@
         "commercial",
         "building",
         "tall",
-        "grey",
-        "stripe",
-        "window"
+        "window",
+        "glass",
+        "blue"
       ],
-      "description": "Very tall grey skyscraper with three vertical window strips and a flat top",
+      "description": "Tallest and slimmest glass skyscraper with blue window bands and a small roof vent",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-skyscraper-d.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          0.0000011920929,
+          -0.0000011920929,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -2630,19 +2656,21 @@
         "tall",
         "grey",
         "stripe",
-        "window"
+        "window",
+        "billboard",
+        "green"
       ],
-      "description": "Tall grey skyscraper with dark vertical window strips on its corners",
+      "description": "Grey skyscraper with three vertical window strips on its face and a large green billboard on one side",
       "file": "core/kenney/kenney_city_kit_commercial/Models/GLB format/building-skyscraper-e.glb",
       "location": "core",
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -7.1525574e-7,
+          7.1525574e-7,
           -0.0,
-          -3.5762787e-7
+          3.5762787e-7
         ]
       },
       "dimensions_m": [
@@ -7335,7 +7363,7 @@
         "sidewalk",
         "pavement"
       ],
-      "description": "Road bend tile with a curved lane and a wide sidewalk corner",
+      "description": "Road bend tile with a curved lane and a wide pale sidewalk filling the outer corner",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-bend-sidewalk.glb",
       "location": "core",
       "normalize": {
@@ -7470,9 +7498,10 @@
         "overpass",
         "elevated",
         "deck",
-        "pillar"
+        "pillar",
+        "underpass"
       ],
-      "description": "Road tile raised on four pillars as a short bridge section",
+      "description": "Road tile raised on four pillars as a bridge deck, with a second road tile at ground level beneath",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-bridge.glb",
       "location": "core",
       "normalize": {
@@ -7609,7 +7638,7 @@
         "guardrail",
         "part"
       ],
-      "description": "Corner posts and barrier pieces for a four-way crossroad, without the road surface",
+      "description": "Four small corner posts for a four-way crossroad, without the road surface",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-crossroad-barrier.glb",
       "location": "core",
       "normalize": {
@@ -7930,7 +7959,7 @@
         "pavement",
         "sidewalk"
       ],
-      "description": "Curved road tile with a wide pale pavement on the outer corner",
+      "description": "Curved road tile with wide pale pavement on both sides of the curve",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-curve-pavement.glb",
       "location": "core",
       "normalize": {
@@ -7975,7 +8004,7 @@
         "entrance",
         "straight"
       ],
-      "description": "Straight road tile with a wide gap in the sidewalk for a double driveway",
+      "description": "Straight road tile with a gap in the sidewalk on each side for two driveways",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-driveway-double.glb",
       "location": "core",
       "normalize": {
@@ -8020,7 +8049,7 @@
         "guardrail",
         "part"
       ],
-      "description": "Barrier strips along a straight road with a wide gap for a double driveway",
+      "description": "Barrier strips along a straight road with a gap on each side for two driveways, without the road surface",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-driveway-double-barrier.glb",
       "location": "core",
       "normalize": {
@@ -8608,7 +8637,7 @@
         "sidewalk",
         "edge"
       ],
-      "description": "Straight road tile with lane lines and a sidewalk strip on one side",
+      "description": "Straight road tile with sidewalks on both sides and a carriageway that is wider on one side",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-side.glb",
       "location": "core",
       "normalize": {
@@ -8969,10 +8998,10 @@
         "ramp",
         "slope",
         "incline",
-        "curve",
-        "solid"
+        "solid",
+        "wave"
       ],
-      "description": "Two-tile curved road ramp that climbs on a solid wedge",
+      "description": "Two-tile road ramp, straight in plan with a smooth S-shaped slope on a solid wedge",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-slant-curve.glb",
       "location": "core",
       "normalize": {
@@ -9013,14 +9042,14 @@
         "ramp",
         "slope",
         "incline",
-        "curve",
         "barrier",
         "curb",
         "kerb",
         "guardrail",
-        "part"
+        "part",
+        "wave"
       ],
-      "description": "Wavy barrier strips along a curved road ramp, without the road surface",
+      "description": "Wavy barrier strips along an S-shaped road ramp, without the road surface",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-slant-curve-barrier.glb",
       "location": "core",
       "normalize": {
@@ -9110,10 +9139,10 @@
         "ramp",
         "slope",
         "incline",
-        "curve",
-        "thin"
+        "thin",
+        "wave"
       ],
-      "description": "Two-tile curved road ramp as a thin slab without a solid wedge below",
+      "description": "Two-tile road ramp, straight in plan with a smooth S-shaped slope as a thin slab",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-slant-flat-curve.glb",
       "location": "core",
       "normalize": {
@@ -9301,7 +9330,7 @@
         "lanes",
         "wide"
       ],
-      "description": "Two-tile road where the lanes split apart with a sidewalk strip",
+      "description": "Road tile 6 by 12 m where the carriageway forks into two branches around a small round island",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-split.glb",
       "location": "core",
       "normalize": {
@@ -9346,7 +9375,7 @@
         "guardrail",
         "part"
       ],
-      "description": "Barrier strips for a two-tile road split, without the road surface",
+      "description": "Curved barrier strips for the fork of the road split tile, without the road surface",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-split-barrier.glb",
       "location": "core",
       "normalize": {
@@ -10069,7 +10098,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -10115,7 +10144,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -11272,13 +11301,13 @@
       "tags": [
         "sign",
         "street",
-        "post",
         "stop",
         "octagon",
         "plate",
-        "part"
+        "part",
+        "red"
       ],
-      "description": "Octagonal stop sign plate without a post",
+      "description": "Red octagonal stop sign plate without a post",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-sign-object-stop.glb",
       "location": "core",
       "normalize": {
@@ -11316,7 +11345,6 @@
       "tags": [
         "sign",
         "street",
-        "post",
         "name",
         "green",
         "plate",
@@ -11360,13 +11388,13 @@
       "tags": [
         "sign",
         "street",
-        "post",
         "warning",
         "diamond",
         "plate",
-        "part"
+        "part",
+        "orange"
       ],
-      "description": "Diamond-shaped warning sign plate without a post",
+      "description": "Orange diamond warning sign plate without a post",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-sign-object-warning.glb",
       "location": "core",
       "normalize": {
@@ -11407,9 +11435,10 @@
         "post",
         "stop",
         "octagon",
-        "pole"
+        "pole",
+        "red"
       ],
-      "description": "Octagonal stop sign on a slim post",
+      "description": "Red octagonal stop sign on a slim post",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-sign-stop.glb",
       "location": "core",
       "normalize": {
@@ -11453,7 +11482,7 @@
         "plate",
         "pole"
       ],
-      "description": "Green street name sign on a slim post",
+      "description": "Green street name sign with two plates at right angles on a slim post",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-sign-street.glb",
       "location": "core",
       "normalize": {
@@ -11494,9 +11523,10 @@
         "post",
         "warning",
         "diamond",
-        "pole"
+        "pole",
+        "orange"
       ],
-      "description": "Diamond-shaped warning sign on a slim post",
+      "description": "Orange diamond warning sign on a slim post",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/road-sign-warning.glb",
       "location": "core",
       "normalize": {
@@ -11539,9 +11569,10 @@
         "motorway",
         "board",
         "street",
-        "pole"
+        "pole",
+        "green"
       ],
-      "description": "Highway gantry sign on two poles with two boards side by side",
+      "description": "Highway gantry sign on two poles with two green boards side by side",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/sign-highway.glb",
       "location": "core",
       "normalize": {
@@ -11585,9 +11616,10 @@
         "board",
         "street",
         "pole",
-        "detailed"
+        "detailed",
+        "green"
       ],
-      "description": "Highway gantry sign on two poles with two large boards and small extra panels",
+      "description": "Highway gantry sign on two poles with two green boards and small extra panels",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/sign-highway-detailed.glb",
       "location": "core",
       "normalize": {
@@ -11631,9 +11663,10 @@
         "board",
         "street",
         "pole",
-        "wide"
+        "wide",
+        "green"
       ],
-      "description": "Highway gantry sign on two poles with one wide board",
+      "description": "Highway gantry sign on two poles with one wide green board",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/sign-highway-wide.glb",
       "location": "core",
       "normalize": {
@@ -11762,9 +11795,12 @@
         "signal",
         "stoplight",
         "street",
-        "pole"
+        "pole",
+        "red",
+        "green",
+        "amber"
       ],
-      "description": "Traffic light head with a yellow back on a slim pole with a base",
+      "description": "Traffic light head with red, amber and green lamps on a slim pole with a base",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/traffic-light.glb",
       "location": "core",
       "normalize": {
@@ -11810,7 +11846,7 @@
         "arm",
         "overhead"
       ],
-      "description": "Traffic light on a pole with an arm that holds the light head over the road",
+      "description": "Traffic light on a pole with an arm that holds the lamp head out over the road",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/traffic-light-hanging.glb",
       "location": "core",
       "normalize": {
@@ -11851,12 +11887,11 @@
         "signal",
         "stoplight",
         "street",
-        "pole",
         "hanging",
         "head",
         "part"
       ],
-      "description": "Single traffic light head with a bracket on the side, without a pole",
+      "description": "Single traffic light head with red, amber and green lamps and a side bracket, without a pole",
       "file": "core/kenney/kenney_city_kit_roads/Models/GLB format/traffic-light-object-hanging.glb",
       "location": "core",
       "normalize": {
@@ -11897,7 +11932,6 @@
         "signal",
         "stoplight",
         "street",
-        "pole",
         "horizontal",
         "head",
         "part"
@@ -11943,7 +11977,6 @@
         "signal",
         "stoplight",
         "street",
-        "pole",
         "vertical",
         "head",
         "part"
@@ -11997,11 +12030,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           1.8950175e-15,
-          -1.0436739
+          1.0436739
         ]
       },
       "dimensions_m": [
@@ -12041,11 +12074,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           1.6243007e-15,
-          -1.0436739
+          1.0436739
         ]
       },
       "dimensions_m": [
@@ -12085,11 +12118,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           1.8955012e-17,
-          -0.9
+          0.9
         ]
       },
       "dimensions_m": [
@@ -12130,11 +12163,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           3.75695e-33,
-          -0.9
+          0.9
         ]
       },
       "dimensions_m": [
@@ -13403,7 +13436,7 @@
         "door",
         "red"
       ],
-      "description": "Red car door panel, a loose car part",
+      "description": "Red car door with an empty window opening, a loose car part",
       "file": "core/kenney/kenney_car_kit/Models/GLB format/debris-door.glb",
       "location": "core",
       "normalize": {
@@ -13448,7 +13481,7 @@
         "window",
         "red"
       ],
-      "description": "Red car door with a window opening, a loose car part",
+      "description": "Red car door with a window opening and a pane of glass left in it, a loose car part",
       "file": "core/kenney/kenney_car_kit/Models/GLB format/debris-door-window.glb",
       "location": "core",
       "normalize": {

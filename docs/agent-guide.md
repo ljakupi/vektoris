@@ -439,10 +439,26 @@ roads, buildings, street props and cars fit together. More kits will extend this
 | `structure` | Modular building parts: interior walls, floors, doorways, stairs (`interior_*`), garden fences, shop awnings and overhangs | `structure/interior_doorway`, `structure/interior_wall`, `structure/interior_stairs`, `structure/fence`, `structure/fence_1x2`, `structure/detail_awning` |
 | `building` | Suburban houses `house_a` to `house_u`; commercial buildings `commercial_a` to `commercial_n`, skyscrapers `skyscraper_a` to `skyscraper_e`, and `low_detail_*` towers and blocks (tags `background`, `distant`) for the far distance | `building/house_a`, `building/house_u`, `building/commercial_a`, `building/skyscraper_a`, `building/low_detail_a` |
 | `street` | Street and garden props: paths, driveways, planter; street lights, traffic lights, road signs, cones, barriers, dumpster, utility poles, parasols | `street/path_long`, `street/driveway_long`, `street/planter`, `street/light_square`, `street/traffic_light`, `street/road_sign_stop`, `street/construction_cone`, `street/dumpster`, `street/traffic_cone` |
-| `road` | Road tiles one 6 m cell wide (straight, bends, crossroads, T-junctions, roundabout, crossing, ramps, bridge), `*_barrier` guard strips, bridge pillars, `tile_*` blocks | `road/road_straight`, `road/road_crossroad`, `road/road_roundabout`, `road/road_bridge` |
+| `road` | Road tiles on a 6 m grid (straight, bends, crossroads, T-junctions, roundabout, crossing, ramps, bridge), `*_barrier` guard strips, bridge pillars, `tile_*` blocks. Larger pieces span 2-3 cells (`road_curve` 12 x 12 m, `road_split` 6 x 12 m, `road_slant_curve` 12 x 6 m, `road_roundabout` 18 x 18 m); read `dimensions_m` | `road/road_straight`, `road/road_crossroad`, `road/road_roundabout`, `road/road_bridge` |
 | `vehicle` | Cars, trucks, tractors, karts (facing +Z), wheels and car parts (tag `part`) | `vehicle/sedan`, `vehicle/police`, `vehicle/taxi`, `vehicle/firetruck`, `vehicle/wheel_default` |
 | `prop` | Loose props | `prop/cardboard_box` |
 | `nature` | Trees | `nature/tree_poplar_large`, `nature/tree_poplar_small` |
+
+Facing and directions (at `yaw_deg: 0`):
+
+- Furniture, vehicles, commercial buildings (shop fronts and main entrances) and most other
+  assets face **+Z**.
+- Exceptions: the 21 suburban houses (`building/house_a` to `house_u`) front **-Z**; use
+  `yaw_deg: 180` to turn the front to +Z. Road signs (`street/road_sign_*`, not the
+  `*_object_*` plates), traffic lights (`street/traffic_light*`) and highway gantries
+  (`street/sign_highway*`) show their faces to **-X** (seen by traffic driving along +X);
+  use `yaw_deg: 90` to face +Z.
+- Road tiles are 6 m cells. `road_straight`, `road_side*` and `road_slant*` run along X.
+  The `road_bridge` deck and the barriers `road_straight_barrier*`, `road_side_barrier`,
+  `road_side_entry_barrier` and `road_side_exit_barrier` run along Z: give them
+  `yaw_deg: -90` (the sign matters for the entry and exit barriers) to lie on the tile of
+  the same name, or `yaw_deg: 90` for the bridge deck over an X-running road. All other
+  `*_barrier` pieces use the same transform as their tile.
 
 Tip: search with single nouns and a `category` filter (`text: "sofa"`, `category:
 "furniture"`), because there is no stemming; synonyms such as `couch`, `tv`,

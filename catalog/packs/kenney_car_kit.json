@@ -115,7 +115,7 @@
         "window",
         "red"
       ],
-      "description": "Red car door with a window opening, a loose car part"
+      "description": "Red car door with a window opening and a pane of glass left in it, a loose car part"
     },
     {
       "path": "Models/GLB format/debris-door.glb",
@@ -129,7 +129,7 @@
         "door",
         "red"
       ],
-      "description": "Red car door panel, a loose car part"
+      "description": "Red car door with an empty window opening, a loose car part"
     },
     {
       "path": "Models/GLB format/debris-drivetrain-axle.glb",
