@@ -317,7 +317,33 @@ closest candidates; downloads happen only after the caller approves them.
 ## 8. Errors and validators
 
 ### 8.1 Schema errors
-*Not yet available (#13).* Table of error codes, meanings and fixes.
+A shot that parses is then checked semantically. All problems are reported at once, sorted
+by field path then code; each has a `code`, a `path`, a `message` and a `fix`. A NaN or
+infinite number gives only `NON_FINITE_NUMBER` at its field. When a set entry does not have
+exactly one source, the size, field and opening checks of that entry are skipped.
+
+| Code | Path | Meaning | How to fix |
+|---|---|---|---|
+| `UNSUPPORTED_FORMAT_VERSION` | `format_version` | Only version 1 exists. | Set `format_version: 1` or omit it. |
+| `INVALID_ID` | `shot`, `set[i].id`, `cast[i].id` | ID is not snake_case (`^[a-z][a-z0-9_]*$`, max 64, no `__`, no trailing `_`). | Rename, for example `kitchen_intro`. |
+| `DUPLICATE_ID` | `set[i].id`, `cast[i].id` | ID reused; set and cast share one namespace (later occurrences are reported). | Give every entry a unique ID. |
+| `UNSUPPORTED_FPS` | `fps` | Not one of 24, 25, 30, 48, 50, 60. | Use a supported rate. |
+| `NON_POSITIVE_DURATION` | `duration_s` | Duration is 0 or negative. | Use a duration > 0. |
+| `FRACTIONAL_FRAME_COUNT` | `duration_s` | `duration_s × fps` is not a whole number. | Use frames / fps, for example 2.0 s at 24 fps. |
+| `DURATION_TOO_LONG` | `duration_s` | `duration_s × fps` exceeds 4294967295 frames. | Shorten the shot. |
+| `INVALID_OUTPUT_SIZE` | `output.width_px`, `output.height_px` | Size is 0 or above 8192. | Use 1..=8192. |
+| `NON_FINITE_NUMBER` | the field | NaN or infinity. | Use finite numbers. |
+| `CONFLICTING_ROTATION` | `set[i]`, `cast[i]` | Both `yaw_deg` and `rotation_deg` given. | Keep one. |
+| `SET_SOURCE_COUNT` | `set[i]` | Not exactly one of `asset`, `primitive`, `generator`. | Keep exactly one. |
+| `MISSING_SIZE` | `set[i].size_m` | Primitive or generator without `size_m`. | Add `size_m`. |
+| `INVALID_SIZE` | `set[i].size_m` | A component is <= 0; for `plane` and `ground` the height must be exactly 0 and x, z > 0. | Use positive sizes. |
+| `UNEXPECTED_FIELD_FOR_SOURCE` | `set[i].openings`, `set[i].color` | `openings` on a non-room, or `color` on an asset. | Remove the field. |
+| `OPENING_OUTSIDE_WALL` | `set[i].openings[j]` | The opening does not fit its wall: width span `offset_m ± width_m/2` within ±length/2 (north/south: `size_m[0]`, east/west: `size_m[2]`), and `[sill_m, sill_m + height_m]` within `[0, size_m[1]]` (default sill: door 0, window 0.9; edges allowed). | Shrink or move the opening. |
+| `INVALID_COLOR` | colour field | Not `"#rrggbb"`. | Use six hex digits. |
+| `INVALID_SCALE` | `set[i].scale`, `cast[i].scale` | Scale <= 0. | Use a positive scale. |
+| `INVALID_LENS` | `camera.focal_length_mm`, `camera.sensor_mm`, `camera.near_m`, `camera.far_m` | Value <= 0, or `near_m >= far_m` (reported at `camera.near_m`). | Use positive values with near < far. |
+| `UNKNOWN_LOOK_AT_TARGET` | `camera.look_at` | Object ID not in set or cast. | Use an existing ID or a point. |
+| `ZERO_LIGHT_DIRECTION` | `lighting.lights[i].direction` | Direction length <= 1e-6. | Use a non-zero direction. |
 
 ### 8.2 Spatial validators
 *Not yet available (Phase 3: #25–#31; motion in #45).* Framing, camera clearance, line of

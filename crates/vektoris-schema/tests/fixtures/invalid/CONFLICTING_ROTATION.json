@@ -1,0 +1,14 @@
+{
+  "shot": "two_rotations",
+  "duration_s": 2.0,
+  "fps": 24,
+  "cast": [
+    {
+      "id": "alex",
+      "asset": "catalog:characters/person_01",
+      "yaw_deg": 90.0,
+      "rotation_deg": [0.0, 90.0, 0.0]
+    }
+  ],
+  "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] }
+}

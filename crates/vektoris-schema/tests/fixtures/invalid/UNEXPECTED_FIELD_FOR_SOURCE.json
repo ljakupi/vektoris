@@ -1,0 +1,9 @@
+{
+  "shot": "coloured_asset",
+  "duration_s": 2.0,
+  "fps": 24,
+  "set": [
+    { "id": "chair", "asset": "catalog:furniture/chair_wood_01", "color": "#ff0000" }
+  ],
+  "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] }
+}

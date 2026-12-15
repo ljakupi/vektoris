@@ -1,0 +1,10 @@
+{
+  "shot": "two_crates",
+  "duration_s": 2.0,
+  "fps": 24,
+  "set": [
+    { "id": "crate", "primitive": "box", "size_m": [1.0, 1.0, 1.0] },
+    { "id": "crate", "primitive": "box", "size_m": [0.5, 0.5, 0.5], "position_m": [2.0, 0.0, 0.0] }
+  ],
+  "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": "crate" }
+}

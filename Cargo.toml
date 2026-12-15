@@ -23,6 +23,7 @@ vektoris-core = { path = "crates/vektoris-core" }
 vektoris-camera = { path = "crates/vektoris-camera" }
 vektoris-assets = { path = "crates/vektoris-assets" }
 vektoris-scene = { path = "crates/vektoris-scene" }
+vektoris-schema = { path = "crates/vektoris-schema" }
 
 glam = { version = "0.33.12", features = ["serde"] }
 thiserror = "2.0.21"

@@ -67,10 +67,27 @@ pub fn extract_examples(markdown: &str) -> Vec<DocExample> {
 
 /// Validate one documentation example.
 ///
-/// Today this checks syntax only. The Phase 2 schema issue replaces the body with
-/// full parsing into the shot and sequence types (and the Phase 3 validator issues
-/// with validation), so guide examples can never drift from the code.
+/// `shot` examples are parsed into `vektoris_schema::Shot` and checked with
+/// `vektoris_schema::validate` (via `load_json` / `load_ron`), so guide examples can
+/// never drift from the schema. `sequence` examples are checked for syntax only until
+/// sequence files exist (Phase 6).
 pub fn validate_example(example: &DocExample) -> Result<(), String> {
+    if example.kind == "shot" {
+        let loaded = match example.format.as_str() {
+            "json" => vektoris_schema::load_json(&example.text),
+            "ron" => vektoris_schema::load_ron(&example.text),
+            other => return Err(format!("unsupported example format {other:?}")),
+        };
+        return match loaded {
+            Ok(_) => Ok(()),
+            Err(vektoris_schema::LoadError::Invalid(issues)) => Err(issues
+                .iter()
+                .map(|i| format!("{}: {} ({}); fix: {}", i.path, i.code, i.message, i.fix))
+                .collect::<Vec<_>>()
+                .join("; ")),
+            Err(err) => Err(err.to_string()),
+        };
+    }
     match example.format.as_str() {
         "json" => serde_json::from_str::<serde_json::Value>(&example.text)
             .map(|_| ())

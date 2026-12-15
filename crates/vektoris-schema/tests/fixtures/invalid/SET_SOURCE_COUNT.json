@@ -1,0 +1,9 @@
+{
+  "shot": "no_source",
+  "duration_s": 2.0,
+  "fps": 24,
+  "set": [
+    { "id": "thing", "position_m": [1.0, 0.0, 0.0] }
+  ],
+  "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] }
+}

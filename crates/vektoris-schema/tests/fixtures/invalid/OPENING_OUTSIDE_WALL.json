@@ -1,0 +1,16 @@
+{
+  "shot": "window_past_corner",
+  "duration_s": 2.0,
+  "fps": 24,
+  "set": [
+    {
+      "id": "room",
+      "generator": "room",
+      "size_m": [5.0, 2.6, 4.0],
+      "openings": [
+        { "wall": "east", "kind": "window", "offset_m": 1.8, "width_m": 0.6, "height_m": 1.0 }
+      ]
+    }
+  ],
+  "camera": { "position_m": [0.0, 1.6, 1.5], "look_at": [0.0, 1.0, 0.0] }
+}
