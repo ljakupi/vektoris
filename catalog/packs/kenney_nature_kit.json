@@ -378,10 +378,9 @@
         "boat",
         "wooden",
         "wood",
-        "watercraft",
-        "paddle"
+        "watercraft"
       ],
-      "description": "Light brown wooden canoe, 3.45 m long, with a pointed bow and stern, an orange-tan floor and thwart seats"
+      "description": "Light brown wooden canoe, 3.45 m long, with pointed ends, an orange-tan floor and one thwart"
     },
     {
       "path": "Models/GLTF format/canoe_paddle.glb",
@@ -1118,7 +1117,7 @@
         "trunk",
         "firewood"
       ],
-      "description": "Single cut log, 2.1 m long, with a hexagonal cross-section, a hollow pale end and two small knots"
+      "description": "Single cut log, 2.1 m long, with a hexagonal cross-section, a hollow pale end and small knots"
     },
     {
       "path": "Models/GLTF format/log_large.glb",
@@ -1132,7 +1131,7 @@
         "hollow",
         "large"
       ],
-      "description": "Large hollow log, 3 m long, with a pale open end and two small knots"
+      "description": "Large hollow log, 3 m long, with a pale open end and three small knots (one on top, one on each side)"
     },
     {
       "path": "Models/GLTF format/log_stack.glb",
@@ -1512,7 +1511,7 @@
         "garden",
         "tall"
       ],
-      "description": "Tall tapering hexagonal terracotta flower pot"
+      "description": "Hexagonal terracotta flower pot with a straight rim band over a tapering base"
     },
     {
       "path": "Models/GLTF format/sign.glb",
@@ -1565,7 +1564,7 @@
         "broken",
         "ruin"
       ],
-      "description": "Broken stone column: a square plinth with jagged shards of the shaft"
+      "description": "Broken stone column: a square plinth with a short shaft stub and four tall jagged corner shards"
     },
     {
       "path": "Models/GLTF format/statue_head.glb",
@@ -1715,10 +1714,9 @@
         "red",
         "shelter",
         "closed",
-        "ropes",
-        "pegs"
+        "posts"
       ],
-      "description": "Large red A-frame tent, 2.6 m wide, with a closed front, wooden pegs and ropes, and a small back window"
+      "description": "Large red A-frame tent, 2.6 m wide, closed front, two ridge poles, outer canvas on four corner posts, back window"
     },
     {
       "path": "Models/GLTF format/tent_detailedOpen.glb",
@@ -1730,10 +1728,9 @@
         "red",
         "shelter",
         "open",
-        "ropes",
-        "pegs"
+        "posts"
       ],
-      "description": "Large red A-frame tent, 2.6 m wide, with an open front showing the centre pole, pegs, ropes and a back window"
+      "description": "Large red A-frame tent, 2.6 m wide, open front with centre pole, two ridge poles, four corner posts, back window"
     },
     {
       "path": "Models/GLTF format/tent_smallClosed.glb",
@@ -2081,7 +2078,7 @@
         "tall",
         "slender"
       ],
-      "description": "Slender tiered pine, 4.6 m, with the trunk showing below the crown and a small knot"
+      "description": "Slender pine, 4.6 m, with evenly stacked tiers and a few small knots on the trunk"
     },
     {
       "path": "Models/GLTF format/tree_pineDefaultB.glb",
@@ -2098,7 +2095,7 @@
         "tall",
         "slender"
       ],
-      "description": "Slender tiered pine, 4.6 m, the same size as default A with the trunk knot in a slightly different place"
+      "description": "Slender pine, 4.6 m, with slightly irregular tiers and a few small knots on the trunk"
     },
     {
       "path": "Models/GLTF format/tree_pineGroundA.glb",
