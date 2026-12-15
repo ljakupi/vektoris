@@ -156,6 +156,39 @@ Opening fields (walls: north = -Z, south = +Z, east = +X, west = -X, seen from i
 | `height_m` | number | m | required | Opening height. |
 | `sill_m` | number | m | door 0.0, window 0.9 | Bottom edge above the floor. |
 
+Generators:
+
+- `room`: `size_m` is the clear interior `[x, y, z]`. The floor top is at `y = 0` and the
+  interior is centred on the room's ground point in x and z. Walls are 0.1 m thick and
+  stand **outside** the interior (inner faces at `x = ±size_x/2`, `z = ±size_z/2`), meet
+  at the corners and reach exactly `y = size_y`. A floor slab 0.1 m thick lies below
+  `y = 0`. There is no ceiling unless one is requested (default off, so top-down views
+  see inside). Default colours: floor `#8a8a84`, walls `#c9c4b8`, ceiling `#d9d6cf`.
+- Parts are named `floor`, `wall_north`, `wall_south`, `wall_east`, `wall_west` (and
+  `ceiling`), so validators and diagnostics can address them.
+- `ground`: a horizontal plane of x by z metres at `y = 0`, centred on the origin; default
+  colour `#7d8a6a`.
+
+Opening placement: `offset_m` runs along the wall from its centre, toward +X on the
+north and south walls and toward +Z on the east and west walls.
+
+```text
+            north wall (-Z)
+        -X  +------------------+  +X
+            |  [window]        |
+  west (-X) |   offset_m > 0 ->| east (+X)      top view, +Z points down
+            |        [door]    |
+            +------------------+
+            south wall (+Z)
+```
+
+An opening fits when `width_m` and `height_m` are greater than 0, `sill_m` is not
+negative, `offset_m ± width_m/2` stays within the wall's interior length (`size_x` for
+north/south, `size_z` for east/west; touching the edge is allowed) and
+`sill_m + height_m` is at most `size_y`. Openings on the same wall must not overlap;
+touching edges are allowed. Otherwise generation fails with an `opening outside wall` or
+`overlapping openings` error naming the opening index(es).
+
 ```json shot
 {
   "shot": "room_with_box",
