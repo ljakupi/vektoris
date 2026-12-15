@@ -9,10 +9,6 @@ use std::process::ExitCode;
 use clap::error::ContextKind;
 use clap::{CommandFactory, Parser, Subcommand};
 
-#[expect(
-    dead_code,
-    reason = "report_error and its helpers are first used by `validate` (#33)"
-)]
 mod output;
 mod schema;
 mod validate;
