@@ -1,0 +1,13 @@
+{
+  "shot": "line_of_sight_behind_wall",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 1280, "height_px": 720 },
+  "set": [
+    { "id": "ground", "generator": "ground", "size_m": [20.0, 0.0, 20.0] },
+    { "id": "subject", "primitive": "box", "size_m": [1.0, 1.0, 1.0], "position_m": [0.0, 0.0, 0.0] },
+    { "id": "wall", "primitive": "box", "size_m": [4.0, 3.0, 0.1], "position_m": [0.0, 0.0, 3.0] }
+  ],
+  "camera": { "position_m": [0.0, 1.0, 6.0], "look_at": "subject" },
+  "require_in_frame": ["subject"]
+}
