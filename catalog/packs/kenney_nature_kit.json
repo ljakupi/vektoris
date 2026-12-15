@@ -1117,7 +1117,7 @@
         "trunk",
         "firewood"
       ],
-      "description": "Single cut log, 2.1 m long, with a hexagonal cross-section, a hollow pale end and small knots"
+      "description": "Single cut log, 2.1 m long, with a hexagonal cross-section, two hollow pale ends and small knots"
     },
     {
       "path": "Models/GLTF format/log_large.glb",
@@ -1131,7 +1131,7 @@
         "hollow",
         "large"
       ],
-      "description": "Large hollow log, 3 m long, with a pale open end and three small knots (one on top, one on each side)"
+      "description": "Large hollow log, 3 m long, with two pale open ends and three small knots (one on top, one on each side)"
     },
     {
       "path": "Models/GLTF format/log_stack.glb",

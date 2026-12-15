@@ -471,7 +471,8 @@ Facing and directions (at `yaw_deg: 0`):
   same name (the sign matters for the entry and exit barriers; the symmetric ones also take
   90). All other `*_barrier` pieces use the same transform as their tile.
 
-**Survival Kit** (`prop/*`, `nature/*`, `terrain/*`, `structure/camp_*`): faces **+Z** (the
+**Survival Kit** (the Survival Kit's `prop/`, `nature/` and `terrain/` models and
+`structure/camp_*`): faces **+Z** (the
 `prop/chest` clasp is at the front; most pieces are symmetric). `structure/camp_*` pieces
 share a grid of 1.3 m. Every file is placed by the centre of its own bounding box, so the
 pieces that sit at the edge of a shelter frame in the kit need an offset: at `yaw_deg: 0`,
@@ -516,9 +517,9 @@ tiles run along X at yaw 0 and along Z at yaw 90 or 270.
 | Piece | dx | dz | Notes at yaw 0 |
 |---|---|---|---|
 | `fence_corner`, `fence_bend`, `fence_bend_center`, `fence_simple_diagonal`, `fence_simple_diagonal_center` | 0 | 0 | the corner joins +X and -Z |
-| `fence_simple`, `fence_simple_center`, `fence_simple_high`, `fence_simple_low`, `fence_gate` | 0 | 1.395 | on the +Z edge of the tile, posts on the -Z side |
-| `fence_planks` | 0 | 1.434 | as above |
-| `fence_planks_double` | 0 | 1.488 | as above |
+| `fence_simple`, `fence_simple_center`, `fence_simple_high`, `fence_simple_low`, `fence_gate` | 0 | 1.395 | on the +Z edge of the tile, same from both sides |
+| `fence_planks` | 0 | 1.434 | on the +Z edge of the tile, posts on the -Z side |
+| `fence_planks_double` | 0 | 1.488 | on the +Z edge of the tile, posts on the -Z side |
 | `crops_dirt_row`, `crops_dirt_double_row` | 0 | -0.093 | along X |
 | `crops_dirt_row_corner` | 0.332 | -0.332 | joins +X and -Z |
 | `crops_dirt_double_row_corner` | 0.093 | -0.093 | joins +X and -Z |
@@ -529,8 +530,8 @@ tiles run along X at yaw 0 and along Z at yaw 90 or 270.
 | `path_wood_end` | -0.578 | 0 | open towards -X |
 
 So the four edges of a tile of `fence_simple` are: `(xt, zt + 1.395)` at yaw 0, `(xt + 1.395, zt)` at
-90, `(xt, zt - 1.395)` at 180 and `(xt - 1.395, zt)` at 270, with the posts on the inside; use 1.434
-for `fence_planks` and 1.488 for `fence_planks_double`. A corner at yaw 0, 90, 180, 270 joins
+90, `(xt, zt - 1.395)` at 180 and `(xt - 1.395, zt)` at 270; use 1.434
+for `fence_planks` and 1.488 for `fence_planks_double` (their posts are then on the inside). A corner at yaw 0, 90, 180, 270 joins
 east+north, north+west, west+south, south+east (north is -Z). Other crop-row and path pieces are
 centred within 0.1 m. `tree_thin`, `tree_thin_dark` and `tree_thin_fall` have their trunk 0.3 m from
 the model origin. Rows and paths are 0.15 m thick.
@@ -556,7 +557,7 @@ the raised bridge centre and for the moss; this is expected, do not follow its f
     { "id": "corner", "asset": "catalog:structure/fence_corner", "position_m": [0.0, 0.0, 0.0] },
     { "id": "fence", "asset": "catalog:structure/fence_simple", "position_m": [3.0, 0.0, 1.395] },
     { "id": "gate", "asset": "catalog:structure/fence_gate", "position_m": [6.0, 0.0, 1.395] },
-    { "id": "side", "asset": "catalog:structure/fence_simple_center", "position_m": [-1.395, 0.0, -3.0], "yaw_deg": 90.0 },
+    { "id": "side", "asset": "catalog:structure/fence_simple_center", "position_m": [-1.395, 0.0, -3.0], "yaw_deg": 270.0 },
     { "id": "bridge_w", "asset": "catalog:structure/bridge_side_wood_round", "position_m": [-3.0, 0.0, -9.0], "yaw_deg": 180.0 },
     { "id": "bridge_m", "asset": "catalog:structure/bridge_center_wood_round", "position_m": [0.0, 0.45, -9.0] },
     { "id": "bridge_e", "asset": "catalog:structure/bridge_side_wood_round", "position_m": [3.0, 0.0, -9.0] },
