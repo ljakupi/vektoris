@@ -615,7 +615,7 @@ Text output (stdout): one line per diagnostic, then the summary line. A clean sh
 `0 errors, 0 warnings, 0 infos`.
 
 ```text
-warning OBJECTS_OVERLAP [sofa, table] 0.000-2.000 s: sofa and table overlap by 0.200 m Fix: move sofa 0.2 m along +X
+warning GROUND_FLOATING [crate] 0.000-2.000 s: crate floats 0.300 m above the ground Fix: lower crate by 0.3 m
 0 errors, 1 warnings, 0 infos
 ```
 
@@ -623,7 +623,7 @@ With `--json`, stdout holds one document with the keys `ok`, `errors` and (when 
 validators ran) `report`:
 
 ```json
-{"ok": true, "errors": [], "report": {"diagnostics": [{"code": "...", "severity": "warning", "objects": ["sofa", "table"], "time_range": {"from_s": 0.0, "to_s": 2.0}, "message": "...", "fix": "...", "details": {}}], "errors": 0, "warnings": 1, "infos": 0}}
+{"ok": true, "errors": [], "report": {"diagnostics": [{"code": "GROUND_FLOATING", "severity": "warning", "objects": ["crate"], "time_range": {"from_s": 0.0, "to_s": 2.0}, "message": "...", "fix": "...", "details": {"gap_m": 0.3}}], "errors": 0, "warnings": 1, "infos": 0}}
 ```
 
 `ok` is `false` iff the report has an `error` diagnostic. If the shot cannot be validated
