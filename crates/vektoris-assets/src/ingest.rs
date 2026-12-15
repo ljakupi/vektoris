@@ -11,7 +11,7 @@ use sha2::{Digest, Sha256};
 use vektoris_core::id::ObjectId;
 
 use crate::catalog::{
-    Catalog, CatalogEntry, CatalogError, CatalogIndex, EntryKind, License, Location,
+    Catalog, CatalogEntry, CatalogError, CatalogIndex, DependencyFile, EntryKind, License, Location,
 };
 use crate::gltf_import::{ImportError, decode_uri, import_gltf_with_report};
 use crate::normalize::{Axis, Normalization};
@@ -173,11 +173,17 @@ pub fn ingest_pack(
         normalize.offset_m = (-bounds.ground_point()).to_array();
 
         copies.insert(rel.clone(), source.clone());
+        let mut pinned: BTreeMap<String, String> = BTreeMap::new();
         for dependency in dependencies(source, rel)? {
             let (dep_rel, dep_source) = dependency;
             if !dep_source.is_file() {
                 return Err(IngestError::MissingSourceFile { path: dep_source });
             }
+            let dep_bytes = std::fs::read(&dep_source).map_err(|e| io_error(&dep_source, &e))?;
+            pinned.insert(
+                format!("{pack_dir}/{}", slash_path(&dep_rel)),
+                hex_sha256(&dep_bytes),
+            );
             copies.insert(dep_rel, dep_source);
         }
         let bytes = std::fs::read(source).map_err(|e| io_error(source, &e))?;
@@ -192,6 +198,10 @@ pub fn ingest_pack(
             dimensions_m: bounds.size().to_array(),
             sha256: hex_sha256(&bytes),
             license: pack.license.clone(),
+            dependencies: pinned
+                .into_iter()
+                .map(|(path, sha256)| DependencyFile { path, sha256 })
+                .collect(),
         });
     }
 
@@ -281,7 +291,7 @@ fn staging_root_of(source: &Path, rel: &Path) -> PathBuf {
 
 /// Lexically normalises a relative path (removes `.`, resolves `..`); `None` if it is
 /// absolute, empty or escapes its root.
-fn normalize_relative(path: &Path) -> Option<PathBuf> {
+pub(crate) fn normalize_relative(path: &Path) -> Option<PathBuf> {
     let mut out = PathBuf::new();
     for component in path.components() {
         match component {

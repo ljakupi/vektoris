@@ -9,7 +9,8 @@ use sha2::{Digest, Sha256};
 use vektoris_core::glam::Vec3;
 use vektoris_core::id::ObjectId;
 
-use crate::gltf_import::{ImportError, ImportedModel, import_gltf};
+use crate::gltf_import::{ImportError, ImportedModel, decode_uri, import_gltf, validate_uri};
+use crate::ingest::normalize_relative;
 use crate::normalize::Normalization;
 
 /// The contents of a catalog's `index.json`.
@@ -46,6 +47,19 @@ pub struct CatalogEntry {
     pub sha256: String,
     /// License and attribution.
     pub license: License,
+    /// External buffers and images the entry's file references, sorted by `path`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub dependencies: Vec<DependencyFile>,
+}
+
+/// One file an entry's glTF references, pinned by hash.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DependencyFile {
+    /// Path relative to the catalog root, spelled like [`CatalogEntry::file`].
+    pub path: String,
+    /// Lowercase hex SHA-256 of the file.
+    pub sha256: String,
 }
 
 /// Kind of catalog entry.
@@ -182,6 +196,81 @@ impl Catalog {
         issues
     }
 
+    /// Checks the declared dependency files and looks for undeclared ones.
+    fn verify_dependencies(
+        &self,
+        entry: &CatalogEntry,
+        entry_path: &Path,
+        push: &mut impl FnMut(&'static str, String),
+    ) {
+        let id = entry.id.as_str();
+        let mut declared: Vec<&DependencyFile> = entry.dependencies.iter().collect();
+        declared.sort_by(|a, b| a.path.cmp(&b.path));
+        for dep in &declared {
+            match std::fs::read(self.root.join(&dep.path)) {
+                Err(e) => push(
+                    "DEPENDENCY_MISSING",
+                    format!("entry {id:?}: cannot read dependency {}: {e}", dep.path),
+                ),
+                Ok(bytes) => {
+                    let actual = hex_sha256(&bytes);
+                    if actual != dep.sha256 {
+                        push(
+                            "DEPENDENCY_HASH_MISMATCH",
+                            format!(
+                                "entry {id:?}: dependency {} has SHA-256 {actual}, index says {}",
+                                dep.path, dep.sha256
+                            ),
+                        );
+                    }
+                }
+            }
+        }
+
+        let Ok(gltf::Gltf { document, .. }) = gltf::Gltf::open(entry_path) else {
+            return;
+        };
+        let mut uris: Vec<&str> = Vec::new();
+        for buffer in document.buffers() {
+            if let gltf::buffer::Source::Uri(uri) = buffer.source() {
+                uris.push(uri);
+            }
+        }
+        for image in document.images() {
+            if let gltf::image::Source::Uri { uri, .. } = image.source() {
+                uris.push(uri);
+            }
+        }
+        let file_dir = Path::new(&entry.file).parent().unwrap_or(Path::new(""));
+        let mut reported: Vec<&str> = Vec::new();
+        for uri in uris {
+            if uri.starts_with("data:") || validate_uri(uri).is_err() || reported.contains(&uri) {
+                continue;
+            }
+            let Ok(decoded) = decode_uri(uri) else {
+                continue;
+            };
+            let Some(rel) = normalize_relative(&file_dir.join(decoded)) else {
+                continue;
+            };
+            let spelled = rel
+                .components()
+                .map(|c| c.as_os_str().to_string_lossy())
+                .collect::<Vec<_>>()
+                .join("/");
+            if !declared.iter().any(|d| d.path == spelled) {
+                reported.push(uri);
+                push(
+                    "UNDECLARED_DEPENDENCY",
+                    format!(
+                        "entry {id:?}: {} references {uri:?}, which is not listed in dependencies",
+                        entry.file
+                    ),
+                );
+            }
+        }
+    }
+
     fn verify_entry(&self, entry: &CatalogEntry, issues: &mut Vec<IntegrityIssue>) {
         let mut push = |code: &'static str, message: String| {
             issues.push(IntegrityIssue {
@@ -247,6 +336,8 @@ impl Catalog {
                 ),
             );
         }
+
+        self.verify_dependencies(entry, &path, &mut push);
 
         let model = match import_gltf(&path) {
             Ok(m) => m,

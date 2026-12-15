@@ -325,6 +325,12 @@ ID. Every entry contains:
 | `dimensions_m` | Real-world size `[x, y, z]` in metres of the normalised model. |
 | `license` | SPDX identifier (only `CC0-1.0` is allowed), author, source name and URL. |
 | `sha256` | Hash of the source file; verified, so entries cannot silently change. |
+| `dependencies` | Optional list of `{ "path", "sha256" }`: the external buffers and images the source file references, paths relative to the catalog root, sorted by path. Each is hash-verified. |
+
+Catalog integrity check codes: `MISSING_FILE`, `HASH_MISMATCH` (the source file),
+`DEPENDENCY_MISSING` (a listed dependency file does not exist), `DEPENDENCY_HASH_MISMATCH`
+(a listed dependency changed) and `UNDECLARED_DEPENDENCY` (the glTF references an external
+buffer or image that `dependencies` does not list). Fix by re-ingesting the pack.
 
 Every asset is normalised when loaded: +Y up, facing +Z, in metres, with its ground point
 (centre of the bottom face) at its local origin. Hence `position_m` places the ground
