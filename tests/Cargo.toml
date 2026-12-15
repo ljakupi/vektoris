@@ -45,6 +45,7 @@ ron.workspace = true
 [dev-dependencies]
 vektoris-testkit.workspace = true
 sha2.workspace = true
+vektoris-assets.workspace = true
 
 [lints]
 workspace = true

@@ -2,4 +2,6 @@
 //!
 //! See `CLAUDE.md` for crate boundaries and `docs/PLAN.md` for the roadmap.
 
+pub mod catalog;
 pub mod gltf_import;
+pub mod normalize;
