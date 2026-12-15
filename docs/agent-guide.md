@@ -419,7 +419,7 @@ returned with score 0, sorted by ID; empty text and no filters returns nothing.
 
 Each hit has `id`, `score`, `dimensions_m` (metres, so you can choose without loading
 geometry), `description`, `tags` and `matched_tokens`. Example: `"wooden chair"` with
-`category: "furniture"` ranks `furniture/chair_wood_01` first when its tags or description
+`category: "furniture"` ranks `furniture/chair` first when its tags or description
 contain `wooden` and `chair`.
 
 ### Bundled core set

@@ -71,9 +71,11 @@ to `catalog/LICENSES/kenney.md`.
 - Name = the file stem in snake_case: `-` becomes `_`, `_` is inserted before an
   uppercase letter that follows a lowercase letter or digit, then everything is
   lowercased (`chairCushion` -> `chair_cushion`, `fence-1x2` -> `fence_1x2`,
-  `plantSmall1` -> `plant_small1`). Only deliberate renames deviate: typo
+  `plantSmall1` -> `plant_small1`). Only deliberate renames deviate: the
+  `interior_` prefix on Furniture Kit room pieces (`wall` -> `interior_wall`), typo
   `wallCornerRond` -> `interior_wall_corner_round`, `bear` -> `teddy_bear`,
-  `building-type-<x>` -> `house_<x>`, `tree-large` -> `tree_poplar_large`.
+  `building-type-<x>` -> `house_<x>`, `tree-large` -> `tree_poplar_large`,
+  `tree-small` -> `tree_poplar_small`.
 - Categories: `furniture` (indoor furniture, appliances, electronics, decor), `structure`
   (modular building parts: walls, floors, doorways, doors, windows, stairs, fences,
   gates, bridges), `building` (complete buildings), `street` (urban street props and
@@ -100,9 +102,10 @@ Write them per model after looking at the preview image.
   `modern`, `cushion`, `open`, `closed`, `large`, `small`).
 - Description: one sentence of 10-120 characters saying what the object is and how it
   differs from its siblings.
-- The 21 suburban houses have no distinguishing preview text; they are told apart by
-  letter (`typea`), size class (`low`, `medium`, `tall`) and the footprint in the
-  description.
+- When a kit's previews are too small to read, render the GLB from two sides and write
+  what it shows. The 21 suburban houses are told apart by storeys (`bungalow`, `single`,
+  `two`, `storey`), roof (`gabled`, `flat`, `shed`) and features (`garage`, `porch`,
+  `dormer`, `chimney`, `solar`, `carport`, `terrace`).
 
 ### Scale
 

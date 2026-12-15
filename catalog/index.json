@@ -10,10 +10,13 @@
         "building",
         "suburban",
         "residential",
-        "low",
-        "typea"
+        "two",
+        "storey",
+        "gabled",
+        "dormer",
+        "chimney"
       ],
-      "description": "Suburban house type a, low build with a footprint of about 8 by 6 m",
+      "description": "Two-storey house with several gabled roof wings, a dormer and a small chimney",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-a.glb",
       "location": "core",
       "normalize": {
@@ -54,10 +57,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typeb"
+        "two",
+        "storey",
+        "gabled",
+        "solar",
+        "single",
+        "wing"
       ],
-      "description": "Suburban house type b, tall build with a footprint of about 11 by 7 m",
+      "description": "Two-storey house with a gabled roof, solar panels and a one-storey side wing",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-b.glb",
       "location": "core",
       "normalize": {
@@ -98,10 +105,14 @@
         "building",
         "suburban",
         "residential",
-        "medium",
-        "typec"
+        "two",
+        "storey",
+        "gabled",
+        "dormer",
+        "garage",
+        "chimney"
       ],
-      "description": "Suburban house type c, medium-height build with a footprint of about 8 by 6 m",
+      "description": "Two-storey house with gabled roofs, a dormer, a chimney and a garage wing",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-c.glb",
       "location": "core",
       "normalize": {
@@ -142,10 +153,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typed"
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "garage",
+        "chimney"
       ],
-      "description": "Suburban house type d, tall build with a footprint of about 11 by 6 m",
+      "description": "Wide two-storey house with a gabled roof, tall chimney, porch canopy and side garage",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-d.glb",
       "location": "core",
       "normalize": {
@@ -186,10 +201,13 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typee"
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "dormer"
       ],
-      "description": "Suburban house type e, tall build with a footprint of about 8 by 6 m",
+      "description": "Two-storey house with a gabled roof, dormer window and a porch canopy over the front",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-e.glb",
       "location": "core",
       "normalize": {
@@ -230,10 +248,13 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typef"
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "wide"
       ],
-      "description": "Suburban house type f, tall build with a footprint of about 9 by 8 m",
+      "description": "Wide two-storey house with a broad gabled roof and two porch canopies at the front",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-f.glb",
       "location": "core",
       "normalize": {
@@ -274,10 +295,13 @@
         "building",
         "suburban",
         "residential",
-        "low",
-        "typeg"
+        "bungalow",
+        "single",
+        "storey",
+        "gabled",
+        "dormer"
       ],
-      "description": "Suburban house type g, low build with a footprint of about 9 by 7 m",
+      "description": "Small single-storey bungalow with a gabled roof and a dormer",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-g.glb",
       "location": "core",
       "normalize": {
@@ -318,10 +342,13 @@
         "building",
         "suburban",
         "residential",
-        "low",
-        "typeh"
+        "bungalow",
+        "single",
+        "storey",
+        "gabled",
+        "solar"
       ],
-      "description": "Suburban house type h, low build with a footprint of about 8 by 5 m",
+      "description": "Single-storey bungalow with a long gabled roof; solar panels on the rear slope",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-h.glb",
       "location": "core",
       "normalize": {
@@ -362,10 +389,14 @@
         "building",
         "suburban",
         "residential",
-        "low",
-        "typei"
+        "bungalow",
+        "single",
+        "storey",
+        "gabled",
+        "garage",
+        "dormer"
       ],
-      "description": "Suburban house type i, low build with a footprint of about 8 by 6 m",
+      "description": "Single-storey bungalow with a gabled roof, a dormer and an attached garage",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-i.glb",
       "location": "core",
       "normalize": {
@@ -406,10 +437,14 @@
         "building",
         "suburban",
         "residential",
-        "medium",
-        "typej"
+        "two",
+        "storey",
+        "gabled",
+        "solar",
+        "chimney",
+        "wing"
       ],
-      "description": "Suburban house type j, medium-height build with a footprint of about 8 by 5 m",
+      "description": "Two-storey house with a gabled roof, solar panels, a chimney and a side wing",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-j.glb",
       "location": "core",
       "normalize": {
@@ -450,10 +485,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typek"
+        "two",
+        "storey",
+        "shed",
+        "sloped",
+        "narrow",
+        "modern"
       ],
-      "description": "Suburban house type k, tall build with a footprint of about 6 by 6 m",
+      "description": "Narrow two-storey house with a single-pitch (shed) roof",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-k.glb",
       "location": "core",
       "normalize": {
@@ -494,10 +533,14 @@
         "building",
         "suburban",
         "residential",
-        "medium",
-        "typel"
+        "two",
+        "storey",
+        "shed",
+        "sloped",
+        "modern",
+        "dark"
       ],
-      "description": "Suburban house type l, medium-height build with a footprint of about 6 by 6 m",
+      "description": "Modern two-storey house with a dark upper floor and a single-pitch roof",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-l.glb",
       "location": "core",
       "normalize": {
@@ -538,10 +581,14 @@
         "building",
         "suburban",
         "residential",
-        "low",
-        "typem"
+        "bungalow",
+        "single",
+        "storey",
+        "gabled",
+        "garage",
+        "wide"
       ],
-      "description": "Suburban house type m, low build with a footprint of about 9 by 9 m",
+      "description": "Wide single-storey bungalow with a gabled roof, dormer and attached garage",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-m.glb",
       "location": "core",
       "normalize": {
@@ -582,10 +629,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typen"
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "garage",
+        "skylight"
       ],
-      "description": "Suburban house type n, tall build with a footprint of about 11 by 8 m",
+      "description": "Two-storey house with gabled roofs, a porch canopy, a double garage and skylight",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-n.glb",
       "location": "core",
       "normalize": {
@@ -626,10 +677,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typeo"
+        "two",
+        "storey",
+        "gabled",
+        "flat",
+        "terrace",
+        "garage"
       ],
-      "description": "Suburban house type o, tall build with a footprint of about 8 by 6 m",
+      "description": "Two-storey house with a gabled roof, a flat-roofed garage wing and a roof terrace",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-o.glb",
       "location": "core",
       "normalize": {
@@ -670,10 +725,14 @@
         "building",
         "suburban",
         "residential",
-        "medium",
-        "typep"
+        "two",
+        "storey",
+        "flat",
+        "modern",
+        "dark",
+        "pillars"
       ],
-      "description": "Suburban house type p, medium-height build with a footprint of about 7 by 6 m",
+      "description": "Modern two-storey house with a flat roof and a dark upper floor resting on pillars",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-p.glb",
       "location": "core",
       "normalize": {
@@ -714,10 +773,14 @@
         "building",
         "suburban",
         "residential",
-        "medium",
-        "typeq"
+        "two",
+        "storey",
+        "flat",
+        "modern",
+        "dark",
+        "carport"
       ],
-      "description": "Suburban house type q, medium-height build with a footprint of about 7 by 5 m",
+      "description": "Modern two-storey house with a flat roof, dark upper floor and an open carport",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-q.glb",
       "location": "core",
       "normalize": {
@@ -758,10 +821,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typer"
+        "two",
+        "storey",
+        "gabled",
+        "balcony",
+        "pillars",
+        "terrace"
       ],
-      "description": "Suburban house type r, tall build with a footprint of about 6 by 6 m",
+      "description": "Two-storey house with a gabled roof and a covered terrace on pillars",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-r.glb",
       "location": "core",
       "normalize": {
@@ -802,10 +869,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "types"
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "garage",
+        "canopy"
       ],
-      "description": "Suburban house type s, tall build with a footprint of about 8 by 7 m",
+      "description": "Two-storey house with a gabled roof, porch canopy, garage and a side canopy",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-s.glb",
       "location": "core",
       "normalize": {
@@ -846,10 +917,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typet"
+        "two",
+        "storey",
+        "gabled",
+        "dormer",
+        "porch",
+        "large"
       ],
-      "description": "Suburban house type t, tall build with a footprint of about 8 by 8 m",
+      "description": "Large two-storey house with a gabled roof, dormer and a canopy across the front",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-t.glb",
       "location": "core",
       "normalize": {
@@ -890,10 +965,14 @@
         "building",
         "suburban",
         "residential",
-        "tall",
-        "typeu"
+        "two",
+        "storey",
+        "gabled",
+        "flat",
+        "solar",
+        "garage"
       ],
-      "description": "Suburban house type u, tall build with a footprint of about 9 by 7 m",
+      "description": "Two-storey house with a gabled roof, solar panel, flat-roofed extension and garage",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-u.glb",
       "location": "core",
       "normalize": {
@@ -5710,8 +5789,7 @@
       "tags": [
         "fence",
         "garden",
-        "suburban",
-        "wall"
+        "suburban"
       ],
       "description": "Standard garden fence section",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence.glb",
@@ -5752,10 +5830,9 @@
         "fence",
         "garden",
         "suburban",
-        "1x2",
-        "wall"
+        "1x2"
       ],
-      "description": "Garden fence enclosure of 1 by 2 modules",
+      "description": "Multi-piece garden fence layout of 1 by 2 modules",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-1x2.glb",
       "location": "core",
       "normalize": {
@@ -5794,10 +5871,9 @@
         "fence",
         "garden",
         "suburban",
-        "1x3",
-        "wall"
+        "1x3"
       ],
-      "description": "Garden fence enclosure of 1 by 3 modules",
+      "description": "Multi-piece garden fence layout of 1 by 3 modules",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-1x3.glb",
       "location": "core",
       "normalize": {
@@ -5836,10 +5912,9 @@
         "fence",
         "garden",
         "suburban",
-        "1x4",
-        "wall"
+        "1x4"
       ],
-      "description": "Garden fence enclosure of 1 by 4 modules",
+      "description": "Multi-piece garden fence layout of 1 by 4 modules",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-1x4.glb",
       "location": "core",
       "normalize": {
@@ -5878,10 +5953,9 @@
         "fence",
         "garden",
         "suburban",
-        "2x2",
-        "wall"
+        "2x2"
       ],
-      "description": "Garden fence enclosure of 2 by 2 modules",
+      "description": "Multi-piece garden fence layout of 2 by 2 modules",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-2x2.glb",
       "location": "core",
       "normalize": {
@@ -5920,10 +5994,9 @@
         "fence",
         "garden",
         "suburban",
-        "2x3",
-        "wall"
+        "2x3"
       ],
-      "description": "Garden fence enclosure of 2 by 3 modules",
+      "description": "Multi-piece garden fence layout of 2 by 3 modules",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-2x3.glb",
       "location": "core",
       "normalize": {
@@ -5962,10 +6035,9 @@
         "fence",
         "garden",
         "suburban",
-        "3x2",
-        "wall"
+        "3x2"
       ],
-      "description": "Garden fence enclosure of 3 by 2 modules",
+      "description": "Multi-piece garden fence layout of 3 by 2 modules",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-3x2.glb",
       "location": "core",
       "normalize": {
@@ -6004,10 +6076,9 @@
         "fence",
         "garden",
         "suburban",
-        "3x3",
-        "wall"
+        "3x3"
       ],
-      "description": "Garden fence enclosure of 3 by 3 modules",
+      "description": "Multi-piece garden fence layout of 3 by 3 modules",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-3x3.glb",
       "location": "core",
       "normalize": {
@@ -6049,7 +6120,7 @@
         "low",
         "short"
       ],
-      "description": "Low garden fence section",
+      "description": "Two parallel low fence runs set apart, spanning about 7.7 by 5 m",
       "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-low.glb",
       "location": "core",
       "normalize": {
