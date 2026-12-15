@@ -177,7 +177,14 @@ impl Validator {
         };
         let mut frames = None;
         let finite = self.finite("duration_s", &[shot.duration_s]);
-        if finite && let Some(rate) = rate {
+        if finite && shot.duration_s <= 0.0 {
+            self.add(
+                "duration_s",
+                "NON_POSITIVE_DURATION",
+                format!("duration_s must be positive, got {}", shot.duration_s),
+                "use a duration greater than 0, for example 2.0",
+            );
+        } else if finite && let Some(rate) = rate {
             {
                 if shot.duration_s * f64::from(shot.fps) > f64::from(u32::MAX) {
                     self.add(
@@ -192,14 +199,6 @@ impl Validator {
                 } else {
                     match rate.frame_count(shot.duration_s) {
                         Ok(n) => frames = Some(n),
-                        Err(vektoris_core::time::TimeError::NonPositiveDuration { .. }) => {
-                            self.add(
-                                "duration_s",
-                                "NON_POSITIVE_DURATION",
-                                format!("duration_s must be positive, got {}", shot.duration_s),
-                                "use a duration greater than 0, for example 2.0",
-                            );
-                        }
                         Err(_) => {
                             self.add(
                                 "duration_s",
@@ -305,6 +304,16 @@ impl Validator {
             }
             return;
         }
+        let valid_size = self.entry_size(&path, e);
+        if is_room {
+            for (j, o) in e.openings.iter().enumerate() {
+                self.opening(&format!("{path}.openings[{j}]"), o, valid_size);
+            }
+        }
+    }
+
+    /// Checks `size_m`; returns it when present, finite and valid for the source.
+    fn entry_size(&mut self, path: &str, e: &SetEntry) -> Option<[f32; 3]> {
         let size_path = format!("{path}.size_m");
         let Some(size) = e.size_m else {
             self.add(
@@ -313,10 +322,10 @@ impl Validator {
                 "primitives and generators need size_m".to_owned(),
                 "add size_m: [x, y, z] in metres",
             );
-            return;
+            return None;
         };
         if !self.finite_f32(&size_path, &size) {
-            return;
+            return None;
         }
         let flat =
             e.primitive == Some(PrimitiveKind::Plane) || e.generator == Some(GeneratorKind::Ground);
@@ -339,14 +348,10 @@ impl Validator {
             };
             self.add(&size_path, "INVALID_SIZE", message, fix);
         }
-        if is_room && valid {
-            for (j, o) in e.openings.iter().enumerate() {
-                self.opening(&format!("{path}.openings[{j}]"), o, size);
-            }
-        }
+        valid.then_some(size)
     }
 
-    fn opening(&mut self, path: &str, o: &Opening, size: [f32; 3]) {
+    fn opening(&mut self, path: &str, o: &Opening, size: Option<[f32; 3]>) {
         let sill = o.sill_m.unwrap_or(match o.kind {
             OpeningKind::Door => 0.0,
             OpeningKind::Window => 0.9,
@@ -361,9 +366,9 @@ impl Validator {
         for (name, value) in fields {
             all_finite &= self.finite_f32(&format!("{path}.{name}"), &[value]);
         }
-        if !all_finite {
+        let Some(size) = size.filter(|_| all_finite) else {
             return;
-        }
+        };
         let length = match o.wall {
             Wall::North | Wall::South => size[0],
             Wall::East | Wall::West => size[2],
@@ -385,7 +390,7 @@ impl Validator {
                     "opening (offset {} m, width {} m, sill {} m, height {} m) does not fit the {:?} wall ({} m long, {} m high)",
                     o.offset_m, o.width_m, sill, o.height_m, o.wall, length, size[1]
                 ),
-                "reduce width_m/height_m, move offset_m toward the wall centre or lower sill_m so the opening lies within the wall",
+                "use width_m and height_m > 0, reduce them, move offset_m toward the wall centre or lower sill_m so the opening lies within the wall",
             );
         }
     }
