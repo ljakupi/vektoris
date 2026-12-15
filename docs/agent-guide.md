@@ -379,7 +379,7 @@ All 13 codes:
 | `INVALID_ID` | The entry ID is not `<category>/<name>` in `snake_case`. | Rename the entry. |
 | `DUPLICATE_ID` | Two or more entries share an ID. | Make the IDs unique. |
 | `DISALLOWED_LICENSE` | The license is not `CC0-1.0`. | Replace the asset or fix the recorded license. |
-| `INVALID_NORMALIZATION` | Scale is not finite and > 0, or up/forward are parallel. | Correct the entry's `normalize`. |
+| `INVALID_NORMALIZATION` | Scale is not a finite number > 0, or up/forward are parallel. | Correct the entry's `normalize`. |
 | `MISSING_FILE` | The entry's `file` cannot be read. | Restore the file or re-ingest the pack. |
 | `HASH_MISMATCH` | The source file's SHA-256 differs from the index. | Re-ingest the pack. |
 | `IMPORT_FAILED` | The source file cannot be imported as glTF. | Replace or repair the file. |
