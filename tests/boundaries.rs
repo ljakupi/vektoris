@@ -86,6 +86,10 @@ fn allowed_normal() -> BTreeMap<&'static str, BTreeSet<&'static str>> {
                 "vektoris-scene",
                 "vektoris-validate",
                 "vektoris-render",
+                // #10: the facade's `Error` derives `thiserror::Error` and
+                // `render_gltf_still` returns (and re-exports) `image::RgbaImage`.
+                "image",
+                "thiserror",
             ],
         ),
         (

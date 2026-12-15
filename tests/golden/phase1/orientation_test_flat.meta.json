@@ -1,0 +1,8 @@
+{
+  "name": "phase1/orientation_test_flat",
+  "approved_at": "2026-12-15T08:29:19Z",
+  "os": "macOS 27.0.1 (26A434)",
+  "chip": "Apple M2",
+  "wgpu": "31.0.1",
+  "commit": "108c381"
+}
