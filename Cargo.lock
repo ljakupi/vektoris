@@ -1583,12 +1583,16 @@ name = "vektoris"
 version = "0.1.0"
 dependencies = [
  "image",
+ "serde",
+ "serde_json",
+ "tempfile",
  "thiserror",
  "vektoris-assets",
  "vektoris-camera",
  "vektoris-core",
  "vektoris-render",
  "vektoris-scene",
+ "vektoris-schema",
  "vektoris-testkit",
 ]
 
@@ -1695,6 +1699,7 @@ dependencies = [
  "ron",
  "serde_json",
  "sha2",
+ "vektoris",
  "vektoris-assets",
  "vektoris-schema",
  "vektoris-testkit",

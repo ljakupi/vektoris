@@ -3,9 +3,17 @@
 //! See `CLAUDE.md` for crate boundaries and `docs/PLAN.md` for the roadmap.
 
 mod error;
+mod shot;
 mod still;
 
-pub use error::Error;
+pub use error::{Error, ErrorReport};
 pub use image::RgbaImage;
+pub use shot::{ShotStillOptions, load_shot, render_shot_still};
 pub use still::{StillOptions, render_gltf_still};
-pub use vektoris_render::{RenderSettings, Shading};
+pub use vektoris_assets::catalog::CatalogError;
+pub use vektoris_assets::gltf_import::ImportError;
+pub use vektoris_assets::search::SearchHit;
+pub use vektoris_camera::{Camera, CameraError, Lens};
+pub use vektoris_render::{RenderError, RenderSettings, Shading};
+pub use vektoris_scene::{BuildError, MissingAsset, SceneError};
+pub use vektoris_schema::{SchemaError, SchemaIssue, ValidShot};
