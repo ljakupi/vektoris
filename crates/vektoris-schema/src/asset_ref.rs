@@ -78,7 +78,7 @@ impl JsonSchema for AssetRef {
     fn json_schema(_generator: &mut SchemaGenerator) -> Schema {
         schemars::json_schema!({
             "type": "string",
-            "pattern": "^(catalog:[^/:]+/[^/]+|file:.+)$",
+            "pattern": "^(catalog:[^/]+/[^/]+|file:.+)$",
             "description": "Asset reference: `catalog:<category>/<name>` or `file:<path>` (path relative to the shot file)."
         })
     }

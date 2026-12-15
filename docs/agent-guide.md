@@ -74,8 +74,7 @@ These are fixed. Every number in a shot file follows them.
 A shot is one continuous camera take with a fixed duration and frame rate, written as
 JSON (`.json`) or RON (`.ron`). Unknown fields are errors, so typos are caught.
 
-*Not yet available: semantic validation (#13) and the JSON Schema (#14). Sections 4.1
-to 4.6 list the fields that exist now.*
+*Sections 4.1 to 4.6 list the fields that exist now.*
 
 Errors name the field path (for example `set[1].position_m`). For an unknown field the
 path is the enclosing entry (`set[1]`) and the message names the misspelled field.
@@ -269,7 +268,12 @@ Other light types (for example `"spot"`) are errors at `lighting.lights[i]`; onl
 ```
 
 ### 4.7 JSON Schema
-*Not yet available (#14).*
+The JSON Schema (draft 2020-12) of a shot file is committed at
+`docs/schema/shot.schema.json`. It is generated from the Rust types, so field names,
+descriptions and units match this guide; every object rejects unknown fields
+(`additionalProperties: false`). It checks structure only; semantic rules
+are checked by validation. Regenerate it with
+`cargo run -p vektoris-schema --example export_schema`.
 
 ## 5. Sequence files
 

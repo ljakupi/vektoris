@@ -12,25 +12,25 @@ use crate::asset_ref::AssetRef;
 pub struct SetEntry {
     /// Object ID, snake_case, unique in the shot. Required.
     pub id: String,
-    /// Asset source: `catalog:<category>/<name>` or `file:<path>` (relative to the shot file).
+    /// Asset source: `catalog:<category>/<name>` or `file:<path>` (relative to the shot file). Optional; exactly one source.
     pub asset: Option<AssetRef>,
-    /// Primitive source (box, plane, cylinder, ...).
+    /// Primitive source (box, plane, cylinder, ...). Optional; exactly one source.
     pub primitive: Option<PrimitiveKind>,
-    /// Generator source (room, ground).
+    /// Generator source (room, ground). Optional; exactly one source.
     pub generator: Option<GeneratorKind>,
-    /// Size in metres `[x, y, z]` for primitives and generators.
+    /// Size in metres `[x, y, z]` for primitives and generators. Required for primitives and generators.
     pub size_m: Option<[f32; 3]>,
     /// Door and window openings; rooms only. Default empty.
     #[serde(default)]
     pub openings: Vec<Opening>,
-    /// Colour `"#rrggbb"` (sRGB); primitives and generators only.
+    /// Colour `"#rrggbb"` (sRGB); primitives and generators only. Optional.
     pub color: Option<String>,
     /// Ground point position in metres `[x, y, z]`. Default `[0, 0, 0]`.
     #[serde(default)]
     pub position_m: [f32; 3],
-    /// Rotation about +Y in degrees, counter-clockwise seen from above.
+    /// Rotation about +Y in degrees, counter-clockwise seen from above. Optional, default 0.
     pub yaw_deg: Option<f32>,
-    /// Rotation in degrees, intrinsic XYZ `[x, y, z]`.
+    /// Rotation in degrees, intrinsic XYZ `[x, y, z]`. Optional, default [0, 0, 0].
     pub rotation_deg: Option<[f32; 3]>,
     /// Uniform scale factor. Default 1.
     #[serde(default = "default_scale")]
@@ -48,9 +48,9 @@ pub struct CastEntry {
     /// Ground point position in metres `[x, y, z]`. Default `[0, 0, 0]`.
     #[serde(default)]
     pub position_m: [f32; 3],
-    /// Rotation about +Y in degrees, counter-clockwise seen from above.
+    /// Rotation about +Y in degrees, counter-clockwise seen from above. Optional, default 0.
     pub yaw_deg: Option<f32>,
-    /// Rotation in degrees, intrinsic XYZ `[x, y, z]`.
+    /// Rotation in degrees, intrinsic XYZ `[x, y, z]`. Optional, default [0, 0, 0].
     pub rotation_deg: Option<[f32; 3]>,
     /// Uniform scale factor. Default 1.
     #[serde(default = "default_scale")]
@@ -93,16 +93,16 @@ pub enum GeneratorKind {
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Opening {
-    /// Wall that holds the opening.
+    /// Wall that holds the opening. Required.
     pub wall: Wall,
-    /// Door or window.
+    /// Door or window. Required.
     pub kind: OpeningKind,
     /// Offset of the opening centre from the wall centre, in metres. Default 0.
     #[serde(default)]
     pub offset_m: f32,
-    /// Opening width in metres.
+    /// Opening width in metres. Required.
     pub width_m: f32,
-    /// Opening height in metres.
+    /// Opening height in metres. Required.
     pub height_m: f32,
     /// Height of the bottom edge above the floor in metres. Default: door 0.0, window 0.9.
     pub sill_m: Option<f32>,
