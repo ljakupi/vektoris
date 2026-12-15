@@ -445,7 +445,7 @@ with `details` `object_id` and the resolved `path`.
 A shot that parses is then checked semantically. All problems are reported at once, sorted
 by field path then code; each has a `code`, a `path`, a `message` and a `fix`. A NaN or
 infinite number gives only `NON_FINITE_NUMBER` at its field. When a set entry does not have
-exactly one source, the size, field and opening checks of that entry are skipped.
+exactly one source, the size, field and opening checks of that entry are skipped. `NON_POSITIVE_DURATION` is reported whatever the fps; `FRACTIONAL_FRAME_COUNT` and `DURATION_TOO_LONG` need a supported fps. The numeric fields of an opening are checked for NaN and infinity even when its `size_m` is missing or invalid; the fit check needs a valid `size_m`.
 
 | Code | Path | Meaning | How to fix |
 |---|---|---|---|
@@ -463,7 +463,7 @@ exactly one source, the size, field and opening checks of that entry are skipped
 | `MISSING_SIZE` | `set[i].size_m` | Primitive or generator without `size_m`. | Add `size_m`. |
 | `INVALID_SIZE` | `set[i].size_m` | A component is <= 0; for `plane` and `ground` the height must be exactly 0 and x, z > 0. | Use positive sizes. |
 | `UNEXPECTED_FIELD_FOR_SOURCE` | `set[i].openings`, `set[i].color` | `openings` on a non-room, or `color` on an asset. | Remove the field. |
-| `OPENING_OUTSIDE_WALL` | `set[i].openings[j]` | The opening does not fit its wall: width span `offset_m ± width_m/2` within ±length/2 (north/south: `size_m[0]`, east/west: `size_m[2]`), and `[sill_m, sill_m + height_m]` within `[0, size_m[1]]` (default sill: door 0, window 0.9; edges allowed). | Shrink or move the opening. |
+| `OPENING_OUTSIDE_WALL` | `set[i].openings[j]` | The opening does not fit its wall, or `width_m` or `height_m` is <= 0: width span `offset_m ± width_m/2` within ±length/2 (north/south: `size_m[0]`, east/west: `size_m[2]`), and `[sill_m, sill_m + height_m]` within `[0, size_m[1]]` (default sill: door 0, window 0.9; edges allowed). | Use `width_m` and `height_m` > 0, shrink or move the opening. |
 | `INVALID_COLOR` | colour field | Not `"#rrggbb"`. | Use six hex digits. |
 | `INVALID_SCALE` | `set[i].scale`, `cast[i].scale` | Scale <= 0. | Use a positive scale. |
 | `INVALID_LENS` | `camera.focal_length_mm`, `camera.sensor_mm`, `camera.near_m`, `camera.far_m` | Value <= 0, or `near_m >= far_m` (reported at `camera.near_m`). | Use positive values with near < far. |
