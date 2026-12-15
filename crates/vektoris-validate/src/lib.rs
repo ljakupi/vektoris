@@ -7,6 +7,7 @@ pub mod context;
 pub mod diagnostic;
 pub mod framing;
 pub mod ground_contact;
+pub mod interpenetration;
 pub mod line_of_sight;
 pub mod registry;
 pub mod report;
@@ -20,6 +21,7 @@ pub use context::{
 pub use diagnostic::{Diagnostic, Severity, TimeRange};
 pub use framing::Framing;
 pub use ground_contact::GroundContact;
+pub use interpenetration::Interpenetration;
 pub use line_of_sight::LineOfSight;
 pub use registry::default_validators;
 pub use report::{Counts, Report};
