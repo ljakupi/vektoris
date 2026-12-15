@@ -43,14 +43,15 @@ use a primitive stand-in or request an asset (section 7).
 
 1. **Find assets** in the catalog (section 6) and note their IDs and real-world sizes.
 2. **Write a shot file** (section 4): set, cast, actions, camera, lighting.
-3. **Validate** it: schema errors and spatial diagnostics come back with a code, the
-   field or objects involved, and a suggested fix (section 8). Fix and repeat.
+3. **Validate** it with `vektoris validate shot.json --json` (section 9): schema errors and
+   spatial diagnostics come back with a code, the field or objects involved, and a suggested
+   fix (section 8). Fix and repeat.
 4. **Preview**: stills and a contact sheet (camera view, top-down plan, side elevation).
 5. **Render** the full shot to PNG frames (and MP4 when `ffmpeg` is installed).
 
 Every step is stateless: one file in, one result out.
 
-*Commands for steps 3–5: not yet available (CLI in #33, #34, #54; MCP in #56).*
+*Commands for steps 4–5: not yet available (CLI in #34, #54; MCP in #56).*
 
 ## 3. Conventions
 
@@ -500,7 +501,7 @@ needs a valid `size_m`.
 Validators run after the schema check (§8.1) and the scene build. A shot with schema
 errors or missing assets reports those (§7, §8.1, §8.3) and is not validated spatially.
 Diagnostics are not errors of the call: a validated shot always returns a report, which
-may be empty.
+may be empty. Run `vektoris validate` (§9) to get the diagnostics.
 
 **Diagnostic fields.**
 
@@ -606,7 +607,33 @@ write an output file uses the code `OUTPUT_WRITE_FAILED`.
 output is identical to `docs/schema/shot.schema.json` (section 4.7). `shot` is the default and
 only kind; `sequence` is rejected with exit 2 until sequence files exist.
 
-*Not yet available:* `validate` (#33), `preview` (#34) and `render` (#54).
+**`vektoris validate <shot> [--json] [--catalog DIR]`** loads the shot (`.json` or `.ron`),
+builds the scene and runs the spatial validators (section 8.2). `--catalog` uses a catalog
+directory instead of the bundled one.
+
+Text output (stdout): one line per diagnostic, then the summary line. A clean shot prints only
+`0 errors, 0 warnings, 0 infos`.
+
+```text
+warning GROUND_FLOATING [crate] 0.000-2.000 s: crate floats 0.300 m above the ground Fix: lower crate by 0.3 m
+0 errors, 1 warnings, 0 infos
+```
+
+With `--json`, stdout holds one document with the keys `ok`, `errors` and (when the
+validators ran) `report`:
+
+```json
+{"ok": true, "errors": [], "report": {"diagnostics": [{"code": "GROUND_FLOATING", "severity": "warning", "objects": ["crate"], "time_range": {"from_s": 0.0, "to_s": 2.0}, "message": "...", "fix": "...", "details": {"gap_m": 0.3}}], "errors": 0, "warnings": 1, "infos": 0}}
+```
+
+`ok` is `false` iff the report has an `error` diagnostic. If the shot cannot be validated
+(schema errors, missing assets, unreadable file), `errors` lists the error reports (section
+8.1, 8.3), `ok` is `false` and there is no `report` key; text mode prints them to stderr.
+
+Exit codes: `0` no `error` diagnostics (warnings and infos do not fail), `1` errors to fix
+(error diagnostics or an input that cannot be validated), `2` environment failure.
+
+*Not yet available:* `preview` (#34) and `render` (#54).
 
 ## 10. MCP tools
 
