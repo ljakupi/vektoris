@@ -2,7 +2,7 @@
 //! asset placement rules: ground point at the origin, facing +Z, sized in metres.
 
 use vektoris_core::color::LinearRgb;
-use vektoris_core::glam::Vec3;
+use vektoris_core::glam::{DVec3, Vec3};
 use vektoris_core::mesh::{Mesh, MeshError};
 
 /// The kind of a generated primitive mesh.
@@ -47,7 +47,7 @@ const MAX_STEPS: usize = 10_000;
 /// # Errors
 /// Returns [`PrimitiveError::InvalidSize`] if `size_m` is not valid for `kind`: a
 /// component is not finite or not positive, a plane's `y` is not exactly 0, a capsule is
-/// shorter than its diameter, or stairs would need too many steps.
+/// shorter than its diameter, or stairs would need more than 10,000 steps (a height above about 1800 m).
 pub fn primitive_mesh(
     kind: Primitive,
     size_m: Vec3,
@@ -74,10 +74,17 @@ pub fn primitive_mesh(
     if kind == Primitive::Capsule && size_m.y < size_m.x.max(size_m.z) {
         return Err(invalid("capsule height y must be at least its diameter"));
     }
-    let steps = stair_steps(size_m.y);
-    if kind == Primitive::Stairs && steps > MAX_STEPS {
-        return Err(invalid("stairs would need too many steps"));
-    }
+    let steps = if kind == Primitive::Stairs {
+        let steps = stair_steps(size_m.y);
+        if steps > MAX_STEPS {
+            return Err(invalid(
+                "stairs would need more than 10000 steps (height above about 1800 m)",
+            ));
+        }
+        steps
+    } else {
+        0
+    };
 
     let (hx, hz) = (size_m.x / 2.0, size_m.z / 2.0);
     let height = size_m.y;
@@ -180,7 +187,38 @@ fn flat_prism(profile: &[(f32, f32)], hx: f32, color: LinearRgb) -> Result<Mesh,
         let q = profile[(i + 1) % profile.len()];
         soup.quad(at(-hx, p), at(hx, p), at(hx, q), at(-hx, q));
     }
-    Ok(Mesh::new(soup.positions, soup.indices, color)?.to_flat_shaded())
+    // The soup has one vertex per corner, so per-vertex normals are face normals. They are
+    // computed in f64 so extreme (tiny or huge) sizes cannot overflow or underflow.
+    let mut normals = Vec::with_capacity(soup.positions.len());
+    for tri in soup.positions.as_chunks::<3>().0 {
+        let [a, b, c] = tri.map(|p| p.as_dvec3());
+        let n = (b - a).cross(c - a);
+        let n = if n.length_squared() > 0.0 && n.is_finite() {
+            n.normalize().as_vec3()
+        } else {
+            Vec3::Y
+        };
+        normals.extend([n; 3]);
+    }
+    Mesh::with_normals(soup.positions, normals, soup.indices, color)
+}
+
+/// Unit normal of an ellipsoid with semi-axes `radii` at the unit-sphere direction `dir`:
+/// proportional to `dir / radii`. Computed in f64 and scaled by the largest radius so any
+/// finite positive radii give a finite unit vector.
+fn ellipsoid_normal(dx: f32, dy: f32, dz: f32, radii: [f32; 3]) -> Vec3 {
+    let r = radii.map(f64::from);
+    let m = r[0].max(r[1]).max(r[2]);
+    let n = DVec3::new(
+        f64::from(dx) * (m / r[0]),
+        f64::from(dy) * (m / r[1]),
+        f64::from(dz) * (m / r[2]),
+    );
+    if n.length_squared() > 0.0 && n.is_finite() {
+        n.normalize().as_vec3()
+    } else {
+        Vec3::Y
+    }
 }
 
 /// Unit-circle direction of segment `i`: counter-clockwise seen from above, starting at +X.
@@ -200,7 +238,7 @@ fn cylinder(rx: f32, rz: f32, height: f32, color: LinearRgb) -> Result<Mesh, Mes
         for i in 0..SEGMENTS {
             let (c, s) = ring_dir(i);
             positions.push(Vec3::new(rx * c, y, rz * s));
-            normals.push(Vec3::new(c / rx, 0.0, s / rz));
+            normals.push(ellipsoid_normal(c, 0.0, s, [rx, 1.0, rz]));
         }
     }
     for i in 0..n {
@@ -257,7 +295,12 @@ fn lathe(rx: f32, rz: f32, cap: f32, body: f32, color: LinearRgb) -> Result<Mesh
         for i in 0..SEGMENTS {
             let (c, s) = ring_dir(i);
             positions.push(Vec3::new(rx * cos_phi * c, y, rz * cos_phi * s));
-            normals.push(Vec3::new(cos_phi * c / rx, sin_phi / cap, cos_phi * s / rz));
+            normals.push(ellipsoid_normal(
+                cos_phi * c,
+                sin_phi,
+                cos_phi * s,
+                [rx, cap, rz],
+            ));
         }
     }
     let top = positions.len() as u32;
