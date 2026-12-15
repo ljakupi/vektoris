@@ -422,7 +422,26 @@ geometry), `description`, `tags` and `matched_tokens`. Example: `"wooden chair"`
 `category: "furniture"` ranks `furniture/chair_wood_01` first when its tags or description
 contain `wooden` and `chair`.
 
-*Not yet available (#18).* The bundled core set.
+### Bundled core set
+
+The bundled catalog (`catalog/core/`, all CC0, author Kenney) currently holds 180 models
+from two kits: Kenney *Furniture Kit* (140) and Kenney *City Kit Suburban* (40). IDs are
+`<category>/<name>`; names are the kit's file names in snake_case. All assets are scaled
+to real-world metres. More kits will extend this table.
+
+| Category | Holds | Example IDs |
+|---|---|---|
+| `furniture` | Indoor furniture, appliances, electronics, decor | `furniture/chair`, `furniture/lounge_sofa`, `furniture/bed_double`, `furniture/kitchen_fridge`, `furniture/lamp_round_floor`, `furniture/teddy_bear` |
+| `structure` | Modular building parts: interior walls, floors, doorways, stairs (`interior_*`), garden fences | `structure/interior_doorway`, `structure/interior_wall`, `structure/interior_stairs`, `structure/fence`, `structure/fence_1x2` |
+| `building` | Complete suburban houses `house_a` to `house_u` | `building/house_a`, `building/house_u` |
+| `street` | Street and garden props: paths, driveways, planter | `street/path_long`, `street/driveway_long`, `street/planter` |
+| `nature` | Trees | `nature/tree_poplar_large`, `nature/tree_poplar_small` |
+
+Tip: search with single nouns and a `category` filter (`text: "sofa"`, `category:
+"furniture"`), because there is no stemming; synonyms such as `couch`, `tv`,
+`refrigerator` or `bookshelf` are listed in the tags. Variants of one object are told
+apart by tags (`round`/`square`, `cushion`, `open`/`closed`, `large`/`small`); use the
+hit's `description`, `tags` and `dimensions_m` to pick one.
 
 ## 7. Asset requests
 

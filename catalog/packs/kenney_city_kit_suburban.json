@@ -1,0 +1,551 @@
+{
+  "pack": "kenney_city_kit_suburban",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "City Kit Suburban",
+    "source_url": "https://kenney.nl/assets/city-kit-suburban"
+  },
+  "normalize": {
+    "scale": 6.0,
+    "up": "+y",
+    "forward": "+z"
+  },
+  "files": [
+    {
+      "path": "Models/GLB format/building-type-a.glb",
+      "id": "building/house_a",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "low",
+        "typea"
+      ],
+      "description": "Suburban house type a, low build with a footprint of about 8 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-b.glb",
+      "id": "building/house_b",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typeb"
+      ],
+      "description": "Suburban house type b, tall build with a footprint of about 11 by 7 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-c.glb",
+      "id": "building/house_c",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "medium",
+        "typec"
+      ],
+      "description": "Suburban house type c, medium-height build with a footprint of about 8 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-d.glb",
+      "id": "building/house_d",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typed"
+      ],
+      "description": "Suburban house type d, tall build with a footprint of about 11 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-e.glb",
+      "id": "building/house_e",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typee"
+      ],
+      "description": "Suburban house type e, tall build with a footprint of about 8 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-f.glb",
+      "id": "building/house_f",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typef"
+      ],
+      "description": "Suburban house type f, tall build with a footprint of about 9 by 8 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-g.glb",
+      "id": "building/house_g",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "low",
+        "typeg"
+      ],
+      "description": "Suburban house type g, low build with a footprint of about 9 by 7 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-h.glb",
+      "id": "building/house_h",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "low",
+        "typeh"
+      ],
+      "description": "Suburban house type h, low build with a footprint of about 8 by 5 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-i.glb",
+      "id": "building/house_i",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "low",
+        "typei"
+      ],
+      "description": "Suburban house type i, low build with a footprint of about 8 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-j.glb",
+      "id": "building/house_j",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "medium",
+        "typej"
+      ],
+      "description": "Suburban house type j, medium-height build with a footprint of about 8 by 5 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-k.glb",
+      "id": "building/house_k",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typek"
+      ],
+      "description": "Suburban house type k, tall build with a footprint of about 6 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-l.glb",
+      "id": "building/house_l",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "medium",
+        "typel"
+      ],
+      "description": "Suburban house type l, medium-height build with a footprint of about 6 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-m.glb",
+      "id": "building/house_m",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "low",
+        "typem"
+      ],
+      "description": "Suburban house type m, low build with a footprint of about 9 by 9 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-n.glb",
+      "id": "building/house_n",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typen"
+      ],
+      "description": "Suburban house type n, tall build with a footprint of about 11 by 8 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-o.glb",
+      "id": "building/house_o",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typeo"
+      ],
+      "description": "Suburban house type o, tall build with a footprint of about 8 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-p.glb",
+      "id": "building/house_p",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "medium",
+        "typep"
+      ],
+      "description": "Suburban house type p, medium-height build with a footprint of about 7 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-q.glb",
+      "id": "building/house_q",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "medium",
+        "typeq"
+      ],
+      "description": "Suburban house type q, medium-height build with a footprint of about 7 by 5 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-r.glb",
+      "id": "building/house_r",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typer"
+      ],
+      "description": "Suburban house type r, tall build with a footprint of about 6 by 6 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-s.glb",
+      "id": "building/house_s",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "types"
+      ],
+      "description": "Suburban house type s, tall build with a footprint of about 8 by 7 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-t.glb",
+      "id": "building/house_t",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typet"
+      ],
+      "description": "Suburban house type t, tall build with a footprint of about 8 by 8 m"
+    },
+    {
+      "path": "Models/GLB format/building-type-u.glb",
+      "id": "building/house_u",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "tall",
+        "typeu"
+      ],
+      "description": "Suburban house type u, tall build with a footprint of about 9 by 7 m"
+    },
+    {
+      "path": "Models/GLB format/driveway-long.glb",
+      "id": "street/driveway_long",
+      "tags": [
+        "driveway",
+        "long",
+        "street",
+        "suburban",
+        "paving"
+      ],
+      "description": "Long concrete driveway strip"
+    },
+    {
+      "path": "Models/GLB format/driveway-short.glb",
+      "id": "street/driveway_short",
+      "tags": [
+        "driveway",
+        "short",
+        "street",
+        "suburban",
+        "paving"
+      ],
+      "description": "Short concrete driveway strip"
+    },
+    {
+      "path": "Models/GLB format/fence.glb",
+      "id": "structure/fence",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "wall"
+      ],
+      "description": "Standard garden fence section"
+    },
+    {
+      "path": "Models/GLB format/fence-1x2.glb",
+      "id": "structure/fence_1x2",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "1x2",
+        "wall"
+      ],
+      "description": "Garden fence enclosure of 1 by 2 modules"
+    },
+    {
+      "path": "Models/GLB format/fence-1x3.glb",
+      "id": "structure/fence_1x3",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "1x3",
+        "wall"
+      ],
+      "description": "Garden fence enclosure of 1 by 3 modules"
+    },
+    {
+      "path": "Models/GLB format/fence-1x4.glb",
+      "id": "structure/fence_1x4",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "1x4",
+        "wall"
+      ],
+      "description": "Garden fence enclosure of 1 by 4 modules"
+    },
+    {
+      "path": "Models/GLB format/fence-2x2.glb",
+      "id": "structure/fence_2x2",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "2x2",
+        "wall"
+      ],
+      "description": "Garden fence enclosure of 2 by 2 modules"
+    },
+    {
+      "path": "Models/GLB format/fence-2x3.glb",
+      "id": "structure/fence_2x3",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "2x3",
+        "wall"
+      ],
+      "description": "Garden fence enclosure of 2 by 3 modules"
+    },
+    {
+      "path": "Models/GLB format/fence-3x2.glb",
+      "id": "structure/fence_3x2",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "3x2",
+        "wall"
+      ],
+      "description": "Garden fence enclosure of 3 by 2 modules"
+    },
+    {
+      "path": "Models/GLB format/fence-3x3.glb",
+      "id": "structure/fence_3x3",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "3x3",
+        "wall"
+      ],
+      "description": "Garden fence enclosure of 3 by 3 modules"
+    },
+    {
+      "path": "Models/GLB format/fence-low.glb",
+      "id": "structure/fence_low",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "low",
+        "short"
+      ],
+      "description": "Low garden fence section"
+    },
+    {
+      "path": "Models/GLB format/path-long.glb",
+      "id": "street/path_long",
+      "tags": [
+        "path",
+        "long",
+        "walkway",
+        "sidewalk",
+        "garden",
+        "suburban"
+      ],
+      "description": "Long garden path slab"
+    },
+    {
+      "path": "Models/GLB format/path-short.glb",
+      "id": "street/path_short",
+      "tags": [
+        "path",
+        "short",
+        "walkway",
+        "sidewalk",
+        "garden",
+        "suburban"
+      ],
+      "description": "Short garden path slab"
+    },
+    {
+      "path": "Models/GLB format/path-stones-long.glb",
+      "id": "street/path_stones_long",
+      "tags": [
+        "path",
+        "stones",
+        "stepping",
+        "walkway",
+        "garden",
+        "long",
+        "suburban"
+      ],
+      "description": "Long garden path of stepping stones"
+    },
+    {
+      "path": "Models/GLB format/path-stones-messy.glb",
+      "id": "street/path_stones_messy",
+      "tags": [
+        "path",
+        "stones",
+        "stepping",
+        "walkway",
+        "garden",
+        "messy",
+        "irregular",
+        "suburban"
+      ],
+      "description": "Irregular garden path of scattered stones"
+    },
+    {
+      "path": "Models/GLB format/path-stones-short.glb",
+      "id": "street/path_stones_short",
+      "tags": [
+        "path",
+        "stones",
+        "stepping",
+        "walkway",
+        "garden",
+        "short",
+        "suburban"
+      ],
+      "description": "Short garden path of stepping stones"
+    },
+    {
+      "path": "Models/GLB format/planter.glb",
+      "id": "street/planter",
+      "tags": [
+        "planter",
+        "plant",
+        "pot",
+        "garden",
+        "suburban",
+        "flowers"
+      ],
+      "description": "Garden planter box with plants"
+    },
+    {
+      "path": "Models/GLB format/tree-large.glb",
+      "id": "nature/tree_poplar_large",
+      "tags": [
+        "tree",
+        "poplar",
+        "large",
+        "tall",
+        "garden",
+        "green",
+        "suburban"
+      ],
+      "description": "Large poplar tree"
+    },
+    {
+      "path": "Models/GLB format/tree-small.glb",
+      "id": "nature/tree_poplar_small",
+      "tags": [
+        "tree",
+        "poplar",
+        "small",
+        "garden",
+        "green",
+        "suburban"
+      ],
+      "description": "Small poplar tree"
+    }
+  ]
+}
