@@ -41,10 +41,13 @@ pub struct Output {
 
 impl Default for Output {
     fn default() -> Self {
-        todo!("#11: default output 1280×720")
+        Self {
+            width_px: 1280,
+            height_px: 720,
+        }
     }
 }
 
 fn default_format_version() -> u32 {
-    todo!("#11: default format_version 1")
+    1
 }

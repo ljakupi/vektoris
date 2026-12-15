@@ -133,5 +133,5 @@ pub enum OpeningKind {
 }
 
 fn default_scale() -> f32 {
-    todo!("#11: default scale 1")
+    1.0
 }

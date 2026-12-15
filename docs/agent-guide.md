@@ -74,18 +74,113 @@ These are fixed. Every number in a shot file follows them.
 A shot is one continuous camera take with a fixed duration and frame rate, written as
 JSON (`.json`) or RON (`.ron`). Unknown fields are errors, so typos are caught.
 
-*Not yet available: the schema is being built in #11 (header, output, set, cast),
-#12 (camera, lighting), #13 (validation) and #14 (JSON Schema). This section will list
-every field with its type, unit, default and meaning.*
+*Not yet available: camera and lighting (#12), semantic validation (#13) and the JSON
+Schema (#14). Sections 4.1 to 4.3 list the fields that exist now.*
+
+Errors name the field path (for example `set[1].position_m`). For an unknown field the
+path is the enclosing entry (`set[1]`) and the message names the misspelled field.
+Vectors are arrays `[x, y, z]` in JSON and tuples `(x, y, z)` in RON.
 
 ### 4.1 Header and output
-*Not yet available (#11).*
+
+| Field | Type | Unit | Default | Meaning |
+|---|---|---|---|---|
+| `format_version` | integer | - | 1 | File format version. |
+| `shot` | string | - | required | Shot ID, `snake_case`. |
+| `duration_s` | number | s | required | Length of the shot. |
+| `fps` | integer | frames/s | required | Frame rate. |
+| `output` | object | - | 1280 x 720 | Output image size. |
+| `output.width_px` | integer | px | 1280 | Image width (required inside `output`). |
+| `output.height_px` | integer | px | 720 | Image height (required inside `output`). |
+| `set` | array | - | empty | Static elements, see 4.2. |
+| `cast` | array | - | empty | Actors, see 4.3. |
+
+Minimal example:
+
+```json shot
+{
+  "shot": "minimal",
+  "duration_s": 2.0,
+  "fps": 24
+}
+```
+
+**Asset references** are strings: `catalog:<category>/<name>` (for example
+`catalog:furniture/chair_wood_01`) or `file:<path>` (a glTF file, path relative to the
+shot file). Anything else is an error at the field.
 
 ### 4.2 Set: props, primitives, generators
-*Not yet available (#11, #19, #20, #21).*
+
+Each `set` entry has exactly one source: `asset`, `primitive` or `generator` (checked by
+validation, #13).
+
+| Field | Type | Unit | Default | Meaning |
+|---|---|---|---|---|
+| `id` | string | - | required | Object ID, `snake_case`, unique. |
+| `asset` | asset reference | - | none | Prop from the catalog or a file. |
+| `primitive` | string | - | none | `box`, `plane`, `cylinder`, `sphere`, `capsule`, `wedge`, `stairs`. |
+| `generator` | string | - | none | `room` or `ground`. |
+| `size_m` | `[x, y, z]` | m | none | Size of a primitive or generator. |
+| `openings` | array | - | empty | Door and window openings; rooms only. |
+| `color` | string | - | none | `"#rrggbb"` sRGB; primitives and generators. |
+| `position_m` | `[x, y, z]` | m | `[0, 0, 0]` | Ground point position. |
+| `yaw_deg` | number | deg | none | Rotation about +Y, counter-clockwise from above. |
+| `rotation_deg` | `[x, y, z]` | deg | none | Intrinsic XYZ rotation (alternative to `yaw_deg`). |
+| `scale` | number | - | 1 | Uniform scale. |
+
+Opening fields (walls: north = -Z, south = +Z, east = +X, west = -X, seen from inside):
+
+| Field | Type | Unit | Default | Meaning |
+|---|---|---|---|---|
+| `wall` | string | - | required | `north`, `south`, `east`, `west`. |
+| `kind` | string | - | required | `door` or `window`. |
+| `offset_m` | number | m | 0 | Opening centre relative to the wall centre. |
+| `width_m` | number | m | required | Opening width. |
+| `height_m` | number | m | required | Opening height. |
+| `sill_m` | number | m | door 0.0, window 0.9 | Bottom edge above the floor. |
+
+```json shot
+{
+  "shot": "room_with_box",
+  "duration_s": 2.0,
+  "fps": 24,
+  "set": [
+    {
+      "id": "room",
+      "generator": "room",
+      "size_m": [5.0, 2.6, 4.0],
+      "openings": [
+        { "wall": "north", "kind": "window", "width_m": 1.2, "height_m": 1.0 }
+      ]
+    },
+    { "id": "crate", "primitive": "box", "size_m": [0.5, 0.5, 0.5], "color": "#8a6a3b", "position_m": [1.0, 0.0, 0.5] }
+  ]
+}
+```
 
 ### 4.3 Cast
-*Not yet available (#11, #21; animated characters in Phase 4).*
+
+| Field | Type | Unit | Default | Meaning |
+|---|---|---|---|---|
+| `id` | string | - | required | Object ID, `snake_case`, unique. |
+| `asset` | asset reference | - | required | Character or actor asset. |
+| `position_m` | `[x, y, z]` | m | `[0, 0, 0]` | Ground point position. |
+| `yaw_deg` | number | deg | none | Rotation about +Y, counter-clockwise from above. |
+| `rotation_deg` | `[x, y, z]` | deg | none | Intrinsic XYZ rotation. |
+| `scale` | number | - | 1 | Uniform scale. |
+
+```json shot
+{
+  "shot": "one_actor",
+  "duration_s": 2.0,
+  "fps": 24,
+  "cast": [
+    { "id": "alex", "asset": "catalog:characters/person_01", "position_m": [0.0, 0.0, -1.0], "yaw_deg": 180.0 }
+  ]
+}
+```
+
+*Animated characters arrive in Phase 4.*
 
 ### 4.4 Actions and motion
 *Not yet available (Phase 4: #40–#44).*

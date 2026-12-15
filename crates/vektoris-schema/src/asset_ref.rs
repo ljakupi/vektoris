@@ -22,25 +22,65 @@ pub enum AssetRef {
     File(String),
 }
 
+impl AssetRef {
+    fn parse(text: &str) -> Result<Self, String> {
+        if let Some(rest) = text.strip_prefix("catalog:") {
+            return match rest.split_once('/') {
+                Some((category, name))
+                    if !category.is_empty() && !name.is_empty() && !name.contains('/') =>
+                {
+                    Ok(Self::Catalog {
+                        category: category.to_owned(),
+                        name: name.to_owned(),
+                    })
+                }
+                _ => Err(format!(
+                    "invalid asset reference `{text}`: expected `catalog:<category>/<name>`"
+                )),
+            };
+        }
+        if let Some(path) = text.strip_prefix("file:") {
+            if path.is_empty() {
+                return Err(format!(
+                    "invalid asset reference `{text}`: file path is empty"
+                ));
+            }
+            return Ok(Self::File(path.to_owned()));
+        }
+        Err(format!(
+            "invalid asset reference `{text}`: expected `catalog:<category>/<name>` or `file:<path>`"
+        ))
+    }
+}
+
 impl Serialize for AssetRef {
-    fn serialize<S: Serializer>(&self, _serializer: S) -> Result<S::Ok, S::Error> {
-        todo!("#11: serialise AssetRef as a string")
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let text = match self {
+            Self::Catalog { category, name } => format!("catalog:{category}/{name}"),
+            Self::File(path) => format!("file:{path}"),
+        };
+        serializer.serialize_str(&text)
     }
 }
 
 impl<'de> Deserialize<'de> for AssetRef {
-    fn deserialize<D: Deserializer<'de>>(_deserializer: D) -> Result<Self, D::Error> {
-        todo!("#11: parse AssetRef from a string")
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let text = String::deserialize(deserializer)?;
+        Self::parse(&text).map_err(serde::de::Error::custom)
     }
 }
 
 impl JsonSchema for AssetRef {
     fn schema_name() -> Cow<'static, str> {
-        todo!("#11: AssetRef schema name")
+        Cow::Borrowed("AssetRef")
     }
 
     fn json_schema(_generator: &mut SchemaGenerator) -> Schema {
-        todo!("#11: AssetRef schema (a string)")
+        schemars::json_schema!({
+            "type": "string",
+            "pattern": "^(catalog:[^/:]+/[^/]+|file:.+)$",
+            "description": "Asset reference: `catalog:<category>/<name>` or `file:<path>` (path relative to the shot file)."
+        })
     }
 }
 
