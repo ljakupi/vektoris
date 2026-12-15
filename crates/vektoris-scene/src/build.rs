@@ -249,28 +249,29 @@ impl<'a> Entry<'a> {
     }
 
     fn source(&self) -> Source<'a> {
-        if let Some(asset) = self.asset {
-            return Source::Asset(asset);
-        }
         let Some(set) = self.set else {
-            // Cast entries always have an asset.
-            return Source::Room([0.0; 3], Vec::new(), None);
+            // A cast entry always has a required asset.
+            return Source::Asset(self.asset.expect("a cast entry always has an asset"));
         };
         let size = set.size_m.unwrap_or([0.0; 3]);
         let color = color_of(set.color.as_deref());
-        if let Some(kind) = set.primitive {
-            return Source::Primitive(
+        match (self.asset, set.primitive, set.generator) {
+            (Some(asset), _, _) => Source::Asset(asset),
+            (None, Some(kind), _) => Source::Primitive(
                 kind,
                 size,
                 color.unwrap_or_else(|| LinearRgb::from(DEFAULT_PRIMITIVE_COLOR)),
-            );
-        }
-        match set.generator {
-            Some(GeneratorKind::Ground) => Source::Ground(
+            ),
+            (None, None, Some(GeneratorKind::Ground)) => Source::Ground(
                 size,
                 color.unwrap_or_else(|| LinearRgb::from(DEFAULT_GROUND_COLOR)),
             ),
-            _ => Source::Room(size, set.openings.iter().map(map_opening).collect(), color),
+            (None, None, Some(GeneratorKind::Room)) => {
+                Source::Room(size, set.openings.iter().map(map_opening).collect(), color)
+            }
+            (None, None, None) => {
+                unreachable!("a ValidShot set entry has exactly one source")
+            }
         }
     }
 }
@@ -326,11 +327,29 @@ fn add_parts(
     Ok(group)
 }
 
+/// `"2 catalog assets missing: shelf (catalog:a/b), lamp (catalog:c/d)"`.
+fn missing_message(missing: &[MissingAsset]) -> String {
+    let list: Vec<String> = missing
+        .iter()
+        .map(|m| format!("{} ({})", m.object_id, m.reference))
+        .collect();
+    let noun = if missing.len() == 1 {
+        "asset"
+    } else {
+        "assets"
+    };
+    format!(
+        "{} catalog {noun} missing: {}",
+        missing.len(),
+        list.join(", ")
+    )
+}
+
 /// Why a scene could not be built from a shot.
 #[derive(Debug, thiserror::Error)]
 pub enum BuildError {
     /// One or more catalog IDs do not exist; every missing ID is listed.
-    #[error("{} catalog asset(s) missing", .0.len())]
+    #[error("{}", missing_message(.0))]
     AssetsMissing(Vec<MissingAsset>),
     /// A `file:` asset could not be imported.
     #[error("object `{object_id}`: cannot import file asset {}: {source}", path.display())]
