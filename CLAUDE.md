@@ -33,7 +33,7 @@ assets    → core  (+ gltf, sha2; network only behind feature `fetch`)
 anim      → core                                 (skeleton, skinning, clips, blending, paths, curves)
 camera    → core                                 (lens model, view/projection, moves, framing)
 scene     → core, schema, assets, anim, camera   (scene graph, primitives, generators, evaluation)
-validate  → core, scene (+ parry3d)              (validators, diagnostics)
+validate  → core, scene, camera (+ parry3d)      (validators, diagnostics)
 render    → core, scene, camera (+ wgpu, pollster, bytemuck, image)
 vektoris  → all library crates (+ image, thiserror, serde, serde_json)
                                                  (public facade: re-exports, thin entry points,
