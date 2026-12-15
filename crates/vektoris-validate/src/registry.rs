@@ -1,9 +1,10 @@
 //! The registered validators.
 
+use crate::clearance::CameraClearance;
 use crate::framing::Framing;
 use crate::validator::Validator;
 
 /// The registered validators, in a fixed order.
 pub fn default_validators() -> Vec<Box<dyn Validator>> {
-    vec![Box::new(Framing)]
+    vec![Box::new(Framing), Box::new(CameraClearance)]
 }
