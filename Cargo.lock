@@ -1488,10 +1488,13 @@ dependencies = [
 name = "vektoris-scene"
 version = "0.1.0"
 dependencies = [
+ "serde",
+ "tempfile",
  "thiserror",
  "vektoris-assets",
  "vektoris-camera",
  "vektoris-core",
+ "vektoris-schema",
  "vektoris-testkit",
 ]
 
