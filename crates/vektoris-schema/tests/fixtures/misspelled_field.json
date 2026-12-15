@@ -1,0 +1,9 @@
+{
+  "shot": "misspelled",
+  "duration_s": 2.0,
+  "fps": 24,
+  "set": [
+    { "id": "floor", "generator": "ground" },
+    { "id": "crate", "primitive": "box", "size_m": [1.0, 1.0, 1.0], "positon_m": [1.0, 0.0, 0.0] }
+  ]
+}
