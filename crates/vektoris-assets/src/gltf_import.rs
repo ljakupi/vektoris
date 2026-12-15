@@ -3,18 +3,44 @@
 //!
 //! Only the default scene (or scene 0) is imported. Each triangle primitive becomes one
 //! [`Mesh`] with the material's `baseColorFactor` RGB as linear base colour (glTF default
-//! white without a material); textures, vertex colours and extensions are ignored.
-//! Skins and animations are not imported here.
+//! white without a material). Vertex colours and extensions are ignored. Skins and
+//! animations are not imported here.
+//!
+//! # Texture colours
+//! The renderer has one base colour per draw, so a primitive whose material has a
+//! `baseColorTexture` is baked at import time: for every triangle the texel at the mean
+//! of its three UVs (nearest texel, UV origin top-left, coordinates wrapped only if
+//! outside [0, 1]; sampler settings and `KHR_texture_transform` are ignored; 8-bit
+//! `R8`, `R8G8` (grey), `R8G8B8`, `R8G8B8A8`, alpha ignored) is multiplied by the
+//! `baseColorFactor` and the triangles are grouped by texel value. Each group becomes one
+//! [`Mesh`] with only the vertices it uses, in order of first occurrence. This suits
+//! palette textures (Kenney kits). If a primitive has no UV set or its image cannot be
+//! read or decoded, the factor colour is used and a warning is added to
+//! [`ImportedModel::warnings`].
 
 use std::path::{Path, PathBuf};
 
 use std::collections::BTreeMap;
 
 use vektoris_core::Transform;
-use vektoris_core::color::LinearRgb;
+use vektoris_core::color::{LinearRgb, Srgb8};
 use vektoris_core::geometry::Aabb;
 use vektoris_core::glam::{Mat4, Quat, Vec3};
 use vektoris_core::mesh::{Mesh, MeshError};
+
+mod texture;
+
+/// A primitive whose base-colour texture could not be baked and fell back to the factor
+/// colour; crate-internal data for ingestion.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct TextureFallback {
+    /// glTF mesh index.
+    pub(crate) mesh: usize,
+    /// Primitive index within the mesh.
+    pub(crate) primitive: usize,
+    /// Why the texture could not be baked.
+    pub(crate) reason: String,
+}
 
 /// A static model imported from a glTF file.
 #[derive(Debug, Clone)]
@@ -76,6 +102,13 @@ impl ImportedModel {
 /// primitive has no positions, a required extension is unsupported, or mesh data is
 /// invalid.
 pub fn import_gltf(path: &Path) -> Result<ImportedModel, ImportError> {
+    import_gltf_with_report(path).map(|(model, _)| model)
+}
+
+/// As [`import_gltf`], also returning the texture fallbacks as data.
+pub(crate) fn import_gltf_with_report(
+    path: &Path,
+) -> Result<(ImportedModel, Vec<TextureFallback>), ImportError> {
     let io_error = |e: std::io::Error| ImportError::Io {
         path: path.to_path_buf(),
         message: e.to_string(),
@@ -109,6 +142,12 @@ pub fn import_gltf(path: &Path) -> Result<ImportedModel, ImportError> {
 
     let mut importer = Importer {
         buffers: &buffers,
+        base,
+        transform_extension_used: document
+            .extensions_used()
+            .any(|e| e == "KHR_texture_transform"),
+        images: BTreeMap::new(),
+        fallbacks: Vec::new(),
         model: ImportedModel {
             meshes: Vec::new(),
             nodes: Vec::new(),
@@ -122,7 +161,7 @@ pub fn import_gltf(path: &Path) -> Result<ImportedModel, ImportError> {
         let index = importer.add_node(&root, None)?;
         importer.model.roots.push(index);
     }
-    Ok(importer.model)
+    Ok((importer.model, importer.fallbacks))
 }
 
 /// Ok if `uri` is a `data:` URI or percent-decodes to valid UTF-8.
@@ -131,12 +170,21 @@ pub fn import_gltf(path: &Path) -> Result<ImportedModel, ImportError> {
 /// Returns [`ImportError::InvalidUri`] for a malformed `%` escape or percent-decoded
 /// bytes that are not UTF-8.
 pub(crate) fn validate_uri(uri: &str) -> Result<(), ImportError> {
-    let invalid = || ImportError::InvalidUri {
-        uri: uri.to_owned(),
-    };
     if uri.starts_with("data:") {
         return Ok(());
     }
+    decode_uri(uri).map(|_| ())
+}
+
+/// Percent-decodes a relative file URI.
+///
+/// # Errors
+/// Returns [`ImportError::InvalidUri`] for a malformed `%` escape or percent-decoded
+/// bytes that are not UTF-8.
+pub(crate) fn decode_uri(uri: &str) -> Result<String, ImportError> {
+    let invalid = || ImportError::InvalidUri {
+        uri: uri.to_owned(),
+    };
     let bytes = uri.as_bytes();
     let mut decoded = Vec::with_capacity(bytes.len());
     let mut i = 0;
@@ -154,8 +202,7 @@ pub(crate) fn validate_uri(uri: &str) -> Result<(), ImportError> {
             i += 1;
         }
     }
-    std::str::from_utf8(&decoded).map_err(|_| invalid())?;
-    Ok(())
+    String::from_utf8(decoded).map_err(|_| invalid())
 }
 
 /// Value of an ASCII hex digit; the caller has checked `is_ascii_hexdigit`.
@@ -176,6 +223,12 @@ const UNSUPPORTED_EXTENSIONS: &[&str] = &[
 
 struct Importer<'a> {
     buffers: &'a [gltf::buffer::Data],
+    /// Directory of the glTF file, for external images.
+    base: Option<&'a Path>,
+    transform_extension_used: bool,
+    /// Decoded images by glTF image index (decoded at most once).
+    images: BTreeMap<usize, Result<gltf::image::Data, String>>,
+    fallbacks: Vec<TextureFallback>,
     model: ImportedModel,
     /// glTF mesh index to the imported mesh indices (one per triangle primitive).
     mesh_map: BTreeMap<usize, Vec<usize>>,
@@ -229,7 +282,8 @@ impl Importer<'_> {
                 ));
                 continue;
             }
-            let reader = primitive.reader(|b| Some(&self.buffers[b.index()].0[..]));
+            let buffers = self.buffers;
+            let reader = primitive.reader(|b| Some(&buffers[b.index()].0[..]));
             let positions: Vec<Vec3> = reader
                 .read_positions()
                 .ok_or(ImportError::MissingPositions {
@@ -245,25 +299,165 @@ impl Importer<'_> {
                 })?)
                     .collect(),
             };
-            let [r, g, b, _] = primitive
-                .material()
-                .pbr_metallic_roughness()
-                .base_color_factor();
-            let color = LinearRgb { r, g, b };
-            let built = match reader.read_normals() {
-                Some(n) => {
-                    Mesh::with_normals(positions, n.map(Vec3::from).collect(), indices, color)
+            let normals: Option<Vec<Vec3>> =
+                reader.read_normals().map(|n| n.map(Vec3::from).collect());
+            let pbr = primitive.material().pbr_metallic_roughness();
+            let [r, g, b, _] = pbr.base_color_factor();
+            let factor = [r, g, b];
+
+            let groups = match pbr.base_color_texture() {
+                Some(info) if geometry_is_valid(&positions, normals.as_deref(), &indices) => {
+                    let uvs: Option<Vec<[f32; 2]>> = reader
+                        .read_tex_coords(info.tex_coord())
+                        .map(|t| t.into_f32().collect());
+                    self.bake(
+                        mesh.index(),
+                        primitive.index(),
+                        &info,
+                        uvs,
+                        positions.len(),
+                        &indices,
+                    )
                 }
-                None => Mesh::new(positions, indices, color),
+                _ => None,
             };
-            self.model
-                .meshes
-                .push(built.map_err(ImportError::InvalidMesh)?);
-            imported.push(self.model.meshes.len() - 1);
+            match groups {
+                Some(groups) => {
+                    for group in groups {
+                        let [tr, tg, tb] = group.texel;
+                        let texel = LinearRgb::from(Srgb8 {
+                            r: tr,
+                            g: tg,
+                            b: tb,
+                        });
+                        let color = LinearRgb {
+                            r: texel.r * factor[0],
+                            g: texel.g * factor[1],
+                            b: texel.b * factor[2],
+                        };
+                        let (p, n, i) = texture::sub_mesh(
+                            &positions,
+                            normals.as_deref(),
+                            &indices,
+                            &group.triangles,
+                        );
+                        let built = build_mesh(p, n, i, color).map_err(ImportError::InvalidMesh)?;
+                        self.model.meshes.push(built);
+                        imported.push(self.model.meshes.len() - 1);
+                    }
+                }
+                None => {
+                    let color = LinearRgb {
+                        r: factor[0],
+                        g: factor[1],
+                        b: factor[2],
+                    };
+                    let built = build_mesh(positions, normals, indices, color)
+                        .map_err(ImportError::InvalidMesh)?;
+                    self.model.meshes.push(built);
+                    imported.push(self.model.meshes.len() - 1);
+                }
+            }
         }
         self.mesh_map.insert(mesh.index(), imported.clone());
         Ok(imported)
     }
+}
+
+impl Importer<'_> {
+    /// Groups the triangles of a textured primitive by sampled texel. On failure records
+    /// a fallback and a warning and returns `None`.
+    fn bake(
+        &mut self,
+        mesh: usize,
+        primitive: usize,
+        info: &gltf::texture::Info<'_>,
+        uvs: Option<Vec<[f32; 2]>>,
+        vertex_count: usize,
+        indices: &[u32],
+    ) -> Option<Vec<texture::TriangleGroup>> {
+        let result = self.try_bake(info, uvs, vertex_count, indices);
+        match result {
+            Ok(groups) => {
+                if self.transform_extension_used {
+                    self.model.warnings.push(format!(
+                        "mesh {mesh} primitive {primitive}: KHR_texture_transform is ignored when baking the texture colour"
+                    ));
+                }
+                Some(groups)
+            }
+            Err(reason) => {
+                self.model.warnings.push(format!(
+                    "mesh {mesh} primitive {primitive}: texture colour not baked ({reason}); using baseColorFactor"
+                ));
+                self.fallbacks.push(TextureFallback {
+                    mesh,
+                    primitive,
+                    reason,
+                });
+                None
+            }
+        }
+    }
+
+    fn try_bake(
+        &mut self,
+        info: &gltf::texture::Info<'_>,
+        uvs: Option<Vec<[f32; 2]>>,
+        vertex_count: usize,
+        indices: &[u32],
+    ) -> Result<Vec<texture::TriangleGroup>, String> {
+        let uvs = uvs.ok_or_else(|| format!("no TEXCOORD_{} attribute", info.tex_coord()))?;
+        let image = info.texture().source();
+        let loaded = match self.images.entry(image.index()) {
+            std::collections::btree_map::Entry::Occupied(e) => e.into_mut(),
+            std::collections::btree_map::Entry::Vacant(e) => {
+                let source = image.source();
+                let decoded = match &source {
+                    gltf::image::Source::Uri { uri, .. } => {
+                        validate_uri(uri).map_err(|err| err.to_string())
+                    }
+                    gltf::image::Source::View { .. } => Ok(()),
+                }
+                .and_then(|()| {
+                    gltf::image::Data::from_source(source, self.base, self.buffers)
+                        .map_err(|err| format!("image cannot be read or decoded: {err}"))
+                });
+                e.insert(decoded)
+            }
+        };
+        let data = loaded.as_ref().map_err(Clone::clone)?;
+        if uvs.len() != vertex_count {
+            return Err(format!(
+                "TEXCOORD_{} has {} entries for {vertex_count} vertices",
+                info.tex_coord(),
+                uvs.len()
+            ));
+        }
+        texture::group_triangles(data, &uvs, indices)
+    }
+}
+
+/// Builds a mesh, with the given normals if present.
+fn build_mesh(
+    positions: Vec<Vec3>,
+    normals: Option<Vec<Vec3>>,
+    indices: Vec<u32>,
+    color: LinearRgb,
+) -> Result<Mesh, MeshError> {
+    match normals {
+        Some(n) => Mesh::with_normals(positions, n, indices, color),
+        None => Mesh::new(positions, indices, color),
+    }
+}
+
+/// Whether the geometry satisfies the mesh invariants the baking code relies on
+/// (otherwise mesh construction reports the precise error).
+fn geometry_is_valid(positions: &[Vec3], normals: Option<&[Vec3]>, indices: &[u32]) -> bool {
+    !indices.is_empty()
+        && indices.len().is_multiple_of(3)
+        && indices.iter().all(|&i| (i as usize) < positions.len())
+        && normals.is_none_or(|n| n.len() == positions.len())
 }
 
 fn local_transform(node: &gltf::Node<'_>) -> Result<Transform, ImportError> {

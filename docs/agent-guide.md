@@ -366,7 +366,8 @@ suite, so examples always match the current schema.
 
 ## 12. Limits and known gaps
 
-- Blockout fidelity only: flat colours, simple lighting.
+- Blockout fidelity only: flat colours, simple lighting. Asset textures are reduced to one
+  flat colour per triangle; vertex colours are ignored.
 - Characters (Phase 4): humanoids on one standard skeleton; no faces, fingers, clothing or
   hair; no animals. Children are approximated by scaling a teen body.
 - Motion clips come from game-oriented libraries; everyday actions (cooking, typing,
