@@ -15,36 +15,63 @@ pub const EXIT_ENVIRONMENT: u8 = 2;
 
 /// The exit code for `err`: [`EXIT_ENVIRONMENT`] for `Error::Render`, else [`EXIT_INPUT`].
 pub fn exit_code_for(err: &vektoris::Error) -> ExitCode {
-    let _ = err;
-    todo!("Render -> EXIT_ENVIRONMENT, else EXIT_INPUT")
+    match err {
+        vektoris::Error::Render(_) => ExitCode::from(EXIT_ENVIRONMENT),
+        _ => ExitCode::from(EXIT_INPUT),
+    }
 }
 
 /// The `--json` error envelope `{"ok": false, "errors": [ErrorReport, …]}` for `err`,
 /// as one JSON document.
 pub fn error_json(err: &vektoris::Error) -> String {
-    let _ = err;
-    todo!("build the JSON error envelope")
+    envelope(&err.report())
+}
+
+/// Serialises the envelope for `reports`.
+fn envelope(reports: &[vektoris::ErrorReport]) -> String {
+    let value = serde_json::json!({ "ok": false, "errors": reports });
+    value.to_string()
 }
 
 /// The plain-text error output for `err`: one line `error {code}: {message}` per report.
 pub fn error_text(err: &vektoris::Error) -> String {
-    let _ = err;
-    todo!("one line per report")
+    err.report()
+        .iter()
+        .map(|r| format!("error {}: {}\n", r.code, r.message))
+        .collect()
 }
 
 /// Prints `err` (JSON envelope on stdout with `json`, text lines on stderr otherwise)
 /// and returns its exit code.
+#[expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI output")]
 pub fn report_error(err: &vektoris::Error, json: bool) -> ExitCode {
-    let _ = (
-        err,
-        json,
-        error_json,
-        error_text,
-        EXIT_OK,
-        EXIT_INPUT,
-        EXIT_ENVIRONMENT,
-    );
-    todo!("print error_json or error_text and return exit_code_for(err)")
+    if json {
+        println!("{}", error_json(err));
+    } else {
+        eprint!("{}", error_text(err));
+    }
+    exit_code_for(err)
+}
+
+/// Reports a CLI-level failure (for example a file that cannot be written) with the code
+/// `OUTPUT_WRITE_FAILED`, in the same envelope, and returns [`EXIT_ENVIRONMENT`].
+#[expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI output")]
+pub fn report_anyhow(err: &anyhow::Error, json: bool) -> ExitCode {
+    let message = format!("{err:#}");
+    if json {
+        let value = serde_json::json!({
+            "ok": false,
+            "errors": [{
+                "code": "OUTPUT_WRITE_FAILED",
+                "message": message,
+                "details": {},
+            }],
+        });
+        println!("{value}");
+    } else {
+        eprintln!("error OUTPUT_WRITE_FAILED: {message}");
+    }
+    ExitCode::from(EXIT_ENVIRONMENT)
 }
 
 #[cfg(test)]

@@ -349,7 +349,8 @@ The JSON Schema (draft 2020-12) of a shot file is committed at
 descriptions and units match this guide; every object rejects unknown fields
 (`additionalProperties: false`). It checks structure only; semantic rules
 are checked by validation. Regenerate it with
-`cargo run -p vektoris-schema --example export_schema`.
+`cargo run -p vektoris-schema --example export_schema`. Without the repository,
+`vektoris schema` prints the same schema to stdout (section 9).
 
 ## 5. Sequence files
 
@@ -565,7 +566,28 @@ failure gives exactly one report. Codes are never renamed or removed.
 
 ## 9. Command-line interface
 
-*Not yet available (#33 `validate`, #34 `preview`, #35 `schema`, #54 `render`).*
+Run `vektoris <command>`; `vektoris --help` lists the commands and `vektoris <command> --help`
+documents one.
+
+**Exit codes** (every command):
+
+| Code | Meaning | What to do |
+|---|---|---|
+| `0` | Success. | none |
+| `1` | The input has problems you must fix: schema errors, missing assets, validation errors, a missing shot file (any `vektoris::Error` except a render failure). | Read the errors and edit the shot. |
+| `2` | Usage error (clap: unknown command, bad argument) or environment failure (no GPU, output file cannot be written). | Fix the command line, or report the environment problem; editing the shot will not help. |
+
+**Error output.** Without `--json`, each error is one line on stderr:
+`error {code}: {message}`. With `--json` (commands that support it), stdout holds one
+document: `{"ok": false, "errors": [{"code": "...", "message": "...", "details": {...}}]}`.
+`code`, `message` and `details` are the error reports of section 8. A CLI-only failure to
+write an output file uses the code `OUTPUT_WRITE_FAILED`.
+
+**`vektoris schema [shot]`** prints the JSON Schema of a shot file to stdout and exits 0. The
+output is identical to `docs/schema/shot.schema.json` (section 4.7). `shot` is the default and
+only kind; `sequence` is rejected with exit 2 until sequence files exist.
+
+*Not yet available:* `validate` (#33), `preview` (#34) and `render` (#54).
 
 ## 10. MCP tools
 
