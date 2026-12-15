@@ -30,7 +30,6 @@ pub struct Shot {
     #[serde(default)]
     pub cast: Vec<CastEntry>,
     /// The camera. Required.
-    #[serde(default = "missing_camera")]
     pub camera: CameraSpec,
     /// Lights. Optional; omitted means the default rig.
     pub lighting: Option<LightingSpec>,
@@ -59,8 +58,4 @@ impl Default for Output {
 
 fn default_format_version() -> u32 {
     1
-}
-
-fn missing_camera() -> CameraSpec {
-    todo!("#12: `camera` is required")
 }

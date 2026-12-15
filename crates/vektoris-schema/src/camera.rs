@@ -1,7 +1,7 @@
 //! Static camera described like a physical lens.
 
 use schemars::JsonSchema;
-use serde::{Deserialize, Deserializer, Serialize};
+use serde::{Deserialize, Serialize};
 
 /// A static camera: position, aim and a physical lens.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -30,7 +30,7 @@ pub struct CameraSpec {
 }
 
 /// Camera aim: a point in metres or the ID of an object in the shot.
-#[derive(Debug, Clone, PartialEq, Serialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(untagged)]
 pub enum LookAt {
     /// A point `[x, y, z]` in metres.
@@ -39,24 +39,18 @@ pub enum LookAt {
     Object(String),
 }
 
-impl<'de> Deserialize<'de> for LookAt {
-    fn deserialize<D: Deserializer<'de>>(_deserializer: D) -> Result<Self, D::Error> {
-        todo!("#12: deserialize LookAt (untagged point or object ID)")
-    }
-}
-
 fn default_focal_length_mm() -> f32 {
-    todo!("#12: default focal length")
+    35.0
 }
 
 fn default_sensor_mm() -> [f32; 2] {
-    todo!("#12: default sensor size")
+    [36.0, 24.0]
 }
 
 fn default_near_m() -> f32 {
-    todo!("#12: default near plane")
+    0.05
 }
 
 fn default_far_m() -> f32 {
-    todo!("#12: default far plane")
+    500.0
 }

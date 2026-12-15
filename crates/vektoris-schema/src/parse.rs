@@ -13,8 +13,7 @@ use crate::shot::Shot;
 pub fn parse_json(text: &str) -> Result<Shot, SchemaError> {
     let mut de = serde_json::Deserializer::from_str(text);
     let shot: Shot = serde_path_to_error::deserialize(&mut de).map_err(|e| {
-        let unknown = e.inner().to_string().starts_with("unknown field");
-        let path = path_string(e.path(), unknown);
+        let path = path_string(e.path(), trailing_segment(&e.inner().to_string()));
         let inner = e.into_inner();
         if inner.is_data() {
             field_error(&path, inner.to_string())
@@ -50,8 +49,11 @@ pub fn parse_ron(text: &str) -> Result<Shot, SchemaError> {
     };
     let mut de = ron::Deserializer::from_str(text).map_err(syntax)?;
     let shot: Shot = serde_path_to_error::deserialize(&mut de).map_err(|e| {
-        let unknown = matches!(e.inner(), ron::Error::NoSuchStructField { .. });
-        let path = path_string(e.path(), unknown);
+        let trailing = match e.inner() {
+            ron::Error::NoSuchStructField { found, .. } => Some(found.clone()),
+            other => trailing_segment(&other.to_string()),
+        };
+        let path = path_string(e.path(), trailing);
         let inner = e.into_inner();
         if is_data_error(&inner, &path) {
             field_error(&path, inner.to_string())
@@ -93,15 +95,30 @@ pub fn parse_path(path: &Path) -> Result<Shot, SchemaError> {
     }
 }
 
-/// Renders an error path; for an unknown field the path of the enclosing struct is
-/// reported (the field name is in the message).
-fn path_string(path: &serde_path_to_error::Path, unknown_field: bool) -> String {
-    if !unknown_field {
-        return path.to_string();
+/// For an unknown-field or unknown-variant error, the name of the path segment that
+/// belongs to the offending key (`type` for variants of internally tagged enums).
+fn trailing_segment(message: &str) -> Option<String> {
+    if let Some(rest) = message.strip_prefix("unknown field `") {
+        return rest.split('`').next().map(str::to_owned);
     }
+    if message.starts_with("unknown variant") {
+        return Some("type".to_owned());
+    }
+    None
+}
+
+/// Renders an error path; for an unknown field or variant the path of the enclosing
+/// struct or entry is reported (the name is in the message). The last segment is dropped
+/// only when it is the offending key itself (`trailing`).
+fn path_string(path: &serde_path_to_error::Path, trailing: Option<String>) -> String {
+    let Some(trailing) = trailing else {
+        return path.to_string();
+    };
     use serde_path_to_error::Segment;
     let mut segments: Vec<&Segment> = path.iter().collect();
-    segments.pop();
+    if matches!(segments.last(), Some(Segment::Map { key }) if *key == trailing) {
+        segments.pop();
+    }
     let mut out = String::new();
     for segment in segments {
         match segment {

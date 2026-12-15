@@ -74,8 +74,8 @@ These are fixed. Every number in a shot file follows them.
 A shot is one continuous camera take with a fixed duration and frame rate, written as
 JSON (`.json`) or RON (`.ron`). Unknown fields are errors, so typos are caught.
 
-*Not yet available: camera and lighting (#12), semantic validation (#13) and the JSON
-Schema (#14). Sections 4.1 to 4.3 list the fields that exist now.*
+*Not yet available: semantic validation (#13) and the JSON Schema (#14). Sections 4.1
+to 4.6 list the fields that exist now.*
 
 Errors name the field path (for example `set[1].position_m`). For an unknown field the
 path is the enclosing entry (`set[1]`) and the message names the misspelled field.
@@ -94,6 +94,9 @@ Vectors are arrays `[x, y, z]` in JSON and tuples `(x, y, z)` in RON.
 | `output.height_px` | integer | px | 720 | Image height (required inside `output`). |
 | `set` | array | - | empty | Static elements, see 4.2. |
 | `cast` | array | - | empty | Actors, see 4.3. |
+| `camera` | object | - | required | Static camera, see 4.5. |
+| `lighting` | object | - | default rig | Lights, see 4.6. |
+| `background` | string | - | `"#9aa4ad"` | Background colour `"#rrggbb"`. |
 
 Minimal example:
 
@@ -101,7 +104,8 @@ Minimal example:
 {
   "shot": "minimal",
   "duration_s": 2.0,
-  "fps": 24
+  "fps": 24,
+  "camera": { "position_m": [0.0, 1.5, 4.0], "look_at": [0.0, 1.0, 0.0] }
 }
 ```
 
@@ -154,7 +158,8 @@ Opening fields (walls: north = -Z, south = +Z, east = +X, west = -X, seen from i
       ]
     },
     { "id": "crate", "primitive": "box", "size_m": [0.5, 0.5, 0.5], "color": "#8a6a3b", "position_m": [1.0, 0.0, 0.5] }
-  ]
+  ],
+  "camera": { "position_m": [0.0, 1.5, 3.5], "look_at": [0.0, 1.0, 0.0] }
 }
 ```
 
@@ -176,7 +181,8 @@ Opening fields (walls: north = -Z, south = +Z, east = +X, west = -X, seen from i
   "fps": 24,
   "cast": [
     { "id": "alex", "asset": "catalog:characters/person_01", "position_m": [0.0, 0.0, -1.0], "yaw_deg": 180.0 }
-  ]
+  ],
+  "camera": { "position_m": [0.0, 1.6, 3.0], "look_at": "alex" }
 }
 ```
 
@@ -186,10 +192,67 @@ Opening fields (walls: north = -Z, south = +Z, east = +X, west = -X, seen from i
 *Not yet available (Phase 4: #40–#44).*
 
 ### 4.5 Camera
-*Not yet available (#12, #22; camera moves and framing helpers in #47, #48).*
+
+`camera` is required: a static camera described like a physical lens.
+
+| Field | Type | Unit | Default | Meaning |
+|---|---|---|---|---|
+| `position_m` | `[x, y, z]` | m | required | Camera position. |
+| `look_at` | `[x, y, z]` or string | m | required | A point to aim at, or the ID of a `set`/`cast` object. |
+| `focal_length_mm` | number | mm | 35 | Focal length. |
+| `sensor_mm` | `[w, h]` | mm | `[36, 24]` | Sensor size (full frame). |
+| `near_m` | number | m | 0.05 | Near clip plane. |
+| `far_m` | number | m | 500 | Far clip plane. |
+| `aperture_f` | number | f-number | none | Recorded, not rendered. |
+| `focus_distance_m` | number | m | none | Recorded, not rendered. |
+
+A `look_at` of any other type is an error at `camera.look_at`. Camera moves and framing
+helpers are not yet available (#47, #48).
 
 ### 4.6 Lighting and background
-*Not yet available (#12, #22; presets and shadows in #49).*
+
+`lighting` is optional. Omitted lighting means the default rig: ambient light of
+linear grey 0.25, and one white directional light, intensity 0.8, travelling along
+`[-0.4, -1.0, -0.3]`.
+
+| Field | Type | Unit | Default | Meaning |
+|---|---|---|---|---|
+| `lighting.ambient.color` | string | - | required | `"#rrggbb"` sRGB. |
+| `lighting.ambient.intensity` | number | - | required | Intensity multiplier. |
+| `lighting.lights` | array | - | empty | Lights, tagged by `type`. |
+
+Light entry with `"type": "directional"`:
+
+| Field | Type | Unit | Default | Meaning |
+|---|---|---|---|---|
+| `direction` | `[x, y, z]` | - | required | Direction the light **travels** (from the light into the scene); need not be normalised. |
+| `color` | string | - | `"#ffffff"` | `"#rrggbb"` sRGB. |
+| `intensity` | number | - | required | Intensity multiplier. |
+
+Other light types (for example `"spot"`) are errors at `lighting.lights[i]`; only
+`directional` is supported. Presets and shadows are not yet available (#49).
+
+`background` is an optional `"#rrggbb"` string, default `"#9aa4ad"`.
+
+```json shot
+{
+  "shot": "lit_box",
+  "duration_s": 2.0,
+  "fps": 24,
+  "set": [
+    { "id": "ground", "generator": "ground", "size_m": [10.0, 0.0, 10.0] },
+    { "id": "crate", "primitive": "box", "size_m": [0.5, 0.5, 0.5], "color": "#8a6a3b" }
+  ],
+  "camera": { "position_m": [2.0, 1.5, 3.0], "look_at": "crate", "focal_length_mm": 50 },
+  "lighting": {
+    "ambient": { "color": "#808080", "intensity": 0.3 },
+    "lights": [
+      { "type": "directional", "direction": [-0.4, -1.0, -0.3], "intensity": 0.8 }
+    ]
+  },
+  "background": "#9aa4ad"
+}
+```
 
 ### 4.7 JSON Schema
 *Not yet available (#14).*
