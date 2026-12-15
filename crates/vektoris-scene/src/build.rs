@@ -40,8 +40,9 @@ pub struct BuiltScene {
 ///
 /// # Errors
 /// [`BuildError::AssetsMissing`] listing every unknown catalog ID with search
-/// candidates; the other variants for unreadable files, catalog, primitive, generator
-/// and scene errors.
+/// candidates; [`BuildError::Camera`] if the shot camera has an invalid lens or is
+/// positioned at its look-at target; the other variants for unreadable files, catalog,
+/// primitive, generator and scene errors.
 pub fn build_scene(
     shot: &ValidShot,
     catalog: &Catalog,

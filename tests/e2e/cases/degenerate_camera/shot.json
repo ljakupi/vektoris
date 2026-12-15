@@ -1,0 +1,11 @@
+{
+  "shot": "degenerate_camera",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 160, "height_px": 120 },
+  "set": [
+    { "id": "ground", "generator": "ground", "size_m": [10.0, 0.0, 10.0] },
+    { "id": "crate", "primitive": "box", "size_m": [0.5, 0.5, 0.5] }
+  ],
+  "camera": { "position_m": [1.0, 1.5, 3.0], "look_at": [1.0, 1.5, 3.0] }
+}

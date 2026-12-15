@@ -93,6 +93,10 @@ fn allowed_normal() -> BTreeMap<&'static str, BTreeSet<&'static str>> {
                 // `render_gltf_still` returns (and re-exports) `image::RgbaImage`.
                 "image",
                 "thiserror",
+                // #23: `ErrorReport` is serde-serialisable with a `serde_json::Value`
+                // `details` object (shared by cli and mcp).
+                "serde",
+                "serde_json",
             ],
         ),
         (

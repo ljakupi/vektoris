@@ -7,7 +7,7 @@ use vektoris_assets::gltf_import::import_gltf;
 use vektoris_camera::{Camera, CameraError, Lens};
 use vektoris_core::Transform;
 use vektoris_core::glam::Vec3;
-use vektoris_render::{GpuContext, RenderSettings, Renderer, Shading};
+use vektoris_render::{GpuContext, RenderError, RenderSettings, Renderer, Shading};
 use vektoris_scene::Scene;
 
 use crate::error::Error;
@@ -43,14 +43,40 @@ impl Default for StillOptions {
     }
 }
 
+/// Fails like `Renderer::render` if a side is 0 or above the device limit.
+fn check_size(ctx: &GpuContext, width_px: u32, height_px: u32) -> Result<(), RenderError> {
+    let max_px = ctx.device().limits().max_texture_dimension_2d;
+    if width_px == 0 || height_px == 0 || width_px > max_px || height_px > max_px {
+        return Err(RenderError::InvalidSize {
+            width_px,
+            height_px,
+            max_px,
+        });
+    }
+    Ok(())
+}
+
 /// Imports the glTF file at `path`, places it at the origin and renders one still.
 ///
+/// Steps run in this order: import, GPU context, output size check, camera, scene, render.
+///
 /// # Errors
-/// [`Error::Import`] if the file cannot be read or parsed; [`Error::Scene`],
-/// [`Error::Camera`] or [`Error::Render`] if building the scene, framing the camera or
-/// rendering fails.
+/// [`Error::Import`] if the file cannot be read or parsed.
+///
+/// [`Error::Render`] with [`RenderError::InvalidSize`] if a side is 0 or above the device
+/// limit; this is checked before the camera is framed, so it applies with or without
+/// `camera`.
+///
+/// [`Error::Camera`] with [`CameraError::DegenerateLookAt`] if `camera` is `None` and the
+/// model has no meshes or zero-size bounds: a model without meshes, or with zero-size
+/// bounds, cannot be framed automatically — pass [`StillOptions::camera`].
+///
+/// [`Error::Scene`] or other [`Error::Camera`] / [`Error::Render`] variants if building
+/// the scene, the lens or rendering fails.
 pub fn render_gltf_still(path: &Path, options: &StillOptions) -> Result<RgbaImage, Error> {
     let model = import_gltf(path)?;
+    let ctx = GpuContext::new()?;
+    check_size(&ctx, options.width_px, options.height_px)?;
     let camera = match options.camera {
         Some(camera) => camera,
         None => {
@@ -67,7 +93,6 @@ pub fn render_gltf_still(path: &Path, options: &StillOptions) -> Result<RgbaImag
     };
     let mut scene = Scene::new(camera);
     scene.add_model(&model, "model", None, Transform::IDENTITY)?;
-    let ctx = GpuContext::new()?;
     let mut renderer = Renderer::new(&ctx)?;
     let settings = RenderSettings {
         width_px: options.width_px,

@@ -271,10 +271,10 @@ for a primitive or the ground, and `"{id}/floor"`, `"{id}/wall_north"`, ... for 
 
 A `look_at` object ID resolves to the centre of that object's world bounds (the union
 of the bounds of its drawn meshes); an object with no drawn mesh resolves to its ground
-point (`position_m`). A camera positioned exactly at its target is an error
-(`DegenerateLookAt`; move the camera or change the target). A `look_at` of any other
-type is an error at `camera.look_at`. Camera moves and framing
-helpers are not yet available (#47, #48).
+point (`position_m`). `position_m` must differ from the look-at point: a camera
+positioned exactly at its target is an error (`DEGENERATE_LOOK_AT`, §8.3; move the camera
+or change the target). A `look_at` of any other type is an error at `camera.look_at`.
+Camera moves and framing helpers are not yet available (#47, #48).
 
 `require_in_frame` is an optional top-level array of `set`/`cast` IDs (default empty)
 naming the subjects that must be fully visible in the camera view and not hidden behind
@@ -433,8 +433,11 @@ object), `reference` (as written, e.g. `"catalog:furniture/crate_wood_02"`) and 
 reference, or ask for the asset to be added. Downloads and the approval flow are not yet
 available (#58, #59); they will only happen after the caller approves them.
 
-A missing or unreadable `file:` asset is a separate error naming the object ID and the
-resolved path.
+Each missing asset is reported as `ASSET_MISSING` (§8.3) with `details` `object_id`,
+`reference` and `candidates`, one report per missing asset in shot order.
+
+A missing or unreadable `file:` asset is a separate error, `FILE_ASSET_FAILED` (§8.3),
+with `details` `object_id` and the resolved `path`.
 
 ## 8. Errors and validators
 
@@ -474,6 +477,35 @@ exactly one source, the size, field and opening checks of that entry are skipped
 sight, ground contact, interpenetration, scale sanity, motion sanity: what each checks,
 its diagnostic codes and how to fix them.
 
+### 8.3 Error reports
+Every failure that is not a spatial diagnostic is reported as a list of reports
+`{"code", "message", "details"}`: `code` is a stable `SCREAMING_SNAKE_CASE` string,
+`message` is human-readable and `details` is always a JSON object (`{}` when empty). A
+schema-invalid shot gives one report per issue (the §8.1 codes, with `details` `path` and
+`fix`) and missing catalog assets give one `ASSET_MISSING` report per asset; every other
+failure gives exactly one report. Codes are never renamed or removed.
+
+| Code | Meaning | `details` | How to fix |
+|---|---|---|---|
+| `SHOT_UNREADABLE` | The shot file cannot be read. | none | Check the path and permissions. |
+| `SHOT_PARSE_ERROR` | The file is not valid JSON/RON, has an unknown field, or has an unsupported extension (use `.json` or `.ron`). | none (line and column are in `message`) | Fix the syntax or field named in `message`. |
+| `ASSET_MISSING` | A `catalog:` ID does not exist. | `object_id`, `reference`, `candidates` | Pick a candidate (§7) or request the asset. |
+| `CATALOG_UNAVAILABLE` | The catalog index cannot be read or parsed. | none | Check the catalog directory. |
+| `INVALID_NORMALIZATION` | A catalog entry has an invalid normalisation. | `id` | Fix the catalog entry. |
+| `IMPORT_FAILED` | A glTF file or catalog model cannot be imported. | `id`, `path` (catalog entry) or `path` (glTF file; `{}` when not a read error) | Replace or repair the file. |
+| `FILE_ASSET_FAILED` | A `file:` asset cannot be imported. | `object_id`, `path` | Check the path (relative to the shot file) and the glTF. |
+| `PRIMITIVE_FAILED` | A primitive cannot be built with its size. | `object_id` | Use a valid `size_m` for that primitive. |
+| `GENERATOR_FAILED` | A generator (room, ground) cannot be built. | `object_id` | Use a valid `size_m` and openings. |
+| `INVALID_LENS` | The camera lens is invalid when the camera is built. | `reason` | Use positive lens values with `near_m` < `far_m`. |
+| `DEGENERATE_LOOK_AT` | The camera is at its look-at point. | none | Move the camera or the target. |
+| `INVALID_ASPECT` | The output aspect ratio is not finite and positive. | `aspect` | Use a positive output size. |
+| `SCENE_ERROR` | The scene graph rejected a node. | none | Report this; it indicates an internal inconsistency. |
+| `INVALID_OUTPUT_SIZE` | The output size is 0 or above the GPU limit. | `width_px`, `height_px`, `max_px` | Use 1..=`max_px`. |
+| `GPU_UNAVAILABLE` | No usable GPU adapter or device. | none | Run on a machine with a GPU. |
+| `GPU_ERROR` | The GPU failed while rendering or reading back. | none | Retry; use a smaller output size. |
+| `IO_ERROR` | An image could not be written. | none | Check the output path. |
+| `INVALID_TIME` | The requested time is not finite or outside `[0, duration_s)`. | `time_s`, `duration_s` | Use a time within the shot. |
+
 ## 9. Command-line interface
 
 *Not yet available (#33 `validate`, #34 `preview`, #35 `schema`, #54 `render`).*
@@ -484,7 +516,7 @@ its diagnostic codes and how to fix them.
 
 ## 11. Worked examples
 
-*Not yet available (first complete example in #23).* Every example in this guide that is
+*Not yet available (first complete example in #103).* Every example in this guide that is
 tagged `json shot`, `ron shot`, `json sequence` or `ron sequence` is checked by the test
 suite, so examples always match the current schema.
 

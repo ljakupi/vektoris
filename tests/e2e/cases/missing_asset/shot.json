@@ -1,0 +1,11 @@
+{
+  "shot": "missing_asset",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 160, "height_px": 120 },
+  "set": [
+    { "id": "ground", "generator": "ground", "size_m": [10.0, 0.0, 10.0] },
+    { "id": "mystery_prop", "asset": "catalog:furniture/does_not_exist_x" }
+  ],
+  "camera": { "position_m": [0.0, 1.5, 4.0], "look_at": [0.0, 0.5, 0.0] }
+}

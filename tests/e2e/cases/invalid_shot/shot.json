@@ -1,0 +1,10 @@
+{
+  "shot": "invalid_shot",
+  "duration_s": 2.0,
+  "fps": 23,
+  "output": { "width_px": 160, "height_px": 120 },
+  "set": [
+    { "id": "Bad-Id", "primitive": "box", "size_m": [0.5, 0.5, 0.5] }
+  ],
+  "camera": { "position_m": [0.0, 1.5, 4.0], "look_at": [0.0, 0.5, 0.0] }
+}
