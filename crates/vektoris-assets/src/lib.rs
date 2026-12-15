@@ -4,5 +4,6 @@
 
 pub mod catalog;
 pub mod gltf_import;
+pub mod ingest;
 pub mod normalize;
 pub mod search;
