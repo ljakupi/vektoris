@@ -4,7 +4,7 @@
 use std::path::{Path, PathBuf};
 
 use vektoris_assets::catalog::Catalog;
-use vektoris_scene::BuiltScene;
+use vektoris_scene::{BuiltScene, NodeId};
 use vektoris_schema::{AssetRef, GeneratorKind, ValidShot};
 use vektoris_validate::{
     CatalogInfo, ObjectKind, Report, SceneObject, TimeRange, ValidationContext, ValidationInput,
@@ -28,12 +28,7 @@ pub struct ValidateOptions {
 /// (`Error::AssetsMissing`), build errors (`Error::Build`); never for diagnostics, which
 /// are returned in the `Report`.
 pub fn validate_shot(path: &Path, options: &ValidateOptions) -> Result<Report, Error> {
-    let (shot, built) = build_shot(path, options.catalog.as_deref())?;
-    let catalog = match options.catalog.as_deref() {
-        Some(dir) => Catalog::load(dir),
-        None => Catalog::bundled(),
-    }
-    .map_err(Error::Catalog)?;
+    let (shot, built, catalog) = build_shot(path, options.catalog.as_deref())?;
     let input = validation_input(&shot, &built, &catalog);
     let ctx = ValidationContext::new(input)?;
     Ok(run_validators(&ctx, &default_validators()))
@@ -43,6 +38,9 @@ pub fn validate_shot(path: &Path, options: &ValidateOptions) -> Result<Report, E
 /// cast entry (kind from the entry, scale from the shot, catalog facts for `catalog:`
 /// assets), `require_in_frame` in shot order, the output size and the whole shot as the
 /// time range `[0, duration_s)`.
+///
+/// # Panics
+/// If `built` was not built from `shot` (an object of the shot has no node).
 pub fn validation_input<'a>(
     shot: &ValidShot,
     built: &'a BuiltScene,
@@ -62,15 +60,15 @@ pub fn validation_input<'a>(
     };
     let mut objects = Vec::with_capacity(data.set.len() + data.cast.len());
     for entry in &data.set {
-        let Some(&node) = built.objects.get(&entry.id) else {
-            continue;
-        };
+        let node = built_node(built, &entry.id);
         let (kind, catalog) = match (&entry.asset, entry.primitive, entry.generator) {
             (Some(asset), _, _) => (ObjectKind::Prop, catalog_info(asset)),
             (None, Some(_), _) => (ObjectKind::Primitive, None),
             (None, None, Some(GeneratorKind::Room)) => (ObjectKind::Room, None),
             (None, None, Some(GeneratorKind::Ground)) => (ObjectKind::Ground, None),
-            (None, None, None) => continue,
+            (None, None, None) => {
+                unreachable!("a validated set entry has an asset, primitive or generator")
+            }
         };
         objects.push(SceneObject {
             id: entry.id.clone(),
@@ -81,9 +79,7 @@ pub fn validation_input<'a>(
         });
     }
     for entry in &data.cast {
-        let Some(&node) = built.objects.get(&entry.id) else {
-            continue;
-        };
+        let node = built_node(built, &entry.id);
         objects.push(SceneObject {
             id: entry.id.clone(),
             node,
@@ -103,4 +99,12 @@ pub fn validation_input<'a>(
             to_s: data.duration_s,
         },
     }
+}
+
+/// The node of shot object `id`; present for every entry of the shot `built` came from.
+fn built_node(built: &BuiltScene, id: &str) -> NodeId {
+    *built
+        .objects
+        .get(id)
+        .expect("the scene was built from this shot, so every object has a node")
 }
