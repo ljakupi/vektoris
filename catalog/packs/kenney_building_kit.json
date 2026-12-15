@@ -1,0 +1,1111 @@
+{
+  "pack": "kenney_building_kit",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "Building Kit",
+    "source_url": "https://kenney.nl/assets/building-kit"
+  },
+  "normalize": {
+    "scale": 1.0,
+    "up": "+y",
+    "forward": "+x"
+  },
+  "files": [
+    {
+      "path": "Models/GLB format/barricade-doorway-a.glb",
+      "id": "structure/barricade_doorway_a",
+      "tags": [
+        "barricade",
+        "door",
+        "doorway",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed"
+      ],
+      "description": "Two wooden planks nailed across a doorway, with nail heads on the inner face"
+    },
+    {
+      "path": "Models/GLB format/barricade-doorway-b.glb",
+      "id": "structure/barricade_doorway_b",
+      "tags": [
+        "barricade",
+        "door",
+        "doorway",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed"
+      ],
+      "description": "Four slanted wooden planks nailed across a doorway"
+    },
+    {
+      "path": "Models/GLB format/barricade-doorway-c.glb",
+      "id": "structure/barricade_doorway_c",
+      "tags": [
+        "barricade",
+        "door",
+        "doorway",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed",
+        "crossed"
+      ],
+      "description": "Four slanted planks crossed by two upright boards, nailed across a doorway"
+    },
+    {
+      "path": "Models/GLB format/barricade-window-a.glb",
+      "id": "structure/barricade_window_a",
+      "tags": [
+        "barricade",
+        "window",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed"
+      ],
+      "description": "Two wooden planks nailed across a window"
+    },
+    {
+      "path": "Models/GLB format/barricade-window-b.glb",
+      "id": "structure/barricade_window_b",
+      "tags": [
+        "barricade",
+        "window",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed"
+      ],
+      "description": "Four slanted wooden planks nailed across a window"
+    },
+    {
+      "path": "Models/GLB format/barricade-window-c.glb",
+      "id": "structure/barricade_window_c",
+      "tags": [
+        "barricade",
+        "window",
+        "planks",
+        "wooden",
+        "wood",
+        "boards",
+        "nailed",
+        "crossed"
+      ],
+      "description": "Slanted planks crossed by two upright boards, nailed across a window"
+    },
+    {
+      "path": "Models/GLB format/border.glb",
+      "id": "structure/border",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "low"
+      ],
+      "description": "Straight low ledge strip with an overhanging lip along its top, for a roof edge"
+    },
+    {
+      "path": "Models/GLB format/border-corner.glb",
+      "id": "structure/border_corner",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "low"
+      ],
+      "description": "Low ledge strip turning a square 90 degree corner"
+    },
+    {
+      "path": "Models/GLB format/border-corner-diagonal.glb",
+      "id": "structure/border_corner_diagonal",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "diagonal",
+        "low"
+      ],
+      "description": "Low ledge strip turning a corner with a 45 degree diagonal cut"
+    },
+    {
+      "path": "Models/GLB format/border-corner-round.glb",
+      "id": "structure/border_corner_round",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "round",
+        "curved",
+        "low"
+      ],
+      "description": "Low ledge strip turning a corner in a curved quarter-circle"
+    },
+    {
+      "path": "Models/GLB format/border-corner-small.glb",
+      "id": "structure/border_corner_small",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "small",
+        "low"
+      ],
+      "description": "Low ledge corner with shorter arms than the standard corner"
+    },
+    {
+      "path": "Models/GLB format/border-high.glb",
+      "id": "structure/border_high",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "high",
+        "tall"
+      ],
+      "description": "Straight higher ledge strip with an overhanging lip along its top"
+    },
+    {
+      "path": "Models/GLB format/border-high-corner.glb",
+      "id": "structure/border_high_corner",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "high",
+        "tall"
+      ],
+      "description": "Higher ledge strip turning a square 90 degree corner"
+    },
+    {
+      "path": "Models/GLB format/border-high-corner-diagonal.glb",
+      "id": "structure/border_high_corner_diagonal",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "diagonal",
+        "high",
+        "tall"
+      ],
+      "description": "Higher ledge strip turning a corner with a 45 degree diagonal cut"
+    },
+    {
+      "path": "Models/GLB format/border-high-corner-round.glb",
+      "id": "structure/border_high_corner_round",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "round",
+        "curved",
+        "high",
+        "tall"
+      ],
+      "description": "Higher ledge strip turning a corner in a curved quarter-circle"
+    },
+    {
+      "path": "Models/GLB format/border-high-corner-small.glb",
+      "id": "structure/border_high_corner_small",
+      "tags": [
+        "border",
+        "ledge",
+        "curb",
+        "parapet",
+        "edge",
+        "trim",
+        "corner",
+        "small",
+        "high",
+        "tall"
+      ],
+      "description": "Higher ledge corner with shorter arms than the standard corner"
+    },
+    {
+      "path": "Models/GLB format/column.glb",
+      "id": "structure/column",
+      "tags": [
+        "column",
+        "pillar",
+        "post",
+        "support",
+        "square"
+      ],
+      "description": "Square pillar with a white plinth at the foot, as high as a wall"
+    },
+    {
+      "path": "Models/GLB format/column-thin.glb",
+      "id": "structure/column_thin",
+      "tags": [
+        "column",
+        "pillar",
+        "post",
+        "support",
+        "square",
+        "thin",
+        "slim"
+      ],
+      "description": "Slim square pillar with a white plinth at the foot"
+    },
+    {
+      "path": "Models/GLB format/column-wide.glb",
+      "id": "structure/column_wide",
+      "tags": [
+        "column",
+        "pillar",
+        "post",
+        "support",
+        "square",
+        "wide",
+        "thick"
+      ],
+      "description": "Wide square pillar with a white plinth at the foot"
+    },
+    {
+      "path": "Models/GLB format/detail-pipe.glb",
+      "id": "structure/detail_pipe",
+      "tags": [
+        "pipe",
+        "vent",
+        "chimney",
+        "detail",
+        "roof",
+        "cap"
+      ],
+      "description": "Short round roof vent pipe with a flared cap on top"
+    },
+    {
+      "path": "Models/GLB format/door-rotate-round-a.glb",
+      "id": "structure/door_rotate_round_a",
+      "tags": [
+        "door",
+        "doorway",
+        "arched",
+        "round",
+        "red",
+        "entrance"
+      ],
+      "description": "Arched red door with a plain face, lever handles and two hinges"
+    },
+    {
+      "path": "Models/GLB format/door-rotate-round-b.glb",
+      "id": "structure/door_rotate_round_b",
+      "tags": [
+        "door",
+        "doorway",
+        "arched",
+        "round",
+        "white",
+        "grey",
+        "entrance"
+      ],
+      "description": "Arched pale grey door with a raised arched panel, lever handles and hinges"
+    },
+    {
+      "path": "Models/GLB format/door-rotate-round-c.glb",
+      "id": "structure/door_rotate_round_c",
+      "tags": [
+        "door",
+        "doorway",
+        "arched",
+        "round",
+        "brown",
+        "wooden",
+        "wood",
+        "entrance"
+      ],
+      "description": "Arched brown wooden door with raised panels, lever handles and hinges"
+    },
+    {
+      "path": "Models/GLB format/door-rotate-round-d.glb",
+      "id": "structure/door_rotate_round_d",
+      "tags": [
+        "door",
+        "doorway",
+        "arched",
+        "round",
+        "blue",
+        "window",
+        "glass",
+        "entrance"
+      ],
+      "description": "Arched blue-grey door with a glass window in the upper part and a panel below"
+    },
+    {
+      "path": "Models/GLB format/door-rotate-square-a.glb",
+      "id": "structure/door_rotate_square_a",
+      "tags": [
+        "door",
+        "doorway",
+        "square",
+        "red",
+        "entrance"
+      ],
+      "description": "Rectangular red door with a grey panel at the bottom, lever handles and hinges"
+    },
+    {
+      "path": "Models/GLB format/door-rotate-square-b.glb",
+      "id": "structure/door_rotate_square_b",
+      "tags": [
+        "door",
+        "doorway",
+        "square",
+        "white",
+        "grey",
+        "entrance"
+      ],
+      "description": "Rectangular pale grey door with a raised panel, lever handles and hinges"
+    },
+    {
+      "path": "Models/GLB format/door-rotate-square-c.glb",
+      "id": "structure/door_rotate_square_c",
+      "tags": [
+        "door",
+        "doorway",
+        "square",
+        "brown",
+        "wooden",
+        "wood",
+        "entrance"
+      ],
+      "description": "Rectangular brown wooden door with two raised panels, lever handles and hinges"
+    },
+    {
+      "path": "Models/GLB format/door-rotate-square-d.glb",
+      "id": "structure/door_rotate_square_d",
+      "tags": [
+        "door",
+        "doorway",
+        "square",
+        "blue",
+        "window",
+        "glass",
+        "entrance"
+      ],
+      "description": "Rectangular blue-grey door with a glass window in the upper part and a panel below"
+    },
+    {
+      "path": "Models/GLB format/floor.glb",
+      "id": "structure/floor",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "ground",
+        "white"
+      ],
+      "description": "Flat pale square floor slab"
+    },
+    {
+      "path": "Models/GLB format/floor-corner-diagonal.glb",
+      "id": "structure/floor_corner_diagonal",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "corner",
+        "diagonal",
+        "white"
+      ],
+      "description": "Pale floor slab with one corner cut off diagonally"
+    },
+    {
+      "path": "Models/GLB format/floor-corner-round.glb",
+      "id": "structure/floor_corner_round",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "corner",
+        "round",
+        "curved",
+        "white"
+      ],
+      "description": "Pale floor slab with one corner rounded in a quarter circle"
+    },
+    {
+      "path": "Models/GLB format/floor-half.glb",
+      "id": "structure/floor_half",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "half",
+        "white"
+      ],
+      "description": "Pale floor slab of half the width of a full tile"
+    },
+    {
+      "path": "Models/GLB format/floor-quarter.glb",
+      "id": "structure/floor_quarter",
+      "tags": [
+        "floor",
+        "slab",
+        "tile",
+        "quarter",
+        "small",
+        "white"
+      ],
+      "description": "Pale floor slab a quarter of the size of a full tile"
+    },
+    {
+      "path": "Models/GLB format/gutter-vertical.glb",
+      "id": "structure/gutter_vertical",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "vertical"
+      ],
+      "description": "Slim vertical drainpipe with two collar rings"
+    },
+    {
+      "path": "Models/GLB format/gutter-vertical-bottom.glb",
+      "id": "structure/gutter_vertical_bottom",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "elbow",
+        "bottom",
+        "bend"
+      ],
+      "description": "Elbow at the foot of a drainpipe that bends out to a sideways outlet"
+    },
+    {
+      "path": "Models/GLB format/gutter-vertical-short.glb",
+      "id": "structure/gutter_vertical_short",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "vertical",
+        "short"
+      ],
+      "description": "Short vertical drainpipe with one collar ring"
+    },
+    {
+      "path": "Models/GLB format/gutter-vertical-top.glb",
+      "id": "structure/gutter_vertical_top",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "elbow",
+        "top",
+        "bend"
+      ],
+      "description": "Elbow at the top of a drainpipe that bends toward a sideways opening"
+    },
+    {
+      "path": "Models/GLB format/gutter-vertical-wall.glb",
+      "id": "structure/gutter_vertical_wall",
+      "tags": [
+        "gutter",
+        "downpipe",
+        "drainpipe",
+        "pipe",
+        "vertical",
+        "wall",
+        "tall"
+      ],
+      "description": "Tall vertical drainpipe as high as a wall, with two collar rings"
+    },
+    {
+      "path": "Models/GLB format/plating.glb",
+      "id": "structure/plating",
+      "tags": [
+        "plating",
+        "siding",
+        "cladding",
+        "corrugated",
+        "metal",
+        "panel"
+      ],
+      "description": "Square metal siding panel with horizontal ribs on its outer face"
+    },
+    {
+      "path": "Models/GLB format/plating-detailed.glb",
+      "id": "structure/plating_detailed",
+      "tags": [
+        "plating",
+        "siding",
+        "cladding",
+        "corrugated",
+        "metal",
+        "panel",
+        "bolts",
+        "detailed"
+      ],
+      "description": "Square ribbed metal siding panel with four bolt heads on the back"
+    },
+    {
+      "path": "Models/GLB format/plating-detailed-wide.glb",
+      "id": "structure/plating_detailed_wide",
+      "tags": [
+        "plating",
+        "siding",
+        "cladding",
+        "corrugated",
+        "metal",
+        "panel",
+        "bolts",
+        "detailed",
+        "wide"
+      ],
+      "description": "Wide ribbed metal siding panel with four bolt heads on the back"
+    },
+    {
+      "path": "Models/GLB format/plating-wide.glb",
+      "id": "structure/plating_wide",
+      "tags": [
+        "plating",
+        "siding",
+        "cladding",
+        "corrugated",
+        "metal",
+        "panel",
+        "wide"
+      ],
+      "description": "Wide metal siding panel with horizontal ribs on its outer face"
+    },
+    {
+      "path": "Models/GLB format/roof-flat-center.glb",
+      "id": "structure/roof_flat_center",
+      "tags": [
+        "roof",
+        "flat",
+        "slab",
+        "center",
+        "middle",
+        "dark"
+      ],
+      "description": "Flat dark grey roof slab with no edge, for the middle of a roof"
+    },
+    {
+      "path": "Models/GLB format/roof-flat-corner.glb",
+      "id": "structure/roof_flat_corner",
+      "tags": [
+        "roof",
+        "flat",
+        "corner",
+        "edge",
+        "parapet",
+        "dark"
+      ],
+      "description": "Flat dark roof slab with a raised pale edge along two sides forming a corner"
+    },
+    {
+      "path": "Models/GLB format/roof-flat-corner-inner.glb",
+      "id": "structure/roof_flat_corner_inner",
+      "tags": [
+        "roof",
+        "flat",
+        "corner",
+        "inner",
+        "edge",
+        "dark",
+        "block"
+      ],
+      "description": "Flat dark roof slab with a small pale block at one corner"
+    },
+    {
+      "path": "Models/GLB format/roof-flat-patch.glb",
+      "id": "structure/roof_flat_patch",
+      "tags": [
+        "roof",
+        "flat",
+        "patch",
+        "cover",
+        "dark"
+      ],
+      "description": "Small dark grey roof patch with rounded corners"
+    },
+    {
+      "path": "Models/GLB format/roof-flat-patch-large.glb",
+      "id": "structure/roof_flat_patch_large",
+      "tags": [
+        "roof",
+        "flat",
+        "patch",
+        "cover",
+        "dark",
+        "large"
+      ],
+      "description": "Larger dark grey roof patch with rounded corners"
+    },
+    {
+      "path": "Models/GLB format/roof-flat-side.glb",
+      "id": "structure/roof_flat_side",
+      "tags": [
+        "roof",
+        "flat",
+        "side",
+        "edge",
+        "parapet",
+        "dark"
+      ],
+      "description": "Flat dark roof slab with a raised pale edge along one side"
+    },
+    {
+      "path": "Models/GLB format/roof-flat-square.glb",
+      "id": "structure/roof_flat_square",
+      "tags": [
+        "roof",
+        "flat",
+        "square",
+        "rim",
+        "frame",
+        "skylight",
+        "opening",
+        "dark"
+      ],
+      "description": "Pale square rim framing a recessed dark square in the middle of a roof"
+    },
+    {
+      "path": "Models/GLB format/stairs-center.glb",
+      "id": "structure/stairs_center",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "center",
+        "spine",
+        "long"
+      ],
+      "description": "Long open staircase with treads on a single central spine, no risers or sides"
+    },
+    {
+      "path": "Models/GLB format/stairs-center-short.glb",
+      "id": "structure/stairs_center_short",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "center",
+        "spine",
+        "short"
+      ],
+      "description": "Half-height open staircase with treads on a single central spine"
+    },
+    {
+      "path": "Models/GLB format/stairs-closed.glb",
+      "id": "structure/stairs_closed",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "closed",
+        "solid",
+        "long"
+      ],
+      "description": "Long solid staircase with risers and a filled side"
+    },
+    {
+      "path": "Models/GLB format/stairs-closed-short.glb",
+      "id": "structure/stairs_closed_short",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "closed",
+        "solid",
+        "short"
+      ],
+      "description": "Half-height solid staircase with risers and a filled side"
+    },
+    {
+      "path": "Models/GLB format/stairs-open.glb",
+      "id": "structure/stairs_open",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "long"
+      ],
+      "description": "Long open staircase of treads without risers, on thin side supports"
+    },
+    {
+      "path": "Models/GLB format/stairs-open-short.glb",
+      "id": "structure/stairs_open_short",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "short"
+      ],
+      "description": "Half-height open staircase of treads without risers"
+    },
+    {
+      "path": "Models/GLB format/stairs-sides.glb",
+      "id": "structure/stairs_sides",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "rails",
+        "stringers",
+        "red",
+        "long"
+      ],
+      "description": "Long open staircase with two red side rails"
+    },
+    {
+      "path": "Models/GLB format/stairs-sides-short.glb",
+      "id": "structure/stairs_sides_short",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "open",
+        "rails",
+        "stringers",
+        "red",
+        "short"
+      ],
+      "description": "Half-height open staircase with two red side rails"
+    },
+    {
+      "path": "Models/GLB format/wall.glb",
+      "id": "structure/wall",
+      "tags": [
+        "wall",
+        "panel",
+        "plain",
+        "solid",
+        "grey"
+      ],
+      "description": "Plain grey wall panel, as high as a room"
+    },
+    {
+      "path": "Models/GLB format/wall-corner.glb",
+      "id": "structure/wall_corner",
+      "tags": [
+        "wall",
+        "corner",
+        "square",
+        "plain",
+        "grey"
+      ],
+      "description": "Two plain walls meeting at a square 90 degree corner"
+    },
+    {
+      "path": "Models/GLB format/wall-corner-column.glb",
+      "id": "structure/wall_corner_column",
+      "tags": [
+        "wall",
+        "corner",
+        "column",
+        "pillar",
+        "square",
+        "grey"
+      ],
+      "description": "Two walls meeting at a corner with a square column on the outer edge"
+    },
+    {
+      "path": "Models/GLB format/wall-corner-column-bottom.glb",
+      "id": "structure/wall_corner_column_bottom",
+      "tags": [
+        "wall",
+        "corner",
+        "column",
+        "pillar",
+        "plinth",
+        "base",
+        "grey"
+      ],
+      "description": "Wall corner with an outer column that has a white plinth at its foot"
+    },
+    {
+      "path": "Models/GLB format/wall-corner-column-small.glb",
+      "id": "structure/wall_corner_column_small",
+      "tags": [
+        "wall",
+        "corner",
+        "column",
+        "pillar",
+        "small",
+        "grey"
+      ],
+      "description": "Smaller wall corner with a square column on the outer edge"
+    },
+    {
+      "path": "Models/GLB format/wall-corner-column-small-bottom.glb",
+      "id": "structure/wall_corner_column_small_bottom",
+      "tags": [
+        "wall",
+        "corner",
+        "column",
+        "pillar",
+        "plinth",
+        "base",
+        "small",
+        "grey"
+      ],
+      "description": "Smaller wall corner with an outer column and a white plinth at its foot"
+    },
+    {
+      "path": "Models/GLB format/wall-corner-diagonal.glb",
+      "id": "structure/wall_corner_diagonal",
+      "tags": [
+        "wall",
+        "corner",
+        "diagonal",
+        "chamfer",
+        "grey"
+      ],
+      "description": "Two walls joined by a 45 degree diagonal wall at the corner"
+    },
+    {
+      "path": "Models/GLB format/wall-corner-round.glb",
+      "id": "structure/wall_corner_round",
+      "tags": [
+        "wall",
+        "corner",
+        "round",
+        "curved",
+        "grey"
+      ],
+      "description": "Curved wall turning a corner in a quarter circle"
+    },
+    {
+      "path": "Models/GLB format/wall-doorway-round.glb",
+      "id": "structure/wall_doorway_round",
+      "tags": [
+        "wall",
+        "doorway",
+        "door",
+        "opening",
+        "arched",
+        "round"
+      ],
+      "description": "Wall with an arched doorway opening and a pale trim"
+    },
+    {
+      "path": "Models/GLB format/wall-doorway-square.glb",
+      "id": "structure/wall_doorway_square",
+      "tags": [
+        "wall",
+        "doorway",
+        "door",
+        "opening",
+        "square"
+      ],
+      "description": "Wall with a rectangular doorway opening and a pale trim"
+    },
+    {
+      "path": "Models/GLB format/wall-doorway-wide-round.glb",
+      "id": "structure/wall_doorway_wide_round",
+      "tags": [
+        "wall",
+        "doorway",
+        "door",
+        "opening",
+        "arched",
+        "round",
+        "wide",
+        "double"
+      ],
+      "description": "Double-width wall with a wide arched doorway opening"
+    },
+    {
+      "path": "Models/GLB format/wall-doorway-wide-square.glb",
+      "id": "structure/wall_doorway_wide_square",
+      "tags": [
+        "wall",
+        "doorway",
+        "door",
+        "opening",
+        "square",
+        "wide",
+        "double"
+      ],
+      "description": "Double-width wall with a wide rectangular doorway opening"
+    },
+    {
+      "path": "Models/GLB format/wall-half.glb",
+      "id": "structure/wall_half",
+      "tags": [
+        "wall",
+        "panel",
+        "plain",
+        "narrow",
+        "half",
+        "grey"
+      ],
+      "description": "Plain grey wall panel of half the width"
+    },
+    {
+      "path": "Models/GLB format/wall-low.glb",
+      "id": "structure/wall_low",
+      "tags": [
+        "wall",
+        "panel",
+        "plain",
+        "low",
+        "short",
+        "grey"
+      ],
+      "description": "Plain grey wall panel of half the height"
+    },
+    {
+      "path": "Models/GLB format/wall-window-round.glb",
+      "id": "structure/wall_window_round",
+      "tags": [
+        "wall",
+        "window",
+        "arched",
+        "round",
+        "glass"
+      ],
+      "description": "Wall with an arched window with a pale frame"
+    },
+    {
+      "path": "Models/GLB format/wall-window-round-detailed.glb",
+      "id": "structure/wall_window_round_detailed",
+      "tags": [
+        "wall",
+        "window",
+        "arched",
+        "round",
+        "glass",
+        "detailed",
+        "bar"
+      ],
+      "description": "Wall with an arched window with a frame and a horizontal glazing bar"
+    },
+    {
+      "path": "Models/GLB format/wall-window-square.glb",
+      "id": "structure/wall_window_square",
+      "tags": [
+        "wall",
+        "window",
+        "square",
+        "glass"
+      ],
+      "description": "Wall with a rectangular window with a pale frame"
+    },
+    {
+      "path": "Models/GLB format/wall-window-square-detailed.glb",
+      "id": "structure/wall_window_square_detailed",
+      "tags": [
+        "wall",
+        "window",
+        "square",
+        "glass",
+        "detailed",
+        "bar"
+      ],
+      "description": "Wall with a rectangular window with a frame and a horizontal glazing bar"
+    },
+    {
+      "path": "Models/GLB format/wall-window-wide-round.glb",
+      "id": "structure/wall_window_wide_round",
+      "tags": [
+        "wall",
+        "window",
+        "round",
+        "rounded",
+        "wide",
+        "glass",
+        "double"
+      ],
+      "description": "Double-width wall with a wide window with rounded top corners"
+    },
+    {
+      "path": "Models/GLB format/wall-window-wide-round-detailed.glb",
+      "id": "structure/wall_window_wide_round_detailed",
+      "tags": [
+        "wall",
+        "window",
+        "round",
+        "rounded",
+        "wide",
+        "glass",
+        "detailed",
+        "bars",
+        "double"
+      ],
+      "description": "Double-width wall with a wide rounded window divided by glazing bars"
+    },
+    {
+      "path": "Models/GLB format/wall-window-wide-square.glb",
+      "id": "structure/wall_window_wide_square",
+      "tags": [
+        "wall",
+        "window",
+        "square",
+        "wide",
+        "glass",
+        "double"
+      ],
+      "description": "Double-width wall with a wide rectangular window"
+    },
+    {
+      "path": "Models/GLB format/wall-window-wide-square-detailed.glb",
+      "id": "structure/wall_window_wide_square_detailed",
+      "tags": [
+        "wall",
+        "window",
+        "square",
+        "wide",
+        "glass",
+        "detailed",
+        "bars",
+        "double"
+      ],
+      "description": "Double-width wall with a wide rectangular window divided by glazing bars"
+    }
+  ]
+}

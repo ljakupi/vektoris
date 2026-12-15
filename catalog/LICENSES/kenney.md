@@ -14,3 +14,5 @@ file is bundled unchanged under `catalog/core/kenney/<staging folder>/`.
 | City Kit Commercial 2.1 | `kenney_city_kit_commercial` | https://kenney.nl/assets/city-kit-commercial | 41 |
 | City Kit Roads 2.2 | `kenney_city_kit_roads` | https://kenney.nl/assets/city-kit-roads | 95 |
 | Car Kit 3.1 | `kenney_car_kit` | https://kenney.nl/assets/car-kit | 50 |
+| Survival Kit 2.0 | `kenney_survival_kit` | https://kenney.nl/assets/survival-kit | 80 |
+| Building Kit 1.0 | `kenney_building_kit` | https://kenney.nl/assets/building-kit | 79 |
