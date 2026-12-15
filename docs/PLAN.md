@@ -189,10 +189,15 @@ Full text: [`docs/conventions.md`](conventions.md). Summary:
 
 ### 5.3 Characters
 
-- **Standard skeleton:** the Quaternius universal humanoid rig. Every catalog character
-  and motion clip uses it, so any clip plays on any character with no retargeting.
-  **Assumption to verify** (Phase 2 spike): base characters and the animation library
-  share bone names, hierarchy and rest pose.
+- **Standard skeleton:** the Quaternius universal humanoid rig (65 joints, `root` to
+  `ball_leaf_*`, library rest pose as the reference). Every catalog character and motion
+  clip uses it. **Verified** (spike #24, `docs/spikes/quaternius-skeleton.md`): bone names,
+  hierarchy and joint order are identical across all characters and clips, so clips bind by
+  joint name with no bone mapping. The rest pose is **not** shared (proportions differ by
+  up to 0.16 m, world rest rotations by up to 14 degrees), so a clip is applied through a
+  light pose adaptation: constant translation and scale channels are dropped, pelvis
+  translation is scaled by hip height, rotations optionally as deltas from the library
+  rest. There is no IK retargeting.
 - **Catalog characters:** Quaternius Universal Base Characters (free edition), clay
   shading. No child body type: v1 scales the teen model; a child proxy is a later
   addition.
