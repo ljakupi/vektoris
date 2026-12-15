@@ -3,7 +3,9 @@
 use std::path::{Path, PathBuf};
 
 use image::RgbaImage;
-use vektoris_render::Shading;
+use vektoris_assets::catalog::Catalog;
+use vektoris_render::{GpuContext, RenderSettings, Renderer, Shading};
+use vektoris_scene::{BuiltScene, build_scene};
 use vektoris_schema::ValidShot;
 
 use crate::error::Error;
@@ -14,8 +16,7 @@ use crate::error::Error;
 /// [`Error::Schema`] if the file cannot be read or parsed, [`Error::Invalid`] with every
 /// schema issue if it violates semantic rules.
 pub fn load_shot(path: &Path) -> Result<ValidShot, Error> {
-    let _ = path;
-    todo!("#23: load_shot")
+    Ok(vektoris_schema::load_path(path)?)
 }
 
 /// Options for [`render_shot_still`].
@@ -32,7 +33,11 @@ pub struct ShotStillOptions {
 impl Default for ShotStillOptions {
     /// `time_s: 0.0`, `shading: Shading::Flat`, `catalog: None`.
     fn default() -> Self {
-        todo!("#23: ShotStillOptions::default")
+        Self {
+            time_s: 0.0,
+            shading: Shading::Flat,
+            catalog: None,
+        }
     }
 }
 
@@ -43,6 +48,40 @@ impl Default for ShotStillOptions {
 /// Every [`Error`] variant except [`Error::Import`] can occur; see
 /// [`Error::report`] for the stable codes.
 pub fn render_shot_still(path: &Path, options: &ShotStillOptions) -> Result<RgbaImage, Error> {
-    let _ = (path, options);
-    todo!("#23: render_shot_still")
+    let (shot, built) = build_shot(path, options.catalog.as_deref())?;
+    let data = shot.shot();
+    let duration_s = data.duration_s;
+    if !(options.time_s.is_finite() && options.time_s >= 0.0 && options.time_s < duration_s) {
+        return Err(Error::InvalidTime {
+            time_s: options.time_s,
+            duration_s,
+        });
+    }
+    let ctx = GpuContext::new()?;
+    let mut renderer = Renderer::new(&ctx)?;
+    let settings = RenderSettings {
+        width_px: data.output.width_px,
+        height_px: data.output.height_px,
+        shading: options.shading,
+    };
+    Ok(renderer.render(&ctx, &built.scene, &settings)?)
+}
+
+/// Loads the shot at `path`, loads the catalog (`catalog_dir`, or the bundled one) and
+/// builds the shot's scene; `file:` assets resolve relative to the shot's directory.
+///
+/// Shared by [`render_shot_still`] and later entry points (validation, preview).
+pub(crate) fn build_shot(
+    path: &Path,
+    catalog_dir: Option<&Path>,
+) -> Result<(ValidShot, BuiltScene), Error> {
+    let shot = load_shot(path)?;
+    let catalog = match catalog_dir {
+        Some(dir) => Catalog::load(dir),
+        None => Catalog::bundled(),
+    }
+    .map_err(Error::Catalog)?;
+    let shot_dir = path.parent().unwrap_or_else(|| Path::new(""));
+    let built = build_scene(&shot, &catalog, shot_dir)?;
+    Ok((shot, built))
 }
