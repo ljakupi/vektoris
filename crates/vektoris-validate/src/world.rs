@@ -282,7 +282,9 @@ impl CollisionWorld {
         for object in self.objects.iter().filter(|o| filter(o)) {
             for part in &object.parts {
                 let Some(shape) = &part.shape else { continue };
-                let d = shape.distance_to_point(&Pose::IDENTITY, point, false);
+                // parry's distance is signed (negative inside closed meshes and behind open
+                // ones); the documented contract is the unsigned distance.
+                let d = shape.distance_to_point(&Pose::IDENTITY, point, false).abs();
                 if best.as_ref().is_none_or(|b| d < b.distance_m) {
                     best = Some(Hit {
                         object_id: object.id.clone(),

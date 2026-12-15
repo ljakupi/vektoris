@@ -1,0 +1,1 @@
+{ "diagnostics": [{ "code": "CAMERA_INSIDE_OBJECT", "severity": "error", "objects": ["crate"] }] }
