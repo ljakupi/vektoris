@@ -2,9 +2,14 @@
 
 use crate::clearance::CameraClearance;
 use crate::framing::Framing;
+use crate::line_of_sight::LineOfSight;
 use crate::validator::Validator;
 
 /// The registered validators, in a fixed order.
 pub fn default_validators() -> Vec<Box<dyn Validator>> {
-    vec![Box::new(Framing), Box::new(CameraClearance)]
+    vec![
+        Box::new(Framing),
+        Box::new(CameraClearance),
+        Box::new(LineOfSight),
+    ]
 }

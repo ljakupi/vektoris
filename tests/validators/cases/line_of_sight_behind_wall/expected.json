@@ -1,0 +1,1 @@
+{ "diagnostics": [{ "code": "LINE_OF_SIGHT_BLOCKED", "severity": "error", "objects": ["subject", "wall"] }] }
