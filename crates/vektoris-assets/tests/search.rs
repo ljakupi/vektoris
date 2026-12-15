@@ -45,6 +45,7 @@ fn entry(id: &str, tags: &[&str], description: &str, dimensions_m: [f32; 3]) -> 
             source_name: "test".into(),
             source_url: "https://example.invalid".into(),
         },
+        dependencies: Vec::new(),
     }
 }
 

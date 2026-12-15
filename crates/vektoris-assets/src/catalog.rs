@@ -46,6 +46,19 @@ pub struct CatalogEntry {
     pub sha256: String,
     /// License and attribution.
     pub license: License,
+    /// External buffers and images the entry's file references, sorted by `path`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub dependencies: Vec<DependencyFile>,
+}
+
+/// One file an entry's glTF references, pinned by hash.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DependencyFile {
+    /// Path relative to the catalog root, spelled like [`CatalogEntry::file`].
+    pub path: String,
+    /// Lowercase hex SHA-256 of the file.
+    pub sha256: String,
 }
 
 /// Kind of catalog entry.

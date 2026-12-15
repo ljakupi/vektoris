@@ -173,6 +173,7 @@ fn box_entry_parses_and_verifies_clean() {
             source_name: "Khronos glTF-Sample-Assets".into(),
             source_url: "https://github.com/KhronosGroup/glTF-Sample-Assets".into(),
         },
+        dependencies: Vec::new(),
     };
     assert_eq!(catalog.index().format_version, 1);
     assert_eq!(catalog.entries(), std::slice::from_ref(&expected));

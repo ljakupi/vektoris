@@ -35,6 +35,7 @@ fn entry(id: &str, tags: &[&str], description: &str) -> CatalogEntry {
             source_name: "test".into(),
             source_url: "https://example.invalid".into(),
         },
+        dependencies: Vec::new(),
     }
 }
 

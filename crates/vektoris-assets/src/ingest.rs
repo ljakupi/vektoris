@@ -192,6 +192,8 @@ pub fn ingest_pack(
             dimensions_m: bounds.size().to_array(),
             sha256: hex_sha256(&bytes),
             license: pack.license.clone(),
+            // RED placeholder (#79): dependency hashes are not filled yet.
+            dependencies: Vec::new(),
         });
     }
 
