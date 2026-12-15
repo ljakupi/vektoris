@@ -315,10 +315,13 @@ pub fn ground(size_m: [f32; 2], color: LinearRgb) -> Result<Mesh, GeneratorError
             reason: "ground size components must be finite and greater than 0",
         });
     }
-    primitive_mesh(Primitive::Plane, Vec3::new(size_m[0], 0.0, size_m[1]), color).map_err(|_| {
-        GeneratorError::InvalidSize {
-            reason: "ground size is not valid for a plane",
-        }
+    primitive_mesh(
+        Primitive::Plane,
+        Vec3::new(size_m[0], 0.0, size_m[1]),
+        color,
+    )
+    .map_err(|_| GeneratorError::InvalidSize {
+        reason: "ground size is not valid for a plane",
     })
 }
 
