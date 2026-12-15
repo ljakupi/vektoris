@@ -589,6 +589,25 @@ subjects; without it they have nothing to check.
 | `CAMERA_TOO_CLOSE` | `camera_clearance` | warning | The camera is less than 0.25 m from the nearest surface. `ground` objects do not count (low-angle shots over the ground are fine), and neither do objects the camera is inside (reported as `CAMERA_INSIDE_OBJECT`). At most one diagnostic, for the nearest object (ties: smaller ID). `details`: `distance_m`. | Move the camera at least 0.25 m away from the object. |
 | `LINE_OF_SIGHT_BLOCKED` | `line_of_sight` | error | Other objects hide a `require_in_frame` subject: the camera sees less than 0.2 of its sample points. `visible_fraction` is the share of the subject's in-frame sample points (up to 64 of its vertices) that the camera can see along a straight line; blocked points are counted only if a surface of another object lies between the camera and the point. `objects` is the subject followed by the blockers (the objects that hide at least one sample point), sorted by ID. `details`: `visible_fraction` (0..1), `samples` (number of in-frame sample points). | Move the camera or the blockers so the camera sees the subject, or raise the camera to look over them. |
 | `LINE_OF_SIGHT_PARTLY_BLOCKED` | `line_of_sight` | warning | Same check; the visible fraction is at least 0.2 but below 0.6. `objects` and `details` as for `LINE_OF_SIGHT_BLOCKED`. | Same as for `LINE_OF_SIGHT_BLOCKED`. |
+| `GROUND_FLOATING` | `ground_contact` | warning | A prop, character or primitive hovers more than 0.02 m above its support. `objects` is the object, followed by the support object if there is one (`["cup", "table"]`; `["box"]` when the support is the implicit ground). `details`: `gap_m`. | Set `position_m[1]` to the height in the fix, which names the support. The value can be used directly. If the object is meant to hang or be wall-mounted, ignore this warning. |
+| `GROUND_SUNK` | `ground_contact` | warning | The object's bottom is more than 0.02 m below its support. `objects` as for `GROUND_FLOATING`. `details`: `depth_m`. | Raise `position_m[1]` to the height in the fix. |
+
+The ground-contact validator checks every prop, character and primitive (not `room` or
+`ground` objects, which are only supports). Its support is the highest surface under the
+object's footprint, or the ground `y = 0`: rays go straight down from 9 points of the
+footprint (3 × 3 at 10 %, 50 % and 90 % of its extent), starting 0.25 m above the object's
+bottom (half its height for lower objects), so a table top above a chair standing under
+it is not its support. The gap and the depth are measured to the object's bottom against
+that height, with a tolerance of 0.02 m. A floor or ground object at the same height as
+`y = 0` is named as the support. A surface above the object's bottom that the object only
+straddles (a storage box under a table top) is not its support. Known limits: an object
+sunk deeper than 0.25 m into another object is measured against the surface below it (it
+may be reported as floating; interpenetration checks report the overlap); a thin-legged
+object sunk into another object may be missed, and so may a floating object with
+something low under it; an object on a room floor between 0.02 m and 0.25 m below `y = 0`
+(for objects lower than 0.5 m: down to half their height) is reported as sunk, because
+the ground is `y = 0`. The fix `position_m[1]` is absolute and right for upright objects
+whose ground point is their bottom.
 
 The framing validator checks only the IDs in `require_in_frame` (§4.5). It uses the
 subject's actual geometry (its projected vertices), so a camera that frames the subject
@@ -665,7 +684,7 @@ Text output (stdout): one line per diagnostic, then the summary line. A clean sh
 `0 errors, 0 warnings, 0 infos`.
 
 ```text
-warning GROUND_FLOATING [crate] 0.000-2.000 s: crate floats 0.300 m above the ground Fix: lower crate by 0.3 m
+warning GROUND_FLOATING [crate] 0.000-2.000 s: crate floats 0.30 m above the ground Fix: set crate's position_m[1] to 0.00 so it stands on the ground
 0 errors, 1 warnings, 0 infos
 ```
 
@@ -739,3 +758,5 @@ suite, so examples always match the current schema.
 - Motion clips come from game-oriented libraries; everyday actions (cooking, typing,
   hugging) are thin.
 - Rendering is tested on Apple Silicon (Metal).
+- Objects that hang or are wall-mounted (hanging lamps, wall shelves, pictures) are reported
+  as `GROUND_FLOATING` (warning); there is no opt-out yet.
