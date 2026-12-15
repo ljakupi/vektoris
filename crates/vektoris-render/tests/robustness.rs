@@ -3,9 +3,7 @@
 //! Expected colours come from the shading formula
 //! `base * (ambient + Σ max(0, dot(n, -dir)) * color * intensity)` and the sRGB encoding
 //! of `vektoris_core::color`, never from the renderer. Image comparisons between two
-//! scenes with the same geometry (AC2, AC3, AC5) are byte-exact, as the issue requires;
-//! AC6 (mirrored geometry) allows single MSAA edge samples to differ, see
-//! `assert_identical_except_edges`. These tests need a GPU; they run on the
+//! scenes are byte-exact, as the issue requires. These tests need a GPU; they run on the
 //! development machine (Apple Silicon, Metal).
 
 use vektoris_camera::{Camera, Lens};
@@ -262,6 +260,9 @@ fn ac2_non_unit_light_direction_is_normalised() {
 
 // AC3: the only directional light with direction (0, 0, 0) renders byte-identically to the
 // same scene without directional lights (ambient unchanged), in both shadings.
+// Note: this already holds before #77 (the shader only uses the direction in
+// `max(0, dot(n, -dir))`, which is ±0 for a zero direction); it guards the new CPU
+// normalisation (`normalize_or_zero`, not `normalize`, which would give NaN).
 #[test]
 fn ac3_zero_light_direction_contributes_nothing() {
     let ctx = context();
@@ -377,6 +378,9 @@ fn assert_background_or_one_shade(image: &image::RgbaImage, what: &str) {
 // AC5: nodes with scale (0, 0, 0) and (1, 0, 0) (alone and together) render without
 // panicking or error; every pixel is background or one fallback shade; rendering twice
 // gives byte-identical images.
+// Note: a world matrix whose 3×3 has rank < 2 maps every triangle to a point or a
+// segment, which covers no MSAA sample, so this holds before #77 too; it guards against
+// panics and nondeterminism introduced by the new normal-matrix code.
 #[test]
 fn ac5_rank_deficient_scales_render_deterministically() {
     let ctx = context();
@@ -409,68 +413,17 @@ fn ac5_rank_deficient_scales_render_deterministically() {
 // AC6: a mirrored (det < 0) symmetric cube renders like the unmirrored one
 // ---------------------------------------------------------------------------------------
 
-/// Whether pixel `(x, y)` of `image` has an 8-neighbour of a different colour, i.e. lies
-/// on a silhouette or face boundary.
-fn on_boundary(image: &image::RgbaImage, x: u32, y: u32) -> bool {
-    let own = image.get_pixel(x, y);
-    (-1i64..=1).any(|dy| {
-        (-1i64..=1).any(|dx| {
-            let (nx, ny) = (i64::from(x) + dx, i64::from(y) + dy);
-            nx >= 0
-                && ny >= 0
-                && nx < i64::from(image.width())
-                && ny < i64::from(image.height())
-                && image.get_pixel(nx as u32, ny as u32) != own
-        })
-    })
-}
-
-/// `a` equals `reference` byte for byte, except possibly at pixels that lie on a colour
-/// boundary in both images, and those are at most 0.1 % of the image.
-///
-/// Why not strictly byte-identical (as AC6 words it): mirroring reverses the vertex
-/// order and swaps which triangles form each silhouette edge, so 4× MSAA tie-breaking can
-/// change the coverage of a single sample on an edge pixel. Checked at RED with a
-/// cofactor-matrix implementation: exactly 1 of 76 800 pixels differed, on the silhouette.
-/// A wrong mirrored normal changes whole faces (thousands of interior pixels) and fails.
-fn assert_identical_except_edges(a: &image::RgbaImage, reference: &image::RgbaImage, what: &str) {
-    assert_eq!(
-        a.dimensions(),
-        reference.dimensions(),
-        "{what}: image sizes differ"
-    );
-    let total = a.width() * a.height();
-    let mut differing = 0u32;
-    for (x, y, px) in a.enumerate_pixels() {
-        let want = reference.get_pixel(x, y);
-        if px == want {
-            continue;
-        }
-        differing += 1;
-        assert!(
-            on_boundary(a, x, y) && on_boundary(reference, x, y),
-            "{what}: interior pixel ({x}, {y}) differs: got {:?}, reference {:?}",
-            px.0,
-            want.0
-        );
-    }
-    assert!(
-        differing <= total / 1000,
-        "{what}: {differing} of {total} boundary pixels differ (at most 0.1 % allowed)"
-    );
-}
-
-// AC6: a cube under scale (-1, 1, 1) renders like the same cube under scale (1, 1, 1) (the
-// cube is symmetric), with the default lights (which are not symmetric in x), in both
-// shadings: the face centres of the top, +X and +Z faces are byte-identical and match the
-// shading formula ±2, and all other pixels are identical except single MSAA edge samples
-// (see `assert_identical_except_edges`).
+// AC6: a cube under scale (-1, 1, 1) renders byte-identically to the same cube under
+// scale (1, 1, 1) (the cube is symmetric), with the default lights (which are not
+// symmetric in x), in both shadings. Camera at (3, 3, 3) so the top, +X and +Z faces are
+// visible; their centres must also match the shading formula ±2.
 #[test]
 fn ac6_mirrored_cube_matches_unmirrored_cube() {
     let ctx = context();
     let mut r = renderer(&ctx);
     let make = |scale: Vec3| {
-        let mut scene = oblique_scene();
+        let mut scene = Scene::new(look_at([3.0, 3.0, 3.0], [0.0, 0.0, 0.0]));
+        scene.background = BACKGROUND;
         add_scaled_cube(&mut scene, "cube", TEAL, scale);
         scene
     };
@@ -480,15 +433,14 @@ fn ac6_mirrored_cube_matches_unmirrored_cube() {
         (Shading::Flat, TEAL),
         (Shading::Clay, LinearRgb::from(CLAY_COLOR)),
     ] {
-        let s = settings(320, 240, shading);
+        let s = settings(256, 256, shading);
         let img_mirrored = render(&ctx, &mut r, &mirrored, &s);
         let img_plain = render(&ctx, &mut r, &plain, &s);
         assert!(
             covered_pixels(&img_plain, BACKGROUND) > 1000,
             "{shading:?}: test setup: the cube must be visible"
         );
-        // Face centres (≥ 3 px from every face edge for this camera and size, as checked in
-        // mesh_pass.rs): world-space outward normal n, shaded by the formula.
+        // Face centres with world-space outward normal n, shaded by the formula.
         for n in [Vec3::Y, Vec3::X, Vec3::Z] {
             let p = project(&plain.camera, n * 0.5, &s);
             let (x, y) = (p.x as u32, p.y as u32);
@@ -499,13 +451,8 @@ fn ac6_mirrored_cube_matches_unmirrored_cube() {
                 "{shading:?}: mirrored cube, face {n} at ({x}, {y}): got {got:?}, \
                  expected {want:?} ±2"
             );
-            assert_eq!(
-                img_mirrored.get_pixel(x, y),
-                img_plain.get_pixel(x, y),
-                "{shading:?}: face {n} centre differs between mirrored and plain cube"
-            );
         }
-        assert_identical_except_edges(
+        assert_identical(
             &img_mirrored,
             &img_plain,
             &format!("{shading:?}: scale (-1,1,1) vs (1,1,1)"),
