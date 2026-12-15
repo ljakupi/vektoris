@@ -284,6 +284,7 @@ fn top_level_properties_are_the_shot_fields() {
         "set",
         "cast",
         "camera",
+        "require_in_frame",
         "lighting",
         "background",
     ]);

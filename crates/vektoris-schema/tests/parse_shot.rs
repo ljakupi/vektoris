@@ -124,6 +124,7 @@ fn expected_full() -> Shot {
             focal_length_mm: 28.0,
             ..default_lens_camera([3.0, 1.6, 3.5], LookAt::Object("counter".to_owned()))
         },
+        require_in_frame: Vec::new(),
         lighting: None,
         background: None,
     }
@@ -182,6 +183,7 @@ fn header_defaults() {
             set: Vec::new(),
             cast: Vec::new(),
             camera: default_lens_camera([0.0, 1.6, 4.0], LookAt::Point([0.0, 1.0, 0.0])),
+            require_in_frame: Vec::new(),
             lighting: None,
             background: None,
         }

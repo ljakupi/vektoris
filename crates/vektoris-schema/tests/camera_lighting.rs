@@ -76,6 +76,7 @@ fn expected_camera_lighting() -> Shot {
             aperture_f: Some(2.8),
             focus_distance_m: Some(4.75),
         },
+        require_in_frame: Vec::new(),
         lighting: Some(LightingSpec {
             ambient: Some(AmbientSpec {
                 color: "#404850".to_owned(),
