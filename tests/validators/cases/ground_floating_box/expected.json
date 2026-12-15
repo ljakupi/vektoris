@@ -1,0 +1,1 @@
+{ "diagnostics": [{ "code": "GROUND_FLOATING", "severity": "warning", "objects": ["crate", "ground"] }] }

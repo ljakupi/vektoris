@@ -1,0 +1,872 @@
+//! Ground-contact validator (issue #29 with its amendments, AC1–AC8 at crate level).
+//!
+//! All expected values are hand-computed from box sizes and ground points: an object's
+//! bottom is the y of its ground point, a box top is that y plus its height. Support rays
+//! start `min(0.25, height / 2)` above the bottom, at the fractions 0.1, 0.5 and 0.9 of the
+//! footprint. The shot-level cases are `tests/validators/cases/ground_*_box`.
+//!
+//! Amendments: (1) an object wins a tie with the implicit ground y = 0, ties are compared
+//! within 1e-5 m; (2) below y = 0 the hit may lie up to `TOLERANCE_M` under the object;
+//! (3) a surface above the object's bottom that the object merely straddles (a storage box
+//! under a table top) is not a support.
+
+mod common;
+
+use common::TestScene;
+use vektoris_core::color::LinearRgb;
+use vektoris_core::glam::{Quat, Vec3};
+use vektoris_core::transform::Transform;
+use vektoris_scene::{NodeId, Primitive, primitive_mesh};
+use vektoris_validate::ground_contact::{MAX_DROP_M, PROBE_HEIGHT_M, TOLERANCE_M};
+use vektoris_validate::{
+    Diagnostic, GroundContact, ObjectKind, Severity, TimeRange, ValidationContext, ValidationInput,
+    Validator, default_validators, run_validators,
+};
+
+const FLOATING: &str = "GROUND_FLOATING";
+const SUNK: &str = "GROUND_SUNK";
+
+const PRIMITIVE: ObjectKind = ObjectKind::Primitive;
+
+const GREY: LinearRgb = LinearRgb {
+    r: 0.5,
+    g: 0.5,
+    b: 0.5,
+};
+
+/// Leg centres of [`add_legged_table`] in the corners: no footprint sample meets a leg.
+const CORNER_LEGS: [f32; 2] = [0.58, 0.38];
+/// Leg centres such that the four corner samples (±0.48, ±0.32) go through a leg.
+const SAMPLED_LEGS: [f32; 2] = [0.485, 0.323];
+
+// ---------------------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------------------
+
+/// Runs the ground-contact validator on `input`.
+fn check_input(input: ValidationInput<'_>) -> Vec<Diagnostic> {
+    let ctx = ValidationContext::new(input).expect("valid input");
+    let mut out = Vec::new();
+    GroundContact.check(&ctx, &mut out);
+    out
+}
+
+/// Runs the ground-contact validator on `ts`.
+fn check(ts: &TestScene) -> Vec<Diagnostic> {
+    check_input(ts.input(&[]))
+}
+
+/// The diagnostics about `id` (its ID comes first in `objects`).
+fn about(ts: &TestScene, id: &str) -> Vec<Diagnostic> {
+    check(ts)
+        .into_iter()
+        .filter(|d| d.objects.first().is_some_and(|o| o == id))
+        .collect()
+}
+
+fn empty_scene() -> TestScene {
+    TestScene::new([0.0, 1.5, 5.0], [0.0, 0.5, 0.0])
+}
+
+fn add(ts: &mut TestScene, id: &str, size_m: [f32; 3], ground_point_m: [f32; 3]) -> NodeId {
+    ts.add_box(id, PRIMITIVE, size_m, ground_point_m, 0.0)
+}
+
+/// A scene with the 0.5 m box `"box"` at height `y`.
+fn box_at(y: f32) -> TestScene {
+    let mut ts = empty_scene();
+    add(&mut ts, "box", [0.5; 3], [0.0, y, 0.0]);
+    ts
+}
+
+/// AC4: the table box (top at 0.75) and the cup box at `cup`.
+fn cup_scene(cup: [f32; 3]) -> TestScene {
+    let mut ts = empty_scene();
+    add(&mut ts, "table", [1.2, 0.75, 0.8], [0.0; 3]);
+    add(&mut ts, "cup", [0.1, 0.12, 0.1], cup);
+    ts
+}
+
+/// Adds a table with a top (1.2 × `top_m` × 0.8, underside at `leg_m`) on four
+/// 0.04 m legs at (±`legs[0]`, ±`legs[1]`), its ground point at `ground_point_m`.
+fn add_table(
+    ts: &mut TestScene,
+    id: &str,
+    [leg_m, top_m]: [f32; 2],
+    legs: [f32; 2],
+    ground_point_m: [f32; 3],
+) {
+    let group = add(ts, id, [1.2, top_m, 0.8], ground_point_m);
+    let leg = primitive_mesh(Primitive::Box, Vec3::new(0.04, leg_m, 0.04), GREY).expect("leg size");
+    let scene = ts.scene_mut();
+    let top = scene.find_node(&format!("{id}/mesh")).expect("top part");
+    scene.node_mut(top).local = Transform::from_translation(Vec3::new(0.0, leg_m, 0.0));
+    let leg = scene.add_mesh(leg);
+    for (i, (sx, sz)) in [(-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0), (1.0, 1.0)]
+        .into_iter()
+        .enumerate()
+    {
+        let at = Vec3::new(sx * legs[0], 0.0, sz * legs[1]);
+        scene
+            .add_node(
+                format!("{id}/leg_{i}"),
+                Some(group),
+                Transform::from_translation(at),
+                Some(leg),
+            )
+            .expect("leg under its group");
+    }
+}
+
+/// [`add_table`] 0.75 m high with a 0.05 m thick top.
+fn add_legged_table(ts: &mut TestScene, legs: [f32; 2], ground_point_m: [f32; 3]) {
+    add_table(ts, "table", [0.7, 0.05], legs, ground_point_m);
+}
+
+/// Asserts that `found` is exactly one warning `code` about `objects` over the whole time
+/// range, with only the detail of its code at `distance_m` (±1e-4), a message that names the
+/// object and the distance to 2 decimals, and exactly the fix `fix`.
+fn assert_single(found: &[Diagnostic], code: &str, objects: &[&str], distance_m: f64, fix: &str) {
+    assert_eq!(found.len(), 1, "expected exactly one {code}, got {found:?}");
+    let d = &found[0];
+    assert_eq!(d.code, code, "{d:?}");
+    assert_eq!(d.severity, Severity::Warning, "{d:?}");
+    assert_eq!(d.objects, objects, "{d:?}");
+    assert_eq!(
+        d.time_range,
+        TimeRange {
+            from_s: 0.0,
+            to_s: 2.0
+        },
+        "{d:?}"
+    );
+    let key = if code == FLOATING { "gap_m" } else { "depth_m" };
+    assert_eq!(d.details.keys().copied().collect::<Vec<_>>(), [key]);
+    assert!(
+        (d.details[key] - distance_m).abs() <= 1e-4,
+        "expected {key} {distance_m} ± 1e-4: {d:?}"
+    );
+    assert!(d.message.contains(objects[0]), "{:?}", d.message);
+    assert!(
+        d.message.contains(&format!("{distance_m:.2}")),
+        "the message gives {distance_m:.2} m: {:?}",
+        d.message
+    );
+    assert!(!d.message.contains("-0.00"), "{:?}", d.message);
+    assert_eq!(d.fix, fix);
+}
+
+// ---------------------------------------------------------------------------------------
+// AC1: on the ground
+// ---------------------------------------------------------------------------------------
+
+// AC1: on the implicit ground, on a ground object and on a room's floor.
+#[test]
+fn box_on_the_ground_gives_no_diagnostics() {
+    assert_eq!(check(&box_at(0.0)), [], "implicit ground");
+
+    let mut ts = box_at(0.0);
+    ts.add_ground("ground", [20.0, 20.0]);
+    assert_eq!(check(&ts), [], "ground object");
+
+    let mut ts = box_at(0.0);
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0; 3]);
+    assert_eq!(check(&ts), [], "room floor");
+}
+
+// ---------------------------------------------------------------------------------------
+// AC2: floating
+// ---------------------------------------------------------------------------------------
+
+// AC2: 0.3 m above the implicit ground.
+#[test]
+fn box_above_the_implicit_ground_floats() {
+    assert_single(
+        &check(&box_at(0.3)),
+        FLOATING,
+        &["box"],
+        0.3,
+        "set box's position_m[1] to 0.00 so it stands on the ground",
+    );
+}
+
+// AC2 / Scope: distances in messages are rounded to 2 decimals (0.377 → 0.38).
+#[test]
+fn message_rounds_the_distance() {
+    assert_single(
+        &check(&box_at(0.377)),
+        FLOATING,
+        &["box"],
+        0.377,
+        "set box's position_m[1] to 0.00 so it stands on the ground",
+    );
+}
+
+// Amendment 1: with a ground object, its hit ties with y = 0 and the object wins.
+#[test]
+fn ground_object_wins_the_tie_with_the_implicit_ground() {
+    for y in [0.4, 0.3, 0.13] {
+        let mut ts = box_at(y);
+        ts.add_ground("ground", [20.0, 20.0]);
+        assert_single(
+            &check(&ts),
+            FLOATING,
+            &["box", "ground"],
+            f64::from(y),
+            "set box's position_m[1] to 0.00 so it stands on ground",
+        );
+    }
+}
+
+// AC2 / Scope: `TOLERANCE_M` = 0.02 in both directions; only a larger distance is reported.
+#[test]
+fn tolerance_is_two_centimetres() {
+    assert_eq!(TOLERANCE_M, 0.02);
+    for y in [0.015, 0.019, TOLERANCE_M, -0.015, -0.019, -TOLERANCE_M] {
+        assert_eq!(check(&box_at(y)), [], "box at y = {y}");
+    }
+    for (y, code) in [(0.022, FLOATING), (-0.022, SUNK)] {
+        let found = check(&box_at(y));
+        assert_eq!(found.len(), 1, "box at y = {y}: {found:?}");
+        assert_eq!(found[0].code, code);
+    }
+}
+
+// Scope: the implicit ground beats a lower surface: the room floor is at y = −1.
+#[test]
+fn implicit_ground_is_above_a_lower_floor() {
+    let mut ts = box_at(0.3);
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0, -1.0, 0.0]);
+    assert_single(
+        &check(&ts),
+        FLOATING,
+        &["box"],
+        0.3,
+        "set box's position_m[1] to 0.00 so it stands on the ground",
+    );
+}
+
+// Scope: rays reach down to `MAX_DROP_M` below y = 0, however high they start: the table
+// top (0.75) is 1499.25 m below the box. f32 steps at 1500 are 1.2e-4 m.
+#[test]
+fn support_is_found_from_any_height() {
+    assert_eq!(MAX_DROP_M, 1000.0);
+    let mut ts = box_at(1500.0);
+    add(&mut ts, "table", [1.2, 0.75, 0.8], [0.0; 3]);
+    let found = check(&ts);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert_eq!(found[0].code, FLOATING);
+    assert_eq!(found[0].objects, ["box", "table"]);
+    assert!(
+        (found[0].details["gap_m"] - 1499.25).abs() <= 1e-2,
+        "{found:?}"
+    );
+}
+
+// ---------------------------------------------------------------------------------------
+// AC3: sunk into the ground
+// ---------------------------------------------------------------------------------------
+
+// AC3: 0.1 m deep; the ground object is named only if there is one. The other depths
+// produce ray heights just above and below 0, which must neither change the support nor
+// print "-0.00".
+#[test]
+fn box_below_ground_level_is_sunk() {
+    let fix = "raise box's position_m[1] to 0.00";
+    for depth in [0.1_f32, 0.05, 0.13, 0.2, 0.23] {
+        let mut ts = box_at(-depth);
+        assert_single(&check(&ts), SUNK, &["box"], f64::from(depth), fix);
+        ts.add_ground("ground", [20.0, 20.0]);
+        assert_single(&check(&ts), SUNK, &["box", "ground"], f64::from(depth), fix);
+    }
+}
+
+// AC3 / Scope: a room's floor is a support too.
+#[test]
+fn box_sunk_into_a_room_floor() {
+    let mut ts = box_at(-0.1);
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0; 3]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["box", "room"],
+        0.1,
+        "raise box's position_m[1] to 0.00",
+    );
+}
+
+// Scope: rays of an object more than 0.25 m deep start below the ground and hit nothing, so
+// it is measured against y = 0 without a support object, even if a ground object exists.
+#[test]
+fn object_far_below_ground_is_measured_against_zero() {
+    for depth in [0.3_f32, 2.0] {
+        let mut ts = box_at(-depth);
+        ts.add_ground("ground", [20.0, 20.0]);
+        assert_single(
+            &check(&ts),
+            SUNK,
+            &["box"],
+            f64::from(depth),
+            "raise box's position_m[1] to 0.00",
+        );
+    }
+}
+
+// Amendment 2: an object on a floor below y = 0 is fine, within the usual tolerance.
+#[test]
+fn object_on_a_floor_below_ground_gives_no_diagnostics() {
+    for floor in [-2.7_f32, -3.0, -0.9] {
+        for dy in [0.0, 0.01, 0.015, -0.01] {
+            let mut ts = box_at(floor + dy);
+            ts.add_room("room", [4.0, 2.5, 3.0], [0.0, floor, 0.0]);
+            assert_eq!(check(&ts), [], "floor {floor}, box {dy} above it");
+        }
+    }
+}
+
+// Amendment 2 / Scope: sunk into a floor below y = 0: measured against that floor. Well above
+// it, the floor does not count and the object is measured against y = 0.
+#[test]
+fn object_off_a_floor_below_ground_is_sunk() {
+    let mut ts = box_at(-2.75);
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0, -2.7, 0.0]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["box", "room"],
+        0.05,
+        "raise box's position_m[1] to -2.70",
+    );
+
+    let mut ts = box_at(-2.5);
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0, -2.7, 0.0]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["box"],
+        2.5,
+        "raise box's position_m[1] to 0.00",
+    );
+}
+
+// ---------------------------------------------------------------------------------------
+// AC4: on a table
+// ---------------------------------------------------------------------------------------
+
+// AC4: the cup on the table top.
+#[test]
+fn cup_on_the_table_gives_no_diagnostics() {
+    assert_eq!(check(&cup_scene([0.0, 0.75, 0.0])), []);
+}
+
+// AC4: the cup at floor level inside the solid table box: nothing about the cup. (The table
+// may be reported, since the cup's top is inside it.)
+#[test]
+fn cup_inside_the_table_is_not_reported() {
+    assert_eq!(about(&cup_scene([0.0; 3]), "cup"), []);
+}
+
+// AC4: 0.1 m above the table top.
+#[test]
+fn cup_above_the_table_floats() {
+    assert_single(
+        &check(&cup_scene([0.0, 0.85, 0.0])),
+        FLOATING,
+        &["cup", "table"],
+        0.1,
+        "set cup's position_m[1] to 0.75 so it stands on table",
+    );
+}
+
+// AC4: 0.05 m into the table top (still reported under amendment 3).
+#[test]
+fn cup_in_the_table_top_is_sunk() {
+    assert_single(
+        &check(&cup_scene([0.0, 0.7, 0.0])),
+        SUNK,
+        &["cup", "table"],
+        0.05,
+        "raise cup's position_m[1] to 0.75",
+    );
+}
+
+// ---------------------------------------------------------------------------------------
+// AC5: footprint samples
+// ---------------------------------------------------------------------------------------
+
+// AC5: half over the table edge (x = 0.6); the samples at x = 0.54 and 0.58 find the table.
+#[test]
+fn cup_over_the_table_edge_gives_no_diagnostics() {
+    assert_eq!(check(&cup_scene([0.58, 0.75, 0.0])), []);
+}
+
+/// A plate 2 × 0.2 × 1 at `[1, 0.5, −2]` (x ∈ [0, 2], z ∈ [−2.5, −1.5]) over posts, 0.04 m
+/// square, given as `(id, x, z, height)`.
+fn plate_on_posts(posts: &[(&str, f32, f32, f32)]) -> TestScene {
+    let mut ts = empty_scene();
+    add(&mut ts, "plate", [2.0, 0.2, 1.0], [1.0, 0.5, -2.0]);
+    for &(id, x, z, height) in posts {
+        add(&mut ts, id, [0.04, height, 0.04], [x, 0.0, z]);
+    }
+    ts
+}
+
+// Scope: one post of the plate's height under any of the 9 samples supports it: x = 0.2, 1,
+// 1.8 and z = −2.4, −2, −1.6. The posts are a few millimetres off the sample, which lies
+// within their 0.04 m top.
+#[test]
+fn each_of_the_nine_samples_finds_a_support() {
+    for x in [0.2, 1.0, 1.8] {
+        for z in [-2.4, -2.0, -1.6] {
+            let ts = plate_on_posts(&[("post", x + 0.007, z + 0.003, 0.5)]);
+            assert_eq!(check(&ts), [], "post at sample ({x}, {z})");
+        }
+    }
+}
+
+// Scope: only those 9 points count: posts between them or at the rim are not found.
+#[test]
+fn posts_between_the_samples_are_not_found() {
+    for (x, z) in [(0.6, -2.2), (1.4, -1.8), (1.0, -2.2), (0.05, -2.47)] {
+        assert_single(
+            &check(&plate_on_posts(&[("post", x, z, 0.5)])),
+            FLOATING,
+            &["plate"],
+            0.5,
+            "set plate's position_m[1] to 0.00 so it stands on the ground",
+        );
+    }
+}
+
+// AC5 / Scope: the highest hit over all samples counts, whichever sample finds it.
+#[test]
+fn highest_support_over_the_samples_wins() {
+    let (first, last) = ((0.207, -2.397), (1.807, -1.597));
+    for (high, low) in [(first, last), (last, first)] {
+        let ts = plate_on_posts(&[("high", high.0, high.1, 0.4), ("a_low", low.0, low.1, 0.3)]);
+        assert_single(
+            &check(&ts),
+            FLOATING,
+            &["plate", "high"],
+            0.1,
+            "set plate's position_m[1] to 0.40 so it stands on high",
+        );
+    }
+}
+
+// Scope: equally high supports: the smallest ID wins, whatever the side or insertion order.
+#[test]
+fn equally_high_supports_report_the_smaller_id() {
+    let (left, right) = ((0.207, -1.997), (1.807, -1.997));
+    for (alpha, zeta) in [(left, right), (right, left)] {
+        let a = ("alpha", alpha.0, alpha.1, 0.375);
+        let z = ("zeta", zeta.0, zeta.1, 0.375);
+        for posts in [[a, z], [z, a]] {
+            assert_single(
+                &check(&plate_on_posts(&posts)),
+                FLOATING,
+                &["plate", "alpha"],
+                0.125,
+                "set plate's position_m[1] to 0.38 so it stands on alpha",
+            );
+        }
+    }
+}
+
+// Amendment 1: heights within 1e-5 m tie, so rounding does not decide: `"zeta"` is 0.000005 m
+// higher than `"alpha"`. A 1 mm higher support does win.
+#[test]
+fn tie_epsilon_absorbs_rounding_only() {
+    for (zeta_height, support) in [(0.300_005, "alpha"), (0.301, "zeta")] {
+        let ts = plate_on_posts(&[
+            ("alpha", 0.207, -1.997, 0.3),
+            ("zeta", 1.807, -1.997, zeta_height),
+        ]);
+        let found = check(&ts);
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert_eq!(found[0].objects, ["plate", support]);
+    }
+}
+
+// ---------------------------------------------------------------------------------------
+// AC6: probe height
+// ---------------------------------------------------------------------------------------
+
+// AC6: a chair partly under the table top is not measured against the top above its probe.
+#[test]
+fn chair_under_a_table_gives_no_diagnostics() {
+    let mut ts = empty_scene();
+    add(&mut ts, "table", [1.2, 0.75, 0.8], [0.0; 3]);
+    add(&mut ts, "chair", [0.45, 0.9, 0.45], [0.0, 0.0, 0.3]);
+    assert_eq!(check(&ts), []);
+}
+
+// Scope: rays of a 1 m high cabinet start at 0.25 m: it is sunk into a block 0.24 m high, and
+// the top of a block 0.26 m high is above the probe.
+#[test]
+fn probe_of_a_high_object_starts_at_a_quarter_metre() {
+    assert_eq!(PROBE_HEIGHT_M, 0.25);
+    let scene = |block_height: f32| {
+        let mut ts = empty_scene();
+        add(&mut ts, "cabinet", [0.5, 1.0, 0.5], [0.0; 3]);
+        add(&mut ts, "block", [1.0, block_height, 1.0], [0.0; 3]);
+        ts
+    };
+    assert_single(
+        &check(&scene(0.24)),
+        SUNK,
+        &["cabinet", "block"],
+        0.24,
+        "raise cabinet's position_m[1] to 0.24",
+    );
+    assert_eq!(check(&scene(0.26)), []);
+}
+
+// Scope: rays of an object 0.2 m high start at half its height, 0.1 m.
+#[test]
+fn probe_of_a_low_object_starts_at_half_its_height() {
+    let scene = |block_height: f32| {
+        let mut ts = empty_scene();
+        add(&mut ts, "crate", [0.5, 0.2, 0.5], [0.0; 3]);
+        add(&mut ts, "block", [1.0, block_height, 1.0], [0.0; 3]);
+        ts
+    };
+    assert_single(
+        &about(&scene(0.09), "crate"),
+        SUNK,
+        &["crate", "block"],
+        0.09,
+        "raise crate's position_m[1] to 0.09",
+    );
+    assert_eq!(about(&scene(0.11), "crate"), []);
+}
+
+// ---------------------------------------------------------------------------------------
+// AC7: checked kinds
+// ---------------------------------------------------------------------------------------
+
+// AC7: rooms and grounds at y = 1 are not reported.
+#[test]
+fn rooms_and_grounds_are_not_checked() {
+    let mut ts = empty_scene();
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0, 1.0, 0.0]);
+    let ground = ts.add_ground("ground", [2.0, 2.0]);
+    ts.scene_mut().node_mut(ground).local = Transform::from_translation(Vec3::new(8.0, 1.0, 0.0));
+    assert_eq!(check(&ts), []);
+}
+
+// Scope: props, characters and primitives are all checked.
+#[test]
+fn props_characters_and_primitives_are_checked() {
+    for kind in [
+        ObjectKind::Prop,
+        ObjectKind::Character,
+        ObjectKind::Primitive,
+    ] {
+        let mut ts = empty_scene();
+        ts.add_box("thing", kind, [0.5; 3], [0.0, 0.3, 0.0], 0.0);
+        assert_single(
+            &check(&ts),
+            FLOATING,
+            &["thing"],
+            0.3,
+            "set thing's position_m[1] to 0.00 so it stands on the ground",
+        );
+    }
+}
+
+/// Adds a flat `size_xz_m` plane of kind Primitive at height `y`.
+fn add_plane(ts: &mut TestScene, id: &str, size_xz_m: [f32; 2], y: f32) {
+    add(ts, id, [1.0; 3], [0.0, y, 0.0]);
+    let size = Vec3::new(size_xz_m[0], 0.0, size_xz_m[1]);
+    let mesh = primitive_mesh(Primitive::Plane, size, GREY).expect("plane size");
+    let scene = ts.scene_mut();
+    let part = scene
+        .find_node(&format!("{id}/mesh"))
+        .expect("the box part");
+    let mesh = scene.add_mesh(mesh);
+    scene.node_mut(part).mesh = Some(mesh);
+}
+
+// AC7: a primitive plane (height 0, so its rays start on the surface) on the ground, and on
+// a table top.
+#[test]
+fn flat_plane_on_a_surface_gives_no_diagnostics() {
+    let mut ts = empty_scene();
+    add_plane(&mut ts, "plane", [2.0, 2.0], 0.0);
+    assert_eq!(check(&ts), [], "implicit ground");
+    ts.add_ground("ground", [20.0, 20.0]);
+    assert_eq!(check(&ts), [], "ground object");
+
+    for height in [0.75, 0.72, 0.43] {
+        let mut ts = empty_scene();
+        add(&mut ts, "table", [1.2, height, 0.8], [0.0; 3]);
+        add_plane(&mut ts, "mat", [0.5, 0.3], height);
+        assert_eq!(check(&ts), [], "mat on a table {height} m high");
+    }
+}
+
+// Scope: objects without geometry (hidden) or without a collision shape are not checked. The
+// second box has its bottom at y = 1 and an infinite top, so it has bounds but no shape.
+#[test]
+fn objects_without_a_shape_are_not_checked() {
+    let mut ts = empty_scene();
+    let hidden = add(&mut ts, "hidden", [0.5; 3], [0.0, 0.3, 0.0]);
+    ts.scene_mut().node_mut(hidden).visible = false;
+    assert_eq!(check(&ts), [], "hidden");
+
+    let mut ts = empty_scene();
+    add(&mut ts, "endless", [0.5, 3e38, 0.5], [0.0, 1.0, 0.0]);
+    let scene = ts.scene_mut();
+    let part = scene.find_node("endless/mesh").expect("the box part");
+    scene.node_mut(part).local =
+        Transform::new(Vec3::ZERO, Quat::IDENTITY, Vec3::new(1.0, 2.0, 1.0));
+    let ctx = ValidationContext::new(ts.input(&[])).expect("valid input");
+    let geometry = ctx.world().object("endless").expect("object");
+    assert_eq!(geometry.bounds.expect("bounds").min.y, 1.0, "fixture");
+    assert!(!geometry.parts[0].has_shape(), "fixture");
+    assert_eq!(check(&ts), [], "no shape");
+}
+
+// ---------------------------------------------------------------------------------------
+// Amendment 3: low objects under a table
+// ---------------------------------------------------------------------------------------
+
+/// Adds an object 0.2 m high under the centre of the table standing at height `y`.
+fn add_storage(ts: &mut TestScene, y: f32) {
+    add(ts, "storage", [0.4, 0.2, 0.3], [0.0, y, 0.0]);
+}
+
+/// Adds a 0.05 m thick rug that covers all 9 table samples (|x| ≤ 0.48, |z| ≤ 0.32) and
+/// leaves the corner legs (from |x| = 0.56, |z| = 0.36) free.
+fn add_rug(ts: &mut TestScene, y: f32) {
+    add(ts, "rug", [1.1, 0.05, 0.7], [0.0, y, 0.0]);
+}
+
+// Amendment 3: a storage box or a thick rug between the legs does not support the table: on
+// the implicit ground, a ground object, a room's floor (also below y = 0) and a platform.
+#[test]
+fn low_object_under_a_legged_table_gives_no_diagnostics() {
+    type Floor = (&'static str, f32, fn(&mut TestScene));
+    let floors: [Floor; 5] = [
+        ("implicit ground", 0.0, |_| {}),
+        ("ground", 0.0, |ts| {
+            ts.add_ground("ground", [20.0, 20.0]);
+        }),
+        ("room", 0.0, |ts| {
+            ts.add_room("room", [4.0, 2.5, 3.0], [0.0; 3]);
+        }),
+        ("low room", -2.7, |ts| {
+            ts.add_room("room", [4.0, 2.5, 3.0], [0.0, -2.7, 0.0]);
+        }),
+        ("platform", 0.3, |ts| {
+            add(ts, "platform", [2.0, 0.3, 2.0], [0.0; 3]);
+        }),
+    ];
+    for (name, y, add_floor) in floors {
+        for (thing, add_thing) in [
+            ("storage", add_storage as fn(&mut TestScene, f32)),
+            ("rug", add_rug),
+        ] {
+            let mut ts = empty_scene();
+            add_floor(&mut ts);
+            add_legged_table(&mut ts, CORNER_LEGS, [0.0, y, 0.0]);
+            add_thing(&mut ts, y);
+            assert_eq!(check(&ts), [], "{thing} under a table on {name}");
+        }
+    }
+}
+
+// Amendment 3: the ray is cast again until a hit is accepted: two stacked books (tops at 0.2
+// and 0.1 above the platform) are both skipped before the platform is found.
+#[test]
+fn every_straddled_object_is_skipped() {
+    let mut ts = empty_scene();
+    add(&mut ts, "platform", [2.0, 0.3, 2.0], [0.0; 3]);
+    add_legged_table(&mut ts, CORNER_LEGS, [0.0, 0.3, 0.0]);
+    add(&mut ts, "book_a", [0.4, 0.1, 0.3], [0.0, 0.3, 0.0]);
+    add(&mut ts, "book_b", [0.4, 0.1, 0.3], [0.0, 0.4, 0.0]);
+    assert_eq!(check(&ts), []);
+}
+
+// Amendment 3: a table 0.1 m above the ground would float, but the storage box (top at 0.2)
+// was skipped, so nothing is reported. Without the box it is reported.
+#[test]
+fn floating_is_suppressed_when_a_hit_was_skipped() {
+    let mut ts = empty_scene();
+    add_legged_table(&mut ts, CORNER_LEGS, [0.0, 0.1, 0.0]);
+    assert_single(
+        &check(&ts),
+        FLOATING,
+        &["table"],
+        0.1,
+        "set table's position_m[1] to 0.00 so it stands on the ground",
+    );
+    add_storage(&mut ts, 0.0);
+    assert_eq!(check(&ts), []);
+}
+
+// Amendment 3: a surface below the table's bottom is accepted without looking at the
+// underside: the table floats 0.2 m above the storage box.
+#[test]
+fn table_floating_above_a_low_object_is_reported() {
+    let mut ts = empty_scene();
+    add_legged_table(&mut ts, CORNER_LEGS, [0.0, 0.4, 0.0]);
+    add_storage(&mut ts, 0.0);
+    assert_single(
+        &check(&ts),
+        FLOATING,
+        &["table", "storage"],
+        0.2,
+        "set table's position_m[1] to 0.20 so it stands on storage",
+    );
+}
+
+// Amendment 3: only GROUND_FLOATING is suppressed. The table is 0.1 m deep in the ground; the
+// book's top (0.1) is above its bottom and is skipped at the centre.
+#[test]
+fn sunk_is_reported_although_a_hit_was_skipped() {
+    let mut ts = empty_scene();
+    ts.add_ground("ground", [20.0, 20.0]);
+    add_legged_table(&mut ts, CORNER_LEGS, [0.0, -0.1, 0.0]);
+    add(&mut ts, "book", [0.4, 0.1, 0.3], [0.0; 3]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["table", "ground"],
+        0.1,
+        "raise table's position_m[1] to 0.00",
+    );
+}
+
+// Amendment 3: the table's bottom is 0.05 m inside the platform (top at 0.3).
+// - Legs on the corner samples: their undersides (0.25) are below the surface, so those
+//   samples accept it, although the middle samples skip it.
+// - Legs beside the samples: every sample skips the platform (known limit), and the
+//   remaining 0.25 m gap to y = 0 is not reported as floating.
+#[test]
+fn legs_sunk_into_a_platform() {
+    let scene = |legs: [f32; 2]| {
+        let mut ts = empty_scene();
+        add(&mut ts, "platform", [2.0, 0.3, 2.0], [0.0; 3]);
+        add_legged_table(&mut ts, legs, [0.0, 0.25, 0.0]);
+        ts
+    };
+    assert_single(
+        &check(&scene(SAMPLED_LEGS)),
+        SUNK,
+        &["table", "platform"],
+        0.05,
+        "raise table's position_m[1] to 0.30",
+    );
+    assert_eq!(check(&scene(CORNER_LEGS)), []);
+}
+
+// Amendment 3: rooms and grounds always count, wherever the legs are: the floor at y = 0.3 is
+// 0.05 m above the table's bottom.
+#[test]
+fn legs_sunk_into_a_room_or_ground_are_reported() {
+    for support in ["room", "ground"] {
+        let mut ts = empty_scene();
+        if support == "room" {
+            ts.add_room("room", [4.0, 2.5, 3.0], [0.0, 0.3, 0.0]);
+        } else {
+            let ground = ts.add_ground("ground", [20.0, 20.0]);
+            ts.scene_mut().node_mut(ground).local =
+                Transform::from_translation(Vec3::new(0.0, 0.3, 0.0));
+        }
+        add_legged_table(&mut ts, CORNER_LEGS, [0.0, 0.25, 0.0]);
+        assert_single(
+            &check(&ts),
+            SUNK,
+            &["table", support],
+            0.05,
+            "raise table's position_m[1] to 0.30",
+        );
+    }
+}
+
+// Amendment 3: the underside must be more than `TOLERANCE_M` below the surface. A bench with
+// its seat underside at 0.1 stands over a block: 0.11 m high → skipped; 0.13 m high → the
+// block is inside the seat.
+#[test]
+fn underside_is_compared_with_the_tolerance() {
+    let scene = |block_height: f32| {
+        let mut ts = empty_scene();
+        add_table(&mut ts, "bench", [0.1, 0.5], CORNER_LEGS, [0.0; 3]);
+        add(&mut ts, "block", [0.4, block_height, 0.3], [0.0; 3]);
+        ts
+    };
+    assert_eq!(check(&scene(0.11)), []);
+    assert_single(
+        &about(&scene(0.13), "bench"),
+        SUNK,
+        &["bench", "block"],
+        0.13,
+        "raise bench's position_m[1] to 0.13",
+    );
+}
+
+// ---------------------------------------------------------------------------------------
+// AC8: registry and report
+// ---------------------------------------------------------------------------------------
+
+// AC8: `default_validators()` contains the ground-contact validator exactly once.
+#[test]
+fn ground_contact_is_registered() {
+    let names: Vec<&str> = default_validators().iter().map(|v| v.name()).collect();
+    assert_eq!(
+        names.iter().filter(|n| **n == "ground_contact").count(),
+        1,
+        "registered validators: {names:?}"
+    );
+}
+
+// Scope / AC8: the name is `"ground_contact"` and `codes()` lists exactly the two codes.
+#[test]
+fn name_and_codes() {
+    assert_eq!(GroundContact.name(), "ground_contact");
+    let mut codes = GroundContact.codes().to_vec();
+    codes.sort_unstable();
+    assert_eq!(codes, [FLOATING, SUNK]);
+}
+
+// Scope: every object is checked, and reports do not depend on the insertion order.
+#[test]
+fn every_object_is_reported_in_the_same_order() {
+    let report = |boxes: [(&str, f32, f32); 3]| {
+        let mut ts = empty_scene();
+        for (id, x, y) in boxes {
+            add(&mut ts, id, [0.5; 3], [x, y, 0.0]);
+        }
+        let ctx = ValidationContext::new(ts.input(&[])).expect("valid input");
+        let validators: Vec<Box<dyn Validator>> = vec![Box::new(GroundContact)];
+        run_validators(&ctx, &validators)
+    };
+    let (a, b, c) = (("a", -2.0, 0.3), ("b", 0.0, -0.1), ("c", 2.0, 0.5));
+    let first = report([a, b, c]);
+    let found: Vec<(&str, &str)> = first
+        .diagnostics()
+        .iter()
+        .map(|d| (d.code, d.objects[0].as_str()))
+        .collect();
+    assert_eq!(found, [(FLOATING, "a"), (FLOATING, "c"), (SUNK, "b")]);
+    assert_eq!(first, report([c, b, a]));
+}
+
+// Scope: the diagnostics cover the context's time range.
+#[test]
+fn time_range_comes_from_the_context() {
+    let range = TimeRange {
+        from_s: 0.5,
+        to_s: 1.5,
+    };
+    for y in [0.3, -0.1] {
+        let ts = box_at(y);
+        let mut input = ts.input(&[]);
+        input.time_range = range;
+        let found = check_input(input);
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert_eq!(found[0].time_range, range);
+    }
+}
