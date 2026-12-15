@@ -6,13 +6,17 @@
 //! in `vektoris-scene`. Semantic checks (IDs, fps, duration, colours) are not done here.
 
 pub mod asset_ref;
+pub mod camera;
 pub mod error;
+pub mod lighting;
 pub mod parse;
 pub mod set;
 pub mod shot;
 
 pub use asset_ref::AssetRef;
+pub use camera::{CameraSpec, LookAt};
 pub use error::{Format, SchemaError};
+pub use lighting::{AmbientSpec, LightSpec, LightingSpec};
 pub use parse::{parse_json, parse_path, parse_ron};
 pub use set::{CastEntry, GeneratorKind, Opening, OpeningKind, PrimitiveKind, SetEntry, Wall};
 pub use shot::{Output, Shot};

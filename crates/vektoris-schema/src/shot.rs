@@ -3,6 +3,8 @@
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
+use crate::camera::CameraSpec;
+use crate::lighting::LightingSpec;
 use crate::set::{CastEntry, SetEntry};
 
 /// One shot: a fixed-length piece of animation rendered from a single shot file.
@@ -27,6 +29,12 @@ pub struct Shot {
     /// Characters and other actors. Optional; default empty.
     #[serde(default)]
     pub cast: Vec<CastEntry>,
+    /// The camera. Required.
+    pub camera: CameraSpec,
+    /// Lights. Optional; omitted means the default rig.
+    pub lighting: Option<LightingSpec>,
+    /// Background colour `"#rrggbb"` (sRGB). Optional; default `"#9aa4ad"`.
+    pub background: Option<String>,
 }
 
 /// Output image size in pixels.

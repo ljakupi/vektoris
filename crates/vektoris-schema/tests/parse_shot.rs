@@ -3,12 +3,15 @@
 //! Expected values are written by hand from the fixture files and the documented
 //! defaults in the issue (format_version 1, output 1280×720, position_m [0,0,0],
 //! scale 1, empty set/cast/openings).
+//!
+//! Issue #12 (AC6) made `camera` required: every fixture and inline shot now contains a
+//! camera; camera defaults are those of issue #12 (35 mm, [36, 24], 0.05 m, 500 m).
 
 use std::path::{Path, PathBuf};
 
 use vektoris_schema::{
-    AssetRef, CastEntry, Format, GeneratorKind, Opening, OpeningKind, Output, PrimitiveKind,
-    SchemaError, SetEntry, Shot, Wall, parse_json, parse_path, parse_ron,
+    AssetRef, CameraSpec, CastEntry, Format, GeneratorKind, LookAt, Opening, OpeningKind, Output,
+    PrimitiveKind, SchemaError, SetEntry, Shot, Wall, parse_json, parse_path, parse_ron,
 };
 
 fn fixture_path(name: &str) -> PathBuf {
@@ -37,6 +40,20 @@ fn set_entry(id: &str) -> SetEntry {
         yaw_deg: None,
         rotation_deg: None,
         scale: 1.0,
+    }
+}
+
+/// A camera with the given position and aim and all lens defaults of issue #12.
+fn default_lens_camera(position_m: [f32; 3], look_at: LookAt) -> CameraSpec {
+    CameraSpec {
+        position_m,
+        look_at,
+        focal_length_mm: 35.0,
+        sensor_mm: [36.0, 24.0],
+        near_m: 0.05,
+        far_m: 500.0,
+        aperture_f: None,
+        focus_distance_m: None,
     }
 }
 
@@ -103,6 +120,12 @@ fn expected_full() -> Shot {
             rotation_deg: None,
             scale: 0.5,
         }],
+        camera: CameraSpec {
+            focal_length_mm: 28.0,
+            ..default_lens_camera([3.0, 1.6, 3.5], LookAt::Object("counter".to_owned()))
+        },
+        lighting: None,
+        background: None,
     }
 }
 
@@ -158,6 +181,9 @@ fn header_defaults() {
             },
             set: Vec::new(),
             cast: Vec::new(),
+            camera: default_lens_camera([0.0, 1.6, 4.0], LookAt::Point([0.0, 1.0, 0.0])),
+            lighting: None,
+            background: None,
         }
     );
 }
@@ -182,6 +208,7 @@ fn entry_defaults() {
         "shot": "defaults",
         "duration_s": 1.0,
         "fps": 30,
+        "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] },
         "set": [
             { "id": "room", "generator": "room", "size_m": [4.0, 2.5, 3.0] },
             { "id": "walls", "generator": "room",
@@ -243,6 +270,7 @@ fn entry_defaults_ron() {
         shot: "defaults",
         duration_s: 1.0,
         fps: 30,
+        camera: (position_m: (0.0, 1.6, 4.0), look_at: "crate"),
         set: [ (id: "crate", primitive: Some(box)) ],
         cast: [ (id: "hero", asset: "catalog:characters/hero_01") ],
     )"#;
@@ -288,6 +316,7 @@ fn misspelled_field_reports_path_and_name_ron() {
         shot: "misspelled",
         duration_s: 2.0,
         fps: 24,
+        camera: (position_m: (0.0, 1.6, 4.0), look_at: "crate"),
         set: [
             (id: "floor", generator: Some(ground)),
             (id: "crate", primitive: Some(box), positon_m: (1.0, 0.0, 0.0)),
@@ -305,7 +334,8 @@ fn misspelled_field_reports_path_and_name_ron() {
 // message names the field).
 #[test]
 fn unknown_top_level_field_is_rejected() {
-    let text = r#"{ "shot": "a", "duration_s": 1.0, "fps": 24, "frame_rate": 24 }"#;
+    let text = r#"{ "shot": "a", "duration_s": 1.0, "fps": 24, "frame_rate": 24,
+        "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] } }"#;
     let (_path, message) = expect_field_error(parse_json(text));
     assert!(
         message.contains("frame_rate"),
@@ -319,7 +349,8 @@ fn unknown_top_level_field_is_rejected() {
 // AC4: `"fps": "24"` -> Field { path: "fps" }.
 #[test]
 fn wrong_type_reports_field_path() {
-    let text = r#"{ "shot": "a", "duration_s": 1.0, "fps": "24" }"#;
+    let text = r#"{ "shot": "a", "duration_s": 1.0, "fps": "24",
+        "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] } }"#;
     let (path, _message) = expect_field_error(parse_json(text));
     assert_eq!(path, "fps");
 }
@@ -328,6 +359,7 @@ fn wrong_type_reports_field_path() {
 #[test]
 fn nested_wrong_type_reports_full_path() {
     let text = r#"{ "shot": "a", "duration_s": 1.0, "fps": 24,
+        "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] },
         "set": [ { "id": "a", "primitive": "box" },
                  { "id": "b", "primitive": "box", "position_m": "here" } ] }"#;
     let (path, _message) = expect_field_error(parse_json(text));
@@ -382,6 +414,7 @@ fn invalid_cast_asset_reports_field_path() {
     ] {
         let text = format!(
             r#"{{ "shot": "a", "duration_s": 1.0, "fps": 24,
+                 "camera": {{ "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] }},
                  "cast": [ {{ "id": "hero", "asset": "{bad}" }} ] }}"#
         );
         let (path, _message) = expect_field_error(parse_json(&text));
@@ -393,6 +426,7 @@ fn invalid_cast_asset_reports_field_path() {
 #[test]
 fn invalid_set_asset_reports_field_path() {
     let text = r#"{ "shot": "a", "duration_s": 1.0, "fps": 24,
+        "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] },
         "set": [ { "id": "floor", "generator": "ground" },
                  { "id": "chair", "asset": "catalog:chair" } ] }"#;
     let (path, _message) = expect_field_error(parse_json(text));
