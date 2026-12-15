@@ -118,7 +118,8 @@ Write them per model after looking at the preview image.
 
 ### Scale
 
-All kits are +Y up, face +Z, and use arbitrary source units (about one unit per "tile"),
+All kits are +Y up (for the facing direction see "Forward axis" below) and use arbitrary
+source units (about one unit per "tile"),
 so each pack needs one `normalize.scale` (all models of a pack share it, which keeps
 their relative sizes). The three city kits share one grid (road tile 1.0), so City Kit
 Commercial and City Kit Roads use exactly the suburban factor; cars are measured
