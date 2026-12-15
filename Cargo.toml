@@ -58,10 +58,10 @@ unused_dependencies = "deny"
 unused_workspace_dependencies = "deny"
 
 [profile.dev]
-# Line tables keep backtraces useful while cutting build-dir size and link time.
+# Line tables keep backtraces useful while cutting target/ size and link time.
 debug = "line-tables-only"
 
 [profile.dev.package."*"]
 # Dependencies (image decoding, glTF parsing, parry) are slow unoptimised; they compile
-# once into the shared build-dir, so the cost is paid rarely.
+# once per worktree (first build), so the cost is paid rarely.
 opt-level = 2

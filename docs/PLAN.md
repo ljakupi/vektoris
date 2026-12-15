@@ -369,7 +369,7 @@ The first two need an LLM evaluation harness (Phase 6).
 | Collision queries | `parry3d` (shares glam 0.33) |
 | Golden images | Reference machine only; human approval; issue pauses before merge |
 | CI | None; `scripts/gate.sh` locally |
-| Parallel development | At most 2 issues at once; shared Cargo `build-dir` across worktrees |
+| Parallel development | At most 2 issues at once; one `target/` per worktree (a shared `build-dir` served stale binaries) |
 | Agent models | Test writer Opus 5.5, implementer Sonnet 5.5, reviewer Opus 5.5, orchestrator Opus 5.5; all medium effort |
 
 ### Known gaps to track
