@@ -309,7 +309,7 @@ pub(crate) fn normalize_relative(path: &Path) -> Option<PathBuf> {
 }
 
 /// A relative path with `/` separators.
-fn slash_path(path: &Path) -> String {
+pub(crate) fn slash_path(path: &Path) -> String {
     path.components()
         .map(|c| c.as_os_str().to_string_lossy().into_owned())
         .collect::<Vec<_>>()
