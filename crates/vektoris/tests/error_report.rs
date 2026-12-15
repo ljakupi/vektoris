@@ -21,10 +21,10 @@ use vektoris_scene::primitives::{Primitive, PrimitiveError};
 use vektoris_schema::{Format, LoadError};
 
 /// The 18 fixed `ErrorReport` codes of issue #23, plus `VALIDATION_INPUT_INVALID` (#98)
-/// (owner decision 2026-12-15: stable public
+/// and `NO_FRAMES` (#100) (owner decision 2026-12-15: stable public
 /// interface). `Error::Invalid` uses the schema codes of guide §8.1 instead. Issues that
 /// add codes extend this list at their RED step.
-const ALL_CODES: [&str; 19] = [
+const ALL_CODES: [&str; 20] = [
     "SHOT_UNREADABLE",
     "SHOT_PARSE_ERROR",
     "ASSET_MISSING",
@@ -44,6 +44,7 @@ const ALL_CODES: [&str; 19] = [
     "IO_ERROR",
     "INVALID_TIME",
     "VALIDATION_INPUT_INVALID",
+    "NO_FRAMES",
 ];
 
 // ---------------------------------------------------------------------------------------
@@ -366,6 +367,12 @@ fn single_report_cases() -> Vec<(&'static str, Error, &'static str, serde_json::
             "VALIDATION_INPUT_INVALID",
             json!({}),
         ),
+        (
+            "NoFrames",
+            Error::Render(RenderError::NoFrames),
+            "NO_FRAMES",
+            json!({}),
+        ),
     ]
 }
 
@@ -516,7 +523,7 @@ fn assets_missing_gives_one_report_per_asset_with_serialised_details() {
     }
 }
 
-// AC4: the hand-made errors cover exactly the 19 fixed codes.
+// AC4: the hand-made errors cover exactly the 20 fixed codes (NO_FRAMES added by #100).
 #[test]
 fn table_cases_cover_exactly_the_fixed_codes() {
     let mut seen: BTreeSet<String> = single_report_cases()
