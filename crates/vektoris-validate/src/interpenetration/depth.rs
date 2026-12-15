@@ -41,6 +41,10 @@ pub(super) struct PairDepth {
     pub part_a: u32,
     /// Part of the second solid whose surface starts its span in the chosen direction.
     pub part_b: u32,
+    /// Axis along which the solids separate (0 = X, 1 = Y, 2 = Z).
+    pub axis: usize,
+    /// Whether the second solid moves along +axis (and the first along -axis) to separate.
+    pub positive: bool,
 }
 
 /// The largest shift in one direction and the parts that start the spans there.
@@ -49,6 +53,10 @@ struct Shift {
     value: f64,
     part_a: u32,
     part_b: u32,
+    /// Axis of the line (0 = X, 1 = Y, 2 = Z).
+    axis: usize,
+    /// Whether the second solid moves along +axis (`a.hi - b.lo`), else along -axis.
+    positive: bool,
 }
 
 impl Shift {
@@ -62,8 +70,6 @@ impl Shift {
 /// What the lines along one axis found.
 #[derive(Debug, Default)]
 struct AxisResult {
-    /// Some line was unreliable for one of the solids.
-    unreliable: bool,
     /// Shift of the second solid along +axis that separates it (`a.hi - b.lo`).
     plus: Option<Shift>,
     /// Shift of the second solid along -axis that separates it (`b.hi - a.lo`).
@@ -73,6 +79,8 @@ struct AxisResult {
 /// The triangles of one solid projected along an axis and sorted into the grid cells that
 /// their bounds cover. A sample line only needs the triangles of its own cell.
 struct Grid {
+    /// Extent of the whole solid along the axis.
+    bounds: [f64; 2],
     projected: Vec<Projected>,
     cells: Vec<Vec<u32>>,
 }
@@ -124,7 +132,11 @@ impl Region {
                 }
             }
         }
-        Grid { projected, cells }
+        Grid {
+            bounds: [solid.min[axis], solid.max[axis]],
+            projected,
+            cells,
+        }
     }
 }
 
@@ -189,9 +201,10 @@ fn containing(spans: &LineSpans, c: f64) -> Option<Span> {
 ///
 /// The sample points of the grid lines along all three axes form one set. At every point the
 /// spans of both solids on the lines along X, Y and Z through it give the shifts in all six
-/// directions; a direction without a containing span at a point adds nothing there. An axis
-/// with an unreliable line through a sample point is ignored unless all three are; a
-/// direction without any value is left out (it is not 0).
+/// directions; a direction without a containing span at a point adds nothing there. Where a
+/// line through a point is unreliable (the surface is open there), the span is walked
+/// outwards from the point instead, so every axis counts. A direction without any value is
+/// left out (it is not 0).
 pub(super) fn pair_depth(a: &Solid, b: &Solid, min: [f64; 3], max: [f64; 3]) -> Option<PairDepth> {
     let regions: Vec<Region> = (0..3).map(|axis| Region::new(axis, min, max)).collect();
     let grids: Vec<(Grid, Grid)> = (0..3)
@@ -204,38 +217,40 @@ pub(super) fn pair_depth(a: &Solid, b: &Solid, min: [f64; 3], max: [f64; 3]) -> 
     let mut results: Vec<AxisResult> = (0..3).map(|_| AxisResult::default()).collect();
     for point in &points {
         for axis in 0..3 {
-            let (spans_a, spans_b, reliable) = if axis == point.axis {
-                (Some(point.spans.0), Some(point.spans.1), true)
+            let (sa, sb) = if axis == point.axis {
+                (Some(point.spans.0), Some(point.spans.1))
             } else {
                 let [u, v] = perpendicular(axis);
                 let q = [point.coordinates[u], point.coordinates[v]];
                 let region = &regions[axis];
                 let cell = region.cell(0, q[0]) * GRID + region.cell(1, q[1]);
-                let (la, lb) = (grids[axis].0.spans(cell, q), grids[axis].1.spans(cell, q));
                 let c = point.coordinates[axis];
-                (
-                    containing(&la, c),
-                    containing(&lb, c),
-                    la.reliable && lb.reliable,
-                )
+                let span = |grid: &Grid| {
+                    let line = grid.spans(cell, q);
+                    if line.reliable {
+                        containing(&line, c)
+                    } else {
+                        Some(line.span_around(c, grid.bounds))
+                    }
+                };
+                (span(&grids[axis].0), span(&grids[axis].1))
             };
-            let result = &mut results[axis];
-            result.unreliable |= !reliable;
-            if let (Some(sa), Some(sb)) = (spans_a, spans_b) {
-                let shift = |value| Shift {
+            if let (Some(sa), Some(sb)) = (sa, sb) {
+                let shift = |value, positive| Shift {
                     value,
                     part_a: sa.start_part,
                     part_b: sb.start_part,
+                    axis,
+                    positive,
                 };
-                Shift::keep_larger(&mut result.plus, shift(sa.hi - sb.lo));
-                Shift::keep_larger(&mut result.minus, shift(sb.hi - sa.lo));
+                let result = &mut results[axis];
+                Shift::keep_larger(&mut result.plus, shift(sa.hi - sb.lo, true));
+                Shift::keep_larger(&mut result.minus, shift(sb.hi - sa.lo, false));
             }
         }
     }
-    let all_unreliable = results.iter().all(|r| r.unreliable);
     results
         .iter()
-        .filter(|r| all_unreliable || !r.unreliable)
         .flat_map(|r| [r.plus, r.minus])
         .flatten()
         .fold(None::<Shift>, |best, s| match best {
@@ -246,5 +261,7 @@ pub(super) fn pair_depth(a: &Solid, b: &Solid, min: [f64; 3], max: [f64; 3]) -> 
             depth_m: s.value,
             part_a: s.part_a,
             part_b: s.part_b,
+            axis: s.axis,
+            positive: s.positive,
         })
 }

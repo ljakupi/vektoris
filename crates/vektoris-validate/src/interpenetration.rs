@@ -11,6 +11,12 @@
 //! (it is 0 for two equal axis-aligned boxes); `contains_point` needs closed parts, which
 //! most catalog models do not have, and it reports objects under a table top as inside it.
 //!
+//! Lines are unreliable where an object's surface is open (a model without a bottom): the
+//! crossings do not balance. Sample points come only from reliable lines, and a sample point
+//! is known to be inside both objects. Where the line through it along another axis is
+//! unreliable, the span is walked outwards from the point with a count of 1 and ends where
+//! the count reaches 0, or at the object's bounds. No axis is dropped.
+//!
 //! Limits: single sheets (cloth, carton sides) have no inside; an overlap that is small
 //! against the objects can fall between the sample lines; and the depth is measured along
 //! the world axes, so for turned objects it can be larger than the real overlap.
@@ -137,6 +143,8 @@ fn check_pair(
         depth_m,
         part_a,
         part_b,
+        axis,
+        positive,
     } = pair_depth(solid_a, solid_b, min, max)?;
     // Depths are reported in f32 like every other length.
     let depth = depth_m as f32;
@@ -158,8 +166,28 @@ fn check_pair(
             vec![a.id.clone(), b.id.clone()],
             ctx.time_range(),
             format!("{name_a} and {name_b} overlap by {depth_m:.2} m"),
-            format!("move {} or {} apart by at least {depth_m:.2} m", a.id, b.id),
+            fix_text(a, b, axis, positive, depth_m),
         )
         .with_detail("depth_m", depth_m),
     )
+}
+
+/// The fix: `b` moves along `+axis` (`positive`) or `-axis`, or `a` the other way. A room is
+/// never told to move; the distance is rounded up to 0.01 m, ignoring an excess of 0.0001 m.
+fn fix_text(
+    a: &ObjectGeometry,
+    b: &ObjectGeometry,
+    axis: usize,
+    positive: bool,
+    depth_m: f64,
+) -> String {
+    let distance = ((depth_m - 0.0001) * 100.0).ceil() / 100.0;
+    let name = ["X", "Y", "Z"][axis];
+    let (sign_b, sign_a) = if positive { ("+", "-") } else { ("-", "+") };
+    let step = |id: &str, sign: &str| format!("{id} by {sign}{distance:.2} m along {name}");
+    match (a.kind == ObjectKind::Room, b.kind == ObjectKind::Room) {
+        (true, false) => format!("move {}", step(&b.id, sign_b)),
+        (false, true) => format!("move {}", step(&a.id, sign_a)),
+        _ => format!("move {}, or {}", step(&b.id, sign_b), step(&a.id, sign_a)),
+    }
 }
