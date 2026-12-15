@@ -6,6 +6,7 @@
     duration_s: 4.5,
     fps: 24,
     output: (width_px: 1920, height_px: 1080),
+    camera: (position_m: (3.0, 1.6, 3.5), look_at: "counter", focal_length_mm: 28.0),
     set: [
         (
             id: "kitchen",

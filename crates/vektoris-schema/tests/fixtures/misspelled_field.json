@@ -2,6 +2,7 @@
   "shot": "misspelled",
   "duration_s": 2.0,
   "fps": 24,
+  "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] },
   "set": [
     { "id": "floor", "generator": "ground" },
     { "id": "crate", "primitive": "box", "size_m": [1.0, 1.0, 1.0], "positon_m": [1.0, 0.0, 0.0] }

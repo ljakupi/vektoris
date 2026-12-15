@@ -1,0 +1,23 @@
+{
+  "shot": "lit_counter",
+  "duration_s": 3.0,
+  "fps": 25,
+  "camera": {
+    "position_m": [2.5, 1.7, 4.0],
+    "look_at": [0.0, 0.9, -1.5],
+    "focal_length_mm": 50.0,
+    "sensor_mm": [23.6, 15.6],
+    "near_m": 0.1,
+    "far_m": 120.0,
+    "aperture_f": 2.8,
+    "focus_distance_m": 4.75
+  },
+  "lighting": {
+    "ambient": { "color": "#404850", "intensity": 0.5 },
+    "lights": [
+      { "type": "directional", "direction": [-0.4, -1.0, -0.3], "color": "#fff1dc", "intensity": 0.9 },
+      { "type": "directional", "direction": [1.0, -0.5, 0.0], "intensity": 0.25 }
+    ]
+  },
+  "background": "#202830"
+}
