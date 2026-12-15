@@ -45,8 +45,11 @@ impl Default for ShotStillOptions {
 /// size.
 ///
 /// # Errors
-/// Every [`Error`] variant except [`Error::Import`] can occur; see
-/// [`Error::report`] for the stable codes.
+/// [`Error::Schema`] or [`Error::Invalid`] if the shot cannot be loaded;
+/// [`Error::Catalog`] if the catalog cannot be loaded; [`Error::AssetsMissing`] or
+/// [`Error::Build`] if the scene cannot be built; [`Error::InvalidTime`] if
+/// `options.time_s` is not finite or outside `[0, duration_s)`; [`Error::Render`] if
+/// rendering fails. See [`Error::report`] for the stable codes.
 pub fn render_shot_still(path: &Path, options: &ShotStillOptions) -> Result<RgbaImage, Error> {
     let (shot, built) = build_shot(path, options.catalog.as_deref())?;
     let data = shot.shot();

@@ -273,9 +273,8 @@ A `look_at` object ID resolves to the centre of that object's world bounds (the 
 of the bounds of its drawn meshes); an object with no drawn mesh resolves to its ground
 point (`position_m`). `position_m` must differ from the look-at point: a camera
 positioned exactly at its target is an error (`DEGENERATE_LOOK_AT`, §8.3; move the camera
-or change the target). For an object target the point is the centre of its drawn bounds. A `look_at` of any other
-type is an error at `camera.look_at`. Camera moves and framing
-helpers are not yet available (#47, #48).
+or change the target). A `look_at` of any other type is an error at `camera.look_at`.
+Camera moves and framing helpers are not yet available (#47, #48).
 
 `require_in_frame` is an optional top-level array of `set`/`cast` IDs (default empty)
 naming the subjects that must be fully visible in the camera view and not hidden behind
@@ -493,7 +492,7 @@ failure gives exactly one report. Codes are never renamed or removed.
 | `ASSET_MISSING` | A `catalog:` ID does not exist. | `object_id`, `reference`, `candidates` | Pick a candidate (§7) or request the asset. |
 | `CATALOG_UNAVAILABLE` | The catalog index cannot be read or parsed. | none | Check the catalog directory. |
 | `INVALID_NORMALIZATION` | A catalog entry has an invalid normalisation. | `id` | Fix the catalog entry. |
-| `IMPORT_FAILED` | A glTF file or catalog model cannot be imported. | `id`, `path` or `path` | Replace or repair the file. |
+| `IMPORT_FAILED` | A glTF file or catalog model cannot be imported. | `id`, `path` (catalog entry) or `path` (glTF file; `{}` when not a read error) | Replace or repair the file. |
 | `FILE_ASSET_FAILED` | A `file:` asset cannot be imported. | `object_id`, `path` | Check the path (relative to the shot file) and the glTF. |
 | `PRIMITIVE_FAILED` | A primitive cannot be built with its size. | `object_id` | Use a valid `size_m` for that primitive. |
 | `GENERATOR_FAILED` | A generator (room, ground) cannot be built. | `object_id` | Use a valid `size_m` and openings. |

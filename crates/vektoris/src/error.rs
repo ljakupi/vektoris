@@ -83,22 +83,9 @@ fn invalid_message(issues: &[SchemaIssue]) -> String {
     }
 }
 
-/// `Display` text of [`Error::AssetsMissing`]; identical to [`BuildError::AssetsMissing`].
+/// `Display` text of [`Error::AssetsMissing`]: reuses [`BuildError::AssetsMissing`].
 fn missing_message(missing: &[MissingAsset]) -> String {
-    let list: Vec<String> = missing
-        .iter()
-        .map(|m| format!("{} ({})", m.object_id, m.reference))
-        .collect();
-    let noun = if missing.len() == 1 {
-        "asset"
-    } else {
-        "assets"
-    };
-    format!(
-        "{} catalog {noun} missing: {}",
-        missing.len(),
-        list.join(", ")
-    )
+    BuildError::AssetsMissing(missing.to_vec()).to_string()
 }
 
 /// A structured, serialisable description of one error, shared by the CLI and MCP.
@@ -118,43 +105,31 @@ impl Error {
     ///
     /// The codes are listed in `docs/agent-guide.md` §8.3 and are stable.
     pub fn report(&self) -> Vec<ErrorReport> {
-        if let Some((code, details)) = self.single_report() {
-            return vec![ErrorReport {
-                code: code.to_owned(),
-                message: self.to_string(),
-                details,
-            }];
-        }
-        match self {
-            Self::Invalid(issues) => issues
-                .iter()
-                .map(|issue| ErrorReport {
-                    code: issue.code.to_owned(),
-                    message: issue.message.clone(),
-                    details: json!({ "path": issue.path, "fix": issue.fix }),
-                })
-                .collect(),
-            Self::AssetsMissing(assets) => assets
-                .iter()
-                .map(|asset| ErrorReport {
-                    code: "ASSET_MISSING".to_owned(),
-                    message: format!(
-                        "object `{}`: catalog asset missing ({})",
-                        asset.object_id, asset.reference
-                    ),
-                    details: serde_json::to_value(asset).unwrap_or_else(|_| json!({})),
-                })
-                .collect(),
-            // `single_report` returned `Some` for every other variant.
-            _ => Vec::new(),
-        }
-    }
-
-    /// Code and details of every variant that yields a single report; `None` for the
-    /// per-item variants. Exhaustive: a new variant cannot be added without a code.
-    fn single_report(&self) -> Option<(&'static str, Value)> {
-        Some(match self {
-            Self::Invalid(_) | Self::AssetsMissing(_) => return None,
+        // Exhaustive (no `_` arm): a new variant cannot be added without a code.
+        let (code, details) = match self {
+            Self::Invalid(issues) => {
+                return issues
+                    .iter()
+                    .map(|issue| ErrorReport {
+                        code: issue.code.to_owned(),
+                        message: issue.message.clone(),
+                        details: json!({ "path": issue.path, "fix": issue.fix }),
+                    })
+                    .collect();
+            }
+            Self::AssetsMissing(assets) => {
+                return assets
+                    .iter()
+                    .map(|asset| ErrorReport {
+                        code: "ASSET_MISSING".to_owned(),
+                        message: format!(
+                            "object `{}`: catalog asset missing ({})",
+                            asset.object_id, asset.reference
+                        ),
+                        details: serde_json::to_value(asset).unwrap_or_else(|_| json!({})),
+                    })
+                    .collect();
+            }
             Self::Schema(e) => match e {
                 SchemaError::Io { .. } => ("SHOT_UNREADABLE", json!({})),
                 SchemaError::Syntax { .. }
@@ -208,7 +183,12 @@ impl Error {
                 "INVALID_TIME",
                 json!({ "time_s": time_s, "duration_s": duration_s }),
             ),
-        })
+        };
+        vec![ErrorReport {
+            code: code.to_owned(),
+            message: self.to_string(),
+            details,
+        }]
     }
 }
 
