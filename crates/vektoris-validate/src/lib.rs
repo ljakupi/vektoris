@@ -2,6 +2,7 @@
 //!
 //! See `CLAUDE.md` for crate boundaries and `docs/PLAN.md` for the roadmap.
 
+pub mod clearance;
 pub mod context;
 pub mod diagnostic;
 pub mod framing;
@@ -10,6 +11,7 @@ pub mod report;
 pub mod validator;
 pub mod world;
 
+pub use clearance::CameraClearance;
 pub use context::{
     CatalogInfo, ObjectKind, SceneObject, ValidateError, ValidationContext, ValidationInput,
 };
