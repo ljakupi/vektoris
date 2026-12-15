@@ -237,5 +237,7 @@ off-centre in the source lose that offset. The agent guide §6 gives, for each o
 position that restores its place next to its neighbour: `wall_corner*` (including the
 column variants), `border*`, `barricade_*`, `roof_flat_side`, `roof_flat_corner*`,
 `floor_quarter`, `stairs_*_short` and the gutter elbows. The Survival Kit has the same
-effect for `camp_fence*`, `camp_shelter_metal_wall` and `camp_shelter_metal_doorway`.
+effect for `camp_fence*`, `camp_shelter_metal_wall` and `camp_shelter_metal_doorway`;
+`camp_metal_panel*` is centred in its file and goes 0.6 m from a frame's centre to close
+a side.
 Zero-thickness `terrain/patch_grass*` needs `y = 0.01` over a ground.

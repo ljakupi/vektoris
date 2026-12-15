@@ -477,9 +477,26 @@ share a grid of 1.3 m. Every file is placed by the centre of its own bounding bo
 pieces that sit at the edge of a shelter frame in the kit need an offset: at `yaw_deg: 0`,
 for a frame (`camp_shelter*`) at `position_m` `(x, y, z)`, put `camp_fence` and
 `camp_fence_doorway` at `z - 0.59`, `camp_fence_fortified`, `camp_shelter_metal_wall` and
-`camp_shelter_metal_doorway` at `z - 0.58` (same `x`, `y`). `camp_metal_panel*` and the other
-frame pieces are centred and need no offset. `terrain/patch_grass*` has zero thickness and
-z-fights with a ground at `y = 0`: place it at `y: 0.01`.
+`camp_shelter_metal_doorway` at `z - 0.58` (same `x`, `y`). `camp_metal_panel*` is centred in
+its own file, so at the position of a frame it would stand in the middle of the cell; to close
+a side of a frame, put it on that side, 0.6 m from the frame's centre (this fits the 1.3 m
+wooden frames and the 1.39 m metal frames to within 2 cm) and turn it so that its +Z face
+(the rust-red, screwed face of `camp_metal_panel_screws*`) looks out:
+
+| Side | `position_m` | `yaw_deg` |
+|---|---|---|
+| back | `(x, y, z - 0.6)` | 180 |
+| front | `(x, y, z + 0.6)` | 0 |
+| left | `(x - 0.6, y, z)` | -90 |
+| right | `(x + 0.6, y, z)` | 90 |
+
+A panel is 1.3 m high and wide like the wooden frame; two `_narrow` panels (0.65 m) at
+`±0.325` along the side fill it (a metal frame keeps a gap of about 0.09 m); two `_half` panels
+(0.65 m high) at `y` and `y + 0.65` fill the height. The full frames (`camp_shelter`,
+`_canvas`, `_floor`, `_roof`, `_metal`, `_metal_floor`, `_metal_roof`) and `camp_floor*` are
+centred (offset at most 1.4 cm) and are placed at the frame's own position.
+`terrain/patch_grass*` has zero thickness and z-fights with a ground at `y = 0`: place it at
+`y: 0.01`.
 
 **Building Kit**: the `structure/` IDs `barricade_*`, `border*`, `column*`, `detail_pipe`,
 `door_rotate_*`, `floor*`, `gutter_vertical*`, `plating*`, `roof_flat_*`, `stairs_*` and
