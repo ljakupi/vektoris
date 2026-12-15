@@ -1,4 +1,6885 @@
 {
   "format_version": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": "building/house_a",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "dormer",
+        "chimney"
+      ],
+      "description": "Two-storey house with several gabled roof wings, a dormer and a small chimney",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-a.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        7.7999997,
+        5.001246,
+        6.168827
+      ],
+      "sha256": "49f32e20b9dcd24b1c8f6d6488807b8c8cb684cbb595bfb0bb36ad903e470faa",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_b",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "solar",
+        "single",
+        "wing"
+      ],
+      "description": "Two-storey house with a gabled roof, solar panels and a one-storey side wing",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-b.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        10.968,
+        6.8250003,
+        6.84
+      ],
+      "sha256": "a964a10c51bb334be677657fd8fa483531974dd15b4243575990192818e2300e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_c",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "dormer",
+        "garage",
+        "chimney"
+      ],
+      "description": "Two-storey house with gabled roofs, a dormer, a chimney and a garage wing",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-c.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        7.7182817,
+        6.201246,
+        6.168827
+      ],
+      "sha256": "86a69f30f1a09461283e158514945ae5cc9d56357b0ddc83a9a3f0eecd113591",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_d",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "garage",
+        "chimney"
+      ],
+      "description": "Wide two-storey house with a gabled roof, tall chimney, porch canopy and side garage",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-d.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        10.538282,
+        7.425,
+        6.168
+      ],
+      "sha256": "a41cd28265b2b224e700373c3a8356562619699998b7fa4d70ed41de629a6731",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_e",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "dormer"
+      ],
+      "description": "Two-storey house with a gabled roof, dormer window and a porch canopy over the front",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-e.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -1.6243007e-15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        7.7999997,
+        6.8250003,
+        6.168
+      ],
+      "sha256": "9ec43994c8c332b1ae5b058d8b9646255831fd91047c1a35b1fc1ecae4c082fc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_f",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "wide"
+      ],
+      "description": "Wide two-storey house with a broad gabled roof and two porch canopies at the front",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-f.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -2.3841858e-7,
+          -0.0,
+          -2.3841858e-7
+        ]
+      },
+      "dimensions_m": [
+        8.568001,
+        6.8250003,
+        8.435347
+      ],
+      "sha256": "6f778f50d7f03c86f9a018e428cf8ffdd9e918df09954c0651d1c9559584a22b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_g",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "bungalow",
+        "single",
+        "storey",
+        "gabled",
+        "dormer"
+      ],
+      "description": "Small single-storey bungalow with a gabled roof and a dormer",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-g.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        8.700001,
+        4.609258,
+        7.068
+      ],
+      "sha256": "f497a7bc3a8e6b6273ba99f090042d1cfb3141da57d3c51998c57a479a0ece11",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_h",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "bungalow",
+        "single",
+        "storey",
+        "gabled",
+        "solar"
+      ],
+      "description": "Single-storey bungalow with a long gabled roof; solar panels on the rear slope",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-h.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        7.7999997,
+        4.4249997,
+        5.4960003
+      ],
+      "sha256": "b8b8eb7a50f85fa20b4862723e133157f553d69a0daad39b850ddbd2099ebb84",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_i",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "bungalow",
+        "single",
+        "storey",
+        "gabled",
+        "garage",
+        "dormer"
+      ],
+      "description": "Single-storey bungalow with a gabled roof, a dormer and an attached garage",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-i.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        7.7182817,
+        4.4249997,
+        6.168
+      ],
+      "sha256": "798bb0f1eb644b64a19584e6765da23750f04a86c3703704ce56bc63e5512b39",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_j",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "solar",
+        "chimney",
+        "wing"
+      ],
+      "description": "Two-storey house with a gabled roof, solar panels, a chimney and a side wing",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-j.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        8.22,
+        6.2250004,
+        5.4960003
+      ],
+      "sha256": "fbdce9cb6bb6cf60a861bab36a896403aff604afbf2cb2b86676ae6f49fa2de3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_k",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "shed",
+        "sloped",
+        "narrow",
+        "modern"
+      ],
+      "description": "Narrow two-storey house with a single-pitch (shed) roof",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-k.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.1920929e-7,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        5.525628,
+        6.8975773,
+        6.12
+      ],
+      "sha256": "c1b819a526bbcf9663bc40c98e22337cded7fff7c50c14679132d5d98d75f583",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_l",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "shed",
+        "sloped",
+        "modern",
+        "dark"
+      ],
+      "description": "Modern two-storey house with a dark upper floor and a single-pitch roof",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-l.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -2.3841858e-7
+        ]
+      },
+      "dimensions_m": [
+        6.2015276,
+        6.2951603,
+        6.1200004
+      ],
+      "sha256": "5f03bf2e65a3a795afc18f7e56a5da891908d59d937e660be8478b66905d2cee",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_m",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "bungalow",
+        "single",
+        "storey",
+        "gabled",
+        "garage",
+        "wide"
+      ],
+      "description": "Wide single-storey bungalow with a gabled roof, dormer and attached garage",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-m.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          2.3841858e-7
+        ]
+      },
+      "dimensions_m": [
+        8.568001,
+        4.4249997,
+        8.568001
+      ],
+      "sha256": "36d31f4e45498f6229805b6a7a1577ef00230daeea4c6a4469481e9d5a0fdb7c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_n",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "garage",
+        "skylight"
+      ],
+      "description": "Two-storey house with gabled roofs, a porch canopy, a double garage and skylight",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-n.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          2.3841858e-7
+        ]
+      },
+      "dimensions_m": [
+        10.705629,
+        6.8250003,
+        8.267347
+      ],
+      "sha256": "f2a29ececcca4a27bbef187caba0e7bb0e35de7a0de9742a8b8440ce6874c48c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_o",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "flat",
+        "terrace",
+        "garage"
+      ],
+      "description": "Two-storey house with a gabled roof, a flat-roofed garage wing and a roof terrace",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-o.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          2.3841858e-7,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        7.6200004,
+        6.8250003,
+        6.168
+      ],
+      "sha256": "aa256fa55613bb4c5fbdf379123454e4f98cde4d07a68bc826bb143d287ae0c1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_p",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "flat",
+        "modern",
+        "dark",
+        "pillars"
+      ],
+      "description": "Modern two-storey house with a flat roof and a dark upper floor resting on pillars",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-p.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -1.1920929e-7
+        ]
+      },
+      "dimensions_m": [
+        7.4400005,
+        5.508,
+        5.9400005
+      ],
+      "sha256": "561b2eff15bd2bfe2799a8a049cafc70a1c7bfb6e35f3b2a4d95c8f4f376458c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_q",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "flat",
+        "modern",
+        "dark",
+        "carport"
+      ],
+      "description": "Modern two-storey house with a flat roof, dark upper floor and an open carport",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-q.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          5.293893e-18,
+          -0.12476373
+        ]
+      },
+      "dimensions_m": [
+        7.44,
+        5.508,
+        5.3135276
+      ],
+      "sha256": "9b56037cab0de804e308766cc5e69b95b3576ffb444084c9016a0748cbcaca04",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_r",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "balcony",
+        "pillars",
+        "terrace"
+      ],
+      "description": "Two-storey house with a gabled roof and a covered terrace on pillars",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-r.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          2.3841858e-7
+        ]
+      },
+      "dimensions_m": [
+        6.1680007,
+        6.846857,
+        6.1200004
+      ],
+      "sha256": "9b76ee3b9061b680ca14fd8cc838d1d5ca91b959e02833254f15d9236b8b20b7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_s",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "porch",
+        "garage",
+        "canopy"
+      ],
+      "description": "Two-storey house with a gabled roof, porch canopy, garage and a side canopy",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-s.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -2.3841858e-7
+        ]
+      },
+      "dimensions_m": [
+        8.436174,
+        6.8250003,
+        6.5182824
+      ],
+      "sha256": "56dfd278f10bea2546cb0946f48659dde5876bc9ce100ea1fbe37c0cc94bf9e6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_t",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "dormer",
+        "porch",
+        "large"
+      ],
+      "description": "Large two-storey house with a gabled roof, dormer and a canopy across the front",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-t.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.040763855,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        7.8815274,
+        6.9379835,
+        8.438282
+      ],
+      "sha256": "3b729b473fc995a632ebc4d96cc8f18ef9d43bdc1a6c26010a02ec0b298c34e7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "building/house_u",
+      "kind": "prop",
+      "tags": [
+        "house",
+        "home",
+        "building",
+        "suburban",
+        "residential",
+        "two",
+        "storey",
+        "gabled",
+        "flat",
+        "solar",
+        "garage"
+      ],
+      "description": "Two-storey house with a gabled roof, solar panel, flat-roofed extension and garage",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/building-type-u.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          4.7683716e-7,
+          -0.0,
+          -2.3841858e-7
+        ]
+      },
+      "dimensions_m": [
+        8.568002,
+        6.8250003,
+        6.52161
+      ],
+      "sha256": "fb259246fc73bdce626eed8b7167d5e97bd63651890551661ec4507311eba279",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "furniture/bathroom_cabinet",
+      "kind": "prop",
+      "tags": [
+        "bathroom",
+        "cabinet",
+        "storage",
+        "wall",
+        "cupboard",
+        "white"
+      ],
+      "description": "Bathroom wall cabinet with a door",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bathroomCabinet.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.6615,
+          -0.0,
+          0.30449998
+        ]
+      },
+      "dimensions_m": [
+        0.483,
+        0.819,
+        0.27299997
+      ],
+      "sha256": "9db540227acaaedbbadc6a085f4a00460b73944e608afaad4770e53238a3b7f8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bathroom_cabinet_drawer",
+      "kind": "prop",
+      "tags": [
+        "bathroom",
+        "cabinet",
+        "drawer",
+        "storage",
+        "vanity"
+      ],
+      "description": "Bathroom cabinet with a drawer instead of a door",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bathroomCabinetDrawer.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.1223079,
+          0.60899997
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.99069214,
+        0.67199993
+      ],
+      "sha256": "f32d09c6dab20fe823d238310f75ce81f24e893a91c2078b12efd3f7fe6c6b10",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bathroom_mirror",
+      "kind": "prop",
+      "tags": [
+        "bathroom",
+        "mirror",
+        "wall",
+        "glass"
+      ],
+      "description": "Rectangular bathroom wall mirror",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bathroomMirror.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.31640697,
+          -9.332397e-15,
+          -0.04914
+        ]
+      },
+      "dimensions_m": [
+        0.63281393,
+        0.9127125,
+        0.30324
+      ],
+      "sha256": "940b986894101ea59b50541554b6dc608a22b133057975849259009012984175",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bathroom_sink",
+      "kind": "prop",
+      "tags": [
+        "bathroom",
+        "sink",
+        "basin",
+        "washbasin",
+        "round"
+      ],
+      "description": "Round bathroom sink on a base",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bathroomSink.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.357,
+          0.84,
+          0.30449998
+        ]
+      },
+      "dimensions_m": [
+        0.714,
+        1.1759999,
+        0.60899997
+      ],
+      "sha256": "39d4f19608cab7e0fed52303b2c689f5f51fae1bad9b6913cb53d838875e797e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bathroom_sink_square",
+      "kind": "prop",
+      "tags": [
+        "bathroom",
+        "sink",
+        "basin",
+        "washbasin",
+        "square"
+      ],
+      "description": "Square bathroom sink on a base",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bathroomSinkSquare.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.11929681,
+          0.63
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        1.218,
+        0.62999994
+      ],
+      "sha256": "360853c822f268e7267c62ef20cf646f170a13d76254cc0804a1d397a4a3ea67",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bathtub",
+      "kind": "prop",
+      "tags": [
+        "bathtub",
+        "bath",
+        "tub",
+        "bathroom"
+      ],
+      "description": "Bathtub for a bathroom",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bathtub.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.2495,
+          6.6325607e-16,
+          0.588
+        ]
+      },
+      "dimensions_m": [
+        2.499,
+        0.8819999,
+        1.176
+      ],
+      "sha256": "54c405c7035aab63dc41e709dc3c50fc5bcfbc4cddc91ffc54188075a6d25d01",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bed_bunk",
+      "kind": "prop",
+      "tags": [
+        "bed",
+        "bunk",
+        "bunkbed",
+        "bedroom",
+        "kids"
+      ],
+      "description": "Bunk bed with two single mattresses",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bedBunk.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.59955,
+          -0.0,
+          1.14975
+        ]
+      },
+      "dimensions_m": [
+        1.1991,
+        1.7849998,
+        2.2995
+      ],
+      "sha256": "a3eccbc4a04340dd84878d959e15eede76f517fb8d4de6862ca46877c88d764e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bed_double",
+      "kind": "prop",
+      "tags": [
+        "bed",
+        "double",
+        "bedroom",
+        "mattress",
+        "sleep"
+      ],
+      "description": "Double bed with mattress and pillows",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bedDouble.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.0038,
+          -0.0,
+          1.18125
+        ]
+      },
+      "dimensions_m": [
+        2.0076,
+        0.78749996,
+        2.3625
+      ],
+      "sha256": "c49b33e7d797d2ba1111895587dba7ff63b17a712eb9b4ceeb40a598f73e476c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bed_single",
+      "kind": "prop",
+      "tags": [
+        "bed",
+        "single",
+        "bedroom",
+        "mattress",
+        "sleep"
+      ],
+      "description": "Single bed with mattress and pillow",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bedSingle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.4080501,
+          -6.954714e-14,
+          1.18125
+        ]
+      },
+      "dimensions_m": [
+        1.1991001,
+        0.78749996,
+        2.3625
+      ],
+      "sha256": "ca00c63f9a12da3138d902b2f5f18e0360fb6e8a5ac42ccb4bc3f185724b65d1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bench",
+      "kind": "prop",
+      "tags": [
+        "bench",
+        "seat",
+        "wood",
+        "wooden",
+        "hallway"
+      ],
+      "description": "Plain wooden bench without cushion",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bench.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.42,
+          -0.0,
+          0.21
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        0.9869999,
+        0.42
+      ],
+      "sha256": "ba05a6d23a5a5a44da016757632070e47ff7587ce10e2f6d6d52328b4cf5489b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bench_cushion",
+      "kind": "prop",
+      "tags": [
+        "bench",
+        "seat",
+        "cushion",
+        "cushioned",
+        "hallway"
+      ],
+      "description": "Bench with a cushion on the seat",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/benchCushion.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.42,
+          -0.0,
+          0.21
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        0.96599996,
+        0.42
+      ],
+      "sha256": "5186ad938f8b9eff255361fd1fdc48a81f08c318161cde27c93753ab95a2d354",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bench_cushion_low",
+      "kind": "prop",
+      "tags": [
+        "bench",
+        "seat",
+        "cushion",
+        "low",
+        "hallway"
+      ],
+      "description": "Low bench with a cushion on the seat",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/benchCushionLow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.42000002,
+          -0.0,
+          0.20999998
+        ]
+      },
+      "dimensions_m": [
+        0.88199997,
+        0.42,
+        0.46199995
+      ],
+      "sha256": "d1fac209eae2ea7393beefa4932dacb54d500e8f9932a1b17d2a842527df1b2c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bookcase_closed",
+      "kind": "prop",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "closed",
+        "living",
+        "office"
+      ],
+      "description": "Tall closed bookcase with a back panel",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bookcaseClosed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.42,
+          -0.0,
+          0.2625
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        1.7849998,
+        0.525
+      ],
+      "sha256": "9d210448de5e1179541da895450bbc7a39f4cd673d677654cd6b134e4ea0e047",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bookcase_closed_doors",
+      "kind": "prop",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "closed",
+        "doors",
+        "cabinet"
+      ],
+      "description": "Closed bookcase with doors on the lower part",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bookcaseClosedDoors.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.42,
+          -0.0,
+          0.2625
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        1.7849998,
+        0.525
+      ],
+      "sha256": "ff33f535acdb1825c0e958a293642b39665adcae0b1317b650e83d2bb687f4e2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bookcase_closed_wide",
+      "kind": "prop",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "closed",
+        "wide"
+      ],
+      "description": "Wide closed bookcase",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bookcaseClosedWide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.84,
+          -0.0,
+          0.2625
+        ]
+      },
+      "dimensions_m": [
+        1.68,
+        1.6589998,
+        0.525
+      ],
+      "sha256": "55b9903e9646dc407ed5237a1c41c1f0a14f9edc22e3392bdb9a4804d846af6a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bookcase_open",
+      "kind": "prop",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "open",
+        "living",
+        "office"
+      ],
+      "description": "Tall open bookcase without a back panel",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bookcaseOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.42,
+          -0.0,
+          0.2625
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        1.8479998,
+        0.525
+      ],
+      "sha256": "750702218d68c062b15dfef6ab06a4014d1cfa8bd05f02e57c53b7e13bec157c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/bookcase_open_low",
+      "kind": "prop",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "open",
+        "low"
+      ],
+      "description": "Low open bookcase",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bookcaseOpenLow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.42,
+          -0.0,
+          0.2625
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        0.84,
+        0.525
+      ],
+      "sha256": "6d4d625faf977a2dbf155f1313cd32c6310e463114a1cd4c08cb9f80a5fb1d75",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/books",
+      "kind": "prop",
+      "tags": [
+        "books",
+        "book",
+        "stack",
+        "shelf",
+        "decor"
+      ],
+      "description": "Small stack of books",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/books.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.15796997,
+          -0.0,
+          0.09922499
+        ]
+      },
+      "dimensions_m": [
+        0.31593993,
+        0.21819474,
+        0.19844998
+      ],
+      "sha256": "b8dc56e5d29f6fc1f4727fccb1b9642627fee9942c48060a00034e98df02701c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/cabinet_bed",
+      "kind": "prop",
+      "tags": [
+        "cabinet",
+        "bedside",
+        "nightstand",
+        "bedroom",
+        "storage"
+      ],
+      "description": "Bedside cabinet for a bedroom",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/cabinetBed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.25829995,
+          -0.0,
+          0.20475
+        ]
+      },
+      "dimensions_m": [
+        0.55859995,
+        0.48972002,
+        0.4515
+      ],
+      "sha256": "b651fafb9e2c8e4adcb8cad3d10dc94404b46fe039b26e66b2c9020df4e5301d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/cabinet_bed_drawer",
+      "kind": "prop",
+      "tags": [
+        "cabinet",
+        "bedside",
+        "nightstand",
+        "drawer",
+        "bedroom"
+      ],
+      "description": "Bedside cabinet with a drawer",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/cabinetBedDrawer.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.25829995,
+          -0.0,
+          0.202335
+        ]
+      },
+      "dimensions_m": [
+        0.55859995,
+        0.55271995,
+        0.45633
+      ],
+      "sha256": "e3dfd2e120af3d4d29b66509e317452cd15bd3f57ac8945575462c582adc6de8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/cabinet_bed_drawer_table",
+      "kind": "prop",
+      "tags": [
+        "cabinet",
+        "bedside",
+        "nightstand",
+        "drawer",
+        "table",
+        "bedroom"
+      ],
+      "description": "Bedside table with a drawer and an open top",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/cabinetBedDrawerTable.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.25829995,
+          -0.0,
+          0.202335
+        ]
+      },
+      "dimensions_m": [
+        0.55859995,
+        0.55271995,
+        0.45633
+      ],
+      "sha256": "fec6271639df5aff9f8ac75d6679385eab2abb7c8d2f51abeba3ed689ddb6f0d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/cabinet_television",
+      "kind": "prop",
+      "tags": [
+        "cabinet",
+        "television",
+        "tv",
+        "stand",
+        "sideboard",
+        "living"
+      ],
+      "description": "Low cabinet that holds a television",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/cabinetTelevision.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.84,
+          -0.0,
+          0.2625
+        ]
+      },
+      "dimensions_m": [
+        1.68,
+        0.65099996,
+        0.525
+      ],
+      "sha256": "811719593d676ff76f7b5904d52c845ce0396af2bc9a6a2636c4818ead320b99",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/cabinet_television_doors",
+      "kind": "prop",
+      "tags": [
+        "cabinet",
+        "television",
+        "tv",
+        "stand",
+        "doors",
+        "sideboard",
+        "living"
+      ],
+      "description": "Television cabinet with doors",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/cabinetTelevisionDoors.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.84,
+          -0.0,
+          0.25199997
+        ]
+      },
+      "dimensions_m": [
+        1.68,
+        0.65099996,
+        0.546
+      ],
+      "sha256": "8959347bfe26b1ac7e44c476f05789466bb84bcd2ad8b0fb40286005399bfcfc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/cardboard_box_closed",
+      "kind": "prop",
+      "tags": [
+        "box",
+        "cardboard",
+        "closed",
+        "package",
+        "carton"
+      ],
+      "description": "Closed cardboard box",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/cardboardBoxClosed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.22312498,
+          -0.0,
+          0.22312498
+        ]
+      },
+      "dimensions_m": [
+        0.44624996,
+        0.59009993,
+        0.44624996
+      ],
+      "sha256": "4af079dca52960912764574950f0549ff2ae1224b3db1528718629473a2d5d81",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/cardboard_box_open",
+      "kind": "prop",
+      "tags": [
+        "box",
+        "cardboard",
+        "open",
+        "package",
+        "carton"
+      ],
+      "description": "Open cardboard box with flaps",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/cardboardBoxOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.22312498,
+          -0.0,
+          0.22312498
+        ]
+      },
+      "dimensions_m": [
+        0.78093743,
+        0.59009993,
+        0.44624996
+      ],
+      "sha256": "960da412564774c75e7b32f9af0100895e1edb877fc1e70dd34ee2422a2196d4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/ceiling_fan",
+      "kind": "prop",
+      "tags": [
+        "ceiling",
+        "fan",
+        "ventilator",
+        "living",
+        "bedroom"
+      ],
+      "description": "Ceiling fan with blades",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/ceilingFan.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.11646864,
+          0.2808078,
+          0.0025082827
+        ]
+      },
+      "dimensions_m": [
+        0.954945,
+        0.2808078,
+        1.1026756
+      ],
+      "sha256": "5fdf7b3c4328875462c9887c6b1f2fad08126ea42e758cf86534639b9ea72044",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/chair",
+      "kind": "prop",
+      "tags": [
+        "chair",
+        "seat",
+        "wood",
+        "wooden",
+        "dining",
+        "kitchen"
+      ],
+      "description": "Plain wooden chair with a backrest",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/chair.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.21,
+          -0.0,
+          0.21
+        ]
+      },
+      "dimensions_m": [
+        0.42,
+        0.9869999,
+        0.42
+      ],
+      "sha256": "c8a11eec93e89e31250ba91afc1b8d56c3bec7ae86640fd1239f595ff4180883",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/chair_cushion",
+      "kind": "prop",
+      "tags": [
+        "chair",
+        "seat",
+        "cushion",
+        "cushioned",
+        "dining",
+        "kitchen"
+      ],
+      "description": "Wooden chair with a seat cushion",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/chairCushion.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.21,
+          -0.0,
+          0.21
+        ]
+      },
+      "dimensions_m": [
+        0.42,
+        0.96599996,
+        0.42
+      ],
+      "sha256": "33544228984857f2cb502b58452fed72157335f9b1caf29e96da5c9094c53fdc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/chair_desk",
+      "kind": "prop",
+      "tags": [
+        "chair",
+        "desk",
+        "office",
+        "swivel",
+        "seat"
+      ],
+      "description": "Office chair for a desk",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/chairDesk.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.35169747,
+          -0.0,
+          0.33001396
+        ]
+      },
+      "dimensions_m": [
+        0.70339495,
+        1.27596,
+        0.6600279
+      ],
+      "sha256": "46406619186034cbe92b19b79a5f1a8e3f442a17a70a7524ef2c0ad0f35095c6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/chair_modern_cushion",
+      "kind": "prop",
+      "tags": [
+        "chair",
+        "seat",
+        "modern",
+        "cushion",
+        "dining"
+      ],
+      "description": "Modern chair with a cushion",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/chairModernCushion.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.21,
+          2.3443513e-17,
+          0.21
+        ]
+      },
+      "dimensions_m": [
+        0.42,
+        0.96599996,
+        0.42
+      ],
+      "sha256": "245132697e633e907e2b48c86d56f6c8543604a3440a055d1c71c06ce11d2858",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/chair_modern_frame_cushion",
+      "kind": "prop",
+      "tags": [
+        "chair",
+        "seat",
+        "modern",
+        "frame",
+        "cushion",
+        "dining"
+      ],
+      "description": "Modern chair with a metal frame and a cushion",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/chairModernFrameCushion.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.21,
+          2.3443513e-17,
+          0.21
+        ]
+      },
+      "dimensions_m": [
+        0.42,
+        0.96599996,
+        0.42
+      ],
+      "sha256": "fd3351b077cafbd54224e20fa7a3a1b4a4304019cf44c25a6e7709ad71b852b8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/chair_rounded",
+      "kind": "prop",
+      "tags": [
+        "chair",
+        "seat",
+        "rounded",
+        "round",
+        "dining"
+      ],
+      "description": "Chair with a rounded backrest",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/chairRounded.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.21,
+          -0.0,
+          0.21
+        ]
+      },
+      "dimensions_m": [
+        0.42,
+        0.95549995,
+        0.42
+      ],
+      "sha256": "53f4933ec547179c499f04dbda1231cf44b83ec82c7f4ab981cdf680aee5c973",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/coat_rack",
+      "kind": "prop",
+      "tags": [
+        "coat",
+        "rack",
+        "hanger",
+        "hallway",
+        "wall"
+      ],
+      "description": "Wall-mounted coat rack",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/coatRack.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.47039998,
+          -0.0,
+          0.14111999
+        ]
+      },
+      "dimensions_m": [
+        0.94079995,
+        0.588,
+        0.28223997
+      ],
+      "sha256": "0f56540d57367ea6fea6b9aedf305d4fc58abeec8ff3b039dbff44360d819c76",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/coat_rack_standing",
+      "kind": "prop",
+      "tags": [
+        "coat",
+        "rack",
+        "hanger",
+        "standing",
+        "hallway"
+      ],
+      "description": "Free-standing coat rack",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/coatRackStanding.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -6.463156e-29,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.57287997,
+        1.6169999,
+        0.57287997
+      ],
+      "sha256": "d8231c22dab63ceb9fc8678f6c8ceafc62afa8726b51a73b4ce349043d3cdc91",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/computer_keyboard",
+      "kind": "prop",
+      "tags": [
+        "computer",
+        "keyboard",
+        "office",
+        "desk"
+      ],
+      "description": "Computer keyboard",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/computerKeyboard.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.29631,
+          -3.366227e-31,
+          0.12410159
+        ]
+      },
+      "dimensions_m": [
+        0.59262,
+        0.057867598,
+        0.24820317
+      ],
+      "sha256": "9d9135789de2120e9f41ce3f0a56dd1b15f40adcc7888739bb842a2d820da322",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/computer_mouse",
+      "kind": "prop",
+      "tags": [
+        "computer",
+        "mouse",
+        "office",
+        "desk"
+      ],
+      "description": "Computer mouse",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/computerMouse.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.08935898
+        ]
+      },
+      "dimensions_m": [
+        0.10436999,
+        0.049501196,
+        0.17871796
+      ],
+      "sha256": "d3ad1a923f0f7707ef367bb969eb94c9076e211c98c830ba52e133fadc5cdfc0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/computer_screen",
+      "kind": "prop",
+      "tags": [
+        "computer",
+        "screen",
+        "monitor",
+        "display",
+        "office",
+        "desk"
+      ],
+      "description": "Computer monitor on a stand",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/computerScreen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4123224,
+          1.6831135e-31,
+          0.10920419
+        ]
+      },
+      "dimensions_m": [
+        0.8246448,
+        0.6179989,
+        0.21840838
+      ],
+      "sha256": "5942cbad29a2d2b956619569926e81d50a4174403d592fece6556e57632dc643",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/desk",
+      "kind": "prop",
+      "tags": [
+        "desk",
+        "table",
+        "office",
+        "work",
+        "study",
+        "wood",
+        "wooden"
+      ],
+      "description": "Wooden desk with legs",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/desk.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.75019914,
+          -0.0,
+          0.38608497
+        ]
+      },
+      "dimensions_m": [
+        1.5423983,
+        0.8072558,
+        0.82383
+      ],
+      "sha256": "0164fe828f028b321730fb8c74502e353583f751be74da1682d42fff7d3c5a42",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/desk_corner",
+      "kind": "prop",
+      "tags": [
+        "desk",
+        "table",
+        "corner",
+        "office",
+        "work",
+        "study"
+      ],
+      "description": "Corner desk for an office",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/deskCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.0231992,
+          -0.0,
+          1.0231992
+        ]
+      },
+      "dimensions_m": [
+        2.0463984,
+        0.8072558,
+        2.0463984
+      ],
+      "sha256": "a6a77ba0083d5ecd34ad50f738867b03ed7b7f469429bb1acc78f423bcc3f034",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/dryer",
+      "kind": "prop",
+      "tags": [
+        "dryer",
+        "tumble",
+        "laundry",
+        "appliance",
+        "washer"
+      ],
+      "description": "Clothes dryer appliance",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/dryer.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4095,
+          -0.0,
+          0.33599997
+        ]
+      },
+      "dimensions_m": [
+        0.819,
+        0.9869999,
+        0.798
+      ],
+      "sha256": "d8b727612fdfc141c0b56360f75b897f1b71d3420c8c0942b5ec626bd3c8303c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/hood_large",
+      "kind": "prop",
+      "tags": [
+        "hood",
+        "cooker",
+        "extractor",
+        "kitchen",
+        "large"
+      ],
+      "description": "Large kitchen extractor hood",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/hoodLarge.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.29914498
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.7760166,
+        0.59828997
+      ],
+      "sha256": "e9b60fa02bba74d99103e8ba9d7ca99fbd99299bc57c4f5f84b2add2a6a3afcc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/hood_modern",
+      "kind": "prop",
+      "tags": [
+        "hood",
+        "cooker",
+        "extractor",
+        "kitchen",
+        "modern"
+      ],
+      "description": "Modern kitchen extractor hood",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/hoodModern.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          0.063,
+          0.29914498
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.8390166,
+        0.59828997
+      ],
+      "sha256": "f5ac7dbadd1d98813c48315e56fa6ab2e8783870b1fb7be30825177bbf2b2afe",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_bar",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "bar",
+        "counter",
+        "island"
+      ],
+      "description": "Kitchen bar counter section",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenBar.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.22049998
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.8819999,
+        0.44099995
+      ],
+      "sha256": "792c3d31e60c8a8d8c7a28cf7d1efe004c5a601adc1b163a8799dde32c1b559d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_bar_end",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "bar",
+        "counter",
+        "island",
+        "end"
+      ],
+      "description": "End piece of a kitchen bar counter",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenBarEnd.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.10664062,
+          -0.0,
+          0.22049998
+        ]
+      },
+      "dimensions_m": [
+        0.21328124,
+        0.8819999,
+        0.44099995
+      ],
+      "sha256": "410c6d83defe4ed248a8ec32f81553b56c8b610372d02ecf0e547e3f52cdc0a1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_blender",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "blender",
+        "appliance",
+        "countertop"
+      ],
+      "description": "Kitchen blender",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenBlender.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.14261746,
+          -0.0,
+          0.114574686
+        ]
+      },
+      "dimensions_m": [
+        0.28523493,
+        0.47779197,
+        0.22914937
+      ],
+      "sha256": "f471defb5b2b1cf3b949a1a8aaef0a8b727afe662b0815068cf4e963325a3c1f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_cabinet",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "counter",
+        "base"
+      ],
+      "description": "Kitchen base cabinet with a worktop",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCabinet.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.47249997
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.94499993,
+        0.94499993
+      ],
+      "sha256": "7238c57778935ae25db5e57e9f7af3ba7068c71b005ff7cfbff3b6f3b1a13200",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_cabinet_corner_inner",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "corner",
+        "inner"
+      ],
+      "description": "Inner corner kitchen base cabinet",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCabinetCornerInner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.48299998,
+          -0.0,
+          0.48299998
+        ]
+      },
+      "dimensions_m": [
+        0.96599996,
+        0.94499993,
+        0.96599996
+      ],
+      "sha256": "8d1b69e63048424a0559d1e5c77427fab9021def7dea74cf1c4d3d8ce16e6e69",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_cabinet_corner_round",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "corner",
+        "round"
+      ],
+      "description": "Round outer corner kitchen base cabinet",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCabinetCornerRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.47249997,
+          -0.0,
+          0.47249997
+        ]
+      },
+      "dimensions_m": [
+        0.94499993,
+        0.94499993,
+        0.94499993
+      ],
+      "sha256": "333ab73202cb87b76d4ff94939038dcaf315eda55285bdbeba20d255da488e97",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_cabinet_drawer",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "drawer",
+        "counter"
+      ],
+      "description": "Kitchen base cabinet with drawers",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCabinetDrawer.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.47249997
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.94499993,
+        0.94499993
+      ],
+      "sha256": "6f784807e3cadb15b4d2d3db726d93357ea5e6c4f2b6e4c9c064048a2d1d9cfc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_cabinet_upper",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "upper",
+        "wall"
+      ],
+      "description": "Kitchen wall cabinet",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCabinetUpper.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.20999998
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.819,
+        0.46199995
+      ],
+      "sha256": "8f2496feed85a745ffb6e554075b8450d647f8f68b01d6a010fcac1510fc173a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_cabinet_upper_corner",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "upper",
+        "wall",
+        "corner"
+      ],
+      "description": "Corner kitchen wall cabinet",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCabinetUpperCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.22575,
+          -0.0,
+          0.22049998
+        ]
+      },
+      "dimensions_m": [
+        0.4515,
+        0.819,
+        0.44099995
+      ],
+      "sha256": "b23551ff585b5b804cf3ec0fe046b7bc1e84a387021e3cdb01c93add56444e8d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_cabinet_upper_double",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "upper",
+        "wall",
+        "double"
+      ],
+      "description": "Double-width kitchen wall cabinet",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCabinetUpperDouble.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.20999998
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.819,
+        0.46199995
+      ],
+      "sha256": "7b2abd976f2e8f1727d6ba23490aaf5fe18db9c5ac66e729ef6fe8de835c039e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_cabinet_upper_low",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "upper",
+        "wall",
+        "low"
+      ],
+      "description": "Low kitchen wall cabinet above a hood",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCabinetUpperLow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.20999998
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.4095,
+        0.46199995
+      ],
+      "sha256": "c25293d38ad3d4338142f5bfb6832a2f7e8a069a552fc4a6730231b1b382d33e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_coffee_machine",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "coffee",
+        "machine",
+        "maker",
+        "appliance"
+      ],
+      "description": "Coffee machine for the kitchen counter",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenCoffeeMachine.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.199017,
+          -0.0,
+          0.2521754
+        ]
+      },
+      "dimensions_m": [
+        0.398034,
+        0.3727269,
+        0.5043508
+      ],
+      "sha256": "063f582c6fa0f00a9f24e3393dac2295491c4becdaf5513c893ab1a2826b6ec3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_fridge",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "fridge",
+        "refrigerator",
+        "appliance"
+      ],
+      "description": "Standard free-standing kitchen fridge",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenFridge.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.28553057
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        1.9319999,
+        0.6130612
+      ],
+      "sha256": "8af4f4bbb1b5525ad8226e97926a5af60fa8fb20a3cb74dbda5328a9d320dbab",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_fridge_built_in",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "fridge",
+        "refrigerator",
+        "builtin",
+        "built",
+        "appliance"
+      ],
+      "description": "Built-in kitchen fridge",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenFridgeBuiltIn.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.47249997
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        1.8243704,
+        0.94499993
+      ],
+      "sha256": "eedcfbca0a9e565424d941b8cf82ddc0c3c4dfc63911a420bfae058e9a18044c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_fridge_large",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "fridge",
+        "refrigerator",
+        "freezer",
+        "large",
+        "tall",
+        "appliance"
+      ],
+      "description": "Large tall fridge with a freezer",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenFridgeLarge.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.54599994,
+          2.1960818e-18,
+          0.29223377
+        ]
+      },
+      "dimensions_m": [
+        1.0919999,
+        1.9319999,
+        0.85165477
+      ],
+      "sha256": "5851cc59c7e12f6f34a01a2ea93d5b9540be4078c1b703f517239fcede98fb32",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_fridge_small",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "fridge",
+        "refrigerator",
+        "small",
+        "mini",
+        "appliance"
+      ],
+      "description": "Small under-counter fridge",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenFridgeSmall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.28553057
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        1.2605172,
+        0.6130612
+      ],
+      "sha256": "35dab7f63711623be321bfd82072f4ab29fe8006aac9371c6e6b78df2e02f5ed",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_microwave",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "microwave",
+        "oven",
+        "appliance"
+      ],
+      "description": "Microwave oven",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenMicrowave.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.30449998,
+          -0.0,
+          0.22049998
+        ]
+      },
+      "dimensions_m": [
+        0.60899997,
+        0.37799996,
+        0.48299995
+      ],
+      "sha256": "dd6a6c919f4bebc6e2080fe419262cf97a0d6461ead3f3998aa3c9edf4d2bd27",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_sink",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "sink",
+        "basin",
+        "counter",
+        "tap"
+      ],
+      "description": "Kitchen sink unit with a tap",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenSink.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.47249997
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        1.0289999,
+        0.94499993
+      ],
+      "sha256": "7b9610277d71f00dcf1bba49cf4d98d77ce5177e84bf76c7da2f8893e542f743",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_stove",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "stove",
+        "cooker",
+        "oven",
+        "appliance",
+        "gas"
+      ],
+      "description": "Kitchen stove with an oven",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenStove.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.47249997
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.94499993,
+        0.94499993
+      ],
+      "sha256": "3239edb36295dfca9530a9b9a6ad0aff98ce62e7cf8d13ca2a5a1a6b2a904656",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/kitchen_stove_electric",
+      "kind": "prop",
+      "tags": [
+        "kitchen",
+        "stove",
+        "cooker",
+        "oven",
+        "electric",
+        "appliance"
+      ],
+      "description": "Electric kitchen stove with an oven",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/kitchenStoveElectric.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4515,
+          -0.0,
+          0.47249997
+        ]
+      },
+      "dimensions_m": [
+        0.903,
+        0.94499993,
+        0.94499993
+      ],
+      "sha256": "cf646b960d7dfed1fac27898ff6de1f0671cfa33beecbed06ead7d0684517392",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lamp_round_floor",
+      "kind": "prop",
+      "tags": [
+        "lamp",
+        "light",
+        "floor",
+        "round",
+        "standing"
+      ],
+      "description": "Round floor lamp",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/lampRoundFloor.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.12599999,
+          -0.0,
+          0.126
+        ]
+      },
+      "dimensions_m": [
+        0.31928277,
+        1.806,
+        0.36867598
+      ],
+      "sha256": "50fe1b5b588edf15bfa9cc880f71a02a4fda6036350b24733d0ef4de5cc5e908",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lamp_round_table",
+      "kind": "prop",
+      "tags": [
+        "lamp",
+        "light",
+        "table",
+        "round",
+        "desk"
+      ],
+      "description": "Round table lamp",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/lampRoundTable.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.12599999,
+          -0.0,
+          0.126
+        ]
+      },
+      "dimensions_m": [
+        0.31928277,
+        0.6599249,
+        0.36867598
+      ],
+      "sha256": "75bb644caaa3da003b4fcad7a931722dd61cd2858aab70cf660021d5061fa1b2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lamp_square_ceiling",
+      "kind": "prop",
+      "tags": [
+        "lamp",
+        "light",
+        "ceiling",
+        "square"
+      ],
+      "description": "Square ceiling lamp",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/lampSquareCeiling.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.126,
+          -0.0,
+          0.126
+        ]
+      },
+      "dimensions_m": [
+        0.252,
+        0.48299998,
+        0.252
+      ],
+      "sha256": "57066be51583d83ae60071e8179af275189cb2911ecb9fc24953bb930c8bf118",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lamp_square_floor",
+      "kind": "prop",
+      "tags": [
+        "lamp",
+        "light",
+        "floor",
+        "square",
+        "standing"
+      ],
+      "description": "Square floor lamp",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/lampSquareFloor.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.126,
+          -0.0,
+          0.126
+        ]
+      },
+      "dimensions_m": [
+        0.252,
+        1.806,
+        0.252
+      ],
+      "sha256": "6466993748d8e184de9ec5b6b0af613867c50c0ce320d1898b1db9e4c27c2561",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lamp_square_table",
+      "kind": "prop",
+      "tags": [
+        "lamp",
+        "light",
+        "table",
+        "square",
+        "desk"
+      ],
+      "description": "Square table lamp",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/lampSquareTable.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.126,
+          -0.0,
+          0.126
+        ]
+      },
+      "dimensions_m": [
+        0.252,
+        0.60899997,
+        0.252
+      ],
+      "sha256": "70ec9211af336b1ef3b4da32590b8737b4facf219348c22e6533a1e898cdb13d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lamp_wall",
+      "kind": "prop",
+      "tags": [
+        "lamp",
+        "light",
+        "wall"
+      ],
+      "description": "Wall-mounted lamp",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/lampWall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.1578528
+        ]
+      },
+      "dimensions_m": [
+        0.47593427,
+        0.19487998,
+        0.3157056
+      ],
+      "sha256": "a9679ecd3be05731846f22ade97c37069598ca7a06dd9319f50230e63a1ea83c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/laptop",
+      "kind": "prop",
+      "tags": [
+        "laptop",
+        "computer",
+        "notebook",
+        "office",
+        "desk"
+      ],
+      "description": "Open laptop computer",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/laptop.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.2772,
+          -0.0,
+          0.2520684
+        ]
+      },
+      "dimensions_m": [
+        0.5544,
+        0.33979973,
+        0.5041368
+      ],
+      "sha256": "5fa8a1f4a71ab8d82ef64da77a6973ffd350c6d4557516069a4ffd4bb8d808af",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_chair",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "chair",
+        "armchair",
+        "seat",
+        "living"
+      ],
+      "description": "Lounge armchair",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeChair.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.51449996,
+          -0.0,
+          0.4305
+        ]
+      },
+      "dimensions_m": [
+        1.0289999,
+        0.96599996,
+        0.861
+      ],
+      "sha256": "ddfe6bc4b3451bca61666d7b614552d6ed2a03d82fc76244b72ae3155874dc6c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_chair_relax",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "chair",
+        "armchair",
+        "relax",
+        "recliner",
+        "living"
+      ],
+      "description": "Relaxing lounge armchair with a reclined back",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeChairRelax.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.51449996,
+          -0.0,
+          0.7084273
+        ]
+      },
+      "dimensions_m": [
+        1.0289999,
+        1.323,
+        1.4168546
+      ],
+      "sha256": "def698179e44de6cd17f4cfc2730273da54dd25458a29b079fbf4468abe5d98e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_design_chair",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "chair",
+        "armchair",
+        "design",
+        "modern",
+        "living"
+      ],
+      "description": "Design lounge armchair with a slim frame",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeDesignChair.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.766075,
+          -0.0,
+          0.4305
+        ]
+      },
+      "dimensions_m": [
+        1.53215,
+        0.84,
+        0.861
+      ],
+      "sha256": "f0766a7d5698974b711adac18a2108f0e74e3a036fa4e4e0ccf91195b0ee5abf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_design_sofa",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "design",
+        "modern",
+        "living"
+      ],
+      "description": "Design sofa with a slim frame",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeDesignSofa.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.176,
+          -0.0,
+          0.4305
+        ]
+      },
+      "dimensions_m": [
+        2.352,
+        0.84,
+        0.861
+      ],
+      "sha256": "b4f4e6850118e409da301df678228c703b6ac02e94fbb9dbde61543af817fa53",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_design_sofa_corner",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "design",
+        "modern",
+        "corner",
+        "living"
+      ],
+      "description": "Corner piece of the design sofa",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeDesignSofaCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.4173199,
+          7.450581e-9,
+          1.4173199
+        ]
+      },
+      "dimensions_m": [
+        2.8346398,
+        0.84,
+        2.8346398
+      ],
+      "sha256": "fe665d07d53fdc6bc96e9fed453874ba4202b008194e1e24100b067081c62be1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_sofa",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "seat",
+        "living"
+      ],
+      "description": "Three-seat lounge sofa",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeSofa.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.0289999,
+          -0.0,
+          0.4305
+        ]
+      },
+      "dimensions_m": [
+        2.0579998,
+        0.96599996,
+        0.861
+      ],
+      "sha256": "1886b811c0d3ad0d8525a4fd43adf4112c497c8e0ed906f06877ca3517f4c7dd",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_sofa_corner",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "corner",
+        "living"
+      ],
+      "description": "Corner piece of the lounge sofa",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeSofaCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.0289999,
+          -0.0,
+          1.0289999
+        ]
+      },
+      "dimensions_m": [
+        2.0579998,
+        0.96599996,
+        2.0579998
+      ],
+      "sha256": "bbdd91791e621ac71321eaf38a2432c53279792ef946707f23b216123bd52655",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_sofa_long",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "long",
+        "living"
+      ],
+      "description": "Long lounge sofa",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeSofaLong.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.0289999,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.0579998,
+        0.96599996,
+        1.722
+      ],
+      "sha256": "452df1c862f97781615e2c1c832913b48cf6c6f011d3260dc023ff3f117cc9d1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/lounge_sofa_ottoman",
+      "kind": "prop",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "ottoman",
+        "footstool",
+        "pouf",
+        "living"
+      ],
+      "description": "Ottoman that goes with the lounge sofa",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/loungeSofaOttoman.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.4488199,
+          -0.0,
+          -0.3885
+        ]
+      },
+      "dimensions_m": [
+        0.92363995,
+        0.48299998,
+        0.945
+      ],
+      "sha256": "79087654136d7d69653fdc3b52a02d7833fe13e6a0a56b8dcdf652c611dbd959",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/pillow",
+      "kind": "prop",
+      "tags": [
+        "pillow",
+        "cushion",
+        "bedroom",
+        "sofa"
+      ],
+      "description": "Square pillow",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/pillow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.24149999,
+          -0.0,
+          0.092907764
+        ]
+      },
+      "dimensions_m": [
+        0.48299998,
+        0.46654212,
+        0.18581553
+      ],
+      "sha256": "6fae7c190d0b676ef3efd35e5178cef21dffb5c80e1257d8b537ad424da0e5f6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/pillow_blue",
+      "kind": "prop",
+      "tags": [
+        "pillow",
+        "cushion",
+        "blue",
+        "bedroom",
+        "sofa"
+      ],
+      "description": "Square blue pillow",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/pillowBlue.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.24149999,
+          -0.0,
+          0.06655944
+        ]
+      },
+      "dimensions_m": [
+        0.48299998,
+        0.26987562,
+        0.13311888
+      ],
+      "sha256": "8326e018c09cb00c19c2c9b745f521cd7eba1169b755322b04f88440dbfef319",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/pillow_blue_long",
+      "kind": "prop",
+      "tags": [
+        "pillow",
+        "cushion",
+        "blue",
+        "long",
+        "bedroom",
+        "sofa"
+      ],
+      "description": "Long blue pillow",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/pillowBlueLong.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.26940435,
+          7.580069e-16,
+          0.092907764
+        ]
+      },
+      "dimensions_m": [
+        1.0848086,
+        0.46654212,
+        0.18581553
+      ],
+      "sha256": "b643f81a863595071b7907d3d0dcf5b1b0e3bb6ad8521db37778b2242ba46bbc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/pillow_long",
+      "kind": "prop",
+      "tags": [
+        "pillow",
+        "cushion",
+        "long",
+        "bedroom",
+        "sofa"
+      ],
+      "description": "Long pillow",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/pillowLong.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.40590432,
+          7.580069e-16,
+          0.092907764
+        ]
+      },
+      "dimensions_m": [
+        0.81180865,
+        0.46654212,
+        0.18581553
+      ],
+      "sha256": "d8490ae920413fd04c85a2164ef384d67a1ca257f761dec1cc7f06fa2c027283",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/plant_small1",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "small",
+        "potted",
+        "decor",
+        "green"
+      ],
+      "description": "Small potted plant, variant one",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/plantSmall1.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.19878754,
+        0.294,
+        0.19878754
+      ],
+      "sha256": "2b9c022feb47be857b2c4fdc29f36522766ba9b70c578c31d7c05d71b4377d15",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/plant_small2",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "small",
+        "potted",
+        "decor",
+        "green"
+      ],
+      "description": "Small potted plant, variant two",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/plantSmall2.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.19878754,
+        0.294,
+        0.19878754
+      ],
+      "sha256": "d7c8ff42c66dd4f9238a73570549813d1ca6c5f6f661d7af9cb764c4fce314b9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/plant_small3",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "small",
+        "potted",
+        "decor",
+        "green"
+      ],
+      "description": "Small potted plant, variant three",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/plantSmall3.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.2058,
+        0.30449998,
+        0.17822804
+      ],
+      "sha256": "1aa38b1b22bd19fa4f9f3abd8c4cbf50da2d6fa721cf1f9aa4d80bb89b1bef94",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/potted_plant",
+      "kind": "prop",
+      "tags": [
+        "plant",
+        "potted",
+        "pot",
+        "houseplant",
+        "decor",
+        "green"
+      ],
+      "description": "Large potted houseplant",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/pottedPlant.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.44532445,
+        1.3734353,
+        0.50707006
+      ],
+      "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/radio",
+      "kind": "prop",
+      "tags": [
+        "radio",
+        "audio",
+        "music",
+        "stereo"
+      ],
+      "description": "Radio set for the living room shelf",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/radio.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.33075,
+          -0.0,
+          0.102375
+        ]
+      },
+      "dimensions_m": [
+        0.6615,
+        0.47920123,
+        0.20475
+      ],
+      "sha256": "1ba93d6ba6f049750853b4652b92f286f2898e527695a0705b75cc7615897fed",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/rug_doormat",
+      "kind": "prop",
+      "tags": [
+        "rug",
+        "carpet",
+        "doormat",
+        "mat",
+        "entrance"
+      ],
+      "description": "Doormat for an entrance",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/rugDoormat.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.45076498,
+          -0.0,
+          0.24885948
+        ]
+      },
+      "dimensions_m": [
+        0.90152997,
+        0.020999998,
+        0.49771896
+      ],
+      "sha256": "bd888e41853342cdc0d34d3f09b99cedc50a144f47b514943b65cdb9a2cfd802",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/rug_rectangle",
+      "kind": "prop",
+      "tags": [
+        "rug",
+        "carpet",
+        "rectangle",
+        "rectangular",
+        "mat"
+      ],
+      "description": "Rectangular rug",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/rugRectangle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.6484998,
+          -0.0,
+          0.96599996
+        ]
+      },
+      "dimensions_m": [
+        3.2969997,
+        0.020999998,
+        1.9319999
+      ],
+      "sha256": "a989d2d59c04e3071e0c90388b113a9a8f339ce1814ef984c51cb6dcd7c8e0eb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/rug_round",
+      "kind": "prop",
+      "tags": [
+        "rug",
+        "carpet",
+        "round",
+        "circle",
+        "mat"
+      ],
+      "description": "Round rug for the floor of a room",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/rugRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.96599996,
+          -0.0,
+          0.96599996
+        ]
+      },
+      "dimensions_m": [
+        1.9319999,
+        0.020999998,
+        1.9319999
+      ],
+      "sha256": "c4cdc8f51ed2dbfb853b147521ed40e995307392fd3b19045b2203ea50f376db",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/rug_rounded",
+      "kind": "prop",
+      "tags": [
+        "rug",
+        "carpet",
+        "rounded",
+        "mat"
+      ],
+      "description": "Rectangular rug with rounded corners",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/rugRounded.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.6484998,
+          -0.0,
+          0.96599996
+        ]
+      },
+      "dimensions_m": [
+        3.2969997,
+        0.020999998,
+        1.9319999
+      ],
+      "sha256": "2ef5cc634bb1060a1a5774cfcaf6e11c235791c99d6b59da5fdbc09edfb95a68",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/rug_square",
+      "kind": "prop",
+      "tags": [
+        "rug",
+        "carpet",
+        "square",
+        "mat"
+      ],
+      "description": "Square rug",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/rugSquare.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.94954216,
+          -0.0,
+          0.96599996
+        ]
+      },
+      "dimensions_m": [
+        1.8990843,
+        0.020999998,
+        1.9319999
+      ],
+      "sha256": "18a63634e9bbdde0b309c008f4cd41df8455f7f2ffdb8fe8985fdf8c2cd06b3d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/shower",
+      "kind": "prop",
+      "tags": [
+        "shower",
+        "bathroom",
+        "cabin",
+        "square"
+      ],
+      "description": "Square shower stall for a bathroom",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/shower.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.5898815,
+          -0.0,
+          0.5688816
+        ]
+      },
+      "dimensions_m": [
+        1.1797632,
+        2.2974696,
+        1.2217633
+      ],
+      "sha256": "25c1cebad681fe369dc04839a8f08f5da2ccbd99b3a70aa83fe2e4d1590c6951",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/shower_round",
+      "kind": "prop",
+      "tags": [
+        "shower",
+        "bathroom",
+        "cabin",
+        "round"
+      ],
+      "description": "Round shower stall for a bathroom",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/showerRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.5898816,
+          -0.0,
+          0.5898816
+        ]
+      },
+      "dimensions_m": [
+        1.1797632,
+        2.2974699,
+        1.1797632
+      ],
+      "sha256": "1723208eaba3fb215089e02c8cdd3d7201d0980ad0c7b275319eb539f6094bfb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/side_table",
+      "kind": "prop",
+      "tags": [
+        "side",
+        "table",
+        "end",
+        "small",
+        "living"
+      ],
+      "description": "Small side table",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/sideTable.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.54019916,
+          -0.0,
+          0.20999998
+        ]
+      },
+      "dimensions_m": [
+        1.1223984,
+        0.8072558,
+        0.46199995
+      ],
+      "sha256": "8227810584f7d37582e4e9ec821c56f1dc54b99c88a8dc74242ea3b7402bc472",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/side_table_drawers",
+      "kind": "prop",
+      "tags": [
+        "side",
+        "table",
+        "end",
+        "drawer",
+        "drawers",
+        "small",
+        "living"
+      ],
+      "description": "Small side table with drawers",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/sideTableDrawers.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.54019916,
+          -0.0,
+          0.20758498
+        ]
+      },
+      "dimensions_m": [
+        1.1223984,
+        0.8072558,
+        0.46682996
+      ],
+      "sha256": "911145653c11b103b2c2e84f3d019205d1886186015c3b52aceddc3801ae8fdf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/speaker",
+      "kind": "prop",
+      "tags": [
+        "speaker",
+        "audio",
+        "music",
+        "hifi"
+      ],
+      "description": "Large loudspeaker",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/speaker.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.1554,
+          -3.5531576e-17,
+          0.1554
+        ]
+      },
+      "dimensions_m": [
+        0.3108,
+        1.3364398,
+        0.3108
+      ],
+      "sha256": "78230b9fb382a937cb19e4bf7556ee9402d33ac80b1baaee2d2eb89493cfa1fc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/speaker_small",
+      "kind": "prop",
+      "tags": [
+        "speaker",
+        "audio",
+        "music",
+        "hifi",
+        "small"
+      ],
+      "description": "Small loudspeaker",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/speakerSmall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.1554,
+          -0.0,
+          0.13985999
+        ]
+      },
+      "dimensions_m": [
+        0.3108,
+        0.6257572,
+        0.27971998
+      ],
+      "sha256": "34db09984703282822f3f57fc9a31bfdfa6a8f6bf8251893d0c907e7ee6601b2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/stool_bar",
+      "kind": "prop",
+      "tags": [
+        "stool",
+        "bar",
+        "seat",
+        "round",
+        "kitchen"
+      ],
+      "description": "Round bar stool",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/stoolBar.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.27871197,
+          -0.0,
+          0.24137166
+        ]
+      },
+      "dimensions_m": [
+        0.55742395,
+        0.91349995,
+        0.48274332
+      ],
+      "sha256": "a86167a9f92401a61fec7e509ad089ecc552d0f299743add3aeb919acb24e341",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/stool_bar_square",
+      "kind": "prop",
+      "tags": [
+        "stool",
+        "bar",
+        "seat",
+        "square",
+        "kitchen"
+      ],
+      "description": "Square bar stool",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/stoolBarSquare.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.27871197,
+          -0.0,
+          0.24137165
+        ]
+      },
+      "dimensions_m": [
+        0.32234997,
+        0.8504999,
+        0.3100104
+      ],
+      "sha256": "a7e1099d64eb35416d4d8c9b16921ef12ae7c1c1e6fff5ea75f3ae19cc934a8b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "dining",
+        "kitchen",
+        "wood",
+        "wooden",
+        "rectangular"
+      ],
+      "description": "Rectangular wooden dining table",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/table.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.8835623,
+          -0.0,
+          0.46974197
+        ]
+      },
+      "dimensions_m": [
+        1.7671247,
+        0.6861413,
+        0.93948394
+      ],
+      "sha256": "ff1a94498d023957f4bc3ff6f55a7a82977d336dbf01a573b3364f03afe5ff61",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_cloth",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "dining",
+        "cloth",
+        "tablecloth",
+        "kitchen"
+      ],
+      "description": "Dining table covered with a tablecloth",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableCloth.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.8835623,
+          -0.0,
+          0.46974197
+        ]
+      },
+      "dimensions_m": [
+        1.7671247,
+        0.6861413,
+        0.93948394
+      ],
+      "sha256": "64de52b5c4370724c29feefd68a65b157c55c88592e2096987bbce007ae80bcb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_coffee",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "coffee",
+        "living",
+        "low",
+        "wood",
+        "wooden"
+      ],
+      "description": "Low coffee table",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableCoffee.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.27404588,
+          7.580069e-16,
+          0.21000001
+        ]
+      },
+      "dimensions_m": [
+        1.3880917,
+        0.48299998,
+        0.84
+      ],
+      "sha256": "e38bea760fbd514efbb75528d09b4752c91af44677bbb97e6d4386c263525179",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_coffee_glass",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "coffee",
+        "glass",
+        "living",
+        "low"
+      ],
+      "description": "Low coffee table with a glass top",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableCoffeeGlass.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.27404588,
+          7.580069e-16,
+          0.21000001
+        ]
+      },
+      "dimensions_m": [
+        1.3880917,
+        0.48299998,
+        0.84
+      ],
+      "sha256": "05bf257a086a540b3b79b0c1c7dae35b036ed4d520686aed74ea94ea701c447e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_coffee_glass_square",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "coffee",
+        "glass",
+        "square",
+        "living",
+        "low"
+      ],
+      "description": "Square coffee table with a glass top",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableCoffeeGlassSquare.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.54809177,
+          7.580069e-16,
+          0.21000001
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        0.48299998,
+        0.84
+      ],
+      "sha256": "e4a7ebef6ad0dbafee629df78b0edd88433a1059c4dd5fb3d70304ba2f71b945",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_coffee_square",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "coffee",
+        "square",
+        "living",
+        "low"
+      ],
+      "description": "Square coffee table",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableCoffeeSquare.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          0.54809177,
+          7.580069e-16,
+          0.21000001
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        0.48299998,
+        0.84
+      ],
+      "sha256": "bcc81d8919a3af9141c9c93b4520106dd0a90a7144346cd87928014018aac816",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_cross",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "dining",
+        "cross",
+        "legs",
+        "kitchen"
+      ],
+      "description": "Dining table with crossed legs",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableCross.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.8947259,
+          -0.0,
+          0.46974194
+        ]
+      },
+      "dimensions_m": [
+        1.7894518,
+        0.72956795,
+        0.9394839
+      ],
+      "sha256": "f0d83392aff5df82f6c9585cadff694643dbd30a4ff2b8bb01a00a7a161338a3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_cross_cloth",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "dining",
+        "cross",
+        "legs",
+        "cloth",
+        "tablecloth",
+        "kitchen"
+      ],
+      "description": "Crossed-leg dining table with a tablecloth",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableCrossCloth.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.8947259,
+          -0.0,
+          0.46974194
+        ]
+      },
+      "dimensions_m": [
+        1.7894518,
+        0.72956795,
+        0.9394839
+      ],
+      "sha256": "3c16b86cdf9a9a82b80b97611030a1da2ed2e9e977ac76457e09a1547b0cebbc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_glass",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "dining",
+        "glass",
+        "kitchen"
+      ],
+      "description": "Dining table with a glass top",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableGlass.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.8835623,
+          -0.0,
+          0.46974197
+        ]
+      },
+      "dimensions_m": [
+        1.7671247,
+        0.6861413,
+        0.93948394
+      ],
+      "sha256": "a5ed516d18b51cf5db3cc78f1403451f853a81db45510543d3ed56c1dd9c412b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/table_round",
+      "kind": "prop",
+      "tags": [
+        "table",
+        "dining",
+        "round",
+        "circle",
+        "kitchen"
+      ],
+      "description": "Round dining table",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/tableRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.7274613,
+          0.5669999,
+          0.84
+        ]
+      },
+      "dimensions_m": [
+        1.4549226,
+        0.77014124,
+        1.68
+      ],
+      "sha256": "f8daea9124a542a00b7bdacfddac82dc468573d43e44d7b54dd6316e9695754b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/teddy_bear",
+      "kind": "prop",
+      "tags": [
+        "teddy",
+        "bear",
+        "toy",
+        "stuffed",
+        "bedroom",
+        "kids"
+      ],
+      "description": "Teddy bear toy",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bear.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.409197,
+          -0.0,
+          0.259875
+        ]
+      },
+      "dimensions_m": [
+        0.818394,
+        0.94499993,
+        0.51975
+      ],
+      "sha256": "fd87c08f81dcd652b1f7f61afae9d1f040fa1322ac4ddda6f543ed423b954aed",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/television_antenna",
+      "kind": "prop",
+      "tags": [
+        "television",
+        "tv",
+        "antenna",
+        "retro",
+        "vintage",
+        "living"
+      ],
+      "description": "Television with a rooftop antenna",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/televisionAntenna.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.08399999
+        ]
+      },
+      "dimensions_m": [
+        0.5555082,
+        0.21574198,
+        0.16799998
+      ],
+      "sha256": "00eea4123b3efc7f8050fd3eaac0a83de3053c9e6cead18dc739260a429b2bb7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/television_modern",
+      "kind": "prop",
+      "tags": [
+        "television",
+        "tv",
+        "modern",
+        "flat",
+        "screen",
+        "living"
+      ],
+      "description": "Modern flat-screen television",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/televisionModern.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.43808,
+        0.95497495,
+        0.26963997
+      ],
+      "sha256": "d89519ad0a5f28b5b0dccb0d83209dccf610cda959578238dd21bbf9e219cfc6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/television_vintage",
+      "kind": "prop",
+      "tags": [
+        "television",
+        "tv",
+        "vintage",
+        "retro",
+        "crt",
+        "living"
+      ],
+      "description": "Vintage television with a tube screen",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/televisionVintage.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4305,
+          -0.0,
+          0.28349996
+        ]
+      },
+      "dimensions_m": [
+        0.861,
+        0.5669999,
+        0.5669999
+      ],
+      "sha256": "eb144cc8fb1e7f761e3665226e4266c8868679421d21d6548f24d2abad7c67cf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/toaster",
+      "kind": "prop",
+      "tags": [
+        "toaster",
+        "kitchen",
+        "appliance",
+        "countertop"
+      ],
+      "description": "Toaster for the kitchen counter",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/toaster.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.39476582,
+        0.27299997,
+        0.21
+      ],
+      "sha256": "38c1fb7b122be9997758c8ee855d87f28014cf282f24d66d39f4e8d8b236d2af",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/toilet",
+      "kind": "prop",
+      "tags": [
+        "toilet",
+        "wc",
+        "bathroom",
+        "round"
+      ],
+      "description": "Toilet with a round bowl",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/toilet.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.3281775,
+          -0.0,
+          -0.5010355
+        ]
+      },
+      "dimensions_m": [
+        0.656355,
+        0.94702643,
+        1.002071
+      ],
+      "sha256": "16165cfd03c56c2cb443b800570810a22ef770f65e7a468f6761d9dc14eaaeae",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/toilet_square",
+      "kind": "prop",
+      "tags": [
+        "toilet",
+        "wc",
+        "bathroom",
+        "square"
+      ],
+      "description": "Toilet with a square bowl",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/toiletSquare.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.318801,
+          -0.0,
+          0.40653554
+        ]
+      },
+      "dimensions_m": [
+        0.637602,
+        0.9470265,
+        0.8130711
+      ],
+      "sha256": "f241e26a22b0d9512d8455f3e868124f8032710c83c5265a546c19c67ecdd4b9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/trashcan",
+      "kind": "prop",
+      "tags": [
+        "trash",
+        "trashcan",
+        "bin",
+        "garbage",
+        "waste",
+        "rubbish",
+        "can"
+      ],
+      "description": "Small trash can",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/trashcan.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          5.2630946e-18,
+          -0.011393845
+        ]
+      },
+      "dimensions_m": [
+        0.4361563,
+        0.8985185,
+        0.4916609
+      ],
+      "sha256": "e0ccc1fe50cbd05386477fdff527171d1cf7c0de2ba7ff3233f8d9561feb2561",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/washer",
+      "kind": "prop",
+      "tags": [
+        "washer",
+        "washing",
+        "machine",
+        "laundry",
+        "appliance"
+      ],
+      "description": "Front-loading washing machine",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/washer.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4095,
+          -0.0,
+          0.32549998
+        ]
+      },
+      "dimensions_m": [
+        0.819,
+        0.9869999,
+        0.81899995
+      ],
+      "sha256": "0c9704df1817d2699b72305b96cde097c9558bacabaef2fd5ab1ff4c03b81abf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "furniture/washer_dryer_stacked",
+      "kind": "prop",
+      "tags": [
+        "washer",
+        "dryer",
+        "washing",
+        "machine",
+        "laundry",
+        "stacked",
+        "appliance"
+      ],
+      "description": "Washing machine with a dryer stacked on top",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/washerDryerStacked.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.4095,
+          -0.0,
+          0.32549998
+        ]
+      },
+      "dimensions_m": [
+        0.819,
+        1.9739999,
+        0.81899995
+      ],
+      "sha256": "efcc2155ef170092dc2602a98179380de3442c2500998a6ca37cc5554d275676",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "nature/tree_poplar_large",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "poplar",
+        "large",
+        "tall",
+        "garden",
+        "green",
+        "suburban"
+      ],
+      "description": "Large poplar tree",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/tree-large.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.262665,
+        4.6019998,
+        1.458
+      ],
+      "sha256": "16d1f95c149bc727a953a473cf20bf21de9bf1a88747c4f9d2eeb4ac7d43e291",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "nature/tree_poplar_small",
+      "kind": "prop",
+      "tags": [
+        "tree",
+        "poplar",
+        "small",
+        "garden",
+        "green",
+        "suburban"
+      ],
+      "description": "Small poplar tree",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/tree-small.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.262665,
+        3.4020002,
+        1.458
+      ],
+      "sha256": "5f63359e5f392609d7617cc98070855ca1ffd4f4b4bc3978a5ff56ece88a58d6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "street/driveway_long",
+      "kind": "prop",
+      "tags": [
+        "driveway",
+        "long",
+        "street",
+        "suburban",
+        "paving"
+      ],
+      "description": "Long concrete driveway strip",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/driveway-long.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.1599998,
+        0.06,
+        2.4
+      ],
+      "sha256": "d6fc46e8a5363c87b616eaa65c5dbcffa9026b8af47f979dc6c38cfa91f53459",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "street/driveway_short",
+      "kind": "prop",
+      "tags": [
+        "driveway",
+        "short",
+        "street",
+        "suburban",
+        "paving"
+      ],
+      "description": "Short concrete driveway strip",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/driveway-short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.1599998,
+        0.06,
+        1.2
+      ],
+      "sha256": "7c7e81602cd6b1024fc98f3f32803db2e21222a3e30cfc838fb7f2282f593823",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "street/path_long",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "long",
+        "walkway",
+        "sidewalk",
+        "garden",
+        "suburban"
+      ],
+      "description": "Long garden path slab",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/path-long.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2,
+        0.06,
+        2.4
+      ],
+      "sha256": "af6869e19f9922e84df23a48795618f03565587dc2c397bd84cf1f066cfa39d5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "street/path_short",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "short",
+        "walkway",
+        "sidewalk",
+        "garden",
+        "suburban"
+      ],
+      "description": "Short garden path slab",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/path-short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2,
+        0.06,
+        1.2
+      ],
+      "sha256": "0f657ebadf8c56adcd54335b8da2e54120f539918ea50509812731790ef99c2b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "street/path_stones_long",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "stones",
+        "stepping",
+        "walkway",
+        "garden",
+        "long",
+        "suburban"
+      ],
+      "description": "Long garden path of stepping stones",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/path-stones-long.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.84000003,
+        0.06,
+        2.4
+      ],
+      "sha256": "cbd73ca5746f2290f44a2e1fc6f0759076c2c5fcdb3cb3f1e3acd74d5751d114",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "street/path_stones_messy",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "stones",
+        "stepping",
+        "walkway",
+        "garden",
+        "messy",
+        "irregular",
+        "suburban"
+      ],
+      "description": "Irregular garden path of scattered stones",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/path-stones-messy.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.9337447,
+        0.06,
+        2.1681027
+      ],
+      "sha256": "5493589dfac443ecbc0ad5563d9bb98edcefdaa972a0dc65fa65575609fbcd92",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "street/path_stones_short",
+      "kind": "prop",
+      "tags": [
+        "path",
+        "stones",
+        "stepping",
+        "walkway",
+        "garden",
+        "short",
+        "suburban"
+      ],
+      "description": "Short garden path of stepping stones",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/path-stones-short.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        0.84000003,
+        0.06,
+        1.2
+      ],
+      "sha256": "63148e02c35d4ad249ee1dcbb0c5ee921cd719f501b25eb8b66bc0e1b20ce28c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "street/planter",
+      "kind": "prop",
+      "tags": [
+        "planter",
+        "plant",
+        "pot",
+        "garden",
+        "suburban",
+        "flowers"
+      ],
+      "description": "Garden planter box with plants",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/planter.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.003440261
+        ]
+      },
+      "dimensions_m": [
+        2.4,
+        1.0626572,
+        1.8
+      ],
+      "sha256": "a876e87d908f0397dcaf94b7705835447825c4c5b39195319535415386542c17",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban"
+      ],
+      "description": "Standard garden fence section",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.8500001,
+        1.6199999,
+        0.45000002
+      ],
+      "sha256": "073bd2000ac51879516d49f835d5156dac4d5038085380b1232858fc3f562d02",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence_1x2",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "1x2"
+      ],
+      "description": "Multi-piece garden fence layout of 1 by 2 modules",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-1x2.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          1.951868e-13,
+          -0.11250007
+        ]
+      },
+      "dimensions_m": [
+        5.25,
+        1.6199999,
+        2.625
+      ],
+      "sha256": "54dd8d87f4ee0fd4d945b694a10a74eb7b20b1bd7468e09fd21fc32fb2b78397",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence_1x3",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "1x3"
+      ],
+      "description": "Multi-piece garden fence layout of 1 by 3 modules",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-1x3.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          1.951868e-13,
+          -0.11250007
+        ]
+      },
+      "dimensions_m": [
+        7.6500006,
+        1.6199999,
+        2.625
+      ],
+      "sha256": "b4f1b79a844381c29199df417dc4fe17c2eaa1b8aa719aaaa24a7f61687a3ca9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence_1x4",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "1x4"
+      ],
+      "description": "Multi-piece garden fence layout of 1 by 4 modules",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-1x4.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          1.951868e-13,
+          -0.11250007
+        ]
+      },
+      "dimensions_m": [
+        10.05,
+        1.6199999,
+        2.625
+      ],
+      "sha256": "f63d17e1bb8f83416cffefdc0a90615ddd5b2cb69d8ea721cebdd663f9b2c4fc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence_2x2",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "2x2"
+      ],
+      "description": "Multi-piece garden fence layout of 2 by 2 modules",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-2x2.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          1.951868e-13,
+          -0.11250007
+        ]
+      },
+      "dimensions_m": [
+        5.25,
+        1.6199999,
+        5.0249996
+      ],
+      "sha256": "91862d7ee50b70763b45498fc61401cd3a7f150d337b0815d50b9ce2e2dc3612",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence_2x3",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "2x3"
+      ],
+      "description": "Multi-piece garden fence layout of 2 by 3 modules",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-2x3.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          1.951868e-13,
+          -0.11250007
+        ]
+      },
+      "dimensions_m": [
+        7.6500006,
+        1.6199999,
+        5.0249996
+      ],
+      "sha256": "1a8270c40f650c9a2e58785945aad457fd58d42cc979b862b347e05a5f0a2f6f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence_3x2",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "3x2"
+      ],
+      "description": "Multi-piece garden fence layout of 3 by 2 modules",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-3x2.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          1.951867e-13,
+          -0.11250007
+        ]
+      },
+      "dimensions_m": [
+        5.25,
+        1.6199999,
+        7.425
+      ],
+      "sha256": "a14090e53a25bc55bede6197edd39983519d995aa831ff2f640d4d636d090a2b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence_3x3",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "3x3"
+      ],
+      "description": "Multi-piece garden fence layout of 3 by 3 modules",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-3x3.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          1.951868e-13,
+          -0.11250007
+        ]
+      },
+      "dimensions_m": [
+        7.6500006,
+        1.6199999,
+        7.425
+      ],
+      "sha256": "8b4f5c808ea8fdea656bb79171cf489bf469a295cdb737c449ed8d387b5242e4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/fence_low",
+      "kind": "prop",
+      "tags": [
+        "fence",
+        "garden",
+        "suburban",
+        "low",
+        "short"
+      ],
+      "description": "Two parallel low fence runs set apart, spanning about 7.7 by 5 m",
+      "file": "core/kenney/kenney_city_kit_suburban/Models/GLB format/fence-low.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 6.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.0,
+          -0.0,
+          0.11250007
+        ]
+      },
+      "dimensions_m": [
+        7.6500006,
+        1.02,
+        5.0249996
+      ],
+      "sha256": "fe0272d73820bb4c8db3bed408a28cbd5c042da1373142bd13122a1ac9d1a168",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "City Kit Suburban",
+        "source_url": "https://kenney.nl/assets/city-kit-suburban"
+      },
+      "dependencies": [
+        {
+          "path": "core/kenney/kenney_city_kit_suburban/Models/GLB format/Textures/colormap.png",
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d"
+        }
+      ]
+    },
+    {
+      "id": "structure/interior_doorway",
+      "kind": "prop",
+      "tags": [
+        "doorway",
+        "door",
+        "frame",
+        "opening",
+        "interior"
+      ],
+      "description": "Doorway frame without a door",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/doorway.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.5102999,
+          -0.0,
+          0.09355499
+        ]
+      },
+      "dimensions_m": [
+        1.0205998,
+        2.1200166,
+        0.23813996
+      ],
+      "sha256": "08983e299822140d580eb55d4b4e4e4552c37bb6e88571e41d2b7b5d2eef987e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_doorway_front",
+      "kind": "prop",
+      "tags": [
+        "doorway",
+        "door",
+        "frame",
+        "front",
+        "entrance",
+        "interior"
+      ],
+      "description": "Front doorway with a door",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/doorwayFront.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.5102999,
+          -0.0,
+          0.09355499
+        ]
+      },
+      "dimensions_m": [
+        1.0205998,
+        2.1200166,
+        0.23813996
+      ],
+      "sha256": "b5b8e4c14ee1f2ffa10ef5c69badc995ae6fbcc868abac240221c61b8c593b0e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_doorway_open",
+      "kind": "prop",
+      "tags": [
+        "doorway",
+        "door",
+        "frame",
+        "open",
+        "opening",
+        "interior"
+      ],
+      "description": "Doorway with an open door",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/doorwayOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.5102999,
+          -0.0,
+          0.09355499
+        ]
+      },
+      "dimensions_m": [
+        1.0205998,
+        2.1200166,
+        0.18710998
+      ],
+      "sha256": "cf05e165ea26dbbeaab4dc6296c143ef5f5a001e2ab5af9cd4fd65739408317e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_floor_corner",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "interior",
+        "room",
+        "corner",
+        "tile"
+      ],
+      "description": "Square floor corner piece",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/floorCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.5775,
+          1.1843858e-17,
+          0.5775
+        ]
+      },
+      "dimensions_m": [
+        1.155,
+        0.105,
+        1.155
+      ],
+      "sha256": "7a3ed4473bd7dc71a7fac74a77c548412ed01caf9fd21be605bc8bbda824f8ff",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_floor_corner_round",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "interior",
+        "room",
+        "corner",
+        "round",
+        "tile"
+      ],
+      "description": "Floor piece with a rounded corner",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/floorCornerRound.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.5775,
+          -0.0,
+          0.5775
+        ]
+      },
+      "dimensions_m": [
+        1.155,
+        0.105,
+        1.155
+      ],
+      "sha256": "d9d5392ecff520a263dd7e5b77e733da125f866002311ea65572731d90fb8990",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_floor_full",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "interior",
+        "room",
+        "full",
+        "tile"
+      ],
+      "description": "Full floor tile",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/floorFull.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.05,
+          -0.0,
+          1.05
+        ]
+      },
+      "dimensions_m": [
+        2.1,
+        0.105,
+        2.1
+      ],
+      "sha256": "99fc5df646d8dc605d6fe35001fe5b15bb7b269cc5c65f4f7793fbc76ff3d822",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_floor_half",
+      "kind": "prop",
+      "tags": [
+        "floor",
+        "interior",
+        "room",
+        "half",
+        "tile"
+      ],
+      "description": "Half-size floor tile",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/floorHalf.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.525,
+          -0.0,
+          1.05
+        ]
+      },
+      "dimensions_m": [
+        1.05,
+        0.105,
+        2.1
+      ],
+      "sha256": "8cf16d67b8185f6c28f957458da92a337f0949d2e127df9a50b53ea5e8894673",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_paneling",
+      "kind": "prop",
+      "tags": [
+        "paneling",
+        "panel",
+        "wall",
+        "interior",
+        "wood",
+        "wooden"
+      ],
+      "description": "Wall paneling strip",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/paneling.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.525,
+          -0.0,
+          -0.0315
+        ]
+      },
+      "dimensions_m": [
+        1.05,
+        1.2490082,
+        0.063
+      ],
+      "sha256": "69234bb71f54b0241ef6b78c3c7aa8aa855aae745475645f9adec4895296a96c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_stairs",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "interior",
+        "closed"
+      ],
+      "description": "Straight staircase with closed sides",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/stairs.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.9146065,
+          -2.5870409e-15,
+          0.8294999
+        ]
+      },
+      "dimensions_m": [
+        3.829213,
+        2.8130164,
+        1.6589998
+      ],
+      "sha256": "b442f997583e417fcb32ec89470ecc441b0556f416d3afe00e3f18c806e556a0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_stairs_corner",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "interior",
+        "corner"
+      ],
+      "description": "Staircase with a corner turn",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/stairsCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -2.2066681,
+          -0.0,
+          1.4970841
+        ]
+      },
+      "dimensions_m": [
+        3.724752,
+        2.8130164,
+        2.9941683
+      ],
+      "sha256": "250d3c51e10fa250c30954b8a3d6bb0d011362be34ba85a50f5bebdd4184e0dc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_stairs_open",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "interior",
+        "open"
+      ],
+      "description": "Straight open staircase",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/stairsOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.9146065,
+          -1.3259422e-14,
+          0.8294999
+        ]
+      },
+      "dimensions_m": [
+        3.829213,
+        2.8130164,
+        1.6589998
+      ],
+      "sha256": "cbfe1dc9fd66f1375f9c79ccff7069923655238fdf49c7c366653d17632453a5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_stairs_open_single",
+      "kind": "prop",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "interior",
+        "open",
+        "single"
+      ],
+      "description": "Single step of an open staircase",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/stairsOpenSingle.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.9146065,
+          -1.96082e-14,
+          0.8294999
+        ]
+      },
+      "dimensions_m": [
+        3.829213,
+        2.8130164,
+        1.6589998
+      ],
+      "sha256": "97172c18eff61b844cfa871da32b6c639230adf20901188f378926861e7610de",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_wall",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "plain"
+      ],
+      "description": "Plain interior wall segment",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/wall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.05,
+          -0.0,
+          0.0525
+        ]
+      },
+      "dimensions_m": [
+        2.1,
+        2.7080164,
+        0.105
+      ],
+      "sha256": "69273d5d623bddfce41d12d4e5eeb5621ea04f1edcbd8f35c00a60c2fd3258b7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_wall_corner",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "corner"
+      ],
+      "description": "Square interior wall corner",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/wallCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.5775,
+          1.8950173e-16,
+          0.5775
+        ]
+      },
+      "dimensions_m": [
+        1.155,
+        2.7080164,
+        1.155
+      ],
+      "sha256": "0e6521caee1f9282784c52e0f651084e49f575b091ad97bf25540b8049757aef",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_wall_corner_round",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "corner",
+        "round",
+        "rounded"
+      ],
+      "description": "Rounded interior wall corner",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/wallCornerRond.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.5775,
+          -0.0,
+          0.5775
+        ]
+      },
+      "dimensions_m": [
+        1.155,
+        2.7080164,
+        1.155
+      ],
+      "sha256": "33e87dd846335dca5fce8a0e242225bb97d4a7b47c3ae84df33ba97fe1da33bf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_wall_doorway",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "doorway",
+        "door",
+        "opening"
+      ],
+      "description": "Interior wall segment with a door opening",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/wallDoorway.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.05,
+          -0.0,
+          0.052500002
+        ]
+      },
+      "dimensions_m": [
+        2.1,
+        2.7080164,
+        0.18710999
+      ],
+      "sha256": "a55be1da05aa80c74749d0c38bd093fa5e2b1eaf21cbc9a7c3a0e6fbcfbe38e2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_wall_doorway_wide",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "doorway",
+        "door",
+        "opening",
+        "wide"
+      ],
+      "description": "Interior wall segment with a wide door opening",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/wallDoorwayWide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.05,
+          4.487584e-16,
+          0.052500002
+        ]
+      },
+      "dimensions_m": [
+        2.1,
+        2.7080164,
+        0.18710999
+      ],
+      "sha256": "877af5b239f31f12027e3cec92aa26e97d511e1ae8673a8e3d7d13302d33edf3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_wall_half",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "half",
+        "low"
+      ],
+      "description": "Half-height interior wall",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/wallHalf.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -0.525,
+          -0.0,
+          0.0525
+        ]
+      },
+      "dimensions_m": [
+        1.05,
+        2.7080164,
+        0.105
+      ],
+      "sha256": "24db9f126891b48b443dcfa9f80d79e4321c8780aede83fb6d8f384b3d4eb35f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_wall_window",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "window",
+        "glass"
+      ],
+      "description": "Interior wall segment with a window",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/wallWindow.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.05,
+          -0.0,
+          0.052500002
+        ]
+      },
+      "dimensions_m": [
+        2.1,
+        2.7080164,
+        0.18710999
+      ],
+      "sha256": "166a10fddb8a78d942bc2791186913f7015dfee8501d20efd7a7b8f196fc5c3e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    },
+    {
+      "id": "structure/interior_wall_window_slide",
+      "kind": "prop",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "window",
+        "sliding",
+        "slide",
+        "glass"
+      ],
+      "description": "Interior wall segment with a sliding window",
+      "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/wallWindowSlide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 2.1,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [
+          -1.05,
+          -0.0,
+          0.052500002
+        ]
+      },
+      "dimensions_m": [
+        2.1,
+        2.7080164,
+        0.18710999
+      ],
+      "sha256": "33e51d7ee74f13de318e419b0ebfb31fe7f6e9fd37050f13aa9347641b49376a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Furniture Kit",
+        "source_url": "https://kenney.nl/assets/furniture-kit"
+      }
+    }
+  ]
 }

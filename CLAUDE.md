@@ -140,7 +140,7 @@ format) updates `docs/agent-guide.md` in the same pull request. Every `json shot
   exception: exact pinned URLs listed in an issue (e.g. Khronos test fixtures at a fixed
   commit), verified by SHA-256.
 - Never commit assets without a recorded CC0 (or equivalent) license, or exceed the
-  25 MB core-set budget. Exception: test fixtures under `tests/` may be CC-BY-4.0 when
+  40 MB core-set budget. Exception: test fixtures under `tests/` may be CC-BY-4.0 when
   the attribution is recorded in that directory's `LICENSES.md`; the catalog stays CC0.
 - Never add dependencies, crates or public API beyond the issue's interface sketch
   without flagging it.

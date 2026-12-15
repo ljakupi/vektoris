@@ -391,17 +391,14 @@ fn png_missing_from_dependencies_is_undeclared() {
     );
 }
 
-// AC5: the repository's committed index.json (no `dependencies` fields) loads, verifies
-// clean as before, and re-serialises byte-identically. Regression guard named by the issue.
+// AC5: the repository's committed index.json loads, verifies clean, and re-serialises
+// byte-identically. Since #18 it carries `dependencies` (the City Kit Suburban
+// `colormap.png`). Regression guard named by the issue.
 #[test]
 fn committed_index_loads_verifies_and_reserialises_identically() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../catalog");
     let bytes = std::fs::read(root.join("index.json")).expect("read committed index.json");
     let text = String::from_utf8(bytes).expect("UTF-8");
-    assert!(
-        !text.contains("\"dependencies\""),
-        "committed index has none"
-    );
     let catalog = match Catalog::load(&root) {
         Ok(c) => c,
         Err(e) => panic!("committed catalog does not load: {e}"),

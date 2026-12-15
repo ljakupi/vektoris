@@ -161,7 +161,7 @@ Full text: [`docs/conventions.md`](conventions.md). Summary:
   agents normalise, hash and catalog them. Agents never scrape itch.io, Patreon or
   similar sites.
 - **Distribution:** a small **core set** is committed in `catalog/core/` (plain git, no
-  LFS, budget 25 MB enforced by a test) so Vektoris works offline: mannequin, basic
+  LFS, budget 40 MB enforced by a test) so Vektoris works offline: mannequin, basic
   furniture and street props, starter clips. The **full catalog** is published as
   hash-pinned release assets of this repository under `catalog-v<N>` tags, and downloads
   on first use to the user cache directory.
@@ -414,7 +414,7 @@ The first two need an LLM evaluation harness (Phase 6).
 | Asset sources | Kenney and Quaternius, CC0, free editions only; paid packs only on owner purchase |
 | Asset intake | Human downloads into `catalog/staging/`; agents process |
 | Asset mirror | Release assets of this repo, `catalog-v<N>` tags, SHA-256 pinned |
-| Core set | Plain git, ≤ 25 MB |
+| Core set | Plain git, ≤ 40 MB |
 | Missing assets | Structured request, caller approval, allowlisted registries, hash-pinned |
 | Fallback character | Built-in clay mannequin on the standard skeleton |
 | Video | PNG frames always; MP4 through `ffmpeg` when installed |

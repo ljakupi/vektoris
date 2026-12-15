@@ -1,0 +1,1732 @@
+{
+  "pack": "kenney_furniture_kit",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "Furniture Kit",
+    "source_url": "https://kenney.nl/assets/furniture-kit"
+  },
+  "normalize": {
+    "scale": 2.1,
+    "up": "+y",
+    "forward": "+z"
+  },
+  "files": [
+    {
+      "path": "Models/GLTF format/bathroomCabinet.glb",
+      "id": "furniture/bathroom_cabinet",
+      "tags": [
+        "bathroom",
+        "cabinet",
+        "storage",
+        "wall",
+        "cupboard",
+        "white"
+      ],
+      "description": "Bathroom wall cabinet with a door"
+    },
+    {
+      "path": "Models/GLTF format/bathroomCabinetDrawer.glb",
+      "id": "furniture/bathroom_cabinet_drawer",
+      "tags": [
+        "bathroom",
+        "cabinet",
+        "drawer",
+        "storage",
+        "vanity"
+      ],
+      "description": "Bathroom cabinet with a drawer instead of a door"
+    },
+    {
+      "path": "Models/GLTF format/bathroomMirror.glb",
+      "id": "furniture/bathroom_mirror",
+      "tags": [
+        "bathroom",
+        "mirror",
+        "wall",
+        "glass"
+      ],
+      "description": "Rectangular bathroom wall mirror"
+    },
+    {
+      "path": "Models/GLTF format/bathroomSink.glb",
+      "id": "furniture/bathroom_sink",
+      "tags": [
+        "bathroom",
+        "sink",
+        "basin",
+        "washbasin",
+        "round"
+      ],
+      "description": "Round bathroom sink on a base"
+    },
+    {
+      "path": "Models/GLTF format/bathroomSinkSquare.glb",
+      "id": "furniture/bathroom_sink_square",
+      "tags": [
+        "bathroom",
+        "sink",
+        "basin",
+        "washbasin",
+        "square"
+      ],
+      "description": "Square bathroom sink on a base"
+    },
+    {
+      "path": "Models/GLTF format/bathtub.glb",
+      "id": "furniture/bathtub",
+      "tags": [
+        "bathtub",
+        "bath",
+        "tub",
+        "bathroom"
+      ],
+      "description": "Bathtub for a bathroom"
+    },
+    {
+      "path": "Models/GLTF format/bear.glb",
+      "id": "furniture/teddy_bear",
+      "tags": [
+        "teddy",
+        "bear",
+        "toy",
+        "stuffed",
+        "bedroom",
+        "kids"
+      ],
+      "description": "Teddy bear toy"
+    },
+    {
+      "path": "Models/GLTF format/bedBunk.glb",
+      "id": "furniture/bed_bunk",
+      "tags": [
+        "bed",
+        "bunk",
+        "bunkbed",
+        "bedroom",
+        "kids"
+      ],
+      "description": "Bunk bed with two single mattresses"
+    },
+    {
+      "path": "Models/GLTF format/bedDouble.glb",
+      "id": "furniture/bed_double",
+      "tags": [
+        "bed",
+        "double",
+        "bedroom",
+        "mattress",
+        "sleep"
+      ],
+      "description": "Double bed with mattress and pillows"
+    },
+    {
+      "path": "Models/GLTF format/bedSingle.glb",
+      "id": "furniture/bed_single",
+      "tags": [
+        "bed",
+        "single",
+        "bedroom",
+        "mattress",
+        "sleep"
+      ],
+      "description": "Single bed with mattress and pillow"
+    },
+    {
+      "path": "Models/GLTF format/bench.glb",
+      "id": "furniture/bench",
+      "tags": [
+        "bench",
+        "seat",
+        "wood",
+        "wooden",
+        "hallway"
+      ],
+      "description": "Plain wooden bench without cushion"
+    },
+    {
+      "path": "Models/GLTF format/benchCushion.glb",
+      "id": "furniture/bench_cushion",
+      "tags": [
+        "bench",
+        "seat",
+        "cushion",
+        "cushioned",
+        "hallway"
+      ],
+      "description": "Bench with a cushion on the seat"
+    },
+    {
+      "path": "Models/GLTF format/benchCushionLow.glb",
+      "id": "furniture/bench_cushion_low",
+      "tags": [
+        "bench",
+        "seat",
+        "cushion",
+        "low",
+        "hallway"
+      ],
+      "description": "Low bench with a cushion on the seat"
+    },
+    {
+      "path": "Models/GLTF format/bookcaseClosed.glb",
+      "id": "furniture/bookcase_closed",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "closed",
+        "living",
+        "office"
+      ],
+      "description": "Tall closed bookcase with a back panel"
+    },
+    {
+      "path": "Models/GLTF format/bookcaseClosedDoors.glb",
+      "id": "furniture/bookcase_closed_doors",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "closed",
+        "doors",
+        "cabinet"
+      ],
+      "description": "Closed bookcase with doors on the lower part"
+    },
+    {
+      "path": "Models/GLTF format/bookcaseClosedWide.glb",
+      "id": "furniture/bookcase_closed_wide",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "closed",
+        "wide"
+      ],
+      "description": "Wide closed bookcase"
+    },
+    {
+      "path": "Models/GLTF format/bookcaseOpen.glb",
+      "id": "furniture/bookcase_open",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "open",
+        "living",
+        "office"
+      ],
+      "description": "Tall open bookcase without a back panel"
+    },
+    {
+      "path": "Models/GLTF format/bookcaseOpenLow.glb",
+      "id": "furniture/bookcase_open_low",
+      "tags": [
+        "bookcase",
+        "bookshelf",
+        "shelf",
+        "open",
+        "low"
+      ],
+      "description": "Low open bookcase"
+    },
+    {
+      "path": "Models/GLTF format/books.glb",
+      "id": "furniture/books",
+      "tags": [
+        "books",
+        "book",
+        "stack",
+        "shelf",
+        "decor"
+      ],
+      "description": "Small stack of books"
+    },
+    {
+      "path": "Models/GLTF format/cabinetBed.glb",
+      "id": "furniture/cabinet_bed",
+      "tags": [
+        "cabinet",
+        "bedside",
+        "nightstand",
+        "bedroom",
+        "storage"
+      ],
+      "description": "Bedside cabinet for a bedroom"
+    },
+    {
+      "path": "Models/GLTF format/cabinetBedDrawer.glb",
+      "id": "furniture/cabinet_bed_drawer",
+      "tags": [
+        "cabinet",
+        "bedside",
+        "nightstand",
+        "drawer",
+        "bedroom"
+      ],
+      "description": "Bedside cabinet with a drawer"
+    },
+    {
+      "path": "Models/GLTF format/cabinetBedDrawerTable.glb",
+      "id": "furniture/cabinet_bed_drawer_table",
+      "tags": [
+        "cabinet",
+        "bedside",
+        "nightstand",
+        "drawer",
+        "table",
+        "bedroom"
+      ],
+      "description": "Bedside table with a drawer and an open top"
+    },
+    {
+      "path": "Models/GLTF format/cabinetTelevision.glb",
+      "id": "furniture/cabinet_television",
+      "tags": [
+        "cabinet",
+        "television",
+        "tv",
+        "stand",
+        "sideboard",
+        "living"
+      ],
+      "description": "Low cabinet that holds a television"
+    },
+    {
+      "path": "Models/GLTF format/cabinetTelevisionDoors.glb",
+      "id": "furniture/cabinet_television_doors",
+      "tags": [
+        "cabinet",
+        "television",
+        "tv",
+        "stand",
+        "doors",
+        "sideboard",
+        "living"
+      ],
+      "description": "Television cabinet with doors"
+    },
+    {
+      "path": "Models/GLTF format/cardboardBoxClosed.glb",
+      "id": "furniture/cardboard_box_closed",
+      "tags": [
+        "box",
+        "cardboard",
+        "closed",
+        "package",
+        "carton"
+      ],
+      "description": "Closed cardboard box"
+    },
+    {
+      "path": "Models/GLTF format/cardboardBoxOpen.glb",
+      "id": "furniture/cardboard_box_open",
+      "tags": [
+        "box",
+        "cardboard",
+        "open",
+        "package",
+        "carton"
+      ],
+      "description": "Open cardboard box with flaps"
+    },
+    {
+      "path": "Models/GLTF format/ceilingFan.glb",
+      "id": "furniture/ceiling_fan",
+      "tags": [
+        "ceiling",
+        "fan",
+        "ventilator",
+        "living",
+        "bedroom"
+      ],
+      "description": "Ceiling fan with blades"
+    },
+    {
+      "path": "Models/GLTF format/chair.glb",
+      "id": "furniture/chair",
+      "tags": [
+        "chair",
+        "seat",
+        "wood",
+        "wooden",
+        "dining",
+        "kitchen"
+      ],
+      "description": "Plain wooden chair with a backrest"
+    },
+    {
+      "path": "Models/GLTF format/chairCushion.glb",
+      "id": "furniture/chair_cushion",
+      "tags": [
+        "chair",
+        "seat",
+        "cushion",
+        "cushioned",
+        "dining",
+        "kitchen"
+      ],
+      "description": "Wooden chair with a seat cushion"
+    },
+    {
+      "path": "Models/GLTF format/chairDesk.glb",
+      "id": "furniture/chair_desk",
+      "tags": [
+        "chair",
+        "desk",
+        "office",
+        "swivel",
+        "seat"
+      ],
+      "description": "Office chair for a desk"
+    },
+    {
+      "path": "Models/GLTF format/chairModernCushion.glb",
+      "id": "furniture/chair_modern_cushion",
+      "tags": [
+        "chair",
+        "seat",
+        "modern",
+        "cushion",
+        "dining"
+      ],
+      "description": "Modern chair with a cushion"
+    },
+    {
+      "path": "Models/GLTF format/chairModernFrameCushion.glb",
+      "id": "furniture/chair_modern_frame_cushion",
+      "tags": [
+        "chair",
+        "seat",
+        "modern",
+        "frame",
+        "cushion",
+        "dining"
+      ],
+      "description": "Modern chair with a metal frame and a cushion"
+    },
+    {
+      "path": "Models/GLTF format/chairRounded.glb",
+      "id": "furniture/chair_rounded",
+      "tags": [
+        "chair",
+        "seat",
+        "rounded",
+        "round",
+        "dining"
+      ],
+      "description": "Chair with a rounded backrest"
+    },
+    {
+      "path": "Models/GLTF format/coatRack.glb",
+      "id": "furniture/coat_rack",
+      "tags": [
+        "coat",
+        "rack",
+        "hanger",
+        "hallway",
+        "wall"
+      ],
+      "description": "Wall-mounted coat rack"
+    },
+    {
+      "path": "Models/GLTF format/coatRackStanding.glb",
+      "id": "furniture/coat_rack_standing",
+      "tags": [
+        "coat",
+        "rack",
+        "hanger",
+        "standing",
+        "hallway"
+      ],
+      "description": "Free-standing coat rack"
+    },
+    {
+      "path": "Models/GLTF format/computerKeyboard.glb",
+      "id": "furniture/computer_keyboard",
+      "tags": [
+        "computer",
+        "keyboard",
+        "office",
+        "desk"
+      ],
+      "description": "Computer keyboard"
+    },
+    {
+      "path": "Models/GLTF format/computerMouse.glb",
+      "id": "furniture/computer_mouse",
+      "tags": [
+        "computer",
+        "mouse",
+        "office",
+        "desk"
+      ],
+      "description": "Computer mouse"
+    },
+    {
+      "path": "Models/GLTF format/computerScreen.glb",
+      "id": "furniture/computer_screen",
+      "tags": [
+        "computer",
+        "screen",
+        "monitor",
+        "display",
+        "office",
+        "desk"
+      ],
+      "description": "Computer monitor on a stand"
+    },
+    {
+      "path": "Models/GLTF format/desk.glb",
+      "id": "furniture/desk",
+      "tags": [
+        "desk",
+        "table",
+        "office",
+        "work",
+        "study",
+        "wood",
+        "wooden"
+      ],
+      "description": "Wooden desk with legs"
+    },
+    {
+      "path": "Models/GLTF format/deskCorner.glb",
+      "id": "furniture/desk_corner",
+      "tags": [
+        "desk",
+        "table",
+        "corner",
+        "office",
+        "work",
+        "study"
+      ],
+      "description": "Corner desk for an office"
+    },
+    {
+      "path": "Models/GLTF format/doorway.glb",
+      "id": "structure/interior_doorway",
+      "tags": [
+        "doorway",
+        "door",
+        "frame",
+        "opening",
+        "interior"
+      ],
+      "description": "Doorway frame without a door"
+    },
+    {
+      "path": "Models/GLTF format/doorwayFront.glb",
+      "id": "structure/interior_doorway_front",
+      "tags": [
+        "doorway",
+        "door",
+        "frame",
+        "front",
+        "entrance",
+        "interior"
+      ],
+      "description": "Front doorway with a door"
+    },
+    {
+      "path": "Models/GLTF format/doorwayOpen.glb",
+      "id": "structure/interior_doorway_open",
+      "tags": [
+        "doorway",
+        "door",
+        "frame",
+        "open",
+        "opening",
+        "interior"
+      ],
+      "description": "Doorway with an open door"
+    },
+    {
+      "path": "Models/GLTF format/dryer.glb",
+      "id": "furniture/dryer",
+      "tags": [
+        "dryer",
+        "tumble",
+        "laundry",
+        "appliance",
+        "washer"
+      ],
+      "description": "Clothes dryer appliance"
+    },
+    {
+      "path": "Models/GLTF format/floorCorner.glb",
+      "id": "structure/interior_floor_corner",
+      "tags": [
+        "floor",
+        "interior",
+        "room",
+        "corner",
+        "tile"
+      ],
+      "description": "Square floor corner piece"
+    },
+    {
+      "path": "Models/GLTF format/floorCornerRound.glb",
+      "id": "structure/interior_floor_corner_round",
+      "tags": [
+        "floor",
+        "interior",
+        "room",
+        "corner",
+        "round",
+        "tile"
+      ],
+      "description": "Floor piece with a rounded corner"
+    },
+    {
+      "path": "Models/GLTF format/floorFull.glb",
+      "id": "structure/interior_floor_full",
+      "tags": [
+        "floor",
+        "interior",
+        "room",
+        "full",
+        "tile"
+      ],
+      "description": "Full floor tile"
+    },
+    {
+      "path": "Models/GLTF format/floorHalf.glb",
+      "id": "structure/interior_floor_half",
+      "tags": [
+        "floor",
+        "interior",
+        "room",
+        "half",
+        "tile"
+      ],
+      "description": "Half-size floor tile"
+    },
+    {
+      "path": "Models/GLTF format/hoodLarge.glb",
+      "id": "furniture/hood_large",
+      "tags": [
+        "hood",
+        "cooker",
+        "extractor",
+        "kitchen",
+        "large"
+      ],
+      "description": "Large kitchen extractor hood"
+    },
+    {
+      "path": "Models/GLTF format/hoodModern.glb",
+      "id": "furniture/hood_modern",
+      "tags": [
+        "hood",
+        "cooker",
+        "extractor",
+        "kitchen",
+        "modern"
+      ],
+      "description": "Modern kitchen extractor hood"
+    },
+    {
+      "path": "Models/GLTF format/kitchenBar.glb",
+      "id": "furniture/kitchen_bar",
+      "tags": [
+        "kitchen",
+        "bar",
+        "counter",
+        "island"
+      ],
+      "description": "Kitchen bar counter section"
+    },
+    {
+      "path": "Models/GLTF format/kitchenBarEnd.glb",
+      "id": "furniture/kitchen_bar_end",
+      "tags": [
+        "kitchen",
+        "bar",
+        "counter",
+        "island",
+        "end"
+      ],
+      "description": "End piece of a kitchen bar counter"
+    },
+    {
+      "path": "Models/GLTF format/kitchenBlender.glb",
+      "id": "furniture/kitchen_blender",
+      "tags": [
+        "kitchen",
+        "blender",
+        "appliance",
+        "countertop"
+      ],
+      "description": "Kitchen blender"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCabinet.glb",
+      "id": "furniture/kitchen_cabinet",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "counter",
+        "base"
+      ],
+      "description": "Kitchen base cabinet with a worktop"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCabinetCornerInner.glb",
+      "id": "furniture/kitchen_cabinet_corner_inner",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "corner",
+        "inner"
+      ],
+      "description": "Inner corner kitchen base cabinet"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCabinetCornerRound.glb",
+      "id": "furniture/kitchen_cabinet_corner_round",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "corner",
+        "round"
+      ],
+      "description": "Round outer corner kitchen base cabinet"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCabinetDrawer.glb",
+      "id": "furniture/kitchen_cabinet_drawer",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "drawer",
+        "counter"
+      ],
+      "description": "Kitchen base cabinet with drawers"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCabinetUpper.glb",
+      "id": "furniture/kitchen_cabinet_upper",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "upper",
+        "wall"
+      ],
+      "description": "Kitchen wall cabinet"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCabinetUpperCorner.glb",
+      "id": "furniture/kitchen_cabinet_upper_corner",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "upper",
+        "wall",
+        "corner"
+      ],
+      "description": "Corner kitchen wall cabinet"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCabinetUpperDouble.glb",
+      "id": "furniture/kitchen_cabinet_upper_double",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "upper",
+        "wall",
+        "double"
+      ],
+      "description": "Double-width kitchen wall cabinet"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCabinetUpperLow.glb",
+      "id": "furniture/kitchen_cabinet_upper_low",
+      "tags": [
+        "kitchen",
+        "cabinet",
+        "cupboard",
+        "upper",
+        "wall",
+        "low"
+      ],
+      "description": "Low kitchen wall cabinet above a hood"
+    },
+    {
+      "path": "Models/GLTF format/kitchenCoffeeMachine.glb",
+      "id": "furniture/kitchen_coffee_machine",
+      "tags": [
+        "kitchen",
+        "coffee",
+        "machine",
+        "maker",
+        "appliance"
+      ],
+      "description": "Coffee machine for the kitchen counter"
+    },
+    {
+      "path": "Models/GLTF format/kitchenFridge.glb",
+      "id": "furniture/kitchen_fridge",
+      "tags": [
+        "kitchen",
+        "fridge",
+        "refrigerator",
+        "appliance"
+      ],
+      "description": "Standard free-standing kitchen fridge"
+    },
+    {
+      "path": "Models/GLTF format/kitchenFridgeBuiltIn.glb",
+      "id": "furniture/kitchen_fridge_built_in",
+      "tags": [
+        "kitchen",
+        "fridge",
+        "refrigerator",
+        "builtin",
+        "built",
+        "appliance"
+      ],
+      "description": "Built-in kitchen fridge"
+    },
+    {
+      "path": "Models/GLTF format/kitchenFridgeLarge.glb",
+      "id": "furniture/kitchen_fridge_large",
+      "tags": [
+        "kitchen",
+        "fridge",
+        "refrigerator",
+        "freezer",
+        "large",
+        "tall",
+        "appliance"
+      ],
+      "description": "Large tall fridge with a freezer"
+    },
+    {
+      "path": "Models/GLTF format/kitchenFridgeSmall.glb",
+      "id": "furniture/kitchen_fridge_small",
+      "tags": [
+        "kitchen",
+        "fridge",
+        "refrigerator",
+        "small",
+        "mini",
+        "appliance"
+      ],
+      "description": "Small under-counter fridge"
+    },
+    {
+      "path": "Models/GLTF format/kitchenMicrowave.glb",
+      "id": "furniture/kitchen_microwave",
+      "tags": [
+        "kitchen",
+        "microwave",
+        "oven",
+        "appliance"
+      ],
+      "description": "Microwave oven"
+    },
+    {
+      "path": "Models/GLTF format/kitchenSink.glb",
+      "id": "furniture/kitchen_sink",
+      "tags": [
+        "kitchen",
+        "sink",
+        "basin",
+        "counter",
+        "tap"
+      ],
+      "description": "Kitchen sink unit with a tap"
+    },
+    {
+      "path": "Models/GLTF format/kitchenStove.glb",
+      "id": "furniture/kitchen_stove",
+      "tags": [
+        "kitchen",
+        "stove",
+        "cooker",
+        "oven",
+        "appliance",
+        "gas"
+      ],
+      "description": "Kitchen stove with an oven"
+    },
+    {
+      "path": "Models/GLTF format/kitchenStoveElectric.glb",
+      "id": "furniture/kitchen_stove_electric",
+      "tags": [
+        "kitchen",
+        "stove",
+        "cooker",
+        "oven",
+        "electric",
+        "appliance"
+      ],
+      "description": "Electric kitchen stove with an oven"
+    },
+    {
+      "path": "Models/GLTF format/lampRoundFloor.glb",
+      "id": "furniture/lamp_round_floor",
+      "tags": [
+        "lamp",
+        "light",
+        "floor",
+        "round",
+        "standing"
+      ],
+      "description": "Round floor lamp"
+    },
+    {
+      "path": "Models/GLTF format/lampRoundTable.glb",
+      "id": "furniture/lamp_round_table",
+      "tags": [
+        "lamp",
+        "light",
+        "table",
+        "round",
+        "desk"
+      ],
+      "description": "Round table lamp"
+    },
+    {
+      "path": "Models/GLTF format/lampSquareCeiling.glb",
+      "id": "furniture/lamp_square_ceiling",
+      "tags": [
+        "lamp",
+        "light",
+        "ceiling",
+        "square"
+      ],
+      "description": "Square ceiling lamp"
+    },
+    {
+      "path": "Models/GLTF format/lampSquareFloor.glb",
+      "id": "furniture/lamp_square_floor",
+      "tags": [
+        "lamp",
+        "light",
+        "floor",
+        "square",
+        "standing"
+      ],
+      "description": "Square floor lamp"
+    },
+    {
+      "path": "Models/GLTF format/lampSquareTable.glb",
+      "id": "furniture/lamp_square_table",
+      "tags": [
+        "lamp",
+        "light",
+        "table",
+        "square",
+        "desk"
+      ],
+      "description": "Square table lamp"
+    },
+    {
+      "path": "Models/GLTF format/lampWall.glb",
+      "id": "furniture/lamp_wall",
+      "tags": [
+        "lamp",
+        "light",
+        "wall"
+      ],
+      "description": "Wall-mounted lamp"
+    },
+    {
+      "path": "Models/GLTF format/laptop.glb",
+      "id": "furniture/laptop",
+      "tags": [
+        "laptop",
+        "computer",
+        "notebook",
+        "office",
+        "desk"
+      ],
+      "description": "Open laptop computer"
+    },
+    {
+      "path": "Models/GLTF format/loungeChair.glb",
+      "id": "furniture/lounge_chair",
+      "tags": [
+        "lounge",
+        "chair",
+        "armchair",
+        "seat",
+        "living"
+      ],
+      "description": "Lounge armchair"
+    },
+    {
+      "path": "Models/GLTF format/loungeChairRelax.glb",
+      "id": "furniture/lounge_chair_relax",
+      "tags": [
+        "lounge",
+        "chair",
+        "armchair",
+        "relax",
+        "recliner",
+        "living"
+      ],
+      "description": "Relaxing lounge armchair with a reclined back"
+    },
+    {
+      "path": "Models/GLTF format/loungeDesignChair.glb",
+      "id": "furniture/lounge_design_chair",
+      "tags": [
+        "lounge",
+        "chair",
+        "armchair",
+        "design",
+        "modern",
+        "living"
+      ],
+      "description": "Design lounge armchair with a slim frame"
+    },
+    {
+      "path": "Models/GLTF format/loungeDesignSofa.glb",
+      "id": "furniture/lounge_design_sofa",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "design",
+        "modern",
+        "living"
+      ],
+      "description": "Design sofa with a slim frame"
+    },
+    {
+      "path": "Models/GLTF format/loungeDesignSofaCorner.glb",
+      "id": "furniture/lounge_design_sofa_corner",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "design",
+        "modern",
+        "corner",
+        "living"
+      ],
+      "description": "Corner piece of the design sofa"
+    },
+    {
+      "path": "Models/GLTF format/loungeSofa.glb",
+      "id": "furniture/lounge_sofa",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "seat",
+        "living"
+      ],
+      "description": "Three-seat lounge sofa"
+    },
+    {
+      "path": "Models/GLTF format/loungeSofaCorner.glb",
+      "id": "furniture/lounge_sofa_corner",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "corner",
+        "living"
+      ],
+      "description": "Corner piece of the lounge sofa"
+    },
+    {
+      "path": "Models/GLTF format/loungeSofaLong.glb",
+      "id": "furniture/lounge_sofa_long",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "long",
+        "living"
+      ],
+      "description": "Long lounge sofa"
+    },
+    {
+      "path": "Models/GLTF format/loungeSofaOttoman.glb",
+      "id": "furniture/lounge_sofa_ottoman",
+      "tags": [
+        "lounge",
+        "sofa",
+        "couch",
+        "ottoman",
+        "footstool",
+        "pouf",
+        "living"
+      ],
+      "description": "Ottoman that goes with the lounge sofa"
+    },
+    {
+      "path": "Models/GLTF format/paneling.glb",
+      "id": "structure/interior_paneling",
+      "tags": [
+        "paneling",
+        "panel",
+        "wall",
+        "interior",
+        "wood",
+        "wooden"
+      ],
+      "description": "Wall paneling strip"
+    },
+    {
+      "path": "Models/GLTF format/pillow.glb",
+      "id": "furniture/pillow",
+      "tags": [
+        "pillow",
+        "cushion",
+        "bedroom",
+        "sofa"
+      ],
+      "description": "Square pillow"
+    },
+    {
+      "path": "Models/GLTF format/pillowBlue.glb",
+      "id": "furniture/pillow_blue",
+      "tags": [
+        "pillow",
+        "cushion",
+        "blue",
+        "bedroom",
+        "sofa"
+      ],
+      "description": "Square blue pillow"
+    },
+    {
+      "path": "Models/GLTF format/pillowBlueLong.glb",
+      "id": "furniture/pillow_blue_long",
+      "tags": [
+        "pillow",
+        "cushion",
+        "blue",
+        "long",
+        "bedroom",
+        "sofa"
+      ],
+      "description": "Long blue pillow"
+    },
+    {
+      "path": "Models/GLTF format/pillowLong.glb",
+      "id": "furniture/pillow_long",
+      "tags": [
+        "pillow",
+        "cushion",
+        "long",
+        "bedroom",
+        "sofa"
+      ],
+      "description": "Long pillow"
+    },
+    {
+      "path": "Models/GLTF format/plantSmall1.glb",
+      "id": "furniture/plant_small1",
+      "tags": [
+        "plant",
+        "small",
+        "potted",
+        "decor",
+        "green"
+      ],
+      "description": "Small potted plant, variant one"
+    },
+    {
+      "path": "Models/GLTF format/plantSmall2.glb",
+      "id": "furniture/plant_small2",
+      "tags": [
+        "plant",
+        "small",
+        "potted",
+        "decor",
+        "green"
+      ],
+      "description": "Small potted plant, variant two"
+    },
+    {
+      "path": "Models/GLTF format/plantSmall3.glb",
+      "id": "furniture/plant_small3",
+      "tags": [
+        "plant",
+        "small",
+        "potted",
+        "decor",
+        "green"
+      ],
+      "description": "Small potted plant, variant three"
+    },
+    {
+      "path": "Models/GLTF format/pottedPlant.glb",
+      "id": "furniture/potted_plant",
+      "tags": [
+        "plant",
+        "potted",
+        "pot",
+        "houseplant",
+        "decor",
+        "green"
+      ],
+      "description": "Large potted houseplant"
+    },
+    {
+      "path": "Models/GLTF format/radio.glb",
+      "id": "furniture/radio",
+      "tags": [
+        "radio",
+        "audio",
+        "music",
+        "stereo"
+      ],
+      "description": "Radio set for the living room shelf"
+    },
+    {
+      "path": "Models/GLTF format/rugDoormat.glb",
+      "id": "furniture/rug_doormat",
+      "tags": [
+        "rug",
+        "carpet",
+        "doormat",
+        "mat",
+        "entrance"
+      ],
+      "description": "Doormat for an entrance"
+    },
+    {
+      "path": "Models/GLTF format/rugRectangle.glb",
+      "id": "furniture/rug_rectangle",
+      "tags": [
+        "rug",
+        "carpet",
+        "rectangle",
+        "rectangular",
+        "mat"
+      ],
+      "description": "Rectangular rug"
+    },
+    {
+      "path": "Models/GLTF format/rugRound.glb",
+      "id": "furniture/rug_round",
+      "tags": [
+        "rug",
+        "carpet",
+        "round",
+        "circle",
+        "mat"
+      ],
+      "description": "Round rug for the floor of a room"
+    },
+    {
+      "path": "Models/GLTF format/rugRounded.glb",
+      "id": "furniture/rug_rounded",
+      "tags": [
+        "rug",
+        "carpet",
+        "rounded",
+        "mat"
+      ],
+      "description": "Rectangular rug with rounded corners"
+    },
+    {
+      "path": "Models/GLTF format/rugSquare.glb",
+      "id": "furniture/rug_square",
+      "tags": [
+        "rug",
+        "carpet",
+        "square",
+        "mat"
+      ],
+      "description": "Square rug"
+    },
+    {
+      "path": "Models/GLTF format/shower.glb",
+      "id": "furniture/shower",
+      "tags": [
+        "shower",
+        "bathroom",
+        "cabin",
+        "square"
+      ],
+      "description": "Square shower stall for a bathroom"
+    },
+    {
+      "path": "Models/GLTF format/showerRound.glb",
+      "id": "furniture/shower_round",
+      "tags": [
+        "shower",
+        "bathroom",
+        "cabin",
+        "round"
+      ],
+      "description": "Round shower stall for a bathroom"
+    },
+    {
+      "path": "Models/GLTF format/sideTable.glb",
+      "id": "furniture/side_table",
+      "tags": [
+        "side",
+        "table",
+        "end",
+        "small",
+        "living"
+      ],
+      "description": "Small side table"
+    },
+    {
+      "path": "Models/GLTF format/sideTableDrawers.glb",
+      "id": "furniture/side_table_drawers",
+      "tags": [
+        "side",
+        "table",
+        "end",
+        "drawer",
+        "drawers",
+        "small",
+        "living"
+      ],
+      "description": "Small side table with drawers"
+    },
+    {
+      "path": "Models/GLTF format/speaker.glb",
+      "id": "furniture/speaker",
+      "tags": [
+        "speaker",
+        "audio",
+        "music",
+        "hifi"
+      ],
+      "description": "Large loudspeaker"
+    },
+    {
+      "path": "Models/GLTF format/speakerSmall.glb",
+      "id": "furniture/speaker_small",
+      "tags": [
+        "speaker",
+        "audio",
+        "music",
+        "hifi",
+        "small"
+      ],
+      "description": "Small loudspeaker"
+    },
+    {
+      "path": "Models/GLTF format/stairs.glb",
+      "id": "structure/interior_stairs",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "interior",
+        "closed"
+      ],
+      "description": "Straight staircase with closed sides"
+    },
+    {
+      "path": "Models/GLTF format/stairsCorner.glb",
+      "id": "structure/interior_stairs_corner",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "interior",
+        "corner"
+      ],
+      "description": "Staircase with a corner turn"
+    },
+    {
+      "path": "Models/GLTF format/stairsOpen.glb",
+      "id": "structure/interior_stairs_open",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "interior",
+        "open"
+      ],
+      "description": "Straight open staircase"
+    },
+    {
+      "path": "Models/GLTF format/stairsOpenSingle.glb",
+      "id": "structure/interior_stairs_open_single",
+      "tags": [
+        "stairs",
+        "staircase",
+        "steps",
+        "interior",
+        "open",
+        "single"
+      ],
+      "description": "Single step of an open staircase"
+    },
+    {
+      "path": "Models/GLTF format/stoolBar.glb",
+      "id": "furniture/stool_bar",
+      "tags": [
+        "stool",
+        "bar",
+        "seat",
+        "round",
+        "kitchen"
+      ],
+      "description": "Round bar stool"
+    },
+    {
+      "path": "Models/GLTF format/stoolBarSquare.glb",
+      "id": "furniture/stool_bar_square",
+      "tags": [
+        "stool",
+        "bar",
+        "seat",
+        "square",
+        "kitchen"
+      ],
+      "description": "Square bar stool"
+    },
+    {
+      "path": "Models/GLTF format/table.glb",
+      "id": "furniture/table",
+      "tags": [
+        "table",
+        "dining",
+        "kitchen",
+        "wood",
+        "wooden",
+        "rectangular"
+      ],
+      "description": "Rectangular wooden dining table"
+    },
+    {
+      "path": "Models/GLTF format/tableCloth.glb",
+      "id": "furniture/table_cloth",
+      "tags": [
+        "table",
+        "dining",
+        "cloth",
+        "tablecloth",
+        "kitchen"
+      ],
+      "description": "Dining table covered with a tablecloth"
+    },
+    {
+      "path": "Models/GLTF format/tableCoffee.glb",
+      "id": "furniture/table_coffee",
+      "tags": [
+        "table",
+        "coffee",
+        "living",
+        "low",
+        "wood",
+        "wooden"
+      ],
+      "description": "Low coffee table"
+    },
+    {
+      "path": "Models/GLTF format/tableCoffeeGlass.glb",
+      "id": "furniture/table_coffee_glass",
+      "tags": [
+        "table",
+        "coffee",
+        "glass",
+        "living",
+        "low"
+      ],
+      "description": "Low coffee table with a glass top"
+    },
+    {
+      "path": "Models/GLTF format/tableCoffeeGlassSquare.glb",
+      "id": "furniture/table_coffee_glass_square",
+      "tags": [
+        "table",
+        "coffee",
+        "glass",
+        "square",
+        "living",
+        "low"
+      ],
+      "description": "Square coffee table with a glass top"
+    },
+    {
+      "path": "Models/GLTF format/tableCoffeeSquare.glb",
+      "id": "furniture/table_coffee_square",
+      "tags": [
+        "table",
+        "coffee",
+        "square",
+        "living",
+        "low"
+      ],
+      "description": "Square coffee table"
+    },
+    {
+      "path": "Models/GLTF format/tableCross.glb",
+      "id": "furniture/table_cross",
+      "tags": [
+        "table",
+        "dining",
+        "cross",
+        "legs",
+        "kitchen"
+      ],
+      "description": "Dining table with crossed legs"
+    },
+    {
+      "path": "Models/GLTF format/tableCrossCloth.glb",
+      "id": "furniture/table_cross_cloth",
+      "tags": [
+        "table",
+        "dining",
+        "cross",
+        "legs",
+        "cloth",
+        "tablecloth",
+        "kitchen"
+      ],
+      "description": "Crossed-leg dining table with a tablecloth"
+    },
+    {
+      "path": "Models/GLTF format/tableGlass.glb",
+      "id": "furniture/table_glass",
+      "tags": [
+        "table",
+        "dining",
+        "glass",
+        "kitchen"
+      ],
+      "description": "Dining table with a glass top"
+    },
+    {
+      "path": "Models/GLTF format/tableRound.glb",
+      "id": "furniture/table_round",
+      "tags": [
+        "table",
+        "dining",
+        "round",
+        "circle",
+        "kitchen"
+      ],
+      "description": "Round dining table"
+    },
+    {
+      "path": "Models/GLTF format/televisionAntenna.glb",
+      "id": "furniture/television_antenna",
+      "tags": [
+        "television",
+        "tv",
+        "antenna",
+        "retro",
+        "vintage",
+        "living"
+      ],
+      "description": "Television with a rooftop antenna"
+    },
+    {
+      "path": "Models/GLTF format/televisionModern.glb",
+      "id": "furniture/television_modern",
+      "tags": [
+        "television",
+        "tv",
+        "modern",
+        "flat",
+        "screen",
+        "living"
+      ],
+      "description": "Modern flat-screen television"
+    },
+    {
+      "path": "Models/GLTF format/televisionVintage.glb",
+      "id": "furniture/television_vintage",
+      "tags": [
+        "television",
+        "tv",
+        "vintage",
+        "retro",
+        "crt",
+        "living"
+      ],
+      "description": "Vintage television with a tube screen"
+    },
+    {
+      "path": "Models/GLTF format/toaster.glb",
+      "id": "furniture/toaster",
+      "tags": [
+        "toaster",
+        "kitchen",
+        "appliance",
+        "countertop"
+      ],
+      "description": "Toaster for the kitchen counter"
+    },
+    {
+      "path": "Models/GLTF format/toilet.glb",
+      "id": "furniture/toilet",
+      "tags": [
+        "toilet",
+        "wc",
+        "bathroom",
+        "round"
+      ],
+      "description": "Toilet with a round bowl"
+    },
+    {
+      "path": "Models/GLTF format/toiletSquare.glb",
+      "id": "furniture/toilet_square",
+      "tags": [
+        "toilet",
+        "wc",
+        "bathroom",
+        "square"
+      ],
+      "description": "Toilet with a square bowl"
+    },
+    {
+      "path": "Models/GLTF format/trashcan.glb",
+      "id": "furniture/trashcan",
+      "tags": [
+        "trash",
+        "trashcan",
+        "bin",
+        "garbage",
+        "waste",
+        "rubbish",
+        "can"
+      ],
+      "description": "Small trash can"
+    },
+    {
+      "path": "Models/GLTF format/wall.glb",
+      "id": "structure/interior_wall",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "plain"
+      ],
+      "description": "Plain interior wall segment"
+    },
+    {
+      "path": "Models/GLTF format/wallCorner.glb",
+      "id": "structure/interior_wall_corner",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "corner"
+      ],
+      "description": "Square interior wall corner"
+    },
+    {
+      "path": "Models/GLTF format/wallCornerRond.glb",
+      "id": "structure/interior_wall_corner_round",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "corner",
+        "round",
+        "rounded"
+      ],
+      "description": "Rounded interior wall corner"
+    },
+    {
+      "path": "Models/GLTF format/wallDoorway.glb",
+      "id": "structure/interior_wall_doorway",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "doorway",
+        "door",
+        "opening"
+      ],
+      "description": "Interior wall segment with a door opening"
+    },
+    {
+      "path": "Models/GLTF format/wallDoorwayWide.glb",
+      "id": "structure/interior_wall_doorway_wide",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "doorway",
+        "door",
+        "opening",
+        "wide"
+      ],
+      "description": "Interior wall segment with a wide door opening"
+    },
+    {
+      "path": "Models/GLTF format/wallHalf.glb",
+      "id": "structure/interior_wall_half",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "half",
+        "low"
+      ],
+      "description": "Half-height interior wall"
+    },
+    {
+      "path": "Models/GLTF format/wallWindow.glb",
+      "id": "structure/interior_wall_window",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "window",
+        "glass"
+      ],
+      "description": "Interior wall segment with a window"
+    },
+    {
+      "path": "Models/GLTF format/wallWindowSlide.glb",
+      "id": "structure/interior_wall_window_slide",
+      "tags": [
+        "wall",
+        "interior",
+        "room",
+        "window",
+        "sliding",
+        "slide",
+        "glass"
+      ],
+      "description": "Interior wall segment with a sliding window"
+    },
+    {
+      "path": "Models/GLTF format/washer.glb",
+      "id": "furniture/washer",
+      "tags": [
+        "washer",
+        "washing",
+        "machine",
+        "laundry",
+        "appliance"
+      ],
+      "description": "Front-loading washing machine"
+    },
+    {
+      "path": "Models/GLTF format/washerDryerStacked.glb",
+      "id": "furniture/washer_dryer_stacked",
+      "tags": [
+        "washer",
+        "dryer",
+        "washing",
+        "machine",
+        "laundry",
+        "stacked",
+        "appliance"
+      ],
+      "description": "Washing machine with a dryer stacked on top"
+    }
+  ]
+}
