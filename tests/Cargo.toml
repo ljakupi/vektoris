@@ -27,6 +27,10 @@ name = "agent_guide"
 path = "agent_guide.rs"
 
 [[test]]
+name = "conformance"
+path = "conformance.rs"
+
+[[test]]
 name = "e2e"
 path = "e2e/main.rs"
 
@@ -40,6 +44,7 @@ ron.workspace = true
 
 [dev-dependencies]
 vektoris-testkit.workspace = true
+sha2.workspace = true
 
 [lints]
 workspace = true
