@@ -193,6 +193,10 @@ impl Renderer {
 
     /// Renders `scene` from `view` (its camera is ignored).
     ///
+    /// An orthographic view leaves out room walls and ceilings that face the viewer
+    /// (`NodeRole::is_cut_away`, the near-wall cutaway), so the room's interior is
+    /// visible; a perspective view draws every node.
+    ///
     /// # Errors
     /// [`RenderError::InvalidSize`] if a side is 0 or above the device limit; other
     /// [`RenderError`]s for GPU failures.
@@ -268,7 +272,11 @@ impl Renderer {
         let resolve_view = resolve.create_view(&wgpu::TextureViewDescriptor::default());
 
         let background = LinearRgb::from(scene.background);
-        let items = scene.draw_list();
+        let mut items = scene.draw_list();
+        if let View::Orthographic(cam) = view {
+            let forward = cam.forward();
+            items.retain(|item| !scene.node(item.node).role.is_cut_away(&item.world, forward));
+        }
         let mut cache = MeshCache::default();
         let mut draws = Vec::with_capacity(items.len());
         for item in &items {

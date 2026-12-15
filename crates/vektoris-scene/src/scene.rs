@@ -5,7 +5,7 @@ use crate::lights::Lights;
 use vektoris_camera::Camera;
 use vektoris_core::color::Srgb8;
 use vektoris_core::geometry::Aabb;
-use vektoris_core::glam::{Mat4, Vec3};
+use vektoris_core::glam::{Mat3, Mat4, Vec3};
 use vektoris_core::mesh::Mesh;
 use vektoris_core::transform::Transform;
 
@@ -54,16 +54,42 @@ impl NodeRole {
     /// Outward normal in the node's local (room-local) space: North −Z, South +Z,
     /// East +X, West −X, Ceiling +Y; `None` for `Object`.
     pub fn outward_normal(self) -> Option<Vec3> {
-        todo!()
+        match self {
+            Self::Object => None,
+            Self::Wall(Wall::North) => Some(Vec3::NEG_Z),
+            Self::Wall(Wall::South) => Some(Vec3::Z),
+            Self::Wall(Wall::East) => Some(Vec3::X),
+            Self::Wall(Wall::West) => Some(Vec3::NEG_X),
+            Self::Ceiling => Some(Vec3::Y),
+        }
     }
 
     /// Whether an orthographic view looking along `forward` (world space) cuts this node
     /// away: its outward normal, transformed by the inverse-transpose of `world`'s upper
     /// 3×3 and normalised, has `dot(n, -forward.normalize()) > CUTAWAY_MIN_DOT`.
     /// `false` for `Object`, for a degenerate (zero) transformed normal and for a
-    /// zero or non-finite `forward`.
+    /// zero or non-finite `forward`. A mirrored `world` (negative determinant) is
+    /// handled: the cofactor matrix is `det · M⁻ᵀ`, so its sign is undone.
     pub fn is_cut_away(self, world: &Mat4, forward: Vec3) -> bool {
-        todo!()
+        let Some(local) = self.outward_normal() else {
+            return false;
+        };
+        let forward = forward.normalize_or_zero();
+        if forward == Vec3::ZERO || !forward.is_finite() {
+            return false;
+        }
+        let c0 = world.x_axis.truncate();
+        let c1 = world.y_axis.truncate();
+        let c2 = world.z_axis.truncate();
+        // Cofactor matrix columns; it equals det * inverse-transpose.
+        let cofactor = Mat3::from_cols(c1.cross(c2), c2.cross(c0), c0.cross(c1));
+        let det = c0.dot(c1.cross(c2));
+        let sign = if det < 0.0 { -1.0 } else { 1.0 };
+        let normal = (cofactor * local * sign).normalize_or_zero();
+        if normal == Vec3::ZERO || !normal.is_finite() {
+            return false;
+        }
+        normal.dot(-forward) > CUTAWAY_MIN_DOT
     }
 }
 
