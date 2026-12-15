@@ -13,8 +13,11 @@ pub enum CameraError {
         /// Which value is wrong and why.
         reason: &'static str,
     },
-    /// The look-at target coincides with the camera position (no view direction).
-    #[error("degenerate look-at: target equals camera position")]
+    /// No valid view direction: the look-at target coincides with the camera position, or
+    /// framing bounds have a non-finite component.
+    #[error(
+        "degenerate view: no valid view direction (target equals position) or non-finite bounds"
+    )]
     DegenerateLookAt,
     /// The output aspect ratio (width / height) is not finite and positive.
     #[error("invalid aspect ratio {aspect}")]

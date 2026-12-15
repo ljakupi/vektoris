@@ -1,5 +1,5 @@
-//! The previz mesh pass: draws a [`Scene`] from its camera with flat or clay shading,
-//! a depth buffer and 4× MSAA.
+//! The previz mesh pass: draws a [`Scene`] from a given [`View`] (`render` uses the
+//! scene camera) with flat or clay shading, a depth buffer and 4× MSAA.
 
 use vektoris_camera::View;
 use vektoris_core::color::{LinearRgb, Srgb8};

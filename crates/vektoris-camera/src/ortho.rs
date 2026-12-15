@@ -24,7 +24,7 @@ pub struct OrthoCamera {
 
 impl OrthoCamera {
     /// A top-down plan view of `bounds` (image right = +X, image up = −Z) for an output
-    /// aspect `w / h`, with `margin` (>= 1; smaller values are treated as 1).
+    /// aspect `w / h`, with `margin` (>= 1; smaller or non-finite values are treated as 1).
     ///
     /// # Errors
     /// [`CameraError::InvalidAspect`] for a non-finite or non-positive aspect;
@@ -41,7 +41,7 @@ impl OrthoCamera {
     }
 
     /// A side elevation of `bounds` seen from +X (image right = −Z, image up = +Y) for an
-    /// output aspect `w / h`, with `margin` (>= 1; smaller values are treated as 1).
+    /// output aspect `w / h`, with `margin` (>= 1; smaller or non-finite values are treated as 1).
     ///
     /// # Errors
     /// [`CameraError::InvalidAspect`] for a non-finite or non-positive aspect;
@@ -114,7 +114,12 @@ fn checked(bounds: &Aabb, aspect: f32) -> Result<(Vec3, Vec3), CameraError> {
 /// Half height fitting `vertical` metres of height and `horizontal` metres of width.
 fn half_height(vertical: f32, horizontal: f32, aspect: f32, margin: f32) -> f32 {
     let fit = (vertical / 2.0).max(horizontal / (2.0 * aspect));
-    (fit * margin.max(1.0)).max(MIN_HALF_HEIGHT_M)
+    (fit * if margin.is_finite() {
+        margin.max(1.0)
+    } else {
+        1.0
+    })
+    .max(MIN_HALF_HEIGHT_M)
 }
 
 /// Rotation from explicit basis columns `(right, up, back)`.
