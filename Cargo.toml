@@ -30,6 +30,7 @@ vektoris = { path = "crates/vektoris" }
 
 glam = { version = "0.33.12", features = ["serde"] }
 thiserror = "2.0.21"
+anyhow = "1.0.105"
 
 wgpu = "31.0.1"
 pollster = "1.0.3"

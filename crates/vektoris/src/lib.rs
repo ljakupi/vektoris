@@ -18,5 +18,7 @@ pub use vektoris_assets::search::SearchHit;
 pub use vektoris_camera::{Camera, CameraError, Lens};
 pub use vektoris_render::{RenderError, RenderSettings, Shading};
 pub use vektoris_scene::{BuildError, MissingAsset, SceneError};
-pub use vektoris_schema::{SchemaError, SchemaIssue, ValidShot};
+pub use vektoris_schema::{
+    SchemaError, SchemaIssue, ValidShot, shot_json_schema, shot_json_schema_string,
+};
 pub use vektoris_validate::{Diagnostic, ObjectKind, Report, Severity, TimeRange, ValidateError};
