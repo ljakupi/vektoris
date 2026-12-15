@@ -1,0 +1,1 @@
+{ "diagnostics": [{ "code": "FRAMING_SUBJECT_CROPPED", "severity": "warning", "objects": ["subject"] }] }
