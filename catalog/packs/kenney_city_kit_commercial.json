@@ -88,7 +88,7 @@
         "terrace",
         "planter"
       ],
-      "description": "Stepped grey commercial building with a shopfront, two window rows and a roof block with a terrace"
+      "description": "Stepped grey commercial building with a shopfront, one row of paired windows and a roof block with a terrace"
     },
     {
       "path": "Models/GLB format/building-e.glb",
@@ -125,13 +125,13 @@
         "roof",
         "grey",
         "window",
+        "three",
         "awning",
         "green",
         "planter",
-        "shopfront",
-        "four"
+        "shopfront"
       ],
-      "description": "Grey commercial building with four rows of paired windows above a shop with a green awning and a planter"
+      "description": "Grey commercial building with three rows of paired windows above a shop with a green awning and a planter"
     },
     {
       "path": "Models/GLB format/building-g.glb",
@@ -189,12 +189,12 @@
         "roof",
         "grey",
         "window",
+        "three",
         "awning",
         "yellow",
-        "shopfront",
-        "four"
+        "shopfront"
       ],
-      "description": "Grey commercial building with four window rows above a shop with a yellow awning, and a rear door"
+      "description": "Grey commercial building with three window rows above a shop with a yellow awning, and a rear door"
     },
     {
       "path": "Models/GLB format/building-j.glb",
@@ -636,7 +636,7 @@
         "skyline",
         "filler"
       ],
-      "description": "Low-detail tall plain grey tower with a small roof vent and a dark strip at the base"
+      "description": "Low-detail tall plain grey tower with a thin spire, two low vent boxes on the roof and a dark strip at the base"
     },
     {
       "path": "Models/GLB format/low-detail-building-k.glb",

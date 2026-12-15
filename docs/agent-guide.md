@@ -449,16 +449,21 @@ Facing and directions (at `yaw_deg: 0`):
 - Furniture, vehicles, commercial buildings (shop fronts and main entrances) and most other
   assets face **+Z**.
 - Exceptions: the 21 suburban houses (`building/house_a` to `house_u`) front **-Z**; use
-  `yaw_deg: 180` to turn the front to +Z. Road signs (`street/road_sign_*`, not the
+  `yaw_deg: 180` to turn the front to +Z. Road signs (`street/road_sign_*`, including the
   `*_object_*` plates), traffic lights (`street/traffic_light*`) and highway gantries
   (`street/sign_highway*`) show their faces to **-X** (seen by traffic driving along +X);
   use `yaw_deg: 90` to face +Z.
-- Road tiles are 6 m cells. `road_straight`, `road_side*` and `road_slant*` run along X.
-  The `road_bridge` deck and the barriers `road_straight_barrier*`, `road_side_barrier`,
-  `road_side_entry_barrier` and `road_side_exit_barrier` run along Z: give them
-  `yaw_deg: -90` (the sign matters for the entry and exit barriers) to lie on the tile of
-  the same name, or `yaw_deg: 90` for the bridge deck over an X-running road. All other
-  `*_barrier` pieces use the same transform as their tile.
+- Road tiles are 6 m cells. `road_straight`, `road_straight_half`, `road_crossing`,
+  `road_driveway_*`, `road_side*` and `road_slant*` run along X. `road_end*` have their open
+  end at +X (the cap is at -X) and `road_split` has its single end at +X (the fork is at
+  -X), so they connect to a `road_straight` at +X at `yaw_deg: 0`.
+- `road_bridge` contains its own ground-level road tile that runs along X, with the deck
+  running along Z above it. At `yaw_deg: 0` it fits over an X-running road as it is;
+  `yaw_deg: 90` makes the deck run along X above a Z-running road.
+- The barriers `road_straight_barrier*`, `road_side_barrier`, `road_side_entry_barrier` and
+  `road_side_exit_barrier` run along Z: give them `yaw_deg: -90` to lie on the tile of the
+  same name (the sign matters for the entry and exit barriers; the symmetric ones also take
+  90). All other `*_barrier` pieces use the same transform as their tile.
 
 Tip: search with single nouns and a `category` filter (`text: "sofa"`, `category:
 "furniture"`), because there is no stemming; synonyms such as `couch`, `tv`,
