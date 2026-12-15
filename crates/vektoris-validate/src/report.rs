@@ -24,7 +24,9 @@ pub struct Counts {
 
 impl Report {
     /// Sorts `diagnostics` by `time_range.from_s` (`f64::total_cmp`), severity, code,
-    /// objects (lexicographically) and message.
+    /// objects (lexicographically), message, `time_range.to_s` (`f64::total_cmp`), fix
+    /// and details (by key, then value with `f64::total_cmp`). The order is total, so
+    /// any permutation of the input gives an identical report.
     pub fn new(diagnostics: Vec<Diagnostic>) -> Self {
         let mut diagnostics = diagnostics;
         diagnostics.sort_by(|a, b| {
@@ -35,6 +37,25 @@ impl Report {
                 .then(a.code.cmp(b.code))
                 .then_with(|| a.objects.cmp(&b.objects))
                 .then_with(|| a.message.cmp(&b.message))
+                .then_with(|| a.time_range.to_s.total_cmp(&b.time_range.to_s))
+                .then_with(|| a.fix.cmp(&b.fix))
+                .then_with(|| {
+                    let mut ai = a.details.iter();
+                    let mut bi = b.details.iter();
+                    loop {
+                        match (ai.next(), bi.next()) {
+                            (None, None) => return std::cmp::Ordering::Equal,
+                            (None, Some(_)) => return std::cmp::Ordering::Less,
+                            (Some(_), None) => return std::cmp::Ordering::Greater,
+                            (Some((ka, va)), Some((kb, vb))) => {
+                                let o = ka.cmp(kb).then_with(|| va.total_cmp(vb));
+                                if o.is_ne() {
+                                    return o;
+                                }
+                            }
+                        }
+                    }
+                })
         });
         Self { diagnostics }
     }
