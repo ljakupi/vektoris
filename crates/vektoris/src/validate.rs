@@ -24,9 +24,12 @@ pub struct ValidateOptions {
 /// Loads, builds and validates the shot at `path`.
 ///
 /// # Errors
-/// Schema errors (`Error::Schema`, `Error::Invalid`), catalog errors, missing assets
-/// (`Error::AssetsMissing`), build errors (`Error::Build`); never for diagnostics, which
-/// are returned in the `Report`.
+/// [`Error::Schema`] or [`Error::Invalid`] if the shot cannot be loaded (validators do
+/// not run); [`Error::Catalog`] if the catalog cannot be loaded; [`Error::AssetsMissing`]
+/// or [`Error::Build`] if the scene cannot be built; [`Error::Validate`] if the validator
+/// input is rejected (unreachable for schema-valid shots). Spatial problems are never
+/// errors: they are diagnostics in the returned [`Report`]. See [`Error::report`] for the
+/// stable codes.
 pub fn validate_shot(path: &Path, options: &ValidateOptions) -> Result<Report, Error> {
     let (shot, built, catalog) = build_shot(path, options.catalog.as_deref())?;
     let input = validation_input(&shot, &built, &catalog);
