@@ -251,7 +251,9 @@ Full text: [`docs/conventions.md`](conventions.md). Summary:
 - **Preview stills:** camera view at chosen times, top-down plan, side elevation,
   combined into one contact sheet with captions, object labels and a camera marker on
   plan and elevation (#32, #100, `vektoris preview` #34). Preview does not run the
-  validators (owner decision, 2026-12-15). Scenes are static in Phase 3, so every chosen
+  validators (owner decision, 2026-12-15). Plan and elevation cut away room walls and
+  ceilings that face the viewer (role tags from the room generator); camera views are
+  unchanged. Scenes are static in Phase 3, so every chosen
   time shows the same scene; the times become meaningful with motion in Phase 4.
 - **Optional depth pass** (linear metres, 16-bit PNG).
 - **Output:** PNG frames always. With `ffmpeg` on the PATH, also MP4 (H.264). Without it

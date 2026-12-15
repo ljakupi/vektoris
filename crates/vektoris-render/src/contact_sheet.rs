@@ -110,6 +110,10 @@ pub struct ContactSheet {
 /// `frames[0].scene` with object labels (`objects`: shot object ID → group node) and the
 /// camera marker. `aspect` is the shot's output `width_px / height_px`.
 ///
+/// The plan and elevation are orthographic, so they cut away room walls and ceilings that
+/// face the viewer (the elevation, seen from +X, leaves out the east wall); camera panels
+/// draw every node. Labels and the camera marker use the full scene.
+///
 /// # Errors
 /// [`RenderError::NoFrames`] if `frames` is empty; [`RenderError::InvalidSize`] for a
 /// non-finite or non-positive `aspect` or an invalid cell size; other [`RenderError`]s

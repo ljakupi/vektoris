@@ -20,7 +20,9 @@ use vektoris_schema::{
 
 use crate::build_camera::camera_from_spec;
 use crate::build_lights::lights_from_spec;
-use crate::generators::{GeneratorError, OpeningKind, RoomOptions, Wall, ground, room};
+use crate::generators::{
+    GeneratorError, OpeningKind, RoomOptions, Wall, ground, room, room_part_role,
+};
 use crate::primitives::{Primitive, PrimitiveError, primitive_mesh};
 use crate::scene::{NodeId, Scene, SceneError};
 
@@ -106,7 +108,13 @@ pub fn build_scene(
                         object_id: entry.id.to_owned(),
                         source,
                     })?;
-                add_parts(&mut scene, entry.id, root, vec![("mesh".to_owned(), mesh)])?
+                add_parts(
+                    &mut scene,
+                    entry.id,
+                    root,
+                    vec![("mesh".to_owned(), mesh)],
+                    false,
+                )?
             }
             Source::Room(size_m, openings, color) => {
                 let mut options = RoomOptions::default();
@@ -121,7 +129,7 @@ pub fn build_scene(
                             source,
                         }
                     })?;
-                add_parts(&mut scene, entry.id, root, parts)?
+                add_parts(&mut scene, entry.id, root, parts, true)?
             }
             Source::Ground(size_m, color) => {
                 let mesh = ground([size_m[0], size_m[2]], color).map_err(|source| {
@@ -130,7 +138,13 @@ pub fn build_scene(
                         source,
                     }
                 })?;
-                add_parts(&mut scene, entry.id, root, vec![("mesh".to_owned(), mesh)])?
+                add_parts(
+                    &mut scene,
+                    entry.id,
+                    root,
+                    vec![("mesh".to_owned(), mesh)],
+                    false,
+                )?
             }
         };
         objects.insert(entry.id.to_owned(), group);
@@ -310,16 +324,20 @@ fn add_parts(
     id: &str,
     root: Transform,
     parts: Vec<(String, Mesh)>,
+    tag_room_parts: bool,
 ) -> Result<NodeId, SceneError> {
     let group = scene.add_node(id, None, root, None)?;
     for (part, mesh) in parts {
         let mesh = scene.add_mesh(mesh);
-        scene.add_node(
+        let node = scene.add_node(
             format!("{id}/{part}"),
             Some(group),
             Transform::IDENTITY,
             Some(mesh),
         )?;
+        if tag_room_parts {
+            scene.node_mut(node).role = room_part_role(&part);
+        }
     }
     Ok(group)
 }

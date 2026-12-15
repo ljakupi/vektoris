@@ -1,11 +1,14 @@
 //! Tests for `Scene` (issue #6, criteria 1 to 4, 6 and 7).
 
+use super::{CUTAWAY_MIN_DOT, NodeRole};
 use super::{DrawItem, MeshId, NodeId, Scene, SceneError};
+use crate::generators::Wall;
 use crate::lights::Lights;
 use vektoris_camera::{Camera, Lens};
 use vektoris_core::color::{LinearRgb, Srgb8};
 use vektoris_core::glam::{Mat4, Quat, Vec3};
 use vektoris_core::mesh::Mesh;
+use vektoris_core::rotation::yaw_deg;
 use vektoris_core::transform::Transform;
 
 fn camera() -> Camera {
@@ -380,4 +383,133 @@ fn draw_list_and_bounds_are_deterministic() {
     let other = build();
     assert_eq!(other.draw_list(), first);
     assert_eq!(other.bounds(), Some(b));
+}
+
+// ---------------------------------------------------------------------------------------
+// Issue #121: node roles and the orthographic cutaway facing test
+// ---------------------------------------------------------------------------------------
+
+const NORTH: NodeRole = NodeRole::Wall(Wall::North);
+const SOUTH: NodeRole = NodeRole::Wall(Wall::South);
+const EAST: NodeRole = NodeRole::Wall(Wall::East);
+const WEST: NodeRole = NodeRole::Wall(Wall::West);
+const ALL_ROLES: [NodeRole; 6] = [
+    NodeRole::Object,
+    NORTH,
+    SOUTH,
+    EAST,
+    WEST,
+    NodeRole::Ceiling,
+];
+
+/// Asserts that exactly the roles in `want` are cut away for this world matrix and view.
+fn assert_cut_away(world: Mat4, forward: Vec3, want: &[NodeRole], what: &str) {
+    for role in ALL_ROLES {
+        assert_eq!(
+            role.is_cut_away(&world, forward),
+            want.contains(&role),
+            "{what}: {role:?}, forward {forward:?}"
+        );
+    }
+}
+
+// #121 AC1: outward normals are North −Z, South +Z, East +X, West −X, Ceiling +Y.
+#[test]
+fn outward_normals_of_walls_and_ceiling() {
+    let table = [
+        (NORTH, Vec3::new(0.0, 0.0, -1.0)),
+        (SOUTH, Vec3::new(0.0, 0.0, 1.0)),
+        (EAST, Vec3::new(1.0, 0.0, 0.0)),
+        (WEST, Vec3::new(-1.0, 0.0, 0.0)),
+        (NodeRole::Ceiling, Vec3::new(0.0, 1.0, 0.0)),
+    ];
+    for (role, normal) in table {
+        assert_eq!(role.outward_normal(), Some(normal), "{role:?}");
+    }
+}
+
+// #121 AC1: the default role is `Object`, nodes from `add_node` have it, and it has no
+// outward normal.
+#[test]
+fn added_nodes_are_objects_without_outward_normal() {
+    assert_eq!(NodeRole::default(), NodeRole::Object);
+    let mut scene = Scene::new(camera());
+    let cube = scene.add_mesh(unit_cube());
+    // A wall-like name does not matter: only the generator part role does.
+    let group = scene
+        .add_node("room", None, Transform::IDENTITY, None)
+        .expect("group");
+    let part = scene
+        .add_node(
+            "room/wall_east",
+            Some(group),
+            Transform::IDENTITY,
+            Some(cube),
+        )
+        .expect("part");
+    for id in [group, part] {
+        let role = scene.node(id).role;
+        assert_eq!(role, NodeRole::Object);
+        assert_eq!(role.outward_normal(), None);
+    }
+}
+
+// #121 AC2: identity world. The elevation (from +X) cuts only the east wall, the plan only
+// the ceiling, `Object` never. The length of `forward` does not matter.
+#[test]
+fn cut_away_with_identity_world() {
+    let world = Mat4::IDENTITY;
+    assert_cut_away(world, Vec3::NEG_X, &[EAST], "elevation");
+    assert_cut_away(world, Vec3::NEG_Y, &[NodeRole::Ceiling], "plan");
+    assert_cut_away(world, 8.0 * Vec3::NEG_X, &[EAST], "long forward");
+    assert_cut_away(world, 0.01 * Vec3::NEG_X, &[EAST], "short forward");
+}
+
+// #121 AC2: rotated and translated rooms. Yaw 90° turns +Z to +X, so the south wall faces
+// the viewer at +X. Yaw 30°: east has dot cos 30° = 0.87 and south sin 30° = 0.5.
+#[test]
+fn cut_away_follows_room_rotation() {
+    let turned = Mat4::from_rotation_translation(yaw_deg(90.0), Vec3::new(3.0, 0.0, -2.0));
+    assert_cut_away(turned, Vec3::NEG_X, &[SOUTH], "yaw 90");
+    let oblique = Mat4::from_rotation_translation(yaw_deg(30.0), Vec3::new(3.0, 0.0, -2.0));
+    assert_cut_away(oblique, Vec3::NEG_X, &[EAST, SOUTH], "yaw 30");
+}
+
+// #121 AC2 (threshold from the scope): an edge-on wall stays. The south wall has dot
+// sin 1° = 0.0175 < 0.02 at yaw 1° and sin 2° = 0.0349 > 0.02 at yaw 2°.
+#[test]
+fn cut_away_threshold_keeps_edge_on_walls() {
+    assert_eq!(CUTAWAY_MIN_DOT, 0.02);
+    let yaw = |deg: f32| Mat4::from_quat(yaw_deg(deg));
+    assert_cut_away(yaw(1.0), Vec3::NEG_X, &[EAST], "yaw 1");
+    assert_cut_away(yaw(2.0), Vec3::NEG_X, &[EAST, SOUTH], "yaw 2");
+}
+
+// #121 AC2: non-uniform scale. With identity rotation only the east wall is cut away. With
+// the scale applied after the rotation, the normal must use the inverse-transpose: for
+// S = (4, 1, 1) and yaw 2° the south normal (sin 2°, 0, cos 2°) becomes
+// (sin 2° / 4, 0, cos 2°), dot 0.0087 < 0.02, so the wall stays. (Transforming the normal
+// like a direction would give dot 0.138 and cut it.)
+#[test]
+fn cut_away_with_non_uniform_scale() {
+    let scale = Mat4::from_scale(Vec3::new(2.0, 1.0, 0.5));
+    assert_cut_away(scale, Vec3::NEG_X, &[EAST], "scale (2, 1, 0.5)");
+    let sheared = Mat4::from_scale(Vec3::new(4.0, 1.0, 1.0)) * Mat4::from_quat(yaw_deg(2.0));
+    assert_cut_away(sheared, Vec3::NEG_X, &[EAST], "scale after yaw 2");
+}
+
+// #121 AC2 and interface sketch: a zero or non-finite `forward` and a zero-scale world cut
+// nothing.
+#[test]
+fn degenerate_input_cuts_nothing() {
+    for forward in [
+        Vec3::ZERO,
+        Vec3::NAN,
+        Vec3::new(f32::NEG_INFINITY, 0.0, 0.0),
+    ] {
+        assert_cut_away(Mat4::IDENTITY, forward, &[], "degenerate forward");
+    }
+    for forward in [Vec3::NEG_X, Vec3::NEG_Y, Vec3::ZERO] {
+        assert_cut_away(Mat4::ZERO, forward, &[], "zero world");
+    }
 }

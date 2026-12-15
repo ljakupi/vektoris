@@ -6,6 +6,7 @@ use vektoris_core::glam::Vec3;
 use vektoris_core::mesh::Mesh;
 
 use crate::primitives::{Primitive, primitive_mesh};
+use crate::scene::NodeRole;
 
 /// A room wall: north = −Z, south = +Z, east = +X, west = −X.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -302,6 +303,19 @@ pub fn room(
         parts.push(("ceiling".to_owned(), slab(size_m.y, options.ceiling_color)?));
     }
     Ok(parts)
+}
+
+/// The role of a [`room`] part by its name: `wall_north|south|east|west` → `Wall(..)`,
+/// `ceiling` → `Ceiling`, anything else (`floor`, …) → `Object`.
+pub fn room_part_role(part: &str) -> NodeRole {
+    match part {
+        "wall_north" => NodeRole::Wall(Wall::North),
+        "wall_south" => NodeRole::Wall(Wall::South),
+        "wall_east" => NodeRole::Wall(Wall::East),
+        "wall_west" => NodeRole::Wall(Wall::West),
+        "ceiling" => NodeRole::Ceiling,
+        _ => NodeRole::Object,
+    }
 }
 
 /// Builds a ground plane of `size_m[0]` × `size_m[1]` metres (x × z) at `y = 0`, centred

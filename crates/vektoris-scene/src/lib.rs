@@ -14,7 +14,9 @@ pub mod scene;
 pub use build::{BuildError, BuiltScene, MissingAsset, build_scene};
 pub use build_camera::camera_from_spec;
 pub use build_lights::lights_from_spec;
-pub use generators::{GeneratorError, Opening, OpeningKind, RoomOptions, Wall, ground, room};
+pub use generators::{
+    GeneratorError, Opening, OpeningKind, RoomOptions, Wall, ground, room, room_part_role,
+};
 pub use lights::{DirectionalLight, Lights};
 pub use primitives::{Primitive, PrimitiveError, primitive_mesh};
-pub use scene::{DrawItem, MeshId, Node, NodeId, Scene, SceneError};
+pub use scene::{CUTAWAY_MIN_DOT, DrawItem, MeshId, Node, NodeId, NodeRole, Scene, SceneError};

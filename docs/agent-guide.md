@@ -47,7 +47,7 @@ use a primitive stand-in or request an asset (section 7).
    spatial diagnostics come back with a code, the field or objects involved, and a suggested
    fix (section 8). Fix and repeat.
 4. **Preview** with `vektoris preview shot.json --out preview/` (section 9): a contact sheet
-   of camera views, a top-down plan and a side elevation. It does not run the validators.
+   of camera views, a top-down plan and a side elevation; plan and elevation cut away the near room wall. It does not run the validators.
 5. **Render** the full shot to PNG frames (and MP4 when `ffmpeg` is installed).
 
 Every step is stateless: one file in, one result out.
@@ -164,8 +164,10 @@ Generators:
   interior is centred on the room's ground point in x and z. Walls are 0.1 m thick and
   stand **outside** the interior (inner faces at `x = ±size_x/2`, `z = ±size_z/2`), meet
   at the corners and reach exactly `y = size_y`. A floor slab 0.1 m thick lies below
-  `y = 0`. Rooms have no ceiling (a shot file cannot request one), so top-down views see
-  inside. Default colours: floor `#8a8a84`, walls `#c9c4b8`; a `color` on the entry
+  `y = 0`. Rooms have no ceiling (a shot file cannot request one). Plan and elevation
+  previews cut away the walls that face the viewer (the elevation, seen from +X, leaves
+  out the east wall), so the interior is visible. Camera views always draw every wall.
+  Default colours: floor `#8a8a84`, walls `#c9c4b8`; a `color` on the entry
   replaces both.
 - Parts are named `floor`, `wall_north`, `wall_south`, `wall_east`, `wall_west` (and
   `ceiling`), so validators and diagnostics can address them.
