@@ -16,6 +16,9 @@ pub trait Validator {
 
 /// Runs every validator on `ctx` and returns one sorted report.
 pub fn run_validators(ctx: &ValidationContext<'_>, validators: &[Box<dyn Validator>]) -> Report {
-    let _ = (ctx, validators);
-    todo!("#25: run_validators")
+    let mut out = Vec::new();
+    for validator in validators {
+        validator.check(ctx, &mut out);
+    }
+    Report::new(out)
 }

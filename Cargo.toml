@@ -42,6 +42,7 @@ clap = { version = "4.6.10", features = ["derive"] }
 tempfile = "3.27.0"
 sha2 = "0.11.3"
 gltf = "1.4.1"
+parry3d = "0.31.1"
 
 [workspace.lints.rust]
 unsafe_code = "deny"

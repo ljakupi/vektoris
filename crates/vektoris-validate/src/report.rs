@@ -1,8 +1,9 @@
 //! A sorted set of diagnostics with counts, JSON and text output.
 
+use serde::ser::SerializeStruct;
 use serde::{Serialize, Serializer};
 
-use crate::diagnostic::Diagnostic;
+use crate::diagnostic::{Diagnostic, Severity};
 
 /// Diagnostics sorted by (time, severity, code, objects, message).
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -25,8 +26,17 @@ impl Report {
     /// Sorts `diagnostics` by `time_range.from_s` (`f64::total_cmp`), severity, code,
     /// objects (lexicographically) and message.
     pub fn new(diagnostics: Vec<Diagnostic>) -> Self {
-        let _ = diagnostics;
-        todo!("#25: Report::new")
+        let mut diagnostics = diagnostics;
+        diagnostics.sort_by(|a, b| {
+            a.time_range
+                .from_s
+                .total_cmp(&b.time_range.from_s)
+                .then(a.severity.cmp(&b.severity))
+                .then(a.code.cmp(b.code))
+                .then_with(|| a.objects.cmp(&b.objects))
+                .then_with(|| a.message.cmp(&b.message))
+        });
+        Self { diagnostics }
     }
 
     /// The sorted diagnostics.
@@ -36,26 +46,63 @@ impl Report {
 
     /// Number of diagnostics per severity.
     pub fn counts(&self) -> Counts {
-        todo!("#25: Report::counts")
+        let mut counts = Counts::default();
+        for d in &self.diagnostics {
+            match d.severity {
+                Severity::Error => counts.errors += 1,
+                Severity::Warning => counts.warnings += 1,
+                Severity::Info => counts.infos += 1,
+            }
+        }
+        counts
     }
 
     /// Whether any diagnostic is an error.
     pub fn has_errors(&self) -> bool {
-        todo!("#25: Report::has_errors")
+        self.diagnostics
+            .iter()
+            .any(|d| d.severity == Severity::Error)
     }
 
     /// One line per diagnostic,
     /// `{severity} {code} [{objects}] {from_s:.3}-{to_s:.3} s: {message} Fix: {fix}`,
     /// then `{e} errors, {w} warnings, {i} infos`; every line ends with `\n`.
     pub fn to_text(&self) -> String {
-        todo!("#25: Report::to_text")
+        let mut text = String::new();
+        for d in &self.diagnostics {
+            let severity = match d.severity {
+                Severity::Error => "error",
+                Severity::Warning => "warning",
+                Severity::Info => "info",
+            };
+            text.push_str(&format!(
+                "{severity} {} [{}] {:.3}-{:.3} s: {} Fix: {}\n",
+                d.code,
+                d.objects.join(", "),
+                d.time_range.from_s,
+                d.time_range.to_s,
+                d.message,
+                d.fix
+            ));
+        }
+        let c = self.counts();
+        text.push_str(&format!(
+            "{} errors, {} warnings, {} infos\n",
+            c.errors, c.warnings, c.infos
+        ));
+        text
     }
 }
 
 impl Serialize for Report {
     /// `{"diagnostics": [...], "errors": n, "warnings": n, "infos": n}`.
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let _ = serializer;
-        todo!("#25: Report serialisation")
+        let c = self.counts();
+        let mut map = serializer.serialize_struct("Report", 4)?;
+        map.serialize_field("diagnostics", &self.diagnostics)?;
+        map.serialize_field("errors", &c.errors)?;
+        map.serialize_field("warnings", &c.warnings)?;
+        map.serialize_field("infos", &c.infos)?;
+        map.end()
     }
 }

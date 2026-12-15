@@ -1,9 +1,14 @@
 //! The collision world: world-space geometry of every shot object, with ray, inside and
 //! distance queries.
 
+use std::collections::BTreeMap;
+
+use parry3d::math::Pose;
+use parry3d::query::{PointQuery, Ray, RayCast};
+use parry3d::shape::{TriMesh, TriMeshFlags};
 use vektoris_core::geometry::Aabb;
-use vektoris_core::glam::Vec3;
-use vektoris_scene::Scene;
+use vektoris_core::glam::{Mat3, Vec3};
+use vektoris_scene::{NodeId, Scene};
 
 use crate::context::{ObjectKind, SceneObject};
 
@@ -32,6 +37,8 @@ pub struct Part {
     name: String,
     bounds: Aabb,
     vertices: Vec<Vec3>,
+    shape: Option<TriMesh>,
+    closed: bool,
 }
 
 impl Part {
@@ -52,13 +59,13 @@ impl Part {
 
     /// Whether the part has a collision shape (finite vertices, buildable mesh).
     pub fn has_shape(&self) -> bool {
-        todo!("#25: Part::has_shape")
+        self.shape.is_some()
     }
 
     /// Whether the part is closed: watertight and consistently oriented. `false`
     /// without a shape.
     pub fn is_closed(&self) -> bool {
-        todo!("#25: Part::is_closed")
+        self.closed
     }
 }
 
@@ -73,11 +80,121 @@ pub struct Hit {
     pub distance_m: f32,
 }
 
+/// Bit pattern of a position with `-0.0` folded into `0.0`, for exact merging.
+fn position_key(p: Vec3) -> [u32; 3] {
+    let bits = |v: f32| if v == 0.0 { 0 } else { v.to_bits() };
+    [bits(p.x), bits(p.y), bits(p.z)]
+}
+
+/// Merges bit-identical positions and checks that every directed edge `a->b` is used as
+/// often as `b->a`.
+fn is_closed_mesh(vertices: &[Vec3], triangles: &[[u32; 3]]) -> bool {
+    let mut ids: BTreeMap<[u32; 3], usize> = BTreeMap::new();
+    let merged: Vec<usize> = vertices
+        .iter()
+        .map(|&v| {
+            let next = ids.len();
+            *ids.entry(position_key(v)).or_insert(next)
+        })
+        .collect();
+    let mut edges: BTreeMap<(usize, usize), i64> = BTreeMap::new();
+    for tri in triangles {
+        let [a, b, c] = tri.map(|i| merged[i as usize]);
+        for (from, to) in [(a, b), (b, c), (c, a)] {
+            if from == to {
+                continue;
+            }
+            *edges.entry((from, to)).or_insert(0) += 1;
+        }
+    }
+    edges
+        .iter()
+        .all(|(&(from, to), &n)| edges.get(&(to, from)).copied().unwrap_or(0) == n)
+}
+
+fn build_part(scene: &Scene, item: &vektoris_scene::DrawItem) -> Part {
+    let mesh = scene.mesh(item.mesh);
+    let vertices: Vec<Vec3> = mesh
+        .positions()
+        .iter()
+        .map(|&p| item.world.transform_point3(p))
+        .collect();
+    let bounds = Aabb::from_points(vertices.iter().copied()).unwrap_or(Aabb {
+        min: Vec3::ZERO,
+        max: Vec3::ZERO,
+    });
+    let name = scene.node(item.node).name.clone();
+    let mut part = Part {
+        name,
+        bounds,
+        vertices,
+        shape: None,
+        closed: false,
+    };
+    if part.vertices.iter().any(|v| !v.is_finite()) {
+        return part;
+    }
+    let mirrored = Mat3::from_mat4(item.world).determinant() < 0.0;
+    let triangles: Vec<[u32; 3]> = mesh
+        .indices()
+        .as_chunks::<3>()
+        .0
+        .iter()
+        .map(|&[a, b, c]| if mirrored { [a, c, b] } else { [a, b, c] })
+        .collect();
+    let closed = is_closed_mesh(&part.vertices, &triangles);
+    if let Ok(shape) = TriMesh::with_flags(
+        part.vertices.clone(),
+        triangles,
+        TriMeshFlags::ORIENTED | TriMeshFlags::MERGE_DUPLICATE_VERTICES,
+    ) {
+        part.shape = Some(shape);
+        part.closed = closed;
+    }
+    part
+}
+
 impl CollisionWorld {
     /// Builds the geometry of `objects` from the visible draw items of `scene`.
     pub fn new(scene: &Scene, objects: &[SceneObject]) -> Self {
-        let _ = (scene, objects);
-        todo!("#25: CollisionWorld::new")
+        let mut sorted: Vec<&SceneObject> = objects.iter().collect();
+        sorted.sort_by(|a, b| a.id.cmp(&b.id));
+        let owner: BTreeMap<NodeId, usize> = sorted
+            .iter()
+            .enumerate()
+            .map(|(i, o)| (o.node, i))
+            .collect();
+        let mut geometry: Vec<ObjectGeometry> = sorted
+            .iter()
+            .map(|o| ObjectGeometry {
+                id: o.id.clone(),
+                kind: o.kind,
+                bounds: None,
+                parts: Vec::new(),
+            })
+            .collect();
+        for item in scene.draw_list() {
+            let mut current = Some(item.node);
+            let mut found = None;
+            while let Some(id) = current {
+                if let Some(&i) = owner.get(&id) {
+                    found = Some(i);
+                    break;
+                }
+                current = scene.node(id).parent;
+            }
+            if let Some(i) = found {
+                geometry[i].parts.push(build_part(scene, &item));
+            }
+        }
+        for object in &mut geometry {
+            object.bounds = object
+                .parts
+                .iter()
+                .map(Part::bounds)
+                .reduce(|a, b| a.union(&b));
+        }
+        Self { objects: geometry }
     }
 
     /// All objects, sorted by ID.
@@ -87,8 +204,10 @@ impl CollisionWorld {
 
     /// The object with ID `id`.
     pub fn object(&self, id: &str) -> Option<&ObjectGeometry> {
-        let _ = id;
-        todo!("#25: CollisionWorld::object")
+        self.objects
+            .binary_search_by(|o| o.id.as_str().cmp(id))
+            .ok()
+            .map(|i| &self.objects[i])
     }
 
     /// Nearest surface hit along `direction` (normalised internally; zero → `None`)
@@ -100,8 +219,28 @@ impl CollisionWorld {
         max_m: f32,
         filter: &dyn Fn(&ObjectGeometry) -> bool,
     ) -> Option<Hit> {
-        let _ = (origin, direction, max_m, filter);
-        todo!("#25: CollisionWorld::cast_ray")
+        let dir = direction.try_normalize()?;
+        if !origin.is_finite() || max_m.is_nan() {
+            return None;
+        }
+        let ray = Ray::new(origin, dir);
+        let mut best: Option<Hit> = None;
+        for object in self.objects.iter().filter(|o| filter(o)) {
+            for part in &object.parts {
+                let Some(shape) = &part.shape else { continue };
+                let Some(t) = shape.cast_ray(&Pose::IDENTITY, &ray, max_m, false) else {
+                    continue;
+                };
+                if best.as_ref().is_none_or(|b| t < b.distance_m) {
+                    best = Some(Hit {
+                        object_id: object.id.clone(),
+                        part: part.name.clone(),
+                        distance_m: t,
+                    });
+                }
+            }
+        }
+        best
     }
 
     /// `(object id, part name)` of every closed part whose surface contains `point`,
@@ -111,8 +250,23 @@ impl CollisionWorld {
         point: Vec3,
         filter: &dyn Fn(&ObjectGeometry) -> bool,
     ) -> Vec<(String, String)> {
-        let _ = (point, filter);
-        todo!("#25: CollisionWorld::parts_containing")
+        let mut found = Vec::new();
+        for object in self.objects.iter().filter(|o| filter(o)) {
+            for part in &object.parts {
+                let (b, Some(shape)) = (part.bounds, &part.shape) else {
+                    continue;
+                };
+                if part.closed
+                    && point.cmpge(b.min).all()
+                    && point.cmple(b.max).all()
+                    && shape.contains_point(&Pose::IDENTITY, point)
+                {
+                    found.push((object.id.clone(), part.name.clone()));
+                }
+            }
+        }
+        found.sort();
+        found
     }
 
     /// Nearest surface to `point` (unsigned distance).
@@ -121,7 +275,20 @@ impl CollisionWorld {
         point: Vec3,
         filter: &dyn Fn(&ObjectGeometry) -> bool,
     ) -> Option<Hit> {
-        let _ = (point, filter);
-        todo!("#25: CollisionWorld::nearest_surface")
+        let mut best: Option<Hit> = None;
+        for object in self.objects.iter().filter(|o| filter(o)) {
+            for part in &object.parts {
+                let Some(shape) = &part.shape else { continue };
+                let d = shape.distance_to_point(&Pose::IDENTITY, point, false);
+                if best.as_ref().is_none_or(|b| d < b.distance_m) {
+                    best = Some(Hit {
+                        object_id: object.id.clone(),
+                        part: part.name.clone(),
+                        distance_m: d,
+                    });
+                }
+            }
+        }
+        best
     }
 }

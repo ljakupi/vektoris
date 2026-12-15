@@ -77,8 +77,33 @@ impl<'a> ValidationContext<'a> {
     /// [`ValidateError::DuplicateObject`], [`ValidateError::UnknownSubject`],
     /// [`ValidateError::InvalidOutputSize`] or [`ValidateError::InvalidTimeRange`].
     pub fn new(input: ValidationInput<'a>) -> Result<Self, ValidateError> {
-        let _ = input;
-        todo!("#25: ValidationContext::new")
+        let mut input = input;
+        input.objects.sort_by(|a, b| a.id.cmp(&b.id));
+        if let Some(pair) = input.objects.windows(2).find(|w| w[0].id == w[1].id) {
+            return Err(ValidateError::DuplicateObject {
+                id: pair[0].id.clone(),
+            });
+        }
+        let [width_px, height_px] = input.output_px;
+        if width_px == 0 || height_px == 0 {
+            return Err(ValidateError::InvalidOutputSize {
+                width_px,
+                height_px,
+            });
+        }
+        let TimeRange { from_s, to_s } = input.time_range;
+        if !from_s.is_finite() || !to_s.is_finite() || from_s >= to_s {
+            return Err(ValidateError::InvalidTimeRange { from_s, to_s });
+        }
+        if let Some(id) = input
+            .required_in_frame
+            .iter()
+            .find(|id| input.objects.binary_search_by(|o| o.id.cmp(id)).is_err())
+        {
+            return Err(ValidateError::UnknownSubject { id: id.clone() });
+        }
+        let world = CollisionWorld::new(input.scene, &input.objects);
+        Ok(Self { input, world })
     }
 
     /// The evaluated scene.
@@ -93,8 +118,11 @@ impl<'a> ValidationContext<'a> {
 
     /// The object with ID `id`.
     pub fn object(&self, id: &str) -> Option<&SceneObject> {
-        let _ = id;
-        todo!("#25: ValidationContext::object")
+        self.input
+            .objects
+            .binary_search_by(|o| o.id.as_str().cmp(id))
+            .ok()
+            .map(|i| &self.input.objects[i])
     }
 
     /// Object IDs that must be in frame.
