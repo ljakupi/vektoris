@@ -31,4 +31,7 @@ pub enum RenderError {
     /// Reading or writing a file failed.
     #[error("i/o error: {0}")]
     Io(String),
+    /// A contact sheet needs at least one frame.
+    #[error("a contact sheet needs at least one frame")]
+    NoFrames,
 }
