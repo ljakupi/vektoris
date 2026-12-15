@@ -162,6 +162,120 @@ fn overlaps_of_open_models_are_reported() {
     assert!((depth - 0.861).abs() <= 0.02, "depth {depth}");
 }
 
+/// Asserts exactly one diagnostic of `severity` with `depth_m` (± 0.01) and this fix.
+fn assert_overlap(set: &[Value], severity: Severity, depth_m: f64, fix: &str) {
+    let found = check(set);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert_eq!(found[0].severity, severity, "{found:?}");
+    let depth = found[0].details["depth_m"];
+    assert!((depth - depth_m).abs() <= 0.01, "{found:?}");
+    assert_eq!(found[0].fix, fix);
+}
+
+/// A box platform 0.5 m high and `size_m` wide.
+fn platform(size_m: f64) -> Value {
+    json!({ "id": "platform", "primitive": "box", "size_m": [size_m, 0.5, size_m] })
+}
+
+// Second amendment: an ambulance 5 mm below the lane (y = 0.06) only touches the road; at
+// y = 0 it is 0.06 m deep. Seen from above, the model has a few open places.
+#[test]
+fn vehicle_slightly_below_the_lane_gives_no_error() {
+    let scene = |y: f64| {
+        [
+            item("road", "road/road_straight", [0.0; 3], 0.0),
+            item("van", "vehicle/ambulance", [0.2, y, 0.9], 90.0),
+        ]
+    };
+    assert_eq!(check(&scene(0.055)), []);
+    assert_overlap(
+        &scene(0.0),
+        Severity::Warning,
+        0.06,
+        "move van by +0.06 m along Y, or road by -0.06 m along Y",
+    );
+}
+
+// Second amendment: a pillow on a bed (mattress top at 0.525), 0.01 and 0.05 m deep. Every
+// vertical line through the pillow is unreliable (it has an extra sheet inside).
+#[test]
+fn pillow_sunk_into_a_bed_has_the_depth_of_the_dent() {
+    let scene = |depth_m: f64| {
+        [
+            item("bed", "furniture/bed_double", [0.0; 3], 0.0),
+            item(
+                "pillow",
+                "furniture/pillow",
+                [0.1, 0.525 - depth_m, 0.1],
+                0.0,
+            ),
+        ]
+    };
+    assert_eq!(check(&scene(0.01)), []);
+    assert_overlap(
+        &scene(0.05),
+        Severity::Warning,
+        0.05,
+        "move pillow by +0.05 m along Y, or bed by -0.05 m along Y",
+    );
+}
+
+// Second amendment: `table_glass` 0.4 m deep in a platform, whatever the platform's size.
+#[test]
+fn sunk_table_has_the_same_depth_on_every_platform() {
+    for size_m in [2.0, 4.0] {
+        let table = item("table", "furniture/table_glass", [0.0, 0.1, 0.0], 0.0);
+        assert_overlap(
+            &[platform(size_m), table],
+            Severity::Error,
+            0.4,
+            "move table by +0.40 m along Y, or platform by -0.40 m along Y",
+        );
+    }
+}
+
+// Second amendment: a cupboard 0.015 m deep in the west wall only touches it, and a kitchen
+// cabinet 0.05 m deep in a platform gives a warning of that depth.
+#[test]
+fn open_cabinets_in_shallow_contact_give_no_error() {
+    let room = json!({ "id": "room", "generator": "room", "size_m": [8.0, 2.9, 8.0] });
+    // 0.4515 m wide.
+    let x = -4.0 + 0.4515 / 2.0 - 0.015;
+    let cupboard = item(
+        "cupboard",
+        "furniture/kitchen_cabinet_upper_corner",
+        [x, 0.0, 0.0],
+        0.0,
+    );
+    assert_eq!(check(&[room, cupboard]), []);
+
+    let cabinet = item(
+        "cabinet",
+        "furniture/kitchen_cabinet",
+        [0.0, 0.45, 0.0],
+        0.0,
+    );
+    assert_overlap(
+        &[platform(4.0), cabinet],
+        Severity::Warning,
+        0.05,
+        "move platform by -0.05 m along Y, or cabinet by +0.05 m along Y",
+    );
+}
+
+// Second amendment: lines that meet an open place must not be dropped either, or the depth of
+// real overlaps shrinks: two cabinets, 0.903 m wide, overlap by 0.3 m.
+#[test]
+fn overlap_of_two_open_cabinets_keeps_its_depth() {
+    let cabinet = |id: &str, x: f64| item(id, "furniture/kitchen_cabinet", [x, 0.0, 0.0], 0.0);
+    assert_overlap(
+        &[cabinet("a", 0.0), cabinet("b", 0.603)],
+        Severity::Error,
+        0.3,
+        "move b by +0.30 m along X, or a by -0.30 m along X",
+    );
+}
+
 // Context of the issue: a chair (0.987 m high) placed inside a table (0.686 m high).
 #[test]
 fn chair_inside_a_table_is_reported() {

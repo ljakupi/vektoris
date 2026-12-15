@@ -117,7 +117,8 @@ fn partial_box(size_m: [f32; 3], keep: impl Fn(Vec3, usize) -> bool) -> Mesh {
 
 /// Asserts that `found` is exactly one `OBJECTS_INTERPENETRATE` about `objects`, over the
 /// whole time range, with only `depth_m` = `depth_m` (± 0.01), a message that names both
-/// `parts` and the depth, and the fix text of the issue.
+/// `parts` and the depth, and a fix of the form [`fix_text`] along some axis. (Equal boxes
+/// have several shortest ways out; the `fix_*` tests check the direction.)
 fn assert_overlap(
     found: &[Diagnostic],
     severity: Severity,
@@ -156,8 +157,33 @@ fn assert_overlap(
         "the message gives {depth}: {:?}",
         d.message
     );
-    let [a, b] = objects;
-    assert_eq!(d.fix, format!("move {a} or {b} apart by at least {depth}"));
+    let distance_m = rounded_up(d.details["depth_m"]);
+    let fixes: Vec<String> = ["X", "Y", "Z"]
+        .into_iter()
+        .flat_map(|axis| ["+", "-"].map(|sign| fix_text(objects, sign, distance_m, axis)))
+        .collect();
+    assert!(
+        fixes.contains(&d.fix),
+        "fix {:?} is none of {fixes:?}",
+        d.fix
+    );
+}
+
+/// `depth_m` rounded up to 0.01 m; an excess of up to 0.0001 m is ignored.
+fn rounded_up(depth_m: f64) -> f64 {
+    ((depth_m - 0.0001) * 100.0).ceil() / 100.0
+}
+
+/// The fix that moves the second object of the pair along `sign` `axis`, or the first one the
+/// other way. Rooms (here: the ID `"room"`) are never told to move.
+fn fix_text([a, b]: [&str; 2], sign: &str, distance_m: f64, axis: &str) -> String {
+    let opposite = if sign == "+" { "-" } else { "+" };
+    let step = |id: &str, sign: &str| format!("{id} by {sign}{distance_m:.2} m along {axis}");
+    match (a, b) {
+        ("room", _) => format!("move {}", step(b, sign)),
+        (_, "room") => format!("move {}", step(a, opposite)),
+        _ => format!("move {}, or {}", step(b, sign), step(a, opposite)),
+    }
 }
 
 /// [`assert_overlap`] for boxes `"a"` and `"b"`.
@@ -605,28 +631,92 @@ fn assert_shell(ts: &TestScene, depth_m: f64) {
     );
 }
 
-// Amendment: `b` (x ∈ [0, 1], y ∈ [0.85, 1.85]) is 0.15 m deep in the top of `a`. Without its
-// bottom face, or with one triangle of it missing, vertical lines leave `a` without having
-// entered it. One such line is enough: Y is ignored although other vertical lines give 0.15,
-// and the smallest remaining shift is 0.5 m along X.
+// Second amendment: `b` (x ∈ [0, 1], y ∈ [0.85, 1.85]) is 0.15 m deep in the top of `a`.
+// Without the bottom face of `a`, or with one triangle of it missing, vertical lines leave `a`
+// without having entered it. From the sample point upwards they still find its top, so the
+// depth stays 0.15 and not the 0.5 m along X.
 #[test]
-fn axis_with_an_unreliable_line_is_ignored() {
+fn unreliable_axis_still_gives_its_depth() {
     let at = [0.5, 0.85, 0.0];
     assert_shell(&partial_a(UNIT, |_, _| true, UNIT, at), 0.15);
-    assert_shell(&partial_a(UNIT, |n, _| n != -Vec3::Y, UNIT, at), 0.5);
+    assert_shell(&partial_a(UNIT, |n, _| n != -Vec3::Y, UNIT, at), 0.15);
     for missing in [0, 1] {
         let keep = |n: Vec3, nth: usize| n != -Vec3::Y || nth != missing;
-        assert_shell(&partial_a(UNIT, keep, UNIT, at), 0.5);
+        assert_shell(&partial_a(UNIT, keep, UNIT, at), 0.15);
     }
 }
 
-// Amendment: one triangle is missing from three faces, so every axis has unreliable lines (and
-// reliable ones beside them). Then no axis is ignored: equal boxes, 0.6 m along Z.
+// Second amendment: an open span ends at the bounds of the object. `a` has no bottom face and
+// stands 0.15 m deep in `b` (y ∈ [−0.85, 0.15]): its lower end is y = 0.
 #[test]
-fn unreliable_lines_on_every_axis_are_not_ignored() {
+fn open_span_ends_at_the_bounds_of_the_object() {
+    let keep = |n: Vec3, _: usize| n != -Vec3::Y;
+    let ts = partial_a(UNIT, keep, UNIT, [0.5, -0.85, 0.0]);
+    assert_shell(&ts, 0.15);
+    assert_eq!(
+        check(&ts)[0].fix,
+        "move b by -0.15 m along Y, or a by +0.15 m along Y"
+    );
+}
+
+// Second amendment: one triangle is missing from three faces, so every axis has unreliable
+// lines (and reliable ones beside them). Open spans end at the bounds: equal boxes, 0.6 m
+// along Z.
+#[test]
+fn unreliable_lines_on_every_axis_still_give_the_depth() {
     let size = [1.0, 0.8, 0.6];
     let keep = |n: Vec3, nth: usize| n.element_sum() > 0.0 || nth == 1;
     assert_shell(&partial_a(size, keep, size, ORIGIN), 0.6);
+}
+
+// Second amendment: a platform 4 m wide with one open place in its bottom. A box 0.01 m deep in
+// its top only touches it; 0.05 m deep is a warning of that depth, not of the way to the side.
+#[test]
+fn one_open_place_does_not_change_a_shallow_contact() {
+    let keep = |n: Vec3, nth: usize| n != -Vec3::Y || nth != 0;
+    let scene = |depth_m: f32| {
+        let at = [0.3, 0.5 - depth_m, 0.2];
+        partial_a([4.0, 0.5, 4.0], keep, [0.6; 3], at)
+    };
+    assert_eq!(check(&scene(0.01)), []);
+    assert_overlap(
+        &check(&scene(0.05)),
+        Severity::Warning,
+        ["a", "b"],
+        ["a/shell", "b/mesh"],
+        0.05,
+    );
+}
+
+// Second amendment: crossings within 1e-5 m are one group, entering first. `a` is a unit box in
+// a double sheet (1.2 m wide) whose outward side lies 2e-6 m inside its inward side. Taken
+// strictly in order, every line would leave the sheet before entering it. The sheet has no
+// inside, so only the unit box counts: 0.2 m.
+#[test]
+fn coincident_faces_apart_by_rounding_are_one_crossing() {
+    const GAP_M: f32 = 2e-6;
+    let outward = mesh(Primitive::Box, [1.2; 3]);
+    let larger = mesh(Primitive::Box, [1.2 + 2.0 * GAP_M; 3]);
+    let mut indices = larger.indices().to_vec();
+    for tri in indices.as_chunks_mut::<3>().0 {
+        tri.swap(1, 2);
+    }
+    let inward = Mesh::new(larger.positions().to_vec(), indices, GREY).expect("inward side");
+    let parts = vec![
+        ("core", mesh(Primitive::Box, UNIT), ORIGIN),
+        ("outward", outward, [0.0, -0.1, 0.0]),
+        ("inward", inward, [0.0, -0.1 - GAP_M, 0.0]),
+    ];
+    let mut ts = empty_scene();
+    add_parts(&mut ts, "a", ObjectKind::Prop, parts, ORIGIN);
+    add(&mut ts, "b", UNIT, [0.8, 0.0, 0.0]);
+    assert_overlap(
+        &check(&ts),
+        Severity::Error,
+        ["a", "b"],
+        ["a/core", "b/mesh"],
+        0.2,
+    );
 }
 
 // Amendment: a square tube without top and bottom. Vertical lines at the sample points meet
@@ -669,6 +759,78 @@ fn single_sheet_gives_no_diagnostics() {
     let parts = vec![("sheet", sheet, ORIGIN)];
     add_parts(&mut ts, "cloth", ObjectKind::Prop, parts, [0.0, 0.5, 0.0]);
     assert_eq!(check(&ts), []);
+}
+
+// ---------------------------------------------------------------------------------------
+// Second amendment: the fix names the axis, the sign and the distance
+// ---------------------------------------------------------------------------------------
+
+/// The fix of the only diagnostic of `ts`.
+fn only_fix(ts: &TestScene) -> String {
+    let found = check(ts);
+    assert_eq!(found.len(), 1, "{found:?}");
+    found[0].fix.clone()
+}
+
+// `b` moves away from `a` on the side where it stands, `a` the other way. The depth 0.30 is
+// stored as 0.300000012, which must not give 0.31.
+#[test]
+fn fix_names_the_direction_that_separates() {
+    for (at, fix) in [
+        (
+            [0.7, 0.0, 0.0],
+            "move b by +0.30 m along X, or a by -0.30 m along X",
+        ),
+        (
+            [-0.7, 0.0, 0.0],
+            "move b by -0.30 m along X, or a by +0.30 m along X",
+        ),
+        (
+            [0.0, 0.6, 0.0],
+            "move b by +0.40 m along Y, or a by -0.40 m along Y",
+        ),
+        (
+            [0.0, -0.6, 0.0],
+            "move b by -0.40 m along Y, or a by +0.40 m along Y",
+        ),
+        (
+            [0.0, 0.0, 0.8],
+            "move b by +0.20 m along Z, or a by -0.20 m along Z",
+        ),
+        (
+            [0.0, 0.0, -0.8],
+            "move b by -0.20 m along Z, or a by +0.20 m along Z",
+        ),
+    ] {
+        assert_eq!(only_fix(&two_boxes(UNIT, at)), fix, "b at {at:?}");
+    }
+}
+
+// Distances are rounded up to 0.01 m: 0.234 → 0.24, 0.022 → 0.03 and 0.301 → 0.31 (rounded to
+// the nearest, all three would be too short).
+#[test]
+fn fix_distance_is_rounded_up() {
+    for (x, distance) in [(0.766, "0.24"), (0.978, "0.03"), (0.699, "0.31")] {
+        assert_eq!(
+            only_fix(&two_boxes(UNIT, [x, 0.0, 0.0])),
+            format!("move b by +{distance} m along X, or a by -{distance} m along X"),
+            "b at x = {x}"
+        );
+    }
+}
+
+// A room is not told to move, whether its ID is the first or the second of the pair. The box is
+// 0.4 m deep in the north wall (inner face z = −1.5) or in the west wall (x = −2).
+#[test]
+fn fix_does_not_move_a_room() {
+    for id in ["box", "sofa"] {
+        for (at, way) in [([0.0, 0.0, -1.4], "Z"), ([-1.9, 0.0, 0.0], "X")] {
+            let mut ts = empty_scene();
+            ts.add_room("room", [4.0, 2.5, 3.0], ORIGIN);
+            add(&mut ts, id, UNIT, at);
+            assert_eq!(only_fix(&ts), format!("move {id} by +0.40 m along {way}"));
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------------------
