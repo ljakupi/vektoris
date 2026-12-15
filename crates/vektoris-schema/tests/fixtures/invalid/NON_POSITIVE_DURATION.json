@@ -1,0 +1,6 @@
+{
+  "shot": "negative_duration",
+  "duration_s": -1.0,
+  "fps": 24,
+  "camera": { "position_m": [0.0, 1.6, 4.0], "look_at": [0.0, 1.0, 0.0] }
+}

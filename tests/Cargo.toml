@@ -41,6 +41,7 @@ path = "validators/main.rs"
 [dependencies]
 serde_json.workspace = true
 ron.workspace = true
+vektoris-schema.workspace = true
 
 [dev-dependencies]
 vektoris-testkit.workspace = true
