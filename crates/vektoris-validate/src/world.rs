@@ -119,10 +119,9 @@ fn build_part(scene: &Scene, item: &vektoris_scene::DrawItem) -> Part {
         .iter()
         .map(|&p| item.world.transform_point3(p))
         .collect();
-    let bounds = Aabb::from_points(vertices.iter().copied()).unwrap_or(Aabb {
-        min: Vec3::ZERO,
-        max: Vec3::ZERO,
-    });
+    // `Mesh` construction rejects meshes without vertices, so there is always a point.
+    let bounds =
+        Aabb::from_points(vertices.iter().copied()).expect("a Mesh always has at least one vertex");
     let name = scene.node(item.node).name.clone();
     let mut part = Part {
         name,
@@ -269,12 +268,16 @@ impl CollisionWorld {
         found
     }
 
-    /// Nearest surface to `point` (unsigned distance).
+    /// Nearest surface to `point` (unsigned distance); `None` if `point` is not finite
+    /// or every object is filtered out.
     pub fn nearest_surface(
         &self,
         point: Vec3,
         filter: &dyn Fn(&ObjectGeometry) -> bool,
     ) -> Option<Hit> {
+        if !point.is_finite() {
+            return None;
+        }
         let mut best: Option<Hit> = None;
         for object in self.objects.iter().filter(|o| filter(o)) {
             for part in &object.parts {
