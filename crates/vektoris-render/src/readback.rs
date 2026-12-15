@@ -6,6 +6,7 @@ use vektoris_core::color::{LinearRgb, Srgb8};
 
 use crate::context::GpuContext;
 use crate::error::RenderError;
+use crate::gpu_error::with_error_scopes;
 
 /// Renders an `Rgba8UnormSrgb` target of the given size cleared to `color` and reads it
 /// back as an sRGB image.
@@ -99,46 +100,49 @@ pub(crate) fn readback(
         usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
         mapped_at_creation: false,
     });
-    let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
-        label: Some("readback encoder"),
-    });
-    encoder.copy_texture_to_buffer(
-        wgpu::TexelCopyTextureInfo {
-            texture,
-            mip_level: 0,
-            origin: wgpu::Origin3d::ZERO,
-            aspect: wgpu::TextureAspect::All,
-        },
-        wgpu::TexelCopyBufferInfo {
-            buffer: &buffer,
-            layout: wgpu::TexelCopyBufferLayout {
-                offset: 0,
-                bytes_per_row: Some(padded_u32),
-                rows_per_image: Some(height_px),
+    with_error_scopes(device, || -> Result<(), RenderError> {
+        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+            label: Some("readback encoder"),
+        });
+        encoder.copy_texture_to_buffer(
+            wgpu::TexelCopyTextureInfo {
+                texture,
+                mip_level: 0,
+                origin: wgpu::Origin3d::ZERO,
+                aspect: wgpu::TextureAspect::All,
             },
-        },
-        wgpu::Extent3d {
-            width: width_px,
-            height: height_px,
-            depth_or_array_layers: 1,
-        },
-    );
-    ctx.queue().submit([encoder.finish()]);
+            wgpu::TexelCopyBufferInfo {
+                buffer: &buffer,
+                layout: wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(padded_u32),
+                    rows_per_image: Some(height_px),
+                },
+            },
+            wgpu::Extent3d {
+                width: width_px,
+                height: height_px,
+                depth_or_array_layers: 1,
+            },
+        );
+        ctx.queue().submit([encoder.finish()]);
 
-    let (tx, rx) = std::sync::mpsc::channel();
-    buffer.slice(..).map_async(wgpu::MapMode::Read, move |r| {
-        // The receiver outlives the poll below; a send failure cannot be acted on here.
-        let _ = tx.send(r);
-    });
-    device
-        .poll(wgpu::PollType::Wait {
-            submission_index: None,
-            timeout: None,
-        })
-        .map_err(|e| RenderError::Readback(e.to_string()))?;
-    rx.recv()
-        .map_err(|e| RenderError::Readback(e.to_string()))?
-        .map_err(|e| RenderError::Readback(e.to_string()))?;
+        let (tx, rx) = std::sync::mpsc::channel();
+        buffer.slice(..).map_async(wgpu::MapMode::Read, move |r| {
+            // The receiver outlives the poll below; a send failure cannot be acted on here.
+            let _ = tx.send(r);
+        });
+        device
+            .poll(wgpu::PollType::Wait {
+                submission_index: None,
+                timeout: None,
+            })
+            .map_err(|e| RenderError::Readback(e.to_string()))?;
+        rx.recv()
+            .map_err(|e| RenderError::Readback(e.to_string()))?
+            .map_err(|e| RenderError::Readback(e.to_string()))?;
+        Ok(())
+    })??;
 
     let pixels = {
         let view = buffer
@@ -169,3 +173,6 @@ pub fn save_png(image: &image::RgbaImage, path: &Path) -> Result<(), RenderError
         .save_with_format(path, image::ImageFormat::Png)
         .map_err(|e| RenderError::Io(format!("{}: {e}", path.display())))
 }
+
+#[cfg(test)]
+mod tests;

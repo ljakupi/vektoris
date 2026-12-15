@@ -18,7 +18,7 @@ struct Light {
 
 struct Draw {
     world: mat4x4<f32>,
-    // Inverse transpose of the world matrix (rotates normals).
+    // Cofactor matrix of the world matrix's upper 3x3 (rotates normals; zero if singular).
     normal: mat4x4<f32>,
     // Linear base colour in xyz.
     color: vec4<f32>,
@@ -53,7 +53,11 @@ fn vs_main(in: VertexInput) -> VertexOutput {
 @fragment
 fn fs_main(in: VertexOutput, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
     // Assets are not reliably closed: light back faces as seen from the camera.
-    var n = normalize(in.normal);
+    // A zero normal (degenerate transform) falls back to +Y in world space.
+    var n = vec3<f32>(0.0, 1.0, 0.0);
+    if (dot(in.normal, in.normal) > 0.0) {
+        n = normalize(in.normal);
+    }
     if (!front) {
         n = -n;
     }
