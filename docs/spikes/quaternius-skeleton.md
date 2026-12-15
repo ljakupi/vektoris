@@ -300,8 +300,10 @@ Options on the standard skeleton, all 65-joint skinned meshes with CC0 licence:
 | `Mannequin_F.glb` | 25 636 | 1.44 MB | Female "mannequin"; dense mesh (3x); rest shoulders differ 9 deg and arms 0.09 m shorter than the library. |
 | Superhero Male / Female | 8 483 / 8 844 | glTF 31 KB + bin 0.7 / 1.0 MB + 3 PNG maps each (about 8.5-9 MB per character, not needed for clay shading) | Real characters with textures; not neutral. |
 
-A stripped UAL1 mannequin (mesh + skin, no clips) is the best fit for "one neutral clay figure
-on the standard skeleton". Textures are not needed anywhere (blockout clay shading).
+**Decision (owner, 2026-12-15):** the built-in mannequin is the neutral mesh from the
+Universal Animation Library (stripped: mesh + skin, no clips), and its rest pose is the clip
+reference, so it needs no adaptation. `Mannequin_F` is not used. Textures are not needed
+anywhere (blockout clay shading).
 
 ## Core-set budget (25 MB)
 
@@ -317,15 +319,17 @@ real size has to be measured at ingestion (#18/Phase 4).
 ## Recommendation for Phase 4
 
 1. **Standard skeleton definition:** the 65 names and the hierarchy above, with the
-   UAL1 rig as the reference rest pose (it is the one every clip was authored on). Store
+   rest pose of the neutral Universal Animation Library mannequin (UAL1 rig) as the
+   reference (the one every clip was authored on; owner decision 1). Store
    it as data (names, parents, reference rest local transforms) in `vektoris-anim`, and
    verify every catalog character and clip against it at ingestion: same 65 names, same
    parents, same order (cheap and the checks pass today).
 2. **Retargeting:** no bone mapping and no IK retarget are needed (bind by joint name).
    A small **pose adaptation** *is* needed, applied when a clip is bound to a character:
    - Ignore all scale channels (all 1) and all translation channels except `pelvis`
-     (and `root` in RM files): use the character's own rest local translation. Strip these
-     channels at ingestion to save space.
+     (and `root` in RM files): use the character's own rest local translation. Ingestion
+     strips these channels (approved, owner decision 2), keeping rotations, the pelvis
+     translation and the RM root translation where used.
    - Pelvis translation: `character_rest + (clip_value - library_rest) * k` with
      `k = character pelvis height / 0.9167` (Male 1.035, Female 1.017, Mannequin_F 1.000;
      height is the local z component because of the root's -90 deg rotation).
@@ -341,9 +345,11 @@ real size has to be measured at ingestion (#18/Phase 4).
    speed and must be checked against foot travel.
 4. **Locomotion speed and foot slide:** measure foot-contact speed per locomotion clip
    before relying on the RM numbers; Jog 5.4 m/s and Sprint 8.3 m/s look high.
-5. **Characters:** only the Superhero Male and Female exist in the free pack (the
-   "teen" body PLAN §5.3 mentions for v1 scaling is **not** in the free edition). Hairstyle
-   files exist but are out of scope for v1.
+5. **Characters (owner decision 3):** ship Superhero Male and Female as the two adult
+   bodies; teen and child are uniform scale presets of them (no teen body exists in the
+   free pack). Uniform scaling also scales the pelvis translation (item 2) and the foot
+   offsets, so check ground contact at those scales. Hairstyle files are out of scope
+   for v1.
 6. **Seat/interaction clips:** sitting clips are in the pelvis translation (up to 0.4 m
    relative offset), authored for the library's pelvis height; scale like any pelvis
    translation (item 2) and align to the seat anchor from PLAN §5.5.
@@ -359,13 +365,11 @@ real size has to be measured at ingestion (#18/Phase 4).
 - Everyday-action gaps (above) limit the first scenes.
 - The 25 MB budget needs clip stripping to carry both libraries.
 
-## Owner questions
+## Owner decisions (2026-12-15)
 
-1. **Mannequin:** a stripped neutral mesh from the animation library (zero adaptation, arms
-   long) or `Mannequin_F` (female, 25.6k vertices, needs shoulder adaptation)? Which one is
-   the fallback figure agents see?
-2. **Asset modification:** may ingestion strip the constant translation/scale channels
-   from the CC0 clip files (a derived, smaller GLB per clip pack), or must clip files be
-   kept byte-identical to the download?
-3. **Character set:** the free pack contains only one male and one female adult. Accept
-   that for v1 (teen/child by scaling, recorded gap) or buy/ask for further bodies?
+1. **Mannequin:** the built-in mannequin is the neutral mesh from the Universal Animation
+   Library, and its rest pose is the clip reference.
+2. **Asset modification:** ingestion may strip the constant translation and scale channels,
+   keeping rotations, the pelvis translation and the RM root translation where used.
+3. **Characters:** v1 ships one adult male and one adult female body (Superhero Male and
+   Female); teen and child are uniform scale presets of these.
