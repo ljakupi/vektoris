@@ -1,7 +1,7 @@
 //! The previz mesh pass: draws a [`Scene`] from its camera with flat or clay shading,
 //! a depth buffer and 4× MSAA.
 
-use vektoris_camera::{Camera, View};
+use vektoris_camera::View;
 use vektoris_core::color::{LinearRgb, Srgb8};
 use vektoris_core::glam::{Mat3, Mat4};
 use vektoris_scene::Scene;
@@ -188,18 +188,7 @@ impl Renderer {
         scene: &Scene,
         settings: &RenderSettings,
     ) -> Result<image::RgbaImage, RenderError> {
-        let device = ctx.device();
-        let (width_px, height_px) = (settings.width_px, settings.height_px);
-        let max_px = device.limits().max_texture_dimension_2d;
-        if width_px == 0 || height_px == 0 || width_px > max_px || height_px > max_px {
-            return Err(RenderError::InvalidSize {
-                width_px,
-                height_px,
-                max_px,
-            });
-        }
-        let resolve = with_error_scopes(device, || self.record(ctx, scene, settings))?;
-        readback(ctx, &resolve, width_px, height_px)
+        self.render_view(ctx, scene, &View::Perspective(scene.camera), settings)
     }
 
     /// Renders `scene` from `view` (its camera is ignored).
@@ -214,12 +203,28 @@ impl Renderer {
         view: &View,
         settings: &RenderSettings,
     ) -> Result<image::RgbaImage, RenderError> {
-        let _ = (ctx, scene, view, settings);
-        todo!("issue #32: Renderer::render_view")
+        let device = ctx.device();
+        let (width_px, height_px) = (settings.width_px, settings.height_px);
+        let max_px = device.limits().max_texture_dimension_2d;
+        if width_px == 0 || height_px == 0 || width_px > max_px || height_px > max_px {
+            return Err(RenderError::InvalidSize {
+                width_px,
+                height_px,
+                max_px,
+            });
+        }
+        let resolve = with_error_scopes(device, || self.record(ctx, scene, view, settings))?;
+        readback(ctx, &resolve, width_px, height_px)
     }
 
     /// Creates the targets, records the pass and submits it; returns the resolved texture.
-    fn record(&self, ctx: &GpuContext, scene: &Scene, settings: &RenderSettings) -> wgpu::Texture {
+    fn record(
+        &self,
+        ctx: &GpuContext,
+        scene: &Scene,
+        view: &View,
+        settings: &RenderSettings,
+    ) -> wgpu::Texture {
         let device = ctx.device();
         let (width_px, height_px) = (settings.width_px, settings.height_px);
         let size = wgpu::Extent3d {
@@ -281,7 +286,7 @@ impl Renderer {
 
         let aspect = width_px as f32 / height_px as f32;
         let globals = Globals {
-            view_proj: view_projection(&scene.camera, aspect).to_cols_array_2d(),
+            view_proj: view.view_projection(aspect).to_cols_array_2d(),
             ambient: [
                 scene.lights.ambient.r,
                 scene.lights.ambient.g,
@@ -407,11 +412,6 @@ impl Renderer {
         ctx.queue().submit([encoder.finish()]);
         resolve
     }
-}
-
-/// `projection * view` for `camera` at `aspect`.
-fn view_projection(camera: &Camera, aspect: f32) -> Mat4 {
-    camera.projection_matrix(aspect) * camera.view_matrix()
 }
 
 /// Normal matrix for `world`: the cofactor matrix of its upper 3x3 (`det * inverse-transpose`),

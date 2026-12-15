@@ -16,14 +16,18 @@ pub enum View {
 impl View {
     /// `projection · view` for an output aspect `w / h`.
     pub fn view_projection(&self, aspect: f32) -> Mat4 {
-        let _ = aspect;
-        todo!("issue #32: View::view_projection")
+        match self {
+            Self::Perspective(c) => c.projection_matrix(aspect) * c.view_matrix(),
+            Self::Orthographic(c) => c.projection_matrix(aspect) * c.view_matrix(),
+        }
     }
 
     /// Projects a world point to pixel coordinates and view depth, like
     /// [`Camera::project`].
     pub fn project(&self, point: Vec3, width_px: u32, height_px: u32) -> Option<Projection> {
-        let _ = (point, width_px, height_px);
-        todo!("issue #32: View::project")
+        match self {
+            Self::Perspective(c) => c.project(point, width_px, height_px),
+            Self::Orthographic(c) => c.project(point, width_px, height_px),
+        }
     }
 }
