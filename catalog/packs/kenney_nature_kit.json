@@ -543,7 +543,6 @@
         "stage",
         "ripe",
         "cob",
-        "tan",
         "green",
         "farm",
         "yellow"
@@ -1095,7 +1094,7 @@
         "red",
         "green"
       ],
-      "description": "Large teal-green lily pad with a notch and a red flower in the middle"
+      "description": "Large lily pad with a dark blue-teal top, a teal-green rim, a notch and a red flower in the middle"
     },
     {
       "path": "Models/GLTF format/lily_small.glb",
@@ -1109,7 +1108,7 @@
         "leaf",
         "green"
       ],
-      "description": "Small teal-green lily pad with a notch and no flower"
+      "description": "Small lily pad with a dark blue-teal top, a teal-green rim, a notch and no flower"
     },
     {
       "path": "Models/GLTF format/log.glb",
