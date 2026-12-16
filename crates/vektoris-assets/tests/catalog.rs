@@ -13,7 +13,7 @@ use tempfile::TempDir;
 use vektoris_assets::catalog::{
     Catalog, CatalogEntry, CatalogError, EntryKind, License, Location, bundled_dir,
 };
-use vektoris_assets::gltf_import::import_gltf;
+use vektoris_assets::gltf_import::{ColorEncoding, import_gltf};
 use vektoris_assets::normalize::{Axis, Normalization};
 use vektoris_core::glam::Vec3;
 
@@ -174,6 +174,7 @@ fn box_entry_parses_and_verifies_clean() {
             source_url: "https://github.com/KhronosGroup/glTF-Sample-Assets".into(),
         },
         dependencies: Vec::new(),
+        base_color_encoding: ColorEncoding::Linear,
     };
     assert_eq!(catalog.index().format_version, 1);
     assert_eq!(catalog.entries(), std::slice::from_ref(&expected));

@@ -44,6 +44,9 @@ is idempotent. Nothing is written if any check fails.
 - `files[].forward` (optional): the source axis this file faces; it replaces
   `normalize.forward` for that file only (dimensions and `offset_m` use it). Omitted: the
   pack's value. A value parallel to the pack's `up` is `InvalidNormalization` for that ID.
+- `base_color_encoding` (optional): `"linear"` (default) or `"srgb"`, how the `baseColorFactor` of
+  the pack's files is read, see "Base colour encoding". It is copied into every entry of the pack
+  and not written when it is `linear`.
 - `files[].path`: path inside the staging pack; `id`: `"<category>/<name>"` in
   snake_case; `tags`, `description`: search data.
 
@@ -58,6 +61,31 @@ imported: each triangle takes the texel at the mean of its three UVs, multiplied
 source file unchanged. A file whose texture cannot be baked (no UV set, unreadable or
 unsupported image) is rejected by ingestion with `TextureNotBaked`. Vertex colours are
 ignored.
+
+## Base colour encoding
+
+glTF stores `baseColorFactor` as linear values, and `import_gltf(path)` reads it that way. Two
+Kenney kits have no textures and keep their colours only in the factor, written as **sRGB** values
+against the specification: the Nature Kit and the Furniture Kit. Read as linear they render too
+pale (the Nature Kit `grass` factor (0.173, 0.847, 0.722) is `#2cd8b8` as sRGB but `#73eddd` as
+linear). Their manifests set `"base_color_encoding": "srgb"`; ingestion and `Catalog::load_model`
+then decode each RGB factor with the sRGB transfer function before use (alpha and texel colours
+are not affected; a palette texture is always read as sRGB). The other seven kits take their
+colours from a palette texture with the factor (1, 1, 1), so they need no setting; the only
+exception is the untextured material `glass` of the Building Kit and the Food Kit, see below.
+Models placed with `file:` are always read as linear.
+
+To find out which encoding an untextured kit uses, list the `baseColorFactor` of each material its
+models use, then count the opaque pixels in the previews of the models that use it
+(`Side/<model>.png`, `Isometric/<model>_NE.png`, `Isometric/<model>_SW.png`) that are within 2 per
+channel of the factor times 255 (sRGB reading) and of the sRGB encoding of the factor (linear
+reading). The kit uses the reading that matches many pixels. Lit surfaces are shaded, so exact
+matches are rare. Nature Kit: `grass` 35129 pixels as sRGB, 0 as linear. Furniture Kit: `wood` 355
+as sRGB, 10 as linear; `metalDark` 278 and 0. If a kit has only few or no matching pixels either
+way, do not guess: compare renders of two models with the previews and ask. The material `glass`
+(0.752, 0.853, 1.0, alpha 0.5, `BLEND`) of the Building Kit and the Food Kit (10 and 2 models) is
+left linear: its previews show it half transparent and lit to near white, so neither reading can
+be told from them.
 
 ## Doubled triangles
 
@@ -302,7 +330,7 @@ Zero-thickness `terrain/patch_grass*` needs `y = 0.01` over a ground.
 One manifest for the whole kit (329 files, all ingested); the vegetation and props issue created it,
 the terrain issue appended `cliff_*`, `ground_*`, `rock_*`, `stone_*` with the same `normalize` block and
 licence. Each `stone_<shape>` has the geometry of `rock_<shape>` (`stone_large_a`, `rock_large_a`) with
-grey stone instead of grass on earth, except `stone_tall_f` and `stone_tall_g`, which are mirrored (x flipped).
+light blue-grey stone instead of grass on earth, except `stone_tall_f` and `stone_tall_g`, which are mirrored (x flipped).
 
 | Reference | Raw size | Target | Result at 3.0 |
 |---|---|---|---|

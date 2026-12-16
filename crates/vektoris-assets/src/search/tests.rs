@@ -11,6 +11,7 @@
 
 use super::{SearchHit, SearchQuery, search_index, tokenize};
 use crate::catalog::{CatalogEntry, CatalogIndex, EntryKind, License, Location};
+use crate::gltf_import::ColorEncoding;
 use crate::normalize::{Axis, Normalization};
 
 fn entry(id: &str, tags: &[&str], description: &str) -> CatalogEntry {
@@ -36,6 +37,7 @@ fn entry(id: &str, tags: &[&str], description: &str) -> CatalogEntry {
             source_url: "https://example.invalid".into(),
         },
         dependencies: Vec::new(),
+        base_color_encoding: ColorEncoding::Linear,
     }
 }
 

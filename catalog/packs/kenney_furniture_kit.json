@@ -12,6 +12,7 @@
     "up": "+y",
     "forward": "+z"
   },
+  "base_color_encoding": "srgb",
   "files": [
     {
       "path": "Models/GLTF format/bathroomCabinet.glb",
@@ -22,7 +23,7 @@
         "storage",
         "wall",
         "cupboard",
-        "white"
+        "brown"
       ],
       "description": "Bathroom wall cabinet with a door"
     },

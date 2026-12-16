@@ -374,6 +374,7 @@ ID. Every entry contains:
 | `license` | SPDX identifier (only `CC0-1.0` is allowed), author, source name and URL. |
 | `sha256` | Hash of the source file; verified, so entries cannot silently change. |
 | `dependencies` | Optional list of `{ "path", "sha256" }`: the external buffers and images the source file references, paths relative to the catalog root, sorted by path. Each is hash-verified. |
+| `base_color_encoding` | Optional, `"srgb"`; absent means `"linear"`: how the source file's `baseColorFactor` is read (`"srgb"` for the Nature and Furniture Kits). `file:` models are always read as linear. |
 
 `Catalog::verify()` returns integrity issues sorted by entry ID, then code, then (for the
 `DEPENDENCY_*`, `UNDECLARED_DEPENDENCY` and `PATH_OUTSIDE_CATALOG` codes) by path or raw URI.
@@ -452,7 +453,7 @@ bowl and the pestle, `plate_broken` looks intact, `food/paprika` is a bell peppe
 | `road` | Road tiles on a 6 m grid (straight, bends, crossroads, T-junctions, roundabout, crossing, ramps, bridge), `*_barrier` guard strips, bridge pillars, `tile_*` blocks. Larger pieces span 2-3 cells (`road_curve` 12 x 12 m, `road_split` 6 x 12 m, `road_slant_curve` 12 x 6 m, `road_roundabout` 18 x 18 m); read `dimensions_m` | `road/road_straight`, `road/road_crossroad`, `road/road_roundabout`, `road/road_bridge` |
 | `vehicle` | Cars, trucks, tractors, karts (facing +Z), wheels and car parts (tag `part`) | `vehicle/sedan`, `vehicle/police`, `vehicle/taxi`, `vehicle/firetruck`, `vehicle/wheel_default` |
 | `prop` | Loose props: barrels, boxes, bottles, bucket, bedrolls, campfires, chest, fish, resource piles, signposts, tents, tools (axe, hammer, hoe, pickaxe, shovel; `*_upgraded` have a dark metal handle), workbenches; Nature Kit: `bed`, `bed_floor`, `canoe`, `canoe_paddle`, `campfire_bricks`, `campfire_logs`, `campfire_planks`, `campfire_stones`, `pot_large`, `pot_small`, `sign`, `statue_*`, `tent_small_*`, `tent_detailed_*` | `prop/cardboard_box`, `prop/box`, `prop/barrel`, `prop/tent`, `prop/tool_axe`, `prop/campfire_pit`, `prop/chest`, `prop/workbench`, `prop/canoe`, `prop/tent_detailed_closed`, `prop/statue_obelisk`, `prop/campfire_logs` |
-| `nature` | Trees, rocks, grass; Nature Kit: eleven tree shapes (`tree_oak`, `tree_cone`, `tree_thin`, ...) each in a base, `_dark` and `_fall` colour, pines (`tree_pine_default_*`, `tree_pine_ground_*`, `tree_pine_round_*`, `tree_pine_small_*`, `tree_pine_tall_*`), palms (`tree_palm*`), bushes and plants (`plant_*`), flowers (`flower_*`), mushrooms, stumps, logs, lilies, cacti, crops (`crop_*`, `crops_*`), `hanging_moss`, rocks `rock_large_*`, `rock_small_*`, `rock_tall_*` (grass on earth) and `stone_*` (matching shapes in grey stone) | `nature/tree_poplar_large`, `nature/tree_pine`, `nature/tree_log`, `nature/rock_a`, `nature/grass_clump`, `nature/tree_oak`, `nature/tree_oak_fall`, `nature/tree_pine_tall_a_detailed`, `nature/tree_palm`, `nature/flower_red_a`, `nature/plant_bush`, `nature/mushroom_red`, `nature/crops_corn_stage_d`, `nature/cactus_tall`, `nature/stump_old`, `nature/rock_large_a`, `nature/stone_large_a` |
+| `nature` | Trees, rocks, grass; Nature Kit: eleven tree shapes (`tree_oak`, `tree_cone`, `tree_thin`, ...) each in a base, `_dark` and `_fall` colour, pines (`tree_pine_default_*`, `tree_pine_ground_*`, `tree_pine_round_*`, `tree_pine_small_*`, `tree_pine_tall_*`), palms (`tree_palm*`), bushes and plants (`plant_*`), flowers (`flower_*`), mushrooms, stumps, logs, lilies, cacti, crops (`crop_*`, `crops_*`), `hanging_moss`, rocks `rock_large_*`, `rock_small_*`, `rock_tall_*` (grass on earth) and `stone_*` (matching shapes in light blue-grey stone) | `nature/tree_poplar_large`, `nature/tree_pine`, `nature/tree_log`, `nature/rock_a`, `nature/grass_clump`, `nature/tree_oak`, `nature/tree_oak_fall`, `nature/tree_pine_tall_a_detailed`, `nature/tree_palm`, `nature/flower_red_a`, `nature/plant_bush`, `nature/mushroom_red`, `nature/crops_corn_stage_d`, `nature/cactus_tall`, `nature/stump_old`, `nature/rock_large_a`, `nature/stone_large_a` |
 | `food` | Fruit, vegetables, meat, fish, bread, sweets, drinks and meals, including containers shown with food (`bowl_soup`, `cup_coffee`) | `food/apple`, `food/wine_red`, `food/burger`, `food/pizza` |
 | `kitchenware` | Empty cookware, tableware, utensils and tools; empty or closed packaging, `barrel`, `steamer` | `kitchenware/plate`, `kitchenware/frying_pan`, `kitchenware/pot`, `kitchenware/utensil_fork` |
 | `terrain` | Flat ground patches; Nature Kit: stepping-stone and plank paths (`terrain/path_stone*`, `terrain/path_wood*`), platforms (`terrain/platform_*`), 56 cliff pieces (`cliff_*`, each `_rock` and `_stone`) and 29 ground tiles (`ground_*`), see "Nature Kit terrain" | `terrain/patch_grass`, `terrain/patch_grass_large`, `terrain/path_stone`, `terrain/path_wood`, `terrain/platform_grass`, `terrain/cliff_block_rock`, `terrain/ground_grass`, `terrain/ground_river_straight` |
@@ -513,10 +514,11 @@ centred (offset at most 1.4 cm) and are placed at the frame's own position.
 **Nature Kit** (the IDs listed in the table above): faces **+Z** (open tent fronts, the `sign` board, the
 face of `statue_head`; every tent has a small window at its back, -Z). A canoe is 3.45 m long; fence,
 bridge, path and crop-row pieces are 3 m modules. Colour variants: each tree shape exists as base,
-`_dark` and `_fall` (tags `dark`, `autumn`, `fall`) with the same geometry. The palette renders the
-base green as teal and `_dark` as blue-teal; `_fall` is a tan-orange crown on a cream trunk, except
-`tree_default_fall` and `tree_blocks_fall` (cream all over) and `tree_tall_fall` (orange all over);
-`tree_cone_dark` and `tree_small_dark` are dusty pink-brown, and all pines are blue-teal. Read the
+`_dark` and `_fall` (tags `dark`, `autumn`, `fall`) with the same geometry. Grass and base crowns are teal
+(`#2cd8b8`, `#29c9ab`), `_dark` crowns and all pines dark blue-teal (`#2ba6aa`), earth orange-brown (`#e28357`),
+stone light blue-grey (`#b8e2e8`), water light blue (`#b0f4ff`). `_fall` is an orange crown on a cream
+trunk, except `tree_default_fall` and `tree_blocks_fall` (cream all over) and `tree_tall_fall` (orange all over);
+`tree_cone_dark` and `tree_small_dark` are terracotta-brown. Read the
 description of a hit.
 
 Every file is placed by the centre of its own bounding box, so pieces that sit off-centre in their
@@ -581,7 +583,7 @@ the raised bridge centre and for the moss; this is expected, do not follow its f
 
 **Nature Kit terrain** (`terrain/cliff_*`, `terrain/ground_*`; rocks and stones are centred props).
 Cliff blocks and ground tiles are **3 m squares** on one grid; put a tile at its grid point `(xt, h, zt)`. `nature/stone_<shape>` is `nature/rock_<shape>` in
-grey stone, except `stone_tall_f` and `stone_tall_g`, which are mirrored.
+light blue-grey stone, except `stone_tall_f` and `stone_tall_g`, which are mirrored.
 
 | Pieces | y |
 |---|---|

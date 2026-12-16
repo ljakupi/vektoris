@@ -55,6 +55,10 @@ name = "catalog_geometry"
 path = "catalog_geometry.rs"
 
 [[test]]
+name = "catalog_colors"
+path = "catalog_colors.rs"
+
+[[test]]
 name = "agent_guide"
 path = "agent_guide.rs"
 
