@@ -1190,6 +1190,174 @@ fn floating_stack_is_still_reported() {
     assert_eq!(found[0].objects, ["low"]);
 }
 
+/// Adds a slab 3 × 0.1 × 2 with its underside at y = 2.5 on two pillars, which stand under the
+/// slab's samples at x = ±1.2.
+fn add_high_slab(ts: &mut TestScene) {
+    add(ts, "slab", [3.0, 0.1, 2.0], [0.0, 2.5, 0.0]);
+    add(ts, "pillar_a", [0.1, 2.5, 0.1], [-1.207, 0.0, 0.003]);
+    add(ts, "pillar_b", [0.1, 2.5, 0.1], [1.207, 0.0, 0.003]);
+}
+
+/// Asserts that the scene of `add_scene` gives nothing when `id` hangs (argument 0.0), and that
+/// only `id` floats, `gap_m` above the ground, when it is 0.10 m lower (argument 0.1).
+fn assert_hangs_only_in_contact(id: &str, gap_m: f64, add_scene: impl Fn(&mut TestScene, f32)) {
+    let scene = |drop_m: f32| {
+        let mut ts = empty_scene();
+        add_scene(&mut ts, drop_m);
+        ts
+    };
+    assert_eq!(check(&scene(0.0)), [], "{id} touches its holder");
+    assert_single(
+        &check(&scene(0.1)),
+        FLOATING,
+        &[id],
+        gap_m,
+        &format!(
+            "set {id}'s position_m[1] to 0.00 so it stands on the ground; ignore this if {id} is \
+             mounted on a wall"
+        ),
+    );
+}
+
+// #145 Scope, review round 1: a panel 0.8 m square and a box 0.6 m square under the middle of
+// a beam 3 m long and 0.1 m wide. The two cross each other: no corner of either lies on the
+// other.
+#[test]
+fn wide_object_under_a_narrow_beam_is_not_floating() {
+    for (id, size, x) in [
+        ("panel", [0.8, 0.05, 0.8], 0.05),
+        ("box", [0.6, 0.3, 0.6], 0.1),
+    ] {
+        let y = 2.4 - size[1];
+        assert_hangs_only_in_contact(id, f64::from(y - 0.1), |ts, drop_m| {
+            add(ts, "beam", [3.0, 0.1, 0.1], [0.0, 2.4, 0.0]);
+            add(ts, "pillar_a", [0.1, 2.4, 0.1], [-1.207, 0.0, 0.003]);
+            add(ts, "pillar_b", [0.1, 2.4, 0.1], [1.207, 0.0, 0.003]);
+            add(ts, id, size, [x, y - drop_m, 0.02]);
+        });
+    }
+}
+
+// #145 Scope, review round 1: a sign (top at 2.0) on two separate rods 0.02 m thick, and on
+// one rod beside its centre.
+#[test]
+fn sign_on_thin_rods_is_not_floating() {
+    for (depth_m, rods) in [
+        (0.05, &[("rod_a", -0.35, 0.0), ("rod_b", 0.35, 0.0)][..]),
+        (0.4, &[("rod_a", -0.35, 0.03), ("rod_b", 0.35, 0.03)]),
+        (0.4, &[("rod", 0.1, 0.05)]),
+    ] {
+        assert_hangs_only_in_contact("sign", 1.5, |ts, drop_m| {
+            add_high_slab(ts);
+            for &(id, x, z) in rods {
+                add(ts, id, [0.02, 0.5, 0.02], [x, 2.0, z]);
+            }
+            add(ts, "sign", [1.0, 0.4, depth_m], [0.0, 1.6 - drop_m, 0.0]);
+        });
+    }
+}
+
+// #145 Scope, review round 1: the seat of a swing (top at 0.6) on two ropes.
+#[test]
+fn swing_seat_on_two_ropes_is_not_floating() {
+    assert_hangs_only_in_contact("seat", 0.46, |ts, drop_m| {
+        add_high_slab(ts);
+        add(ts, "rope_a", [0.02, 1.9, 0.02], [-0.25, 0.6, 0.0]);
+        add(ts, "rope_b", [0.02, 1.9, 0.02], [0.25, 0.6, 0.0]);
+        add(ts, "seat", [0.6, 0.04, 0.25], [0.0, 0.56 - drop_m, 0.0]);
+    });
+}
+
+// #145 Scope, review round 1: a ball lamp 0.3 m in diameter under a rod that meets its pole.
+#[test]
+fn ball_under_a_rod_is_not_floating() {
+    assert_hangs_only_in_contact("ball", 1.6, |ts, drop_m| {
+        add_high_slab(ts);
+        add(ts, "rod", [0.02, 0.5, 0.02], [0.1, 2.0, 0.05]);
+        add(ts, "ball", [0.3; 3], [0.1, 1.7 - drop_m, 0.05]);
+        make_ball(ts, "ball", 0.3);
+    });
+}
+
+// #145 clarification 1, review round 1: the arm is sunk 0.03 m into a tray that floats, so it
+// is not held up and cannot hold the lamp under its free end.
+#[test]
+fn holder_sunk_into_a_floating_object_does_not_hold() {
+    let mut ts = empty_scene();
+    add(&mut ts, "tray", [1.0, 0.1, 1.0], [0.0, 1.0, 0.0]);
+    add(&mut ts, "arm", [1.2, 0.1, 0.2], [0.6, 1.07, 0.0]);
+    add(&mut ts, "lamp", [0.2, 0.3, 0.2], [1.0, 0.77, 0.0]);
+    for (id, gap_m) in [("tray", 1.0), ("lamp", 0.77)] {
+        assert_single(
+            &about(&ts, id),
+            FLOATING,
+            &[id],
+            gap_m,
+            &format!(
+                "set {id}'s position_m[1] to 0.00 so it stands on the ground; ignore this if {id} \
+                 is mounted on a wall"
+            ),
+        );
+    }
+    assert_single(
+        &about(&ts, "arm"),
+        SUNK,
+        &["arm", "tray"],
+        0.03,
+        "raise arm's position_m[1] to 1.10",
+    );
+}
+
+// #145 clarification 1, review round 1: a board lies on one floating box (top at 0.8) and is
+// sunk 0.05 m into another (top at 0.85). It holds neither of them up.
+#[test]
+fn board_sunk_into_one_of_two_floating_boxes_does_not_hold() {
+    let mut ts = empty_scene();
+    add(&mut ts, "low", [0.4, 0.5, 0.4], [0.0, 0.3, 0.0]);
+    add(&mut ts, "high", [0.4, 0.6, 0.4], [0.8, 0.25, 0.0]);
+    add(&mut ts, "board", [1.2, 0.1, 0.4], [0.4, 0.8, 0.0]);
+    for (id, gap_m) in [("low", 0.3), ("high", 0.25)] {
+        assert_single(
+            &about(&ts, id),
+            FLOATING,
+            &[id],
+            gap_m,
+            &format!(
+                "set {id}'s position_m[1] to 0.00 so it stands on the ground; ignore this if {id} \
+                 is mounted on a wall"
+            ),
+        );
+    }
+    assert_single(
+        &about(&ts, "board"),
+        SUNK,
+        &["board", "high"],
+        0.05,
+        "raise board's position_m[1] to 0.85",
+    );
+}
+
+// #145 clarification 1, review round 1 (guard): a beam sunk 0.03 m into pillars that are held
+// up themselves, on the implicit ground or on a platform, still holds the lamp under it.
+#[test]
+fn holder_sunk_into_a_held_object_holds() {
+    for base_m in [0.0, 0.2] {
+        let mut ts = empty_scene();
+        if base_m > 0.0 {
+            add(&mut ts, "platform", [3.0, base_m, 1.0], [0.0; 3]);
+        }
+        for (id, x) in [("pillar_a", -0.807), ("pillar_b", 0.807)] {
+            add(&mut ts, id, [0.1, 1.0, 0.1], [x, base_m, 0.003]);
+        }
+        add(&mut ts, "beam", [2.0, 0.1, 0.1], [0.0, base_m + 0.97, 0.0]);
+        add(&mut ts, "lamp", [0.2, 0.3, 0.2], [0.1, base_m + 0.67, 0.0]);
+        assert_eq!(about(&ts, "lamp"), [], "pillars on {base_m}");
+        let beam = about(&ts, "beam");
+        assert_eq!(beam.len(), 1, "{beam:?}");
+        assert_eq!(beam[0].code, SUNK, "fixture: the beam is sunk");
+    }
+}
+
 // #145 AC3: a chair 0.3 m above the floor, its back at the north wall (z = −1.5).
 #[test]
 fn chair_floating_at_a_wall_is_reported_with_the_wall_hint() {
