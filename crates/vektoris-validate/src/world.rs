@@ -79,6 +79,30 @@ impl Part {
                 .map(|&[a, b, c]| [a, b, c].map(|i| vertices[i as usize]))
         })
     }
+
+    /// Distance along the vertical ray from `origin` (up or down) to the nearest triangle
+    /// within `max_m`, edges and corners included; `None` if the line misses the part. The
+    /// part's bounds in x and z are tested first.
+    fn vertical_hit(&self, origin: Vec3, up: bool, max_m: f32) -> Option<f32> {
+        let b = self.bounds;
+        if origin.x < b.min.x || origin.x > b.max.x || origin.z < b.min.z || origin.z > b.max.z {
+            return None;
+        }
+        let (x, z) = (f64::from(origin.x), f64::from(origin.z));
+        let mut best: Option<f32> = None;
+        for t in self.triangles() {
+            let Some(c) = triangle_crossing(&t, x, z) else {
+                continue;
+            };
+            // A start on the surface hits at 0, whatever the rounding.
+            let d = if up { c.y - origin.y } else { origin.y - c.y };
+            let d = if d > -1e-6 { d.max(0.0) } else { continue };
+            if d <= max_m && best.is_none_or(|n| d < n) {
+                best = Some(d);
+            }
+        }
+        best
+    }
 }
 
 /// A surface hit.
@@ -90,6 +114,53 @@ pub struct Hit {
     pub part: String,
     /// Distance from the query origin in metres.
     pub distance_m: f32,
+}
+
+/// Which side of a surface a vertical line crosses it on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Facing {
+    /// The surface normal points up (a top face).
+    Up,
+    /// The surface normal points down (an underside).
+    Down,
+}
+
+/// One crossing of a vertical line with a triangle.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Crossing {
+    /// Height of the crossing, metres.
+    pub y: f32,
+    /// Whether the surface there faces up or down.
+    pub facing: Facing,
+}
+
+/// The crossing of the vertical line at `(x, z)` with triangle `t`, if the line hits it. The
+/// edges and corners of the triangle count (barycentric weights down to `-1e-9`), and so does
+/// a line that lies on a neighbouring triangle's edge: of two triangles that share an edge
+/// both report the crossing. Edge-on triangles are ignored. Computed in `f64`.
+pub(crate) fn triangle_crossing(t: &[Vec3; 3], x: f64, z: f64) -> Option<Crossing> {
+    let p = t.map(|v| [f64::from(v.x), f64::from(v.y), f64::from(v.z)]);
+    let edge = |a: [f64; 3], b: [f64; 3]| (b[0] - a[0]) * (z - a[2]) - (b[2] - a[2]) * (x - a[0]);
+    let w = [edge(p[1], p[2]), edge(p[2], p[0]), edge(p[0], p[1])];
+    let sum = w[0] + w[1] + w[2];
+    if sum.abs() < 1e-14 {
+        return None;
+    }
+    let l = w.map(|v| v / sum);
+    if l.iter().any(|v| *v < -1e-9) {
+        return None;
+    }
+    let y = l[0] * p[0][1] + l[1] * p[1][1] + l[2] * p[2][1];
+    // The x-z orientation of a triangle is opposite to the sign of its +Y normal.
+    let facing = if sum < 0.0 { Facing::Up } else { Facing::Down };
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "heights are f32 in the world"
+    )]
+    Some(Crossing {
+        y: y as f32,
+        facing,
+    })
 }
 
 /// Bit pattern of a position with `-0.0` folded into `0.0`, for exact merging.
@@ -223,6 +294,11 @@ impl CollisionWorld {
 
     /// Nearest surface hit along `direction` (normalised internally; zero → `None`)
     /// within `max_m`, over the objects accepted by `filter`.
+    ///
+    /// Vertical rays (`direction` along ±Y, exactly) count hits on the edges and corners
+    /// of triangles: parry3d's ray cast can miss a triangle when the ray lies on the edge of
+    /// its bounding box, depending on the ray's start and length, so the nearer of parry's
+    /// hit and an own test of every triangle over the ray is returned.
     pub fn cast_ray(
         &self,
         origin: Vec3,
@@ -235,13 +311,17 @@ impl CollisionWorld {
             return None;
         }
         let ray = Ray::new(origin, dir);
+        let vertical = dir.x == 0.0 && dir.z == 0.0;
         let mut best: Option<Hit> = None;
         for object in self.objects.iter().filter(|o| filter(o)) {
             for part in &object.parts {
                 let Some(shape) = &part.shape else { continue };
-                let Some(t) = shape.cast_ray(&Pose::IDENTITY, &ray, max_m, false) else {
-                    continue;
+                let hit = if vertical {
+                    part.vertical_hit(origin, dir.y > 0.0, max_m)
+                } else {
+                    shape.cast_ray(&Pose::IDENTITY, &ray, max_m, false)
                 };
+                let Some(t) = hit else { continue };
                 if best.as_ref().is_none_or(|b| t < b.distance_m) {
                     best = Some(Hit {
                         object_id: object.id.clone(),

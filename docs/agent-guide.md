@@ -886,10 +886,6 @@ Known limits of ground contact:
   may be missed by ground contact; `OBJECTS_INTERPENETRATE` reports it. Vehicles drive on
   road lanes at `y = 0.06`; at `y = 0` a car gets a warning of 0.06 m.
 - A floating object with something low under it may be missed. Check by eye.
-- An item centred exactly on a seam of its support (`food/fish` at the centre of
-  `furniture/cardboard_box_closed`, whose two lid flaps end at different heights) can get
-  advice for the lower side of the seam. Place it above the support, 1 cm to one side of the
-  seam and then 1 cm to the other, and use the position with the higher fix.
 - An object that hangs from something that itself counts as floating (a lamp under a
   wall-mounted cabinet) is still reported as floating, and so may be one that is sunk into
   both a floating and a held object. Five models whose top has no up-facing surface near

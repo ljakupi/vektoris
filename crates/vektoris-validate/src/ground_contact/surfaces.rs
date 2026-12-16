@@ -5,25 +5,8 @@
 use vektoris_core::glam::Vec3;
 
 use super::{TIE_EPSILON_M, TOLERANCE_M};
-use crate::world::ObjectGeometry;
-
-/// Which side of an object's surface a crossing lies on.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum Facing {
-    /// The surface normal points up (a top face).
-    Up,
-    /// The surface normal points down (an underside).
-    Down,
-}
-
-/// One crossing of a vertical line with an object's surface.
-#[derive(Debug, Clone, Copy)]
-pub(super) struct Crossing {
-    /// Height of the crossing, metres.
-    pub y: f32,
-    /// Whether the surface there faces up or down.
-    pub facing: Facing,
-}
+pub(super) use crate::world::Facing;
+use crate::world::{Crossing, ObjectGeometry, triangle_crossing};
 
 /// Crossings of the vertical line at `(x, z)` with `o`, ascending by height. Triangles seen
 /// edge-on are ignored.
@@ -47,32 +30,6 @@ pub(super) fn crossings(o: &ObjectGeometry, x: f32, z: f32) -> Vec<Crossing> {
     });
     out.dedup_by(|a, b| (a.y - b.y).abs() < TIE_EPSILON_M && a.facing == b.facing);
     out
-}
-
-/// The crossing of the vertical line at `(x, z)` with triangle `t`, if the line hits it.
-fn triangle_crossing(t: &[Vec3; 3], x: f64, z: f64) -> Option<Crossing> {
-    let p = t.map(|v| [f64::from(v.x), f64::from(v.y), f64::from(v.z)]);
-    let edge = |a: [f64; 3], b: [f64; 3]| (b[0] - a[0]) * (z - a[2]) - (b[2] - a[2]) * (x - a[0]);
-    let w = [edge(p[1], p[2]), edge(p[2], p[0]), edge(p[0], p[1])];
-    let sum = w[0] + w[1] + w[2];
-    if sum.abs() < 1e-14 {
-        return None;
-    }
-    let l = w.map(|v| v / sum);
-    if l.iter().any(|v| *v < -1e-9) {
-        return None;
-    }
-    let y = l[0] * p[0][1] + l[1] * p[1][1] + l[2] * p[2][1];
-    // The x-z orientation of a triangle is opposite to the sign of its +Y normal.
-    let facing = if sum < 0.0 { Facing::Up } else { Facing::Down };
-    #[expect(
-        clippy::cast_possible_truncation,
-        reason = "heights are f32 in the world"
-    )]
-    Some(Crossing {
-        y: y as f32,
-        facing,
-    })
 }
 
 /// Overlaps in plan view narrower than this (m, mean width: area over the longest corner
