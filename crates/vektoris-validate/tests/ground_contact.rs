@@ -10,12 +10,16 @@
 //! (3) a surface above the object's bottom that the object merely straddles (a storage box
 //! under a table top) is not a support; (4) neither is something the object carries (a ball in
 //! a tub), and only skipped objects that reach below the object suppress GROUND_FLOATING.
+//!
+//! Issue #145: an object that hangs is not floating, the fix of GROUND_FLOATING ends with a
+//! wall hint, and a thin object is measured against the surface it is sunk into.
 
 mod common;
 
 use common::TestScene;
 use vektoris_core::color::LinearRgb;
 use vektoris_core::glam::{Quat, Vec3};
+use vektoris_core::mesh::Mesh;
 use vektoris_core::transform::Transform;
 use vektoris_scene::{NodeId, Primitive, primitive_mesh};
 use vektoris_validate::ground_contact::{MAX_DROP_M, PROBE_HEIGHT_M, TOLERANCE_M};
@@ -187,7 +191,7 @@ fn box_above_the_implicit_ground_floats() {
         FLOATING,
         &["box"],
         0.3,
-        "set box's position_m[1] to 0.00 so it stands on the ground",
+        "set box's position_m[1] to 0.00 so it stands on the ground; ignore this if box is mounted on a wall",
     );
 }
 
@@ -199,7 +203,7 @@ fn message_rounds_the_distance() {
         FLOATING,
         &["box"],
         0.377,
-        "set box's position_m[1] to 0.00 so it stands on the ground",
+        "set box's position_m[1] to 0.00 so it stands on the ground; ignore this if box is mounted on a wall",
     );
 }
 
@@ -214,7 +218,7 @@ fn ground_object_wins_the_tie_with_the_implicit_ground() {
             FLOATING,
             &["box", "ground"],
             f64::from(y),
-            "set box's position_m[1] to 0.00 so it stands on ground",
+            "set box's position_m[1] to 0.00 so it stands on ground; ignore this if box is mounted on a wall",
         );
     }
 }
@@ -243,7 +247,7 @@ fn implicit_ground_is_above_a_lower_floor() {
         FLOATING,
         &["box"],
         0.3,
-        "set box's position_m[1] to 0.00 so it stands on the ground",
+        "set box's position_m[1] to 0.00 so it stands on the ground; ignore this if box is mounted on a wall",
     );
 }
 
@@ -375,7 +379,7 @@ fn cup_above_the_table_floats() {
         FLOATING,
         &["cup", "table"],
         0.1,
-        "set cup's position_m[1] to 0.75 so it stands on table",
+        "set cup's position_m[1] to 0.75 so it stands on table; ignore this if cup is mounted on a wall",
     );
 }
 
@@ -434,7 +438,7 @@ fn posts_between_the_samples_are_not_found() {
             FLOATING,
             &["plate"],
             0.5,
-            "set plate's position_m[1] to 0.00 so it stands on the ground",
+            "set plate's position_m[1] to 0.00 so it stands on the ground; ignore this if plate is mounted on a wall",
         );
     }
 }
@@ -450,7 +454,7 @@ fn highest_support_over_the_samples_wins() {
             FLOATING,
             &["plate", "high"],
             0.1,
-            "set plate's position_m[1] to 0.40 so it stands on high",
+            "set plate's position_m[1] to 0.40 so it stands on high; ignore this if plate is mounted on a wall",
         );
     }
 }
@@ -468,7 +472,7 @@ fn equally_high_supports_report_the_smaller_id() {
                 FLOATING,
                 &["plate", "alpha"],
                 0.125,
-                "set plate's position_m[1] to 0.38 so it stands on alpha",
+                "set plate's position_m[1] to 0.38 so it stands on alpha; ignore this if plate is mounted on a wall",
             );
         }
     }
@@ -571,7 +575,7 @@ fn props_characters_and_primitives_are_checked() {
             FLOATING,
             &["thing"],
             0.3,
-            "set thing's position_m[1] to 0.00 so it stands on the ground",
+            "set thing's position_m[1] to 0.00 so it stands on the ground; ignore this if thing is mounted on a wall",
         );
     }
 }
@@ -701,7 +705,7 @@ fn floating_is_suppressed_when_a_hit_was_skipped() {
         FLOATING,
         &["table"],
         0.1,
-        "set table's position_m[1] to 0.00 so it stands on the ground",
+        "set table's position_m[1] to 0.00 so it stands on the ground; ignore this if table is mounted on a wall",
     );
     add_storage(&mut ts, 0.0);
     assert_eq!(check(&ts), []);
@@ -719,7 +723,7 @@ fn table_floating_above_a_low_object_is_reported() {
         FLOATING,
         &["table", "storage"],
         0.2,
-        "set table's position_m[1] to 0.20 so it stands on storage",
+        "set table's position_m[1] to 0.20 so it stands on storage; ignore this if table is mounted on a wall",
     );
 }
 
@@ -967,7 +971,7 @@ fn floating_tub_with_content_is_reported() {
             FLOATING,
             &["tub"],
             0.3,
-            "set tub's position_m[1] to 0.00 so it stands on the ground",
+            "set tub's position_m[1] to 0.00 so it stands on the ground; ignore this if tub is mounted on a wall",
         );
         ts.add_ground("ground", [20.0, 20.0]);
         assert_single(
@@ -975,7 +979,7 @@ fn floating_tub_with_content_is_reported() {
             FLOATING,
             &["tub", "ground"],
             0.3,
-            "set tub's position_m[1] to 0.00 so it stands on ground",
+            "set tub's position_m[1] to 0.00 so it stands on ground; ignore this if tub is mounted on a wall",
         );
     }
 }
@@ -993,7 +997,9 @@ fn table_floating_with_a_low_object_is_reported() {
             FLOATING,
             &[id],
             0.3,
-            &format!("set {id}'s position_m[1] to 0.00 so it stands on the ground"),
+            &format!(
+                "set {id}'s position_m[1] to 0.00 so it stands on the ground; ignore this if {id} is mounted on a wall"
+            ),
         );
     }
 }
@@ -1088,6 +1094,657 @@ fn hit_inside_own_material_is_compared_with_the_tolerance() {
         0.07,
         "raise tub's position_m[1] to 0.07",
     );
+}
+
+// ---------------------------------------------------------------------------------------
+// Issue #145: hanging objects, the wall hint and thin sunk objects
+// ---------------------------------------------------------------------------------------
+
+/// Adds a slab 2 × 0.1 × 1 with its underside at y = 1 on two pillars, which stand under the
+/// slab's samples at x = ±0.8.
+fn add_slab_on_pillars(ts: &mut TestScene) {
+    add(ts, "slab", [2.0, 0.1, 1.0], [0.0, 1.0, 0.0]);
+    add(ts, "pillar_a", [0.1, 1.0, 0.1], [-0.807, 0.0, 0.003]);
+    add(ts, "pillar_b", [0.1, 1.0, 0.1], [0.807, 0.0, 0.003]);
+}
+
+// #145 AC2: a box 0.3 m high under the slab: touching (within 0.02 m, above or below the
+// underside) it hangs, 0.10 m lower it floats.
+#[test]
+fn box_touching_the_underside_of_a_slab_is_not_floating() {
+    let scene = |top: f32| {
+        let mut ts = empty_scene();
+        add_slab_on_pillars(&mut ts);
+        add(&mut ts, "box", [0.3; 3], [0.1, top - 0.3, 0.05]);
+        ts
+    };
+    for top in [1.0, 0.985, 1.015] {
+        assert_eq!(check(&scene(top)), [], "top at {top}");
+    }
+    for (top, gap_m) in [(0.9, 0.6), (0.97, 0.67)] {
+        assert_single(
+            &check(&scene(top)),
+            FLOATING,
+            &["box"],
+            gap_m,
+            "set box's position_m[1] to 0.00 so it stands on the ground; ignore this if box is \
+             mounted on a wall",
+        );
+    }
+}
+
+// #145 AC2: the top that touches may be small and beside the 9 footprint samples: a tray
+// 0.6 × 0.05 × 0.6 on a rod 0.04 m thick at (0.17, 0.11).
+#[test]
+fn object_hanging_by_a_thin_rod_is_not_floating() {
+    let mut ts = empty_scene();
+    add_slab_on_pillars(&mut ts);
+    add_parts(
+        &mut ts,
+        "fan",
+        &[
+            ([0.6, 0.05, 0.6], [0.0; 3]),
+            ([0.04, 0.25, 0.04], [0.17, 0.05, 0.11]),
+        ],
+        [0.0, 0.7, 0.0],
+    );
+    assert_eq!(check(&ts), []);
+}
+
+// #145 AC2: a lamp under a beam that itself hangs under the slab.
+#[test]
+fn object_under_a_hanging_object_is_not_floating() {
+    let mut ts = empty_scene();
+    add_slab_on_pillars(&mut ts);
+    add(&mut ts, "beam", [0.8, 0.1, 0.1], [0.0, 0.9, 0.0]);
+    add(&mut ts, "lamp", [0.2, 0.3, 0.2], [0.2, 0.6, 0.0]);
+    assert_eq!(check(&ts), []);
+}
+
+// #145 Scope: "An object that is sunk is still reported", also if its top touches the slab.
+#[test]
+fn sunk_object_touching_a_slab_is_reported() {
+    let mut ts = empty_scene();
+    add_slab_on_pillars(&mut ts);
+    add(&mut ts, "platform", [0.6, 0.2, 0.6], [0.0; 3]);
+    add(&mut ts, "cabinet", [0.3, 0.85, 0.3], [0.0, 0.15, 0.0]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["cabinet", "platform"],
+        0.05,
+        "raise cabinet's position_m[1] to 0.20",
+    );
+}
+
+// #145 AC6: something that merely stands on a floating object does not hold it: the stack is
+// still reported, at its lowest box.
+#[test]
+fn floating_stack_is_still_reported() {
+    let mut ts = empty_scene();
+    add(&mut ts, "low", [0.5; 3], [0.0, 0.3, 0.0]);
+    add(&mut ts, "middle", [0.3; 3], [0.0, 0.8, 0.0]);
+    add(&mut ts, "high", [0.2; 3], [0.0, 1.1, 0.0]);
+    let found = check(&ts);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert_eq!(found[0].code, FLOATING);
+    assert_eq!(found[0].objects, ["low"]);
+}
+
+/// Adds a slab 3 × 0.1 × 2 with its underside at y = 2.5 on two pillars, which stand under the
+/// slab's samples at x = ±1.2.
+fn add_high_slab(ts: &mut TestScene) {
+    add(ts, "slab", [3.0, 0.1, 2.0], [0.0, 2.5, 0.0]);
+    add(ts, "pillar_a", [0.1, 2.5, 0.1], [-1.207, 0.0, 0.003]);
+    add(ts, "pillar_b", [0.1, 2.5, 0.1], [1.207, 0.0, 0.003]);
+}
+
+/// Asserts that the scene of `add_scene` gives nothing when `id` hangs (argument 0.0), and that
+/// only `id` floats, `gap_m` above the ground, when it is 0.10 m lower (argument 0.1).
+fn assert_hangs_only_in_contact(id: &str, gap_m: f64, add_scene: impl Fn(&mut TestScene, f32)) {
+    let scene = |drop_m: f32| {
+        let mut ts = empty_scene();
+        add_scene(&mut ts, drop_m);
+        ts
+    };
+    assert_eq!(check(&scene(0.0)), [], "{id} touches its holder");
+    assert_single(
+        &check(&scene(0.1)),
+        FLOATING,
+        &[id],
+        gap_m,
+        &format!(
+            "set {id}'s position_m[1] to 0.00 so it stands on the ground; ignore this if {id} is \
+             mounted on a wall"
+        ),
+    );
+}
+
+// #145 Scope, review round 1: a panel 0.8 m square and a box 0.6 m square under the middle of
+// a beam 3 m long and 0.1 m wide. The two cross each other: no corner of either lies on the
+// other.
+#[test]
+fn wide_object_under_a_narrow_beam_is_not_floating() {
+    for (id, size, x) in [
+        ("panel", [0.8, 0.05, 0.8], 0.05),
+        ("box", [0.6, 0.3, 0.6], 0.1),
+    ] {
+        let y = 2.4 - size[1];
+        assert_hangs_only_in_contact(id, f64::from(y - 0.1), |ts, drop_m| {
+            add(ts, "beam", [3.0, 0.1, 0.1], [0.0, 2.4, 0.0]);
+            add(ts, "pillar_a", [0.1, 2.4, 0.1], [-1.207, 0.0, 0.003]);
+            add(ts, "pillar_b", [0.1, 2.4, 0.1], [1.207, 0.0, 0.003]);
+            add(ts, id, size, [x, y - drop_m, 0.02]);
+        });
+    }
+}
+
+// #145 Scope, review round 1: a sign (top at 2.0) on two separate rods 0.02 m thick, and on
+// one rod beside its centre.
+#[test]
+fn sign_on_thin_rods_is_not_floating() {
+    for (depth_m, rods) in [
+        (0.05, &[("rod_a", -0.35, 0.0), ("rod_b", 0.35, 0.0)][..]),
+        (0.4, &[("rod_a", -0.35, 0.03), ("rod_b", 0.35, 0.03)]),
+        (0.4, &[("rod", 0.1, 0.05)]),
+    ] {
+        assert_hangs_only_in_contact("sign", 1.5, |ts, drop_m| {
+            add_high_slab(ts);
+            for &(id, x, z) in rods {
+                add(ts, id, [0.02, 0.5, 0.02], [x, 2.0, z]);
+            }
+            add(ts, "sign", [1.0, 0.4, depth_m], [0.0, 1.6 - drop_m, 0.0]);
+        });
+    }
+}
+
+// #145 Scope, review round 1: the seat of a swing (top at 0.6) on two ropes.
+#[test]
+fn swing_seat_on_two_ropes_is_not_floating() {
+    assert_hangs_only_in_contact("seat", 0.46, |ts, drop_m| {
+        add_high_slab(ts);
+        add(ts, "rope_a", [0.02, 1.9, 0.02], [-0.25, 0.6, 0.0]);
+        add(ts, "rope_b", [0.02, 1.9, 0.02], [0.25, 0.6, 0.0]);
+        add(ts, "seat", [0.6, 0.04, 0.25], [0.0, 0.56 - drop_m, 0.0]);
+    });
+}
+
+// #145 Scope, review round 1: a ball lamp 0.3 m in diameter under a rod that meets its pole.
+#[test]
+fn ball_under_a_rod_is_not_floating() {
+    assert_hangs_only_in_contact("ball", 1.6, |ts, drop_m| {
+        add_high_slab(ts);
+        add(ts, "rod", [0.02, 0.5, 0.02], [0.1, 2.0, 0.05]);
+        add(ts, "ball", [0.3; 3], [0.1, 1.7 - drop_m, 0.05]);
+        make_ball(ts, "ball", 0.3);
+    });
+}
+
+// #145 Scope, review round 2: a sign on a rod 5 mm or 1 cm thick hangs wherever the scene
+// stands: at the origin and around x = z = 30 and 50, where an f32 step of x · z is as large as
+// a part of the rod's end. 0.10 m lower, the sign floats 1.5 m above the ground.
+#[test]
+fn sign_on_a_thin_rod_hangs_far_from_the_origin() {
+    let mut silent = Vec::new();
+    let mut false_alarms = Vec::new();
+    for centre in [0.0_f32, 30.0, 50.0] {
+        for rod_m in [0.005, 0.01] {
+            for (dx, dz) in [
+                (0.16, -0.11),
+                (-0.33, 0.07),
+                (0.05, 0.13),
+                (0.21, 0.02),
+                (-0.14, -0.06),
+                (0.38, 0.1),
+                (-0.07, 0.04),
+                (0.29, -0.14),
+            ] {
+                for drop_m in [0.0, 0.1] {
+                    let mut ts = empty_scene();
+                    add(&mut ts, "slab", [3.0, 0.1, 2.0], [centre, 2.5, centre]);
+                    for (id, x) in [("pillar_a", -1.2), ("pillar_b", 1.2)] {
+                        add(&mut ts, id, [0.1, 2.5, 0.1], [centre + x, 0.0, centre]);
+                    }
+                    let rod_at = [centre + dx, 2.0, centre + dz];
+                    add(&mut ts, "rod", [rod_m, 0.5, rod_m], rod_at);
+                    let sign_at = [centre, 1.6 - drop_m, centre];
+                    add(&mut ts, "sign", [1.0, 0.4, 0.4], sign_at);
+
+                    let scene = format!("rod {rod_m} at {rod_at:?}");
+                    let found = about(&ts, "sign");
+                    if drop_m == 0.0 {
+                        if !found.is_empty() {
+                            false_alarms.push(scene);
+                        }
+                    } else if found.len() != 1
+                        || found[0].code != FLOATING
+                        || (found[0].details["gap_m"] - 1.5).abs() > 1e-4
+                    {
+                        silent.push(scene);
+                    }
+                }
+            }
+        }
+    }
+    assert!(silent.is_empty(), "0.10 m lower, not floating: {silent:#?}");
+    assert!(
+        false_alarms.is_empty(),
+        "{} hanging signs are reported: {false_alarms:#?}",
+        false_alarms.len()
+    );
+}
+
+// #145 Scope, review round 2: a floating box whose top is level with a slab's underside, but
+// which stands beside the slab: the two share an edge and no area, so the slab does not hold
+// the box. World positions are f32 (steps of 4e-6 m at 50 m), so the shared edge may open or
+// overlap by some of these steps.
+#[test]
+fn box_that_shares_only_an_edge_with_a_slab_floats() {
+    let mut silent = Vec::new();
+    for centre in [0.0_f32, 5.0, 20.0, 50.0] {
+        for (step, yaw_deg) in [0.0_f32, 0.0, 0.0, 30.0, 45.0, 10.0, 70.0, 0.0]
+            .into_iter()
+            .enumerate()
+        {
+            let x = centre + f32::from(u8::try_from(step).expect("few steps")) * 0.113;
+            let (sin, cos) = yaw_deg.to_radians().sin_cos();
+            // Half the slab's length plus half the box.
+            let beside = 1.5 + 0.2;
+            let mut ts = empty_scene();
+            for (id, size, at) in [
+                ("slab", [3.0, 0.1, 2.0], [x, 2.5, centre]),
+                ("pillar", [0.1, 2.5, 0.1], [x, 0.0, centre]),
+                (
+                    "box",
+                    [0.4; 3],
+                    [x + cos * beside, 2.1, centre - sin * beside],
+                ),
+            ] {
+                ts.add_box(id, PRIMITIVE, size, at, yaw_deg);
+            }
+            let found = about(&ts, "box");
+            if found.len() != 1
+                || found[0].code != FLOATING
+                || (found[0].details["gap_m"] - 2.1).abs() > 1e-4
+            {
+                silent.push(format!("slab at ({x}, {centre}), yaw {yaw_deg}: {found:?}"));
+            }
+        }
+    }
+    assert!(
+        silent.is_empty(),
+        "{} floating boxes are not reported: {silent:#?}",
+        silent.len()
+    );
+}
+
+// #145 clarification 1, review round 1: the arm is sunk 0.03 m into a tray that floats, so it
+// is not held up and cannot hold the lamp under its free end.
+#[test]
+fn holder_sunk_into_a_floating_object_does_not_hold() {
+    let mut ts = empty_scene();
+    add(&mut ts, "tray", [1.0, 0.1, 1.0], [0.0, 1.0, 0.0]);
+    add(&mut ts, "arm", [1.2, 0.1, 0.2], [0.6, 1.07, 0.0]);
+    add(&mut ts, "lamp", [0.2, 0.3, 0.2], [1.0, 0.77, 0.0]);
+    for (id, gap_m) in [("tray", 1.0), ("lamp", 0.77)] {
+        assert_single(
+            &about(&ts, id),
+            FLOATING,
+            &[id],
+            gap_m,
+            &format!(
+                "set {id}'s position_m[1] to 0.00 so it stands on the ground; ignore this if {id} \
+                 is mounted on a wall"
+            ),
+        );
+    }
+    assert_single(
+        &about(&ts, "arm"),
+        SUNK,
+        &["arm", "tray"],
+        0.03,
+        "raise arm's position_m[1] to 1.10",
+    );
+}
+
+// #145 clarification 1, review round 1: a board lies on one floating box (top at 0.8) and is
+// sunk 0.05 m into another (top at 0.85). It holds neither of them up.
+#[test]
+fn board_sunk_into_one_of_two_floating_boxes_does_not_hold() {
+    let mut ts = empty_scene();
+    add(&mut ts, "low", [0.4, 0.5, 0.4], [0.0, 0.3, 0.0]);
+    add(&mut ts, "high", [0.4, 0.6, 0.4], [0.8, 0.25, 0.0]);
+    add(&mut ts, "board", [1.2, 0.1, 0.4], [0.4, 0.8, 0.0]);
+    for (id, gap_m) in [("low", 0.3), ("high", 0.25)] {
+        assert_single(
+            &about(&ts, id),
+            FLOATING,
+            &[id],
+            gap_m,
+            &format!(
+                "set {id}'s position_m[1] to 0.00 so it stands on the ground; ignore this if {id} \
+                 is mounted on a wall"
+            ),
+        );
+    }
+    assert_single(
+        &about(&ts, "board"),
+        SUNK,
+        &["board", "high"],
+        0.05,
+        "raise board's position_m[1] to 0.85",
+    );
+}
+
+// #145 clarification 1, review round 1 (guard): a beam sunk 0.03 m into pillars that are held
+// up themselves, on the implicit ground or on a platform, still holds the lamp under it.
+#[test]
+fn holder_sunk_into_a_held_object_holds() {
+    for base_m in [0.0, 0.2] {
+        let mut ts = empty_scene();
+        if base_m > 0.0 {
+            add(&mut ts, "platform", [3.0, base_m, 1.0], [0.0; 3]);
+        }
+        for (id, x) in [("pillar_a", -0.807), ("pillar_b", 0.807)] {
+            add(&mut ts, id, [0.1, 1.0, 0.1], [x, base_m, 0.003]);
+        }
+        add(&mut ts, "beam", [2.0, 0.1, 0.1], [0.0, base_m + 0.97, 0.0]);
+        add(&mut ts, "lamp", [0.2, 0.3, 0.2], [0.1, base_m + 0.67, 0.0]);
+        assert_eq!(about(&ts, "lamp"), [], "pillars on {base_m}");
+        let beam = about(&ts, "beam");
+        assert_eq!(beam.len(), 1, "{beam:?}");
+        assert_eq!(beam[0].code, SUNK, "fixture: the beam is sunk");
+    }
+}
+
+// #145 AC3: a chair 0.3 m above the floor, its back at the north wall (z = −1.5).
+#[test]
+fn chair_floating_at_a_wall_is_reported_with_the_wall_hint() {
+    let mut ts = empty_scene();
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0; 3]);
+    add(&mut ts, "chair", [0.45, 0.9, 0.45], [0.5, 0.3, -1.275]);
+    assert_single(
+        &check(&ts),
+        FLOATING,
+        &["chair", "room"],
+        0.3,
+        "set chair's position_m[1] to 0.00 so it stands on room; ignore this if chair is \
+         mounted on a wall",
+    );
+}
+
+// #145 AC4: plates thinner than twice their depth, 0.03 m deep in the 0.05 m thick top of a
+// table (0.75). At the height of the fix nothing is reported.
+#[test]
+fn thin_plate_in_a_table_top_is_sunk() {
+    for thickness in [0.02, 0.03, 0.04] {
+        let scene = |y: f32| {
+            let mut ts = empty_scene();
+            add_legged_table(&mut ts, CORNER_LEGS, [0.0; 3]);
+            add(&mut ts, "plate", [0.3, thickness, 0.2], [0.1, y, 0.05]);
+            ts
+        };
+        assert_single(
+            &check(&scene(0.72)),
+            SUNK,
+            &["plate", "table"],
+            0.03,
+            "raise plate's position_m[1] to 0.75",
+        );
+        assert_eq!(
+            check(&scene(0.75)),
+            [],
+            "{thickness} m thick, after the fix"
+        );
+    }
+}
+
+// #145 Scope: less than 0.25 m deep in a surface, also if that is many times the thickness:
+// in a solid platform (top at 0.5), and in the floor of a room at y = 1.
+#[test]
+fn thin_plate_deep_in_a_surface_is_sunk() {
+    for depth in [0.03_f32, 0.1, 0.24] {
+        let mut ts = empty_scene();
+        add(&mut ts, "platform", [2.0, 0.5, 2.0], [0.0; 3]);
+        add(&mut ts, "plate", [0.3, 0.02, 0.2], [0.1, 0.5 - depth, 0.05]);
+        assert_single(
+            &check(&ts),
+            SUNK,
+            &["plate", "platform"],
+            f64::from(depth),
+            "raise plate's position_m[1] to 0.50",
+        );
+    }
+
+    let mut ts = empty_scene();
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0, 1.0, 0.0]);
+    add(&mut ts, "plate", [0.3, 0.02, 0.2], [0.1, 0.97, 0.05]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["plate", "room"],
+        0.03,
+        "raise plate's position_m[1] to 1.00",
+    );
+}
+
+// #145 AC5: a plate 0.02 m thick on the low board (top at 0.12) of a shelf whose next board
+// (0.19 to 0.21) is 0.05 m above the plate: less than 0.25 m above the plate's bottom, but the
+// plate is not in it.
+#[test]
+fn thin_plate_under_a_close_board_gives_no_diagnostics() {
+    let mut ts = empty_scene();
+    add_parts(
+        &mut ts,
+        "shelf",
+        &[
+            ([0.02, 1.0, 0.4], [-0.49, 0.0, 0.0]),
+            ([0.02, 1.0, 0.4], [0.49, 0.0, 0.0]),
+            ([0.96, 0.02, 0.4], [0.0, 0.1, 0.0]),
+            ([0.96, 0.02, 0.4], [0.0, 0.19, 0.0]),
+        ],
+        [0.0; 3],
+    );
+    add(&mut ts, "plate", [0.25, 0.02, 0.2], [0.02, 0.12, 0.01]);
+    assert_eq!(check(&ts), []);
+}
+
+// ---------------------------------------------------------------------------------------
+// #145 review round 3: following the advice comes to rest on the support
+// ---------------------------------------------------------------------------------------
+
+/// The top of [`add_ridged_support`] and the top of its ridge. The step (0.06 m) is higher
+/// than the start of the support rays of an item 0.05 m high (0.025 m) and lower than
+/// `PROBE_HEIGHT_M`.
+const SUPPORT_TOP_M: f32 = 0.50;
+const RIDGE_TOP_M: f32 = 0.56;
+
+/// Adds `"support"`, a 0.8 m square slab with its top at `SUPPORT_TOP_M`. A ridge 0.1 m wide
+/// and `RIDGE_TOP_M` high runs across it, from `ridge[0]` to `ridge[1]` on the x axis (on the
+/// z axis if `along_x`). One of these is (nearly) 0, so one vertical side of the ridge is under
+/// the centre. Like the two lid flaps of a carton, the ridge and the top beside it are
+/// separate faces that meet in plan view without sharing a vertex, and every face is a sheet
+/// with two sides.
+fn add_ridged_support(ts: &mut TestScene, ridge: [f32; 2], along_x: bool) {
+    let (e, low, high, [l, r]) = (0.4, SUPPORT_TOP_M, RIDGE_TOP_M, ridge);
+    let quads: [[[f32; 3]; 4]; 8] = [
+        // Top: left of the ridge, the ridge, right of the ridge.
+        [[-e, low, e], [l, low, e], [l, low, -e], [-e, low, -e]],
+        [[l, high, e], [r, high, e], [r, high, -e], [l, high, -e]],
+        [[r, low, e], [e, low, e], [e, low, -e], [r, low, -e]],
+        // Sides of the ridge.
+        [[l, low, -e], [l, low, e], [l, high, e], [l, high, -e]],
+        [[r, low, e], [r, low, -e], [r, high, -e], [r, high, e]],
+        // Underside and the two outer sides.
+        [[-e, 0.0, -e], [e, 0.0, -e], [e, 0.0, e], [-e, 0.0, e]],
+        [[-e, 0.0, -e], [-e, 0.0, e], [-e, low, e], [-e, low, -e]],
+        [[e, 0.0, e], [e, 0.0, -e], [e, low, -e], [e, low, e]],
+    ];
+    let vertex = |[x, y, z]: [f32; 3]| if along_x { [z, y, x] } else { [x, y, z] };
+    let vertices = quads
+        .iter()
+        .flatten()
+        .map(|v| Vec3::from_array(vertex(*v)))
+        .collect();
+    // Both sides of every quad, so the winding does not depend on `along_x`.
+    let indices = (0..8_u32)
+        .flat_map(|q| [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2].map(|k| 4 * q + k))
+        .collect();
+    let mesh = Mesh::new(vertices, indices, GREY).expect("hand-written mesh");
+    add(ts, "support", [1.0; 3], [0.0; 3]);
+    let scene = ts.scene_mut();
+    let part = scene.find_node("support/mesh").expect("the box part");
+    let mesh = scene.add_mesh(mesh);
+    scene.node_mut(part).mesh = Some(mesh);
+}
+
+/// The height in the fix of a ground-contact diagnostic.
+fn fix_height(d: &Diagnostic) -> f32 {
+    d.fix
+        .split("position_m[1] to ")
+        .nth(1)
+        .and_then(|rest| rest.split([' ', ';']).next())
+        .and_then(|y| y.parse().ok())
+        .unwrap_or_else(|| panic!("the fix has a height: {d:?}"))
+}
+
+/// Follows the advice about `"item"` from `start`, at most 4 times. `Ok`: the height at
+/// which nothing is reported; `Err`: the heights given by the fixes.
+fn follow_advice(start: f32, scene: impl Fn(f32) -> TestScene) -> Result<f32, Vec<String>> {
+    let (mut y, mut steps) = (start, Vec::new());
+    for _ in 0..=4 {
+        let found = about(&scene(y), "item");
+        let Some(d) = found.first() else {
+            return Ok(y);
+        };
+        y = fix_height(d);
+        steps.push(format!("{} -> {y:.2}", d.code));
+    }
+    Err(steps)
+}
+
+/// Follows the advice about an item of `size_m` centred on [`add_ridged_support`], from above
+/// the support, on the ridge, on the slab and 0.05 m deep in the slab. Adds a line to `wrong`
+/// for every start from which it does not come to rest on the ridge or on the slab: both are
+/// surfaces under the centre, so either is accepted.
+fn follow_on_ridge(wrong: &mut Vec<String>, ridge: [f32; 2], along_x: bool, size_m: [f32; 3]) {
+    for start in [1.0, RIDGE_TOP_M, SUPPORT_TOP_M, 0.45] {
+        let end = follow_advice(start, |y| {
+            let mut ts = empty_scene();
+            add_ridged_support(&mut ts, ridge, along_x);
+            add(&mut ts, "item", size_m, [0.0, y, 0.0]);
+            ts
+        });
+        if !matches!(end, Ok(SUPPORT_TOP_M | RIDGE_TOP_M)) {
+            let axis = if along_x { "z" } else { "x" };
+            let height = size_m[1];
+            wrong.push(format!(
+                "ridge at {axis} = {ridge:?}, item {height} m high, from {start}: {end:?}"
+            ));
+        }
+    }
+}
+
+// #145 review round 3 (B1): an item centred on a vertical step of its support. Its other
+// samples (±0.12) are beside the ridge, so only the centre decides between 0.50 and 0.56. The
+// step is tried on both sides and both axes, because a ray and a triangle test can differ on
+// one side of a face and agree on the other.
+#[test]
+fn advice_settles_on_a_step_under_the_centre() {
+    let mut wrong = Vec::new();
+    for along_x in [false, true] {
+        for ridge in [[-0.1, 0.0], [0.0, 0.1]] {
+            follow_on_ridge(&mut wrong, ridge, along_x, [0.3, 0.05, 0.3]);
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+// #145 review round 3: the same when the side of the ridge is a few nanometres beside the
+// centre, as in models whose coordinates carry f32 rounding (the window sill of
+// `structure/interior_wall_window` ends at z = 7.5e-9). A long ray can miss a face so close to
+// its edge while a short one hits it, so a surface that only a short ray confirms is not
+// necessarily one that the support ray finds after the fix.
+#[test]
+fn advice_settles_on_a_step_within_rounding_of_the_centre() {
+    let mut wrong = Vec::new();
+    for along_x in [false, true] {
+        for ridge in [[-0.1, 2e-9], [-2e-9, 0.1]] {
+            for height in [0.05, 0.1] {
+                follow_on_ridge(&mut wrong, ridge, along_x, [0.3, height, 0.3]);
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+// #145 Scope ("less than 0.25 m ... also if the object is thin"): a fix height has 2 decimals,
+// so an item can end up to 0.005 m deep in its support. Here the top is at 0.504 and the fix
+// says 0.50. For an item lower than 0.008 m the support rays (from half its height) then start
+// inside the support, but it still stands on the top within the tolerance: not on the
+// underside of the seat (0.40), from where the advice leads back to 0.50, or on the ground
+// under the block.
+#[test]
+fn rounded_advice_for_a_flat_item_settles_on_the_top() {
+    // A seat 0.104 m thick on a leg beside all samples, and a solid block.
+    let seat = [
+        ([0.5, 0.104, 0.5], [0.0, 0.4, 0.0]),
+        ([0.04, 0.4, 0.04], [-0.2, 0.0, -0.2]),
+    ];
+    let block = [([0.5, 0.504, 0.5], [0.0; 3])];
+    let mut wrong = Vec::new();
+    for (name, parts) in [("seat", &seat[..]), ("block", &block[..])] {
+        for height in [0.002, 0.006] {
+            for start in [1.0, 0.5, 0.45] {
+                let end = follow_advice(start, |y| {
+                    let mut ts = empty_scene();
+                    add_parts(&mut ts, "support", parts, [0.0; 3]);
+                    add(&mut ts, "item", [0.2, height, 0.02], [0.03, y, 0.01]);
+                    ts
+                });
+                if !matches!(end, Ok(0.5)) {
+                    wrong.push(format!("{height} m on the {name}, from {start}: {end:?}"));
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+// #145 Scope, review round 4: a support with two layers, like a table top above its frame. The
+// lower layer is 0.36 to 0.40, the upper one 0.42 to 0.46, on legs beside all samples. An item
+// 0.16 m high with its bottom at 0.23 to 0.27 has its top at 0.39 to 0.43: it is in the lower
+// layer, but not in the upper one by more than the tolerance. It is told to rise to 0.40 first.
+// There its support rays start at 0.48, above the upper layer, so the next fix is 0.46, where
+// nothing is reported. The upper layer must not hide the lower one: without the lower one the
+// item floats above the ground (from 0.23), or it hangs from the upper layer, which its top
+// touches, and nothing is reported (from 0.25 and 0.27).
+#[test]
+fn item_below_two_layers_is_told_to_rise() {
+    let parts = [
+        ([0.8, 0.04, 0.8], [0.0, 0.36, 0.0]),
+        ([0.8, 0.04, 0.8], [0.0, 0.42, 0.0]),
+        ([0.04, 0.42, 0.04], [-0.38, 0.0, -0.38]),
+        ([0.04, 0.42, 0.04], [0.38, 0.0, 0.38]),
+    ];
+    let found = |y: f32| {
+        let mut ts = empty_scene();
+        add_parts(&mut ts, "support", &parts, [0.0; 3]);
+        add(&mut ts, "item", [0.2, 0.16, 0.2], [0.03, y, 0.02]);
+        about(&ts, "item")
+    };
+    for start in [0.23_f32, 0.25, 0.27] {
+        for (y, top, fix) in [(start, 0.40, "0.40"), (0.40, 0.46, "0.46")] {
+            assert_single(
+                &found(y),
+                SUNK,
+                &["item", "support"],
+                f64::from(top - y),
+                &format!("raise item's position_m[1] to {fix}"),
+            );
+        }
+    }
+    assert_eq!(found(0.46), []);
 }
 
 // ---------------------------------------------------------------------------------------
