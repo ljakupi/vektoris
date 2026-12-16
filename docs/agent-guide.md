@@ -374,7 +374,7 @@ ID. Every entry contains:
 | `license` | SPDX identifier (only `CC0-1.0` is allowed), author, source name and URL. |
 | `sha256` | Hash of the source file; verified, so entries cannot silently change. |
 | `dependencies` | Optional list of `{ "path", "sha256" }`: the external buffers and images the source file references, paths relative to the catalog root, sorted by path. Each is hash-verified. |
-| `base_color_encoding` | Optional, `"srgb"` (absent means `"linear"`, as glTF says): how the importer reads the `baseColorFactor` of the source file. The untextured Nature and Furniture Kits store sRGB values, so their entries say `"srgb"`; palette textures are always read as sRGB. Models placed with `file:` are read as linear. You never set it in a shot. |
+| `base_color_encoding` | Optional, `"srgb"`; absent means `"linear"`: how the source file's `baseColorFactor` is read (`"srgb"` for the Nature and Furniture Kits). `file:` models are always read as linear. |
 
 `Catalog::verify()` returns integrity issues sorted by entry ID, then code, then (for the
 `DEPENDENCY_*`, `UNDECLARED_DEPENDENCY` and `PATH_OUTSIDE_CATALOG` codes) by path or raw URI.
@@ -514,10 +514,9 @@ centred (offset at most 1.4 cm) and are placed at the frame's own position.
 **Nature Kit** (the IDs listed in the table above): faces **+Z** (open tent fronts, the `sign` board, the
 face of `statue_head`; every tent has a small window at its back, -Z). A canoe is 3.45 m long; fence,
 bridge, path and crop-row pieces are 3 m modules. Colour variants: each tree shape exists as base,
-`_dark` and `_fall` (tags `dark`, `autumn`, `fall`) with the same geometry. The Nature Kit has no textures; its colours are
-sRGB values stored in the files and decoded on import (`base_color_encoding`, above). Grass and base crowns are
-teal (`#2cd8b8`, `#29c9ab`), `_dark` crowns and all pines dark blue-teal (`#2ba6aa`), earth orange-brown
-(`#e28357`), stone light blue-grey (`#b8e2e8`), water light blue (`#b0f4ff`). `_fall` is an orange crown on a cream
+`_dark` and `_fall` (tags `dark`, `autumn`, `fall`) with the same geometry. Grass and base crowns are teal
+(`#2cd8b8`, `#29c9ab`), `_dark` crowns and all pines dark blue-teal (`#2ba6aa`), earth orange-brown (`#e28357`),
+stone light blue-grey (`#b8e2e8`), water light blue (`#b0f4ff`). `_fall` is an orange crown on a cream
 trunk, except `tree_default_fall` and `tree_blocks_fall` (cream all over) and `tree_tall_fall` (orange all over);
 `tree_cone_dark` and `tree_small_dark` are terracotta-brown. Read the
 description of a hit.

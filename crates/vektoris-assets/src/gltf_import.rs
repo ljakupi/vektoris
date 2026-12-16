@@ -4,8 +4,8 @@
 //! Only the default scene (or scene 0) is imported. Each triangle primitive becomes one
 //! [`Mesh`] with the material's `baseColorFactor` RGB as linear base colour (glTF default
 //! white without a material); a pack can declare the factors sRGB-encoded
-//! ([`ColorEncoding::Srgb`]), which are then decoded to linear first. Vertex colours and extensions are ignored. Skins and
-//! animations are not imported here.
+//! ([`ColorEncoding::Srgb`]), which are then decoded to linear first. Vertex colours and
+//! extensions are ignored. Skins and animations are not imported here.
 //!
 //! # Texture colours
 //! The renderer has one base colour per draw, so a primitive whose material has a

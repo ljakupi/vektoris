@@ -423,7 +423,7 @@
         "green",
         "garden"
       ],
-      "description": "Round green melon with segmented ribs and a small orange hexagon on top"
+      "description": "Round melon with teal-green and dark blue-teal segmented ribs and a small orange-brown hexagon on top"
     },
     {
       "path": "Models/GLTF format/crop_pumpkin.glb",
@@ -437,7 +437,7 @@
         "garden",
         "harvest"
       ],
-      "description": "Orange pumpkin with a lobed body and a short green stem"
+      "description": "Orange pumpkin with a lobed body and a short teal-green stem"
     },
     {
       "path": "Models/GLTF format/crop_turnip.glb",
@@ -466,7 +466,7 @@
         "green",
         "farm"
       ],
-      "description": "Young bamboo, stage A: three short green canes, 1.65 m tall, with a few joints"
+      "description": "Young bamboo, stage A: three short teal-green canes, 1.65 m tall, with a few joints"
     },
     {
       "path": "Models/GLTF format/crops_bambooStageB.glb",
@@ -482,7 +482,7 @@
         "tall",
         "farm"
       ],
-      "description": "Grown bamboo, stage B: three tall green canes, 2.7 m tall, with many joints"
+      "description": "Grown bamboo, stage B: three tall teal-green canes, 2.7 m tall, with many joints"
     },
     {
       "path": "Models/GLTF format/crops_cornStageA.glb",
@@ -545,9 +545,10 @@
         "cob",
         "tan",
         "green",
-        "farm"
+        "farm",
+        "yellow"
       ],
-      "description": "Ripe corn, stage D: a 3.75 m stalk with leaves and tan cobs"
+      "description": "Ripe corn, stage D: a 3.75 m stalk with leaves and golden-yellow cobs"
     },
     {
       "path": "Models/GLTF format/crops_dirtDoubleRow.glb",
@@ -704,7 +705,7 @@
         "farm",
         "field"
       ],
-      "description": "Young wheat, stage A: a patch of thin green stalks with small pointed tips"
+      "description": "Young wheat, stage A: a patch of thin teal-green stalks with small pointed tips"
     },
     {
       "path": "Models/GLTF format/crops_wheatStageB.glb",
@@ -1079,7 +1080,7 @@
         "cliff",
         "strip"
       ],
-      "description": "Thin flat strip of green moss, 1.44 m long, that hangs down a wall or cliff and narrows towards the bottom"
+      "description": "Thin flat strip of teal-green moss, 1.44 m long, that hangs down a wall or cliff and narrows towards the bottom"
     },
     {
       "path": "Models/GLTF format/lily_large.glb",
@@ -1215,9 +1216,10 @@
         "brown",
         "fungus",
         "cap",
-        "forest"
+        "forest",
+        "orange"
       ],
-      "description": "Tan mushroom with a wide rounded cap and a short white stem"
+      "description": "Light orange mushroom with a wide rounded cap and a short white stem"
     },
     {
       "path": "Models/GLTF format/mushroom_tanGroup.glb",
@@ -1229,9 +1231,10 @@
         "fungus",
         "group",
         "cluster",
-        "forest"
+        "forest",
+        "orange"
       ],
-      "description": "Group of three tan mushrooms of different sizes with white stems"
+      "description": "Group of three light orange mushrooms of different sizes with white stems"
     },
     {
       "path": "Models/GLTF format/mushroom_tanTall.glb",
@@ -1242,9 +1245,10 @@
         "brown",
         "fungus",
         "tall",
-        "forest"
+        "forest",
+        "orange"
       ],
-      "description": "Tan mushroom with a small cap on a long thin white stem"
+      "description": "Light orange mushroom with a small cap on a long thin white stem"
     },
     {
       "path": "Models/GLTF format/path_stone.glb",

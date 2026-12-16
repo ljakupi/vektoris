@@ -71,12 +71,12 @@ pale (the Nature Kit `grass` factor (0.173, 0.847, 0.722) is `#2cd8b8` as sRGB b
 linear). Their manifests set `"base_color_encoding": "srgb"`; ingestion and `Catalog::load_model`
 then decode each RGB factor with the sRGB transfer function before use (alpha and texel colours
 are not affected; a palette texture is always read as sRGB). The other seven kits take their
-colours from a palette texture and have the factor (1, 1, 1), so they need no setting. Models
+colours from a palette texture with the factor (1, 1, 1), so they need no setting; the only exception is the untextured material `glass` of the Building Kit and the Food Kit, see below. Models
 placed with `file:` are always read as linear.
 
 To find out which encoding an untextured kit uses, list the `baseColorFactor` of each material its
-models use, then count the pixels of the kit's preview images (`Side/*.png`, `Isometric/*.png`)
-that are within 2 per channel of the factor times 255 (sRGB reading) and of the sRGB encoding of
+models use, then count the opaque pixels in the previews of the models that use it (`Side/<model>.png`,
+`Isometric/<model>_NE.png`, `Isometric/<model>_SW.png`) that are within 2 per channel of the factor times 255 (sRGB reading) and of the sRGB encoding of
 the factor (linear reading). The kit uses the reading that matches many pixels. Lit surfaces are
 shaded, so exact matches are rare. Nature Kit: `grass` 35129 pixels as sRGB, 0 as linear. Furniture
 Kit: `wood` 355 as sRGB, 10 as linear; `metalDark` 278 and 0. If a kit has only few or no matching
