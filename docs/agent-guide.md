@@ -900,9 +900,9 @@ table, a chair under a table, furniture on a rug at `y = 0.021`.
 Known limits of interpenetration:
 
 - An object 0.02 m thick or less along a world axis is never reported, because overlaps up
-  to 0.02 m are accepted: cutlery (`kitchenware/utensil_*`, `kitchenware/chopstick*`, `kitchenware/cheese_slicer`,
-  `kitchenware/cooking_spoon`),
-  `food/pizza`, `food/*_slice`, `food/bread`, `kitchenware/cup_saucer`, thin primitives.
+  to 0.02 m are accepted: cutlery (`kitchenware/utensil_*`, `kitchenware/chopstick*`,
+  `kitchenware/cheese_slicer`, `kitchenware/cooking_spoon`), `food/pizza`,
+  `food/*_slice`, `food/bread`, `kitchenware/cup_saucer`, thin primitives.
 - Modular pieces of the same category are not compared with each other: two `structure/*`
   pieces, or two `road/*` pieces (doors in doorways, boards on windows, wall corners,
   borders, camp shelter panels, barriers on a road tile overlap on purpose). A
@@ -914,17 +914,18 @@ Known limits of interpenetration:
   `nature/tree_blocks_fall`, `tree_cone_dark`, `tree_default_fall`, `tree_small_dark`,
   `tree_tall_fall`; `terrain/cliff_top_diagonal_stone`, `cliff_waterfall_stone`;
   `terrain/ground_grass`, `terrain/patch_grass*`; `kitchenware/ginger_bread_cutter`,
-  `kitchenware/utensil_*`; the tiles `terrain/ground_path_*` and `ground_river_*` ending in
-  `_corner`, `_end`, `_end_closed`, `_open`, `_side` or `_tile`. `nature/log`,
-  `structure/camp_metal_panel`, `camp_metal_panel_narrow` and
+  `kitchenware/utensil_*`; the tiles `terrain/ground_path_<shape>` and
+  `terrain/ground_river_<shape>` with the shape `corner`, `end`, `end_closed`, `open`, `side`
+  or `tile`. `nature/log`, `structure/camp_metal_panel`, `camp_metal_panel_narrow` and
   `terrain/cliff_corner_large_stone` are found.
 - Often missed (found in some positions only): `nature/crops_leafs_*`,
   `nature/crops_corn_stage_a`, `_b`, `_c`, `nature/crop_carrot`, `nature/plant_flat_*`,
   `nature/tree_palm`, `nature/tree_palm_bend`, `nature/flower_*_a`, `nature/rock_flat_grass`;
-  `prop/tent_small_*`, `prop/tent_detailed_*`; the tiles `terrain/ground_path_*` and
-  `ground_river_*` ending in `_straight` or `_rocks` (found only when aligned with the axes)
-  and in `_bend`, `_bend_bank`, `_corner_small`, `_cross`, `_side_open` or `_split` (found
-  only when turned to a yaw that is not a multiple of 90); `terrain/cliff_corner_inner_stone`;
+  `prop/tent_small_*`, `prop/tent_detailed_*`; the tiles `terrain/ground_path_<shape>` and
+  `terrain/ground_river_<shape>` with the shape `straight` or `rocks` (found mostly when the
+  tile is aligned with the axes) or `bend`, `bend_bank`, `corner_small`, `cross`, `side_open`
+  or `split` (found only when the tile is turned to a yaw that is not a multiple of 90);
+  `terrain/cliff_corner_inner_stone`;
   `structure/camp_metal_panel_screws*`, `structure/camp_shelter_metal_floor`,
   `structure/camp_shelter_canvas`, `structure/camp_shelter_metal_roof`;
   `road/road_end_round_barrier`; `furniture/kitchen_cabinet_upper_double`,
