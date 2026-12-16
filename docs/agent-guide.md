@@ -574,7 +574,7 @@ grey stone, except `stone_tall_f` and `stone_tall_g`, which are mirrored.
 
 | Pieces | y |
 |---|---|
-| `ground_path_*`, `ground_river_*` except the two `_open` (0.15 m thick: bed at the origin, rim 0.15 m up) | `h` |
+| `ground_path_*`, `ground_river_*` except `ground_path_open` and `ground_river_open` (0.15 m thick: bed at the origin, rim 0.15 m up) | `h` |
 | `ground_path_open`, `ground_river_open` (flat) | `h` |
 | `ground_grass`, cliffs, rocks next to a rimmed tile | `h + 0.15` |
 

@@ -3509,7 +3509,7 @@
         "wall",
         "slanted"
       ],
-      "description": "Diagonal cliff wall of earth running corner to corner of a tile, 3 m high, grass top, to stack on upper levels"
+      "description": "Diagonal cliff wall of earth running corner to corner of a tile, 3 m high, grass top, for the highest level"
     },
     {
       "path": "Models/GLTF format/cliff_topDiagonal_stone.glb",
@@ -3527,7 +3527,7 @@
         "wall",
         "slanted"
       ],
-      "description": "Diagonal cliff wall of grey stone running corner to corner of a tile, 3 m high, grass top, to stack on upper levels"
+      "description": "Diagonal cliff wall of grey stone running corner to corner of a tile, 3 m high, grass top, for the highest level"
     },
     {
       "path": "Models/GLTF format/cliff_top_rock.glb",
@@ -3545,7 +3545,7 @@
         "wall",
         "upper"
       ],
-      "description": "Cliff wall of earth with a grass top, 3 m wide and high and 0.8 m thick, to stack on a lower wall"
+      "description": "Cliff wall of earth with a grass top, 3 m wide and high and 0.8 m thick, for the highest level"
     },
     {
       "path": "Models/GLTF format/cliff_top_stone.glb",
@@ -3562,7 +3562,7 @@
         "wall",
         "upper"
       ],
-      "description": "Cliff wall of grey stone with a grass top, 3 m wide and high and 0.8 m thick, to stack on a lower wall"
+      "description": "Cliff wall of grey stone with a grass top, 3 m wide and high and 0.8 m thick, for the highest level"
     },
     {
       "path": "Models/GLTF format/cliff_waterfallTop_rock.glb",
@@ -4512,9 +4512,10 @@
         "grass",
         "tall",
         "pillar",
-        "slab"
+        "slab",
+        "ledge"
       ],
-      "description": "Tall grass-topped earth rock: tall slab-like pillar with a small notch at the top, 1.4 x 1.3 m, 2.3 m high"
+      "description": "Tall grass-topped earth rock: wide ledge at 1.9 m beside a narrow tip at 2.35 m, 1.4 x 1.3 m, 2.3 m high"
     },
     {
       "path": "Models/GLTF format/rock_tallD.glb",
@@ -4545,7 +4546,7 @@
         "stump",
         "short"
       ],
-      "description": "Tall grass-topped earth rock: short wide pillar with a flat top split by a ridge, 1.4 x 1.6 m, 1.3 m high"
+      "description": "Tall grass-topped earth rock: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high"
     },
     {
       "path": "Models/GLTF format/rock_tallF.glb",
@@ -4560,7 +4561,7 @@
         "pillar",
         "stepped"
       ],
-      "description": "Tall grass-topped earth rock: pillar with a wide lower step and a narrower top, 1.3 x 1.5 m, 1.7 m high"
+      "description": "Tall grass-topped earth rock: pillar with a lower level at 0.8 m, top at 1.7 m, 1.3 x 1.5 m, 1.7 m high"
     },
     {
       "path": "Models/GLTF format/rock_tallG.glb",
@@ -4576,7 +4577,7 @@
         "ledge",
         "stepped"
       ],
-      "description": "Tall grass-topped earth rock: pillar: wide low step, mid ledge, narrower top, 1.3 x 1.5 m, 2.3 m high"
+      "description": "Tall grass-topped earth rock: pillar with levels at 1.1, 1.6 and 2.3 m, 1.3 x 1.5 m, 2.3 m high"
     },
     {
       "path": "Models/GLTF format/rock_tallH.glb",
@@ -4592,7 +4593,7 @@
         "ledge",
         "stepped"
       ],
-      "description": "Tall grass-topped earth rock: pillar with several ledges and notches, 1.7 x 2.0 m, 2.1 m high"
+      "description": "Tall grass-topped earth rock: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high"
     },
     {
       "path": "Models/GLTF format/rock_tallI.glb",
@@ -4606,9 +4607,10 @@
         "tall",
         "pillar",
         "slim",
-        "spire"
+        "spire",
+        "ledge"
       ],
-      "description": "Tall grass-topped earth rock: tall slim pillar with a narrow ledge at the top, 1.4 x 1.4 m, 2.4 m high"
+      "description": "Tall grass-topped earth rock: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high"
     },
     {
       "path": "Models/GLTF format/rock_tallJ.glb",
@@ -4622,9 +4624,10 @@
         "tall",
         "pillar",
         "leaning",
-        "spire"
+        "spire",
+        "ledge"
       ],
-      "description": "Tall grass-topped earth rock: leaning pillar, large ledge at half height, split top, 1.5 x 1.6 m, 1.9 m high"
+      "description": "Tall grass-topped earth rock: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high"
     },
     {
       "path": "Models/GLTF format/stone_largeA.glb",
@@ -4983,9 +4986,10 @@
         "gray",
         "tall",
         "pillar",
-        "slab"
+        "slab",
+        "ledge"
       ],
-      "description": "Tall grey stone rock, no grass: tall slab-like pillar with a small notch at the top, 1.4 x 1.3 m, 2.3 m high"
+      "description": "Tall grey stone rock, no grass: wide ledge at 1.9 m beside a narrow tip at 2.35 m, 1.4 x 1.3 m, 2.3 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallD.glb",
@@ -5016,7 +5020,7 @@
         "stump",
         "short"
       ],
-      "description": "Tall grey stone rock, no grass: short wide pillar with a flat top split by a ridge, 1.4 x 1.6 m, 1.3 m high"
+      "description": "Tall grey stone rock, no grass: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallF.glb",
@@ -5031,7 +5035,7 @@
         "pillar",
         "stepped"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with a wide lower step and a narrower top, mirrored, 1.3 x 1.5 m, 1.7 m high"
+      "description": "Tall grey stone rock, no grass: pillar with a lower level at 0.8 m, top at 1.7 m, mirrored, 1.3 x 1.5 m, 1.7 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallG.glb",
@@ -5047,7 +5051,7 @@
         "ledge",
         "stepped"
       ],
-      "description": "Tall grey stone rock, no grass: pillar: wide low step, mid ledge, narrower top, mirrored, 1.3 x 1.5 m, 2.3 m high"
+      "description": "Tall grey stone rock, no grass: pillar with levels at 1.1, 1.6 and 2.3 m, mirrored, 1.3 x 1.5 m, 2.3 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallH.glb",
@@ -5063,7 +5067,7 @@
         "ledge",
         "stepped"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with several ledges and notches, 1.7 x 2.0 m, 2.1 m high"
+      "description": "Tall grey stone rock, no grass: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallI.glb",
@@ -5077,9 +5081,10 @@
         "tall",
         "pillar",
         "slim",
-        "spire"
+        "spire",
+        "ledge"
       ],
-      "description": "Tall grey stone rock, no grass: tall slim pillar with a narrow ledge at the top, 1.4 x 1.4 m, 2.4 m high"
+      "description": "Tall grey stone rock, no grass: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallJ.glb",
@@ -5093,9 +5098,10 @@
         "tall",
         "pillar",
         "leaning",
-        "spire"
+        "spire",
+        "ledge"
       ],
-      "description": "Tall grey stone rock, no grass: leaning pillar, large ledge at half height, split top, 1.5 x 1.6 m, 1.9 m high"
+      "description": "Tall grey stone rock, no grass: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high"
     }
   ]
 }
