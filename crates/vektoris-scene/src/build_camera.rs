@@ -54,7 +54,7 @@ fn object_center(id: &str, objects: &BTreeMap<String, NodeId>, scene: &Scene) ->
         .draw_list()
         .iter()
         .filter(|item| is_within(scene, item.node, group))
-        .map(|item| scene.mesh(item.mesh).bounds().transformed(&item.world))
+        .map(|item| scene.mesh(item.mesh).transformed_bounds(&item.world))
         .reduce(|a, b| a.union(&b))
         .map_or_else(
             || scene.world_matrix(group).transform_point3(Vec3::ZERO),

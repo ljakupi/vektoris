@@ -120,7 +120,8 @@ impl Mesh {
 
     /// Bounds of all positions after transforming them by `m`.
     pub fn transformed_bounds(&self, m: &Mat4) -> Aabb {
-        todo!("bounds of the positions transformed by {m:?}")
+        Aabb::from_points(self.positions.iter().map(|&p| m.transform_point3(p)))
+            .expect("a Mesh always has at least one vertex")
     }
 
     /// One vertex per triangle corner, each with its face normal.

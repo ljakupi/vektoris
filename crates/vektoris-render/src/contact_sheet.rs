@@ -301,7 +301,7 @@ fn label_targets(scene: &Scene, objects: &BTreeMap<String, NodeId>) -> Vec<(Stri
         .filter_map(|(id, &root)| {
             draw.iter()
                 .filter(|item| in_subtree(scene, item.node, root))
-                .map(|item| scene.mesh(item.mesh).bounds().transformed(&item.world))
+                .map(|item| scene.mesh(item.mesh).transformed_bounds(&item.world))
                 .reduce(|a, b| a.union(&b))
                 .map(|b| (id.clone(), b))
         })
