@@ -19,6 +19,7 @@ mod common;
 use common::TestScene;
 use vektoris_core::color::LinearRgb;
 use vektoris_core::glam::{Quat, Vec3};
+use vektoris_core::mesh::Mesh;
 use vektoris_core::transform::Transform;
 use vektoris_scene::{NodeId, Primitive, primitive_mesh};
 use vektoris_validate::ground_contact::{MAX_DROP_M, PROBE_HEIGHT_M, TOLERANCE_M};
@@ -1546,6 +1547,168 @@ fn thin_plate_under_a_close_board_gives_no_diagnostics() {
     );
     add(&mut ts, "plate", [0.25, 0.02, 0.2], [0.02, 0.12, 0.01]);
     assert_eq!(check(&ts), []);
+}
+
+// ---------------------------------------------------------------------------------------
+// #145 review round 3: following the advice comes to rest on the support
+// ---------------------------------------------------------------------------------------
+
+/// The top of [`add_ridged_support`] and the top of its ridge. The step (0.06 m) is higher
+/// than the start of the support rays of an item 0.05 m high (0.025 m) and lower than
+/// `PROBE_HEIGHT_M`.
+const SUPPORT_TOP_M: f32 = 0.50;
+const RIDGE_TOP_M: f32 = 0.56;
+
+/// Adds `"support"`, a 0.8 m square slab with its top at `SUPPORT_TOP_M`. A ridge 0.1 m wide
+/// and `RIDGE_TOP_M` high runs across it, from `ridge[0]` to `ridge[1]` on the x axis (on the
+/// z axis if `along_x`). One of these is (nearly) 0, so one vertical side of the ridge is under
+/// the centre. Like the two lid flaps of a carton, the ridge and the top beside it are
+/// separate faces that meet in plan view without sharing a vertex, and every face is a sheet
+/// with two sides.
+fn add_ridged_support(ts: &mut TestScene, ridge: [f32; 2], along_x: bool) {
+    let (e, low, high, [l, r]) = (0.4, SUPPORT_TOP_M, RIDGE_TOP_M, ridge);
+    let quads: [[[f32; 3]; 4]; 8] = [
+        // Top: left of the ridge, the ridge, right of the ridge.
+        [[-e, low, e], [l, low, e], [l, low, -e], [-e, low, -e]],
+        [[l, high, e], [r, high, e], [r, high, -e], [l, high, -e]],
+        [[r, low, e], [e, low, e], [e, low, -e], [r, low, -e]],
+        // Sides of the ridge.
+        [[l, low, -e], [l, low, e], [l, high, e], [l, high, -e]],
+        [[r, low, e], [r, low, -e], [r, high, -e], [r, high, e]],
+        // Underside and the two outer sides.
+        [[-e, 0.0, -e], [e, 0.0, -e], [e, 0.0, e], [-e, 0.0, e]],
+        [[-e, 0.0, -e], [-e, 0.0, e], [-e, low, e], [-e, low, -e]],
+        [[e, 0.0, e], [e, 0.0, -e], [e, low, -e], [e, low, e]],
+    ];
+    let vertex = |[x, y, z]: [f32; 3]| if along_x { [z, y, x] } else { [x, y, z] };
+    let vertices = quads
+        .iter()
+        .flatten()
+        .map(|v| Vec3::from_array(vertex(*v)))
+        .collect();
+    // Both sides of every quad, so the winding does not depend on `along_x`.
+    let indices = (0..8_u32)
+        .flat_map(|q| [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2].map(|k| 4 * q + k))
+        .collect();
+    let mesh = Mesh::new(vertices, indices, GREY).expect("hand-written mesh");
+    add(ts, "support", [1.0; 3], [0.0; 3]);
+    let scene = ts.scene_mut();
+    let part = scene.find_node("support/mesh").expect("the box part");
+    let mesh = scene.add_mesh(mesh);
+    scene.node_mut(part).mesh = Some(mesh);
+}
+
+/// The height in the fix of a ground-contact diagnostic.
+fn fix_height(d: &Diagnostic) -> f32 {
+    d.fix
+        .split("position_m[1] to ")
+        .nth(1)
+        .and_then(|rest| rest.split([' ', ';']).next())
+        .and_then(|y| y.parse().ok())
+        .unwrap_or_else(|| panic!("the fix has a height: {d:?}"))
+}
+
+/// Follows the advice about `"item"` from `start`, at most 4 times. `Ok`: the height at
+/// which nothing is reported; `Err`: the heights given by the fixes.
+fn follow_advice(start: f32, scene: impl Fn(f32) -> TestScene) -> Result<f32, Vec<String>> {
+    let (mut y, mut steps) = (start, Vec::new());
+    for _ in 0..=4 {
+        let found = about(&scene(y), "item");
+        let Some(d) = found.first() else {
+            return Ok(y);
+        };
+        y = fix_height(d);
+        steps.push(format!("{} -> {y:.2}", d.code));
+    }
+    Err(steps)
+}
+
+/// Follows the advice about an item of `size_m` centred on [`add_ridged_support`], from above
+/// the support, on the ridge, on the slab and 0.05 m deep in the slab. Adds a line to `wrong`
+/// for every start from which it does not come to rest on the ridge or on the slab: both are
+/// surfaces under the centre, so either is accepted.
+fn follow_on_ridge(wrong: &mut Vec<String>, ridge: [f32; 2], along_x: bool, size_m: [f32; 3]) {
+    for start in [1.0, RIDGE_TOP_M, SUPPORT_TOP_M, 0.45] {
+        let end = follow_advice(start, |y| {
+            let mut ts = empty_scene();
+            add_ridged_support(&mut ts, ridge, along_x);
+            add(&mut ts, "item", size_m, [0.0, y, 0.0]);
+            ts
+        });
+        if !matches!(end, Ok(SUPPORT_TOP_M | RIDGE_TOP_M)) {
+            let axis = if along_x { "z" } else { "x" };
+            let height = size_m[1];
+            wrong.push(format!(
+                "ridge at {axis} = {ridge:?}, item {height} m high, from {start}: {end:?}"
+            ));
+        }
+    }
+}
+
+// #145 review round 3 (B1): an item centred on a vertical step of its support. Its other
+// samples (±0.12) are beside the ridge, so only the centre decides between 0.50 and 0.56. The
+// step is tried on both sides and both axes, because a ray and a triangle test can differ on
+// one side of a face and agree on the other.
+#[test]
+fn advice_settles_on_a_step_under_the_centre() {
+    let mut wrong = Vec::new();
+    for along_x in [false, true] {
+        for ridge in [[-0.1, 0.0], [0.0, 0.1]] {
+            follow_on_ridge(&mut wrong, ridge, along_x, [0.3, 0.05, 0.3]);
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+// #145 review round 3: the same when the side of the ridge is a few nanometres beside the
+// centre, as in models whose coordinates carry f32 rounding (the window sill of
+// `structure/interior_wall_window` ends at z = 7.5e-9). A long ray can miss a face so close to
+// its edge while a short one hits it, so a surface that only a short ray confirms is not
+// necessarily one that the support ray finds after the fix.
+#[test]
+fn advice_settles_on_a_step_within_rounding_of_the_centre() {
+    let mut wrong = Vec::new();
+    for along_x in [false, true] {
+        for ridge in [[-0.1, 2e-9], [-2e-9, 0.1]] {
+            for height in [0.05, 0.1] {
+                follow_on_ridge(&mut wrong, ridge, along_x, [0.3, height, 0.3]);
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+// #145 Scope ("less than 0.25 m ... also if the object is thin"): a fix height has 2 decimals,
+// so an item can end up to 0.005 m deep in its support. Here the top is at 0.504 and the fix
+// says 0.50. For an item lower than 0.008 m the support rays (from half its height) then start
+// inside the support, but it still stands on the top within the tolerance: not on the
+// underside of the seat (0.40), from where the advice leads back to 0.50, or on the ground
+// under the block.
+#[test]
+fn rounded_advice_for_a_flat_item_settles_on_the_top() {
+    // A seat 0.104 m thick on a leg beside all samples, and a solid block.
+    let seat = [
+        ([0.5, 0.104, 0.5], [0.0, 0.4, 0.0]),
+        ([0.04, 0.4, 0.04], [-0.2, 0.0, -0.2]),
+    ];
+    let block = [([0.5, 0.504, 0.5], [0.0; 3])];
+    let mut wrong = Vec::new();
+    for (name, parts) in [("seat", &seat[..]), ("block", &block[..])] {
+        for height in [0.002, 0.006] {
+            for start in [1.0, 0.5, 0.45] {
+                let end = follow_advice(start, |y| {
+                    let mut ts = empty_scene();
+                    add_parts(&mut ts, "support", parts, [0.0; 3]);
+                    add(&mut ts, "item", [0.2, height, 0.02], [0.03, y, 0.01]);
+                    ts
+                });
+                if !matches!(end, Ok(0.5)) {
+                    wrong.push(format!("{height} m on the {name}, from {start}: {end:?}"));
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
 // ---------------------------------------------------------------------------------------

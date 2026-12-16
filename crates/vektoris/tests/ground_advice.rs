@@ -16,7 +16,9 @@ use vektoris_core::glam::Vec3;
 use vektoris_core::transform::Transform;
 use vektoris_scene::{RoomOptions, build_scene, room};
 use vektoris_schema::load_json;
-use vektoris_validate::{ValidationContext, default_validators, run_validators};
+use vektoris_validate::{
+    GroundContact, ValidationContext, Validator, default_validators, run_validators,
+};
 
 /// Height of the top of `furniture/table`, `table_glass` and `table_cloth`.
 const TABLE_TOP_M: f64 = 0.6861;
@@ -288,4 +290,189 @@ fn furniture_on_a_rug_gives_no_diagnostics() {
         item("chair", "furniture/chair", [1.2, 0.021, -0.3], 200.0),
     ]);
     assert_eq!(found, []);
+}
+
+// ---------------------------------------------------------------------------------------
+// Review round 3: following the advice comes to rest on the support
+// ---------------------------------------------------------------------------------------
+
+/// The height in the fix of a ground-contact diagnostic.
+fn fix_height(d: &Diagnostic) -> f64 {
+    d.fix
+        .split("position_m[1] to ")
+        .nth(1)
+        .and_then(|rest| rest.split([' ', ';']).next())
+        .and_then(|y| y.parse().ok())
+        .unwrap_or_else(|| panic!("the fix has a height: {d:?}"))
+}
+
+/// Follows the ground-contact advice about `"item"` from height `start`, at most 5 times.
+/// Returns the heights of the fixes and whether nothing is reported at the last one.
+fn follow_advice(start: f64, mut found_at: impl FnMut(f64) -> Vec<Diagnostic>) -> (Vec<f64>, bool) {
+    let (mut y, mut heights) = (start, Vec::new());
+    for _ in 0..5 {
+        let found = found_at(y);
+        let Some(d) = ground_about(&found, "item").first().copied() else {
+            return (heights, true);
+        };
+        y = fix_height(d);
+        heights.push(y);
+    }
+    (heights, false)
+}
+
+// Issue #145, review round 3 (B1): a pie on a closed carton at equal x and z. The lid is two
+// sloped flaps that meet above the middle without touching. Heights in the model file times
+// its scale of 2.1: the left flap rises from 0.4641 to 0.281 * 2.1 = 0.5901 m, the right flap
+// from 0.4641 to 0.251 * 2.1 = 0.5271 m. The pie (0.34 m wide) is sampled in the middle, at
+// 0.59 or 0.53, and lower beside it (0.51 and 0.49 at x = ±0.136). The test accepts the edge
+// of either flap, but the advice must come to rest there.
+#[test]
+fn pie_on_a_closed_carton_comes_to_rest_on_the_lid() {
+    let mut wrong = Vec::new();
+    for [x, z] in [[0.0, 0.0], [1.3, -0.7]] {
+        // Above the carton, and at the two heights of the lid.
+        for start in [1.2, 0.59, 0.53] {
+            let (heights, rests) = follow_advice(start, |y| {
+                check(&[
+                    item("carton", "furniture/cardboard_box_closed", [x, 0.0, z], 0.0),
+                    item("item", "food/pie", [x, y, z], 0.0),
+                ])
+            });
+            let end = *heights.last().unwrap_or(&start);
+            if !(rests && [0.53, 0.59].contains(&end)) {
+                wrong.push(format!("at ({x}, {z}), from {start}: {heights:?}"));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// Supports people put things on: cartons, tables, shelves, worktops, seats, beds, stairs,
+/// crates and rocks.
+const SUPPORTS: [&str; 22] = [
+    "furniture/cardboard_box_closed",
+    "furniture/cardboard_box_open",
+    "furniture/table",
+    "furniture/table_round",
+    "furniture/table_coffee",
+    "furniture/desk",
+    "furniture/side_table",
+    "furniture/bookcase_open_low",
+    "furniture/bookcase_closed",
+    "furniture/cabinet_television",
+    "furniture/kitchen_cabinet",
+    "furniture/kitchen_cabinet_drawer",
+    "furniture/bed_single",
+    "furniture/bed_double",
+    "furniture/chair",
+    "furniture/bench",
+    "furniture/lounge_sofa",
+    "structure/stairs_closed_short",
+    "prop/box",
+    "prop/cardboard_box",
+    "prop/resource_stone_large",
+    "nature/rock_small_flat_a",
+];
+
+/// Low items, 0.03 to 0.15 m high: their support rays start (at half the height) below a step
+/// of the support that they are sunk into.
+const LOW_ITEMS: [&str; 24] = [
+    "food/apple",
+    "food/bowl_broth",
+    "food/bowl_cereal",
+    "food/bowl_soup",
+    "food/burger",
+    "food/cake",
+    "food/cheese",
+    "food/croissant",
+    "food/cup_coffee",
+    "food/loaf_baguette",
+    "food/pan_stew",
+    "food/pancakes",
+    "food/pie",
+    "food/plate_dinner",
+    "food/sandwich",
+    "furniture/computer_keyboard",
+    "kitchenware/bowl",
+    "kitchenware/cup",
+    "kitchenware/cutting_board_japanese",
+    "kitchenware/frying_pan",
+    "kitchenware/mug",
+    "kitchenware/plate",
+    "kitchenware/plate_deep",
+    "kitchenware/plate_rectangle",
+];
+
+/// Items less than 0.01 m high: half their height is less than the rounding of a fix height
+/// to 2 decimals.
+const FLAT_ITEMS: [&str; 6] = [
+    "food/cheese_cut",
+    "kitchenware/chopstick",
+    "kitchenware/chopstick_decorative",
+    "kitchenware/cooking_spoon",
+    "kitchenware/utensil_fork",
+    "kitchenware/utensil_knife",
+];
+
+/// Yaws in degrees of the support and of the item.
+const YAWS_DEG: [[f64; 2]; 3] = [[0.0, 0.0], [0.0, 90.0], [90.0, 0.0]];
+
+// Issue #145, review round 3: items centred exactly on everyday supports, where seams and
+// steps of the models lie under the samples. From 2 m (above every support) the first fix puts
+// the item on the highest surface under it. Later fixes may raise it, but never put it below
+// that surface again, and they come to an end.
+//
+// A debug build needs about 20 ms per pair, so the sweep does not take all 22 × 30 × 3
+// combinations. All items are tried on the closed carton, the support with a step under its
+// centre, at yaw 0 and at 90 degrees of the item; on each other support a quarter of the low
+// items and half of the flat ones, so that neighbours in the list share no item. Yaws rotate.
+#[test]
+fn advice_comes_to_rest_for_items_centred_on_everyday_supports() {
+    let mut pairs = Vec::new();
+    for (s, support) in SUPPORTS.into_iter().enumerate() {
+        let items = LOW_ITEMS.into_iter().enumerate().map(|i| (i, 4));
+        let flat = FLAT_ITEMS.into_iter().enumerate().map(|i| (i, 2));
+        for ((i, asset), every) in items.chain(flat) {
+            if s == 0 {
+                pairs.extend([(support, asset, YAWS_DEG[0]), (support, asset, YAWS_DEG[1])]);
+            } else if (i + s) % every == 0 {
+                pairs.push((support, asset, YAWS_DEG[(i / every + s) % 3]));
+            }
+        }
+    }
+
+    let catalog = Catalog::bundled().expect("bundled catalog");
+    let mut wrong = Vec::new();
+    for &(support, asset, [support_yaw, item_yaw]) in &pairs {
+        let set = [
+            item("support", support, [0.0; 3], support_yaw),
+            item("item", asset, [0.0; 3], item_yaw),
+        ];
+        let shot = load_json(&shot_text(&set)).expect("a valid shot");
+        let mut built = build_scene(&shot, &catalog, Path::new(".")).expect("the shot builds");
+        let node = built.objects["item"];
+        let (heights, rests) = follow_advice(2.0, |y| {
+            #[expect(clippy::cast_possible_truncation, reason = "a height in metres")]
+            let height_m = y as f32;
+            built.scene.node_mut(node).local.translation.y = height_m;
+            let input = validation_input(&shot, &built, &catalog);
+            let ctx = ValidationContext::new(input).expect("valid input");
+            let mut found = Vec::new();
+            GroundContact.check(&ctx, &mut found);
+            found
+        });
+        if !rests || heights.is_empty() || heights.iter().any(|y| *y < heights[0]) {
+            wrong.push(format!(
+                "{asset} (yaw {item_yaw}) on {support} (yaw {support_yaw}): {heights:?}"
+            ));
+        }
+    }
+    assert!(
+        wrong.is_empty(),
+        "{} of {} pairs do not come to rest on the support:\n{}",
+        wrong.len(),
+        pairs.len(),
+        wrong.join("\n")
+    );
 }
