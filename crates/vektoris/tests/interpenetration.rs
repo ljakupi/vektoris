@@ -418,3 +418,114 @@ fn overlap_of_turned_cabinets_is_measured_along_the_world_axes() {
     assert_overlap(&set, Severity::Error, 0.231, fix);
     assert_fix_separates(&set, fix);
 }
+
+/// Applies `fix`: a move of the interpenetration validator or a new height of the ground
+/// contact validator (`set <id>'s position_m[1] to <y> …`, `raise <id>'s position_m[1] to <y>`).
+fn apply(set: &[Value], fix: &str) -> Vec<Value> {
+    if fix.starts_with("move ") {
+        return follow(set, fix);
+    }
+    let words: Vec<&str> = fix.split(' ').collect();
+    let ["set" | "raise", id, "position_m[1]", "to", y, ..] = words[..] else {
+        panic!("unknown fix: {fix:?}");
+    };
+    let id = id.strip_suffix("'s").expect("an object");
+    let mut set = set.to_vec();
+    let object = set
+        .iter_mut()
+        .find(|object| object["id"] == id)
+        .expect("the fix names an object of the shot");
+    object["position_m"][1] = json!(y.parse::<f64>().expect("a height"));
+    set
+}
+
+/// Follows the fixes of all validators, overlaps before heights, until there is no overlap and
+/// no wrong height. Returns the fixes of the overlaps.
+fn follow_until_clean(set: &[Value]) -> Vec<String> {
+    let mut set = set.to_vec();
+    let mut moves = Vec::new();
+    for _ in 0..6 {
+        let found = run(&set, &default_validators());
+        let of = |code: &str| found.iter().find(|d| d.code.starts_with(code));
+        let Some(next) = of("OBJECTS_INTERPENETRATE").or_else(|| of("GROUND_")) else {
+            return moves;
+        };
+        if next.code == "OBJECTS_INTERPENETRATE" {
+            moves.push(next.fix.clone());
+        }
+        set = apply(&set, &next.fix);
+    }
+    panic!("still not clean after {moves:?}");
+}
+
+/// Asserts that the overlap of the larger object with `small` is fixed by moving `small`
+/// sideways, that no later fix moves the larger object, and that following the fixes of all
+/// validators ends without an overlap.
+fn assert_small_object_gives_way(set: &[Value], small: &str) {
+    let moves = follow_until_clean(set);
+    let first = moves.first().expect("an overlap");
+    assert!(!first.ends_with('Y'), "sideways: {first:?}");
+    for fix in &moves {
+        assert!(fix.starts_with(&format!("move {small} by ")), "{moves:?}");
+    }
+}
+
+// Fourth amendment: a house on a sidewalk (y = 0.12) around a car in the lane (y = 0.06), a chair
+// on the ground or a flat box that reaches only 0.03 m into it. The house is not lifted.
+#[test]
+fn raised_building_is_not_lifted_off_a_smaller_object() {
+    let house = item("house", "building/house_a", [0.0, 0.12, 0.0], 0.0);
+    let flat = json!({
+        "id": "flat", "primitive": "box", "size_m": [1.5, 0.15, 1.0],
+        "position_m": [1.0, 0.0, 0.5]
+    });
+    for (id, small) in [
+        ("car", item("car", "vehicle/sedan", [1.0, 0.06, 0.0], 0.0)),
+        (
+            "seat",
+            item("seat", "furniture/chair", [1.0, 0.0, 0.0], 0.0),
+        ),
+        ("flat", flat),
+    ] {
+        assert_small_object_gives_way(&[house.clone(), small], id);
+    }
+}
+
+// Fourth amendment: a truck on the lane over a cone on the ground, and a table on a rug
+// (y = 0.021) over a box: the larger object is not lifted.
+#[test]
+fn raised_vehicle_or_table_is_not_lifted_off_a_smaller_object() {
+    assert_small_object_gives_way(
+        &[
+            item("road", "road/road_straight", [0.0; 3], 0.0),
+            item("truck", "vehicle/truck", [0.0, 0.06, 0.0], 90.0),
+            item("cone", "street/traffic_cone", [0.0; 3], 0.0),
+        ],
+        "cone",
+    );
+    assert_small_object_gives_way(
+        &[
+            item("table", "furniture/table", [0.0, 0.021, 0.0], 0.0),
+            item("box", "prop/box", [0.3, 0.0, 0.0], 0.0),
+        ],
+        "box",
+    );
+}
+
+// Fourth amendment: a house 0.05 m deep in a lawn slab of smaller volume stands on it and is
+// lifted.
+#[test]
+fn building_sunk_into_a_lawn_is_lifted() {
+    let lawn = json!({ "id": "lawn", "primitive": "box", "size_m": [14.0, 0.1, 14.0] });
+    assert!(
+        volume_m3("building/house_a") > 14.0 * 0.1 * 14.0,
+        "fixture: the house is larger"
+    );
+    let set = [
+        lawn,
+        item("house", "building/house_a", [0.0, 0.05, 0.0], 0.0),
+    ];
+    let fix = "move house by +0.05 m along Y";
+    assert_overlap(&set, Severity::Warning, 0.05, fix);
+    assert_fix_separates(&set, fix);
+}

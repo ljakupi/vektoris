@@ -889,9 +889,9 @@ fn second_object_moves_sideways_when_the_volumes_are_equal() {
 }
 
 // Rule 2: an object is lifted if its lowest point is more than 0.02 m above that of the other:
-// a post 0.03 m above the bottom of a platform 0.5 m high moves up by 0.47 m. At 0.01 m it must
-// go sideways: from x = 0.25 to 2. Being the smaller object does not matter: a large box
-// 0.05 m deep in a small one is lifted too.
+// a post 0.03 m above the bottom of a platform 0.5 m high moves up by 0.47 m (the limits for
+// larger objects do not apply to it). At 0.01 m it must go sideways: from x = 0.25 to 2. A large
+// box 0.05 m deep in a smaller one, which is under a quarter of it, is lifted too.
 #[test]
 fn only_a_sunk_object_is_lifted() {
     for (id, other) in [("post", "platform"), ("box", "platform")] {
@@ -907,10 +907,90 @@ fn only_a_sunk_object_is_lifted() {
     assert_eq!(
         fix_of(
             ("large", [2.0, 1.0, 2.0], [0.0, 0.45, 0.0]),
-            ("small", [0.5; 3], ORIGIN)
+            ("small", [1.0, 0.5, 1.0], ORIGIN)
         ),
         "move large by +0.05 m along Y"
     );
+}
+
+/// The fix for a box `"top"` 2 × 1 × 2 m, `depth_m` deep in the top of the smaller box
+/// `"support"`, 0.5 m high and `size_xz_m` wide at `x`, on the ground.
+fn fix_in_support(depth_m: f32, size_xz_m: [f32; 2], x: f32) -> String {
+    let [size_x, size_z] = size_xz_m;
+    fix_of(
+        ("support", [size_x, 0.5, size_z], [x, 0.0, 0.0]),
+        ("top", [2.0, 1.0, 2.0], [0.0, 0.5 - depth_m, 0.0]),
+    )
+}
+
+// Fourth amendment, rule 2: a larger object is lifted by at most 0.25 m. Deeper, the smaller one
+// moves sideways: from x = −0.45 to 1.
+#[test]
+fn larger_object_is_lifted_by_at_most_a_quarter_metre() {
+    let fix = |depth_m: f32| fix_in_support(depth_m, [1.5, 1.5], 0.3);
+    assert_eq!(fix(0.05), "move top by +0.05 m along Y");
+    assert_eq!(fix(0.24), "move top by +0.24 m along Y");
+    assert_eq!(fix(0.26), "move support by +1.45 m along X");
+}
+
+// Fourth amendment, rule 2: a larger object is lifted only if the smaller one is under at least a
+// fifth of its footprint (4 m²); otherwise it does not carry it. 0.9 m² is enough, 0.7 m² is not
+// (from x = −0.05 to 1). What counts is the part below: of a support of 1.6 m² that starts at
+// x = 0.7, only 0.48 m² are (0.3 m to the side).
+#[test]
+fn larger_object_is_lifted_only_off_what_carries_it() {
+    assert_eq!(
+        fix_in_support(0.1, [0.9, 1.0], 0.3),
+        "move top by +0.10 m along Y"
+    );
+    assert_eq!(
+        fix_in_support(0.1, [0.7, 1.0], 0.3),
+        "move support by +1.05 m along X"
+    );
+    assert_eq!(
+        fix_in_support(0.1, [1.0, 1.6], 1.2),
+        "move support by +0.30 m along X"
+    );
+}
+
+// Fourth amendment, rule 2: the limits are only for the larger object. A box is 0.4 m deep in the
+// top of a unit box that stands 0.2 m further along X: equal or a little smaller, it is lifted; a
+// little larger, the unit box moves sideways, from x = −0.3 to 0.51. Equal volumes may differ by
+// rounding, as 20 m from the origin.
+#[test]
+fn only_the_larger_object_has_a_limit_for_lifting() {
+    for upper in ["a", "z"] {
+        for x in [0.0, 20.1, -33.3] {
+            let fix = |width_m: f32| {
+                fix_of(
+                    ("lower", UNIT, [x + 0.2, 0.0, 0.0]),
+                    (upper, [width_m, 1.0, 1.0], [x, 0.6, 0.0]),
+                )
+            };
+            assert_eq!(fix(0.98), format!("move {upper} by +0.40 m along Y"));
+            assert_eq!(fix(1.0), format!("move {upper} by +0.40 m along Y"));
+            assert_eq!(fix(1.02), "move lower by +0.81 m along X", "x = {x}");
+        }
+    }
+}
+
+// Fourth amendment, rule 3: only the smaller object hangs. A lamp is 0.05 or 0.28 m deep in the
+// underside of a ceiling slab (y from 2.5 to 2.8) and ends in it. The slab is neither lifted off
+// the lamp nor pushed down through it: the lamp moves sideways, from x = 0.05 to 2.
+#[test]
+fn ceiling_slab_is_not_moved_for_a_lamp() {
+    for depth_m in [0.05, 0.28] {
+        for slab in ["ceiling", "slab"] {
+            assert_eq!(
+                fix_of(
+                    (slab, [4.0, 0.3, 4.0], [0.0, 2.5, 0.0]),
+                    ("lamp", [0.3, 0.4, 0.3], [0.2, 2.1 + depth_m, 0.1]),
+                ),
+                "move lamp by +1.95 m along X",
+                "{depth_m} m deep"
+            );
+        }
+    }
 }
 
 /// The fix for a tile 6 × 0.06 × 6 m and a box at `[x, 0.1]`, both on the ground, with these
@@ -1005,18 +1085,19 @@ fn object_that_ends_inside_the_other_is_not_moved_down() {
 }
 
 // Rule 3: never below y = 0. A post 0.6 m high goes through a shelf 0.05 m thick and ends
-// 0.1 m above its underside. From y = 0.3 it can move down by 0.1 m, from y = 0.05 it cannot.
+// 0.1 m above its underside. From y = 0.3 it can move down by 0.1 m. From y = 0.05 it cannot,
+// and the larger shelf is not lifted off it: the post moves sideways, from x = 0.05 to 0.5.
 #[test]
 fn fix_never_moves_an_object_below_the_ground() {
     let fix = |y: f32| {
         fix_of(
-            ("post", [0.1, 0.6, 0.1], [0.1, y, 0.1]),
+            ("post", [0.1, 0.6, 0.1], [0.1, y, 0.05]),
             ("shelf", [1.0, 0.05, 1.0], [0.0, y + 0.5, 0.0]),
         )
     };
     assert_eq!(fix(0.3), "move post by -0.10 m along Y");
-    assert_eq!(fix(0.05), "move shelf by +0.10 m along Y");
-    assert_eq!(fix(0.0), "move shelf by +0.10 m along Y");
+    assert_eq!(fix(0.05), "move post by +0.45 m along X");
+    assert_eq!(fix(0.0), "move post by +0.45 m along X");
 }
 
 // Rule 3: down, if no other move is allowed. `a` (y from 2 to 3) has only a top and a bottom, so
