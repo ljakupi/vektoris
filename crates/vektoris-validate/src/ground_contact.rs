@@ -143,9 +143,10 @@ fn may_be_sunk_into(o: &ObjectGeometry, (x, z): (f32, f32), probe_y: f32, y_min:
 
 /// The height of the surface of `o` that `object` is sunk into at the footprint sample
 /// `(x, z)`, if any. Such a surface lies above the support ray's start `probe_y` and at most
-/// [`PROBE_HEIGHT_M`] above the object's bottom `y_min`, and the object's underside is below
-/// it. Unless it is a room floor or ground, `o` must also reach below the object and have
-/// material under the surface that overlaps the object.
+/// [`PROBE_HEIGHT_M`] above the object's bottom `y_min`, and, if it is more than
+/// [`TOLERANCE_M`] above `y_min`, the object's underside is below it. Unless it is a room
+/// floor or ground, `o` must also reach below the object and have material under the surface
+/// that overlaps the object.
 fn sunk_surface(
     own: OwnSpan,
     o: &ObjectGeometry,
@@ -187,13 +188,15 @@ fn sunk_surface(
     best
 }
 
-/// Whether the support ray of the next check finds the surface of `o` at `(x, z)` after the
-/// fix `h` is followed. The two searches must agree, or the advice alternates: parry misses a
-/// vertical ray on the edge of a triangle's bounding box, and whether it does depends on the
-/// ray's start and length. Two rays are cast from `offset_m` above the object's bottom (the
-/// support ray's start): one for the bottom at `h`, one for the bottom at `h` rounded to 2
-/// decimals (the fix text), where the real ray starts. The second is skipped when it would
-/// start within a millimetre of the surface, which parry cannot tell from inside it.
+/// Whether the support ray of the next check still finds `o` at `(x, z)` at height `h` or
+/// above after the fix `h` is followed. Otherwise the next check would lead back down and the
+/// advice would alternate: parry misses a vertical ray on the edge of a triangle's bounding
+/// box, and whether it does depends on the ray's start and length. A higher hit is fine (a
+/// tabletop above its frame): the advice then continues upwards. Two rays are cast from
+/// `offset_m` above the object's bottom (the support ray's start): one for the bottom at `h`,
+/// one for the bottom at `h` rounded to 2 decimals (the fix text), where the real ray starts.
+/// The second is skipped when it would start within a millimetre of the surface or below it,
+/// which parry cannot tell from inside it.
 fn confirmed_after_fix(
     world: &CollisionWorld,
     o: &ObjectGeometry,
@@ -212,7 +215,7 @@ fn confirmed_after_fix(
                     start + MAX_DROP_M,
                     &|c: &ObjectGeometry| c.id == o.id,
                 )
-                .is_some_and(|hit| (start - hit.distance_m - h).abs() <= 1e-3)
+                .is_some_and(|hit| start - hit.distance_m >= h - 1e-3)
     })
 }
 

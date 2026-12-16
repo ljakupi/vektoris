@@ -886,12 +886,15 @@ Known limits of ground contact:
   may be missed by ground contact; `OBJECTS_INTERPENETRATE` reports it. Vehicles drive on
   road lanes at `y = 0.06`; at `y = 0` a car gets a warning of 0.06 m.
 - A floating object with something low under it may be missed. Check by eye.
+- A narrow item sunk into a support and centred exactly on a seam of it (`food/fish` at the centre of
+  `furniture/cardboard_box_closed`) can get advice for a lower surface; move it by about 1 cm and
+  check again.
 - An object that hangs from something that itself counts as floating (a lamp under a
   wall-mounted cabinet) is still reported as floating, and so may be one that is sunk into
-  both a floating and a held object. Very thin round wires (3 mm or less) and five
-  models whose top has no up-facing surface near their highest point (`nature/tree_trunk`,
+  both a floating and a held object. Five models whose top has no up-facing surface near their highest point (`nature/tree_trunk`,
   `nature/tree_autumn_trunk`, `nature/lily_large`, `nature/plant_flat_short`,
-  `nature/plant_flat_tall`) are also still reported when they hang.
+  `nature/plant_flat_tall`) are also still reported when they hang, and so may be very thin
+  round wires (3 mm or less) and what hangs from them.
 - A thin object sunk into a single-sheet top (`furniture/table_glass`)
   may get no ground advice or misleading advice, and `OBJECTS_INTERPENETRATE` does not report
   it either. Put the object's bottom at the top of the table, `y = 0.686`, and check by eye.

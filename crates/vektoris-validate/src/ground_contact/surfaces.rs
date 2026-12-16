@@ -77,12 +77,12 @@ fn triangle_crossing(t: &[Vec3; 3], x: f64, z: f64) -> Option<Crossing> {
 
 /// Overlaps in plan view narrower than this (m, mean width: area over the longest corner
 /// distance) are not contact. Objects that share only an edge overlap by slivers a few f32
-/// steps wide (4e-6 m at 50 m from the origin, a few 1e-5 m at several hundred metres),
-/// however long they are; 1e-4 m is a factor of 10 above the first and below the second.
+/// steps wide, however long they are. 1e-4 m is about 25 of these steps at 50 m from the
+/// origin (4e-6 m) and about 3 at 300 m (3e-5 m).
 /// The width is measured per pair of triangles, so a round part whose cap is a fan of thin
 /// wedges (a cylinder cap has 32, about 0.5 mm wide on a 1 cm rod) can fall under it: round
-/// wires of 3 mm or less can be missed (measured: 2 mm always, 3 mm in some placements, 4 mm
-/// never). A larger limit would miss thicker rods.
+/// wires of 3 mm or less can be missed (measured: 2 mm almost always, 3 mm in some
+/// placements, 4 mm never). A larger limit would miss thicker rods.
 const MIN_OVERLAP_WIDTH_M: f64 = 1e-4;
 
 /// Whether the top of `lower` touches the underside of `upper`: an up-facing triangle of
