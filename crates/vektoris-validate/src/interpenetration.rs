@@ -21,7 +21,8 @@
 //! moves, sideways for the smaller object, up for an object that sank into its support (a
 //! larger one only a little and only off something that carries it) or stands in a road tile,
 //! down only for what hangs, is not the larger object and stays above the ground; a room
-//! moves only if the other object is a room. Its distance can be larger than the depth, which is the smallest shift of all.
+//! moves only if the other object is a room. Its distance can be larger than the depth,
+//! which is the smallest shift of all.
 //!
 //! Limits: single sheets (cloth, carton sides) have no inside; an overlap that is small
 //! against the objects can fall between the sample lines; and the depth is measured along

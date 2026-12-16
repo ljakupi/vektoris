@@ -912,11 +912,11 @@ Known limits of interpenetration:
   even when enlarged); all `terrain/ground_path_*` and `ground_river_*` except
   `_straight` and `_rocks`.
 - Often missed: `nature/crops_leafs_*`, `nature/crops_corn_*`, `nature/crop_carrot`,
-  `nature/plant_flat_*`, `nature/tree_palm`; `prop/tent_small_*`, `prop/tent_detailed_*`;
+  `nature/plant_flat_*`, `nature/tree_palm`, `nature/tree_palm_bend`; `prop/tent_small_*`, `prop/tent_detailed_*`;
   `terrain/ground_path_straight`, `_rocks` and the same two for `ground_river`;
   `structure/camp_metal_panel_screws*`, `structure/camp_shelter_metal_floor`;
   `furniture/kitchen_cabinet_upper_double`, `furniture/shower_round`;
-  `furniture/bathroom_mirror` against a wall; `food/corn`, `food/beet`, `food/radish`,
+  `furniture/bathroom_mirror` and `furniture/lamp_wall` against a wall; `food/corn`, `food/beet`, `food/radish`,
   `food/carrot`, `food/leek`, `food/chinese`, `kitchenware/cake_slicer`,
   `kitchenware/cooking_spatula`, `kitchenware/cooking_fork`, `kitchenware/whisk`, and
   `food/sub` sunk into a table top. Check these by eye.
