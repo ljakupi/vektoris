@@ -1,6 +1,6 @@
-//! Vertical-line queries on object surfaces, shared by the sunk and hanging rules.
-
-use std::ops::RangeInclusive;
+//! Surface queries shared by the sunk and hanging rules: vertical-line crossings with an
+//! object (`crossings`) and contact between the top of one object and the underside of
+//! another (`touches`).
 
 use vektoris_core::glam::Vec3;
 
@@ -25,14 +25,9 @@ pub(super) struct Crossing {
     pub facing: Facing,
 }
 
-/// Crossings of the vertical line at `(x, z)` with `o`, ascending by height. Only triangles
-/// that reach into `y_range` are considered. Triangles seen edge-on are ignored.
-pub(super) fn crossings(
-    o: &ObjectGeometry,
-    x: f32,
-    z: f32,
-    y_range: &RangeInclusive<f32>,
-) -> Vec<Crossing> {
+/// Crossings of the vertical line at `(x, z)` with `o`, ascending by height. Triangles seen
+/// edge-on are ignored.
+pub(super) fn crossings(o: &ObjectGeometry, x: f32, z: f32) -> Vec<Crossing> {
     let (px, pz) = (f64::from(x), f64::from(z));
     let mut out: Vec<Crossing> = Vec::new();
     for part in &o.parts {
@@ -41,11 +36,6 @@ pub(super) fn crossings(
             continue;
         }
         for t in part.triangles() {
-            let low = t[0].y.min(t[1].y).min(t[2].y);
-            let high = t[0].y.max(t[1].y).max(t[2].y);
-            if high < *y_range.start() || low > *y_range.end() {
-                continue;
-            }
             if let Some(c) = triangle_crossing(&t, px, pz) {
                 out.push(c);
             }
@@ -85,12 +75,16 @@ fn triangle_crossing(t: &[Vec3; 3], x: f64, z: f64) -> Option<Crossing> {
     })
 }
 
-/// Overlaps in plan view smaller than this (m²) are not contact.
-const MIN_OVERLAP_AREA_M2: f32 = 1e-7;
+/// Overlaps in plan view narrower than this (m, mean width: area over the longest corner
+/// distance) are not contact. Objects that share only an edge overlap by slivers a few f32
+/// steps wide (4e-6 m at 50 m from the origin, a few 1e-5 m at several hundred metres),
+/// however long they are; a real rod or beam is at least a centimetre wide. 1e-4 m is a factor
+/// of 10 above the first and below the second; 1e-5 and 1e-3 give the same results.
+const MIN_OVERLAP_WIDTH_M: f64 = 1e-4;
 
 /// Whether the top of `lower` touches the underside of `upper`: an up-facing triangle of
-/// `lower` and a down-facing triangle of `upper` overlap in plan view (area above
-/// [`MIN_OVERLAP_AREA_M2`]), and their heights differ by at most the tolerance somewhere in
+/// `lower` and a down-facing triangle of `upper` overlap in plan view (wider than
+/// [`MIN_OVERLAP_WIDTH_M`]), and their heights differ by at most the tolerance somewhere in
 /// the overlap, at a height within the top 0.02 m of `lower` or the bottom 0.02 m of `upper`.
 /// This compares areas, so narrow rods and crossing beams count, which a test of vertices
 /// would miss. Cost is bounded by the triangles near the contact height of overlapping pairs.
@@ -153,12 +147,12 @@ type Corner = [f32; 4];
 /// Both heights are linear over the overlap, so each condition is a half-plane and the places
 /// that satisfy all of them form a convex polygon. We clip the overlap by them in turn (once
 /// with the band applied to `a`, once to `b`) and the triangles touch if something is left.
-/// This is exact: it also finds a sloped crossing whose touching line lies inside the
+/// The method has no sampling gaps: it also finds a sloped crossing whose touching line lies inside the
 /// overlap, and it checks the band where the surfaces touch, not at some other corner.
 fn triangles_touch(a: &[Vec3; 3], b: &[Vec3; 3], band: [f32; 2], reach: f32) -> bool {
     let overlap = plan_overlap(a, b);
     let plan: Vec<[f32; 2]> = overlap.iter().map(|c| [c[0], c[1]]).collect();
-    if polygon_area(&plan) <= MIN_OVERLAP_AREA_M2 {
+    if polygon_width(&plan) <= MIN_OVERLAP_WIDTH_M {
         return false;
     }
     let slack = TIE_EPSILON_M;
@@ -225,13 +219,33 @@ fn plan_overlap(a: &[Vec3; 3], b: &[Vec3; 3]) -> Vec<Corner> {
     poly
 }
 
-/// Area of a simple polygon given by its corners, 0 for fewer than three.
-fn polygon_area(poly: &[[f32; 2]]) -> f32 {
-    let doubled: f32 = (0..poly.len())
+/// Area of a simple polygon given by its corners, 0 for fewer than three. Computed in f64
+/// relative to the first corner, so the distance from the origin does not cost precision.
+fn polygon_area(poly: &[[f32; 2]]) -> f64 {
+    let Some(first) = poly.first() else {
+        return 0.0;
+    };
+    let local = |p: [f32; 2]| [0, 1].map(|i| f64::from(p[i]) - f64::from(first[i]));
+    let doubled: f64 = (0..poly.len())
         .map(|j| {
-            let (u, v) = (poly[j], poly[(j + 1) % poly.len()]);
+            let (u, v) = (local(poly[j]), local(poly[(j + 1) % poly.len()]));
             u[0] * v[1] - u[1] * v[0]
         })
         .sum();
     doubled.abs() / 2.0
+}
+
+/// Mean width of a convex polygon: its area divided by its largest corner distance. 0 for a
+/// polygon without extent.
+fn polygon_width(poly: &[[f32; 2]]) -> f64 {
+    let longest = poly
+        .iter()
+        .flat_map(|u| poly.iter().map(move |v| (u, v)))
+        .map(|(u, v)| (f64::from(u[0]) - f64::from(v[0])).hypot(f64::from(u[1]) - f64::from(v[1])))
+        .fold(0.0, f64::max);
+    if longest > 0.0 {
+        polygon_area(poly) / longest
+    } else {
+        0.0
+    }
 }

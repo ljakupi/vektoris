@@ -118,8 +118,7 @@ struct OwnSpan {
 impl OwnSpan {
     /// The span of `object` at `(x, z)`; `None` if the line misses it.
     fn at(object: &ObjectGeometry, x: f32, z: f32) -> Option<Self> {
-        let all = f32::NEG_INFINITY..=f32::INFINITY;
-        let own = crossings(object, x, z, &all);
+        let own = crossings(object, x, z);
         Some(Self {
             underside: own.first()?.y,
             top: own.last()?.y,
@@ -159,8 +158,7 @@ fn sunk_surface(
     }
     let other_bounds = o.bounds?;
     let OwnSpan { underside, top } = own;
-    let all = f32::NEG_INFINITY..=f32::INFINITY;
-    let line = crossings(o, x, z, &all);
+    let line = crossings(o, x, z);
     let mut best = None;
     for (i, c) in line.iter().enumerate() {
         let h = c.y;
