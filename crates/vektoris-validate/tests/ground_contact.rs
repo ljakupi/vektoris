@@ -1711,6 +1711,42 @@ fn rounded_advice_for_a_flat_item_settles_on_the_top() {
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
+// #145 Scope, review round 4: a support with two layers, like a table top above its frame. The
+// lower layer is 0.36 to 0.40, the upper one 0.42 to 0.46, on legs beside all samples. An item
+// 0.16 m high with its bottom at 0.23 to 0.27 has its top at 0.39 to 0.43: it is in the lower
+// layer, but not in the upper one by more than the tolerance. It is told to rise to 0.40 first.
+// There its support rays start at 0.48, above the upper layer, so the next fix is 0.46, where
+// nothing is reported. The upper layer must not hide the lower one: without the lower one the
+// item floats above the ground (from 0.23), or it hangs from the upper layer, which its top
+// touches, and nothing is reported (from 0.25 and 0.27).
+#[test]
+fn item_below_two_layers_is_told_to_rise() {
+    let parts = [
+        ([0.8, 0.04, 0.8], [0.0, 0.36, 0.0]),
+        ([0.8, 0.04, 0.8], [0.0, 0.42, 0.0]),
+        ([0.04, 0.42, 0.04], [-0.38, 0.0, -0.38]),
+        ([0.04, 0.42, 0.04], [0.38, 0.0, 0.38]),
+    ];
+    let found = |y: f32| {
+        let mut ts = empty_scene();
+        add_parts(&mut ts, "support", &parts, [0.0; 3]);
+        add(&mut ts, "item", [0.2, 0.16, 0.2], [0.03, y, 0.02]);
+        about(&ts, "item")
+    };
+    for start in [0.23_f32, 0.25, 0.27] {
+        for (y, top, fix) in [(start, 0.40, "0.40"), (0.40, 0.46, "0.46")] {
+            assert_single(
+                &found(y),
+                SUNK,
+                &["item", "support"],
+                f64::from(top - y),
+                &format!("raise item's position_m[1] to {fix}"),
+            );
+        }
+    }
+    assert_eq!(found(0.46), []);
+}
+
 // ---------------------------------------------------------------------------------------
 // AC8: registry and report
 // ---------------------------------------------------------------------------------------

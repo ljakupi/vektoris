@@ -476,3 +476,201 @@ fn advice_comes_to_rest_for_items_centred_on_everyday_supports() {
         wrong.join("\n")
     );
 }
+
+// ---------------------------------------------------------------------------------------
+// Review round 4: items sunk into supports with several layers
+// ---------------------------------------------------------------------------------------
+
+/// Follows the ground-contact advice about `"item"` from `start`, at most 5 times, and checks
+/// every step: the item is reported as sunk into `"support"` and each fix is higher than the
+/// height before it. `Ok`: the height at which nothing is reported; `Err`: the way until
+/// something else happened.
+fn rise_out_of_support(
+    start: f64,
+    mut found_at: impl FnMut(f64) -> Vec<Diagnostic>,
+) -> Result<f64, String> {
+    let (mut y, mut way) = (start, format!("{start:.3}"));
+    for _ in 0..5 {
+        let found = found_at(y);
+        let about = ground_about(&found, "item");
+        let Some(d) = about.first() else {
+            if y > start {
+                return Ok(y);
+            }
+            return Err(format!("{way}: not reported"));
+        };
+        let next = fix_height(d);
+        way += &format!(" {} {:?} -> {next:.2}", d.code, d.objects);
+        if about.len() != 1 || d.code != "GROUND_SUNK" || d.objects != ["item", "support"] {
+            return Err(way);
+        }
+        if next <= y {
+            return Err(way);
+        }
+        y = next;
+    }
+    Err(way)
+}
+
+// Issue #145 Scope (less than 0.25 m deep in a surface): items in models made of several
+// layers, such as a table top above its frame. The upper layer must not hide the lower one:
+// the item rises to the lower layer first, if that is the one it is in, and then to the top.
+// The final heights are surfaces of the model file times its scale, under the item's samples:
+// - side table: frame 0.35441 * 2.1 = 0.744, top 0.38441 * 2.1 = 0.807
+// - double bed: mattress 0.225 * 2.1 = 0.473, cover (0.215 + 0.5 * 0.07) * 2.1 = 0.525, which
+//   is 0.52 as f32 with 2 decimals
+// - kitchen cabinet: carcass 0.39 * 2.1 = 0.819, worktop 0.42 * 2.1 = 0.882
+// - campfire: upper logs 0.04466 * 3 = 0.134
+// - pillow: a slope that reaches 0.1064 * 2.1 = 0.2235 under the highest sample
+// - stove: burners at 0.43, 0.435 and 0.44 * 2.1 = 0.903, 0.914 and 0.924 are all within the
+//   tolerance of the expected 0.91. That the advice gives the middle one was not derived, but
+//   taken from the review of commit 4ef3e56, which reported these scenes correctly.
+#[test]
+fn items_sunk_into_layered_models_are_told_to_rise() {
+    let mut wrong = Vec::new();
+    for (asset, support, position_m, yaw_deg, expected) in [
+        (
+            "food/pot_stew",
+            "furniture/side_table",
+            [0.0, 0.61, 0.0],
+            90.0,
+            0.81,
+        ),
+        (
+            "food/bowl_cereal",
+            "furniture/bed_double",
+            [0.0, 0.37, 0.0],
+            90.0,
+            0.52,
+        ),
+        (
+            "food/broccoli",
+            "furniture/kitchen_cabinet",
+            [0.0, 0.68, 0.0],
+            90.0,
+            0.88,
+        ),
+        (
+            "kitchenware/pot_lid",
+            "prop/campfire_logs",
+            [0.0, 0.05, 0.0],
+            0.0,
+            0.13,
+        ),
+        (
+            "food/bowl_soup",
+            "furniture/kitchen_stove",
+            [0.0, 0.87, 0.0],
+            90.0,
+            0.91,
+        ),
+        (
+            "food/sushi_salmon",
+            "furniture/pillow_blue",
+            [-0.15, 0.19, 0.04],
+            0.0,
+            0.22,
+        ),
+    ] {
+        let [x, start, z] = position_m;
+        let end = rise_out_of_support(start, |y| {
+            check(&[
+                item("support", support, [0.0; 3], 0.0),
+                item("item", asset, [x, y, z], yaw_deg),
+            ])
+        });
+        if end != Ok(expected) {
+            wrong.push(format!(
+                "{asset} in {support}, expected {expected}: {end:?}"
+            ));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// Supports with several layers and the height of their top at the centre: the height in the
+/// model file times its scale of 2.1. The beds are solid below the mattress top, so that an item
+/// of any height is in them.
+const BEDS: [(&str, f64); 3] = [
+    ("furniture/bed_single", 0.525),
+    ("furniture/bed_double", 0.525),
+    ("furniture/bed_bunk", 1.617),
+];
+
+/// As [`BEDS`], but hollow below the top.
+const HOLLOW_SUPPORTS: [(&str, f64); 4] = [
+    ("furniture/kitchen_cabinet", 0.882),
+    ("furniture/kitchen_cabinet_drawer", 0.882),
+    ("furniture/side_table_drawers", 0.807),
+    ("furniture/kitchen_cabinet_upper_double", 0.819),
+];
+
+/// Items 0.15 to 0.22 m high, for all supports: 0.22 m deep they still reach into the top panel
+/// of the hollow ones.
+const TALL_SUNK_ITEMS: [&str; 4] = [
+    "food/broccoli",
+    "food/loaf",
+    "food/pineapple",
+    "furniture/books",
+];
+
+/// Items 0.03 to 0.13 m high, for the beds only.
+const LOW_SUNK_ITEMS: [&str; 7] = [
+    "food/cabbage",
+    "food/cake",
+    "food/pie",
+    "food/bowl_soup",
+    "food/pot_stew",
+    "food/soda_can",
+    "food/sushi_salmon",
+];
+
+/// How far below the top the items start, in metres.
+const SUNK_M: [f64; 7] = [0.03, 0.05, 0.08, 0.12, 0.15, 0.18, 0.22];
+
+// Issue #145, review round 4: an item sunk less than 0.25 m into a support is told to rise, in
+// one or more steps, until it is on the top. It is never told to move down or onto the ground.
+//
+// Left out, because the property is not true there:
+// - low items in hollow supports: below the top panel they touch nothing, and the advice to
+//   stand on the shelf below is right. The stew pot (0.13 m) 0.22 m deep in a kitchen cabinet
+//   (panel from 0.763 to 0.882) reaches only 0.03 m into it at its highest point.
+// - open supports, such as tables and shelves, for the same reason.
+// Left out for another reason: `food/bowl_cereal`, which is not reported 0.03 m deep at the
+// exact centre of a support, but is when it is moved aside. That was so before this issue.
+#[test]
+fn items_sunk_into_everyday_supports_are_told_to_rise_to_the_top() {
+    let beds = BEDS.map(|bed| (bed, [&TALL_SUNK_ITEMS[..], &LOW_SUNK_ITEMS].concat()));
+    let hollow = HOLLOW_SUPPORTS.map(|support| (support, TALL_SUNK_ITEMS.to_vec()));
+
+    let catalog = Catalog::bundled().expect("bundled catalog");
+    let mut wrong = Vec::new();
+    for ((support, top), assets) in beds.into_iter().chain(hollow) {
+        for asset in assets {
+            let set = [
+                item("support", support, [0.0; 3], 0.0),
+                item("item", asset, [0.0; 3], 0.0),
+            ];
+            let shot = load_json(&shot_text(&set)).expect("a valid shot");
+            let mut built = build_scene(&shot, &catalog, Path::new(".")).expect("the shot builds");
+            let node = built.objects["item"];
+            for depth in SUNK_M {
+                let end = rise_out_of_support(top - depth, |y| {
+                    #[expect(clippy::cast_possible_truncation, reason = "a height in metres")]
+                    let height_m = y as f32;
+                    built.scene.node_mut(node).local.translation.y = height_m;
+                    let input = validation_input(&shot, &built, &catalog);
+                    let ctx = ValidationContext::new(input).expect("valid input");
+                    let mut found = Vec::new();
+                    GroundContact.check(&ctx, &mut found);
+                    found
+                });
+                // A fix has 2 decimals, so it is up to 0.005 m from the top.
+                if !end.as_ref().is_ok_and(|y| (y - top).abs() < 0.0055) {
+                    wrong.push(format!("{asset} {depth} m deep in {support}: {end:?}"));
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
