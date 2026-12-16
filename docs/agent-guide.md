@@ -850,7 +850,7 @@ subjects; without it they have nothing to check.
 | `LINE_OF_SIGHT_PARTLY_BLOCKED` | `line_of_sight` | warning | Same check; the visible fraction is at least 0.2 but below 0.6. `objects` and `details` as for `LINE_OF_SIGHT_BLOCKED`. | Same as for `LINE_OF_SIGHT_BLOCKED`. |
 | `GROUND_FLOATING` | `ground_contact` | warning | A prop, character or primitive hovers more than 0.02 m above its support. `objects` is the object, followed by the support object if there is one (`["cup", "table"]`; `["box"]` when the support is the implicit ground). `details`: `gap_m`. | Set `position_m[1]` to the height in the fix, which names the support. The value is absolute; for tilted objects see the note below. If the object is meant to hang or be wall-mounted, ignore this warning. |
 | `GROUND_SUNK` | `ground_contact` | warning | The object's bottom is more than 0.02 m below its support. `objects` as for `GROUND_FLOATING`. `details`: `depth_m`. | Raise `position_m[1]` to the height in the fix; for tilted objects see the note below. If it names a large object and a small one inside it, the small one is usually misplaced: move it onto the large object instead of raising the large one. |
-| `OBJECTS_INTERPENETRATE` | `interpenetration` | warning or error | Two objects overlap. `objects` is the pair, sorted by ID. `details`: `depth_m`, an estimate of the overlap: roughly the smallest move along one world axis (X, Y or Z) that separates them. Overlaps up to 0.02 m are accepted. `warning` above 0.02 m up to 0.10 m (often invisible in a blockout), `error` from 0.10 m. The message names the two parts. Room walls and ceilings count; room floors and `ground` objects do not (sinking into those is `GROUND_SUNK`). | Do what the fix says: one move of one object, for example `move table by +0.40 m along Y`. The smaller object moves sideways; an object that sank into its support, or stands in a road tile, moves up; nothing moves into the ground and a room never moves. The distance can be larger than `depth_m`, and is rounded up to 0.01 m. Validate again after moving; if the fix alternates between two directions, move the object sideways until it is clear. |
+| `OBJECTS_INTERPENETRATE` | `interpenetration` | warning or error | Two objects overlap. `objects` is the pair, sorted by ID. `details`: `depth_m`, an estimate of the overlap: roughly the smallest move along one world axis (X, Y or Z) that separates them. Overlaps up to 0.02 m are accepted. `warning` above 0.02 m up to 0.10 m (often invisible in a blockout), `error` from 0.10 m. The message names the two parts. Room walls and ceilings count; room floors and `ground` objects do not (sinking into those is `GROUND_SUNK`). | Do what the fix says: one move of one object, for example `move table by +0.40 m along Y`. The smaller object moves sideways; an object that sank into its support, or stands in a road tile, moves up (a larger object only up to 0.25 m, and only off something that carries it); nothing moves into the ground, and a room moves only if the other object is a room. The distance can be larger than `depth_m`, and is rounded up to 0.01 m. Validate again after moving; if the fix alternates between two directions, move the object sideways until it is clear. |
 
 The ground-contact validator checks every prop, character and primitive (not `room` or
 `ground` objects, which are only supports). Its support is the highest surface under the
@@ -893,21 +893,33 @@ table, a chair under a table, furniture on a rug at `y = 0.021`.
 
 Known limits of interpenetration:
 
+- An object 0.02 m thick or less along a world axis is never reported, because overlaps up
+  to 0.02 m are accepted: cutlery (`kitchenware/utensil_*`, `kitchenware/chopstick*`),
+  `food/pizza`, `food/*_slice`, `food/bread`, `kitchenware/cup_saucer`, thin primitives.
 - Modular pieces of the same category are not compared with each other: two `structure/*`
   pieces, or two `road/*` pieces (doors in doorways, boards on windows, wall corners,
   borders, camp shelter panels, barriers on a road tile overlap on purpose). A
   `structure/*` piece is still compared with a room wall or a prop. Check the placement
   rules of section 6 by eye.
-- Models without an inside are never reported when they overlap something: cloth,
-  `furniture/cardboard_box_open`, `furniture/cardboard_box_closed`,
-  `furniture/kitchen_cabinet_upper_double`, `prop/bucket`, `nature/log`, `nature/grass`,
-  `nature/grass_large`, `nature/grass_clump*`, `nature/grass_leafs*`, `nature/plant_bush*`,
-  `nature/flower_yellow_b`, `nature/crops_wheat_stage_a`, the trees `nature/tree_blocks_fall`,
-  `tree_cone_dark`, `tree_default_fall`, `tree_small_dark`, `tree_tall_fall`,
-  `tree_thin_dark`, and `structure/camp_metal_panel`, `camp_metal_panel_narrow`.
-- Often missed: `prop/tent_small_*`, `prop/tent_detailed_*`, `nature/crops_leafs_*`,
-  `structure/camp_metal_panel_screws*`, `structure/camp_shelter_metal_floor`, and
-  `furniture/potted_plant` and `furniture/lamp_wall` against a wall. Check these by eye.
+- Models without an inside are never reported when they overlap something: cloth;
+  `furniture/cardboard_box_*`, `prop/bucket`; `nature/log`, `nature/grass*`,
+  `nature/plant_bush*`, `nature/flower_yellow_b`, `nature/crops_wheat_stage_a`; the trees
+  `nature/tree_blocks_fall`, `tree_cone_dark`, `tree_default_fall`, `tree_small_dark`,
+  `tree_tall_fall`, `tree_thin_dark`; `structure/camp_metal_panel`,
+  `camp_metal_panel_narrow`; `terrain/cliff_corner_inner_stone`, `cliff_corner_large_stone`,
+  `cliff_top_diagonal_stone`, `cliff_waterfall_stone`; `terrain/ground_grass`,
+  `terrain/patch_grass*`; `kitchenware/ginger_bread_cutter`, `kitchenware/utensil_*` (no inside
+  even when enlarged); all `terrain/ground_path_*` and `ground_river_*` except
+  `_straight` and `_rocks`.
+- Often missed: `nature/crops_leafs_*`, `nature/crops_corn_*`, `nature/crop_carrot`,
+  `nature/plant_flat_*`, `nature/tree_palm`; `prop/tent_small_*`, `prop/tent_detailed_*`;
+  `terrain/ground_path_straight`, `_rocks` and the same two for `ground_river`;
+  `structure/camp_metal_panel_screws*`, `structure/camp_shelter_metal_floor`;
+  `furniture/kitchen_cabinet_upper_double`, `furniture/shower_round`;
+  `furniture/bathroom_mirror` against a wall; `food/corn`, `food/beet`, `food/radish`,
+  `food/carrot`, `food/leek`, `food/chinese`, `kitchenware/cake_slicer`,
+  `kitchenware/cooking_spatula`, `kitchenware/cooking_fork`, `kitchenware/whisk`, and
+  `food/sub` sunk into a table top. Check these by eye.
 - An object standing free inside a hollow model (a fridge, a washer) is not an overlap.
 - An overlap that is small compared with the objects can be missed: check thin parts of
   large objects by eye.
@@ -920,8 +932,11 @@ Known limits of interpenetration:
   against the room wall. Widen the opening in the room's `openings`.
 - Furniture at `y = 0` on a rug gets a warning of 0.021 m; use `y = 0.021`.
 - On a flat primitive box used as a road the smaller object moves sideways, not up: use a
-  `road/` tile, or put the vehicle at the height of the box. A lamp a few centimetres deep
-  in a ceiling slab gets "move the slab up"; moving the lamp down is the better choice.
+  `road/` tile, or put the vehicle at the height of the box. A lamp that ends inside a
+  ceiling slab is told to move sideways, possibly by metres; moving it down by `depth_m` is
+  better.
+- `terrain/cliff_block_slope_rock` and `_stone` (3.6 m wide) overlap their neighbours on
+  the 3 m grid: use the `_walls` variants there.
 
 The framing validator checks only the IDs in `require_in_frame` (§4.5). It uses the
 subject's actual geometry (its projected vertices), so a camera that frames the subject
