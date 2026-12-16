@@ -866,14 +866,14 @@ object's footprint, or the ground `y = 0`: rays go straight down from 9 points o
 footprint (3 × 3 at 10 %, 50 % and 90 % of its extent), starting 0.25 m above the object's
 bottom (half its height for lower objects), so a table top above a chair standing under
 it is not its support. The gap and the depth are measured from the object's bottom to
-that height, with a tolerance of 0.02 m. A surface that the object is sunk into counts up
-to 0.25 m above its bottom, also for thin objects (a plate sunk 0.04 m into a table top is
-measured against the top, not against what is below the table). A floor or ground object at the same height as
-`y = 0` is named as the support. A surface above the object's bottom that the object only
-straddles (a storage box under a table top) is not its support, and neither are things the
-object carries (a ball in a bathtub, books in an open carton, a person on a stair step).
-The fix height is absolute and right for upright objects whose ground point is their
-bottom; for tilted objects add `depth_m` to, or subtract `gap_m` from, the current
+that height, with a tolerance of 0.02 m. A surface that the object is sunk into counts up to
+0.25 m above its bottom, also for thin objects (a plate sunk 0.04 m into a table top is
+measured against the top, not against what is below the table). A floor or ground object at
+the same height as `y = 0` is named as the support. A surface above the object's bottom that
+the object only straddles (a storage box under a table top) is not its support, and neither
+are things the object carries (a ball in a bathtub, books in an open carton, a person on a
+stair step). The fix height is absolute and right for upright objects whose ground point is
+their bottom; for tilted objects add `depth_m` to, or subtract `gap_m` from, the current
 `position_m[1]`. Catalog rugs are 0.021 m thick, so furniture standing on a rug goes to
 `y = 0.021`.
 
@@ -886,15 +886,16 @@ Known limits of ground contact:
   may be missed by ground contact; `OBJECTS_INTERPENETRATE` reports it. Vehicles drive on
   road lanes at `y = 0.06`; at `y = 0` a car gets a warning of 0.06 m.
 - A floating object with something low under it may be missed. Check by eye.
-- A narrow item sunk into a support and centred exactly on a seam of it (`food/fish` at the centre of
-  `furniture/cardboard_box_closed`) can get advice for a lower surface; move it by about 1 cm and
-  check again.
+- An item centred exactly on a seam of its support (`food/fish` at the centre of
+  `furniture/cardboard_box_closed`, whose two lid flaps end at different heights) can get
+  advice for the lower side of the seam. Place it above the support, 1 cm to one side of the
+  seam and then 1 cm to the other, and use the position with the higher fix.
 - An object that hangs from something that itself counts as floating (a lamp under a
   wall-mounted cabinet) is still reported as floating, and so may be one that is sunk into
-  both a floating and a held object. Five models whose top has no up-facing surface near their highest point (`nature/tree_trunk`,
-  `nature/tree_autumn_trunk`, `nature/lily_large`, `nature/plant_flat_short`,
-  `nature/plant_flat_tall`) are also still reported when they hang, and so may be very thin
-  round wires (3 mm or less) and what hangs from them.
+  both a floating and a held object. Five models whose top has no up-facing surface near
+  their highest point (`nature/tree_trunk`, `nature/tree_autumn_trunk`, `nature/lily_large`,
+  `nature/plant_flat_short`, `nature/plant_flat_tall`) are also still reported when they
+  hang, and so may be very thin round wires (3 mm or less) and what hangs from them.
 - A thin object sunk into a single-sheet top (`furniture/table_glass`)
   may get no ground advice or misleading advice, and `OBJECTS_INTERPENETRATE` does not report
   it either. Put the object's bottom at the top of the table, `y = 0.686`, and check by eye.
