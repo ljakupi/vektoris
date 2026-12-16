@@ -26,7 +26,8 @@ pub struct PackManifest {
     pub source: String,
     /// License and attribution, copied into every entry; only `CC0-1.0` is accepted.
     pub license: License,
-    /// Normalisation rule shared by every file of the pack.
+    /// Normalisation rule shared by every file of the pack; a file can set its own
+    /// `forward` (see [`PackFile::forward`]).
     pub normalize: PackNormalization,
     /// The files to ingest.
     pub files: Vec<PackFile>,
