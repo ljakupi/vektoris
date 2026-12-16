@@ -165,7 +165,7 @@ fn sunk_surface(
         if c.facing != Facing::Up
             || h <= probe_y
             || h > y_min + PROBE_HEIGHT_M
-            || underside >= h - TOLERANCE_M
+            || (underside >= h - TOLERANCE_M && h > y_min + TOLERANCE_M)
         {
             continue;
         }
@@ -287,7 +287,20 @@ fn find(
             let Some(span) = *span.get_or_insert_with(|| OwnSpan::at(object, x, z)) else {
                 break;
             };
+            // A sunk surface counts only if the support ray that the next check would cast
+            // after following the fix (from the fixed height plus the probe offset, down
+            // `max_m`) also finds it. The two searches must agree, or the advice alternates
+            // (parry misses a vertical ray on a triangle's bounding-box edge, and the result
+            // depends on the ray's length, so a short confirming ray would not do).
             if let Some(h) = sunk_surface(span, o, (x, z), probe_y, y_min)
+                && world
+                    .cast_ray(
+                        Vec3::new(x, h + (probe_y - y_min), z),
+                        -Vec3::Y,
+                        max_m,
+                        &|c: &ObjectGeometry| c.id == o.id,
+                    )
+                    .is_some_and(|q| q.distance_m <= probe_y - y_min + TIE_EPSILON_M)
                 && best.as_ref().is_none_or(|s| s.loses_to(&o.id, h))
             {
                 best = Some(Support {

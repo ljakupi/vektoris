@@ -78,8 +78,11 @@ fn triangle_crossing(t: &[Vec3; 3], x: f64, z: f64) -> Option<Crossing> {
 /// Overlaps in plan view narrower than this (m, mean width: area over the longest corner
 /// distance) are not contact. Objects that share only an edge overlap by slivers a few f32
 /// steps wide (4e-6 m at 50 m from the origin, a few 1e-5 m at several hundred metres),
-/// however long they are; a real rod or beam is at least a centimetre wide. 1e-4 m is a factor
-/// of 10 above the first and below the second; 1e-5 and 1e-3 give the same results.
+/// however long they are; 1e-4 m is a factor of 10 above the first and below the second.
+/// The width is measured per pair of triangles, so a round part whose cap is a fan of thin
+/// wedges (a cylinder cap has 32, about 0.5 mm wide on a 1 cm rod) can fall under it: round
+/// wires of about 2 mm or less can be missed (measured: 2 mm missed, 3 mm found). A larger
+/// limit would miss thicker rods.
 const MIN_OVERLAP_WIDTH_M: f64 = 1e-4;
 
 /// Whether the top of `lower` touches the underside of `upper`: an up-facing triangle of
@@ -147,8 +150,9 @@ type Corner = [f32; 4];
 /// Both heights are linear over the overlap, so each condition is a half-plane and the places
 /// that satisfy all of them form a convex polygon. We clip the overlap by them in turn (once
 /// with the band applied to `a`, once to `b`) and the triangles touch if something is left.
-/// The method has no sampling gaps: it also finds a sloped crossing whose touching line lies inside the
-/// overlap, and it checks the band where the surfaces touch, not at some other corner.
+/// The method has no sampling gaps: it also finds a sloped crossing whose touching line
+/// lies inside the overlap, and it checks the band where the surfaces touch, not at some
+/// other corner.
 fn triangles_touch(a: &[Vec3; 3], b: &[Vec3; 3], band: [f32; 2], reach: f32) -> bool {
     let overlap = plan_overlap(a, b);
     let plan: Vec<[f32; 2]> = overlap.iter().map(|c| [c[0], c[1]]).collect();
