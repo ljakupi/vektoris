@@ -131,7 +131,7 @@ validation, #13).
 | `position_m` | `[x, y, z]` | m | `[0, 0, 0]` | Ground point position. |
 | `yaw_deg` | number | deg | none | Rotation about +Y, counter-clockwise from above. |
 | `rotation_deg` | `[x, y, z]` | deg | none | Intrinsic XYZ rotation (alternative to `yaw_deg`). |
-| `scale` | number | - | 1 | Uniform scale. |
+| `scale` | number | - | 1 | Uniform scale. Catalog assets are real-size: normally 1 (§8.2). |
 
 Primitives are generated stand-ins. `size_m` is always the bounding box `[x, y, z]`;
 the ground point (bottom centre) is at the origin and the front faces +Z. All components
@@ -851,6 +851,8 @@ subjects; without it they have nothing to check.
 | `GROUND_FLOATING` | `ground_contact` | warning | A prop, character or primitive hovers more than 0.02 m above its support. `objects` is the object, followed by the support object if there is one (`["cup", "table"]`; `["box"]` when the support is the implicit ground). `details`: `gap_m`. | Set `position_m[1]` to the height in the fix, which names the support. The value is absolute; for tilted objects see the note below. If the object is meant to hang or be wall-mounted, ignore this warning. |
 | `GROUND_SUNK` | `ground_contact` | warning | The object's bottom is more than 0.02 m below its support. `objects` as for `GROUND_FLOATING`. `details`: `depth_m`. | Raise `position_m[1]` to the height in the fix; for tilted objects see the note below. If it names a large object and a small one inside it, the small one is usually misplaced: move it onto the large object instead of raising the large one. |
 | `OBJECTS_INTERPENETRATE` | `interpenetration` | warning or error | Two objects overlap. `objects` is the pair, sorted by ID. `details`: `depth_m`, an estimate of the overlap: roughly the smallest move along one world axis (X, Y or Z) that separates them. Overlaps up to 0.02 m are accepted. `warning` above 0.02 m up to 0.10 m (often invisible in a blockout), `error` from 0.10 m. The message names the two parts. Room walls and ceilings count; room floors and `ground` objects do not (sinking into those is `GROUND_SUNK`). | Do what the fix says: one move of one object, for example `move table by +0.40 m along Y`. The smaller object moves sideways; an object that sank into its support, or stands in a road tile, moves up (a larger object only up to 0.25 m, and only off something that carries it); nothing moves into the ground, and a room moves only if the other object is a room. The distance can be larger than `depth_m`, and is rounded up to 0.01 m. Validate again after moving; if the fix alternates between two directions, move the object sideways until it is clear. |
+| `SCALE_IMPLAUSIBLE_SIZE` | `scale` | warning | A catalog object's height (catalog height x `scale`) is outside the range of its class. `details`: `height_m`, `min_m`, `max_m`, `scale`. | Use scale 1 or pick a different asset. |
+| `SCALE_UNUSUAL_FACTOR` | `scale` | info | A catalog object, not a character, has `scale` outside 0.8-1.25. `details`: `scale`. | Use scale 1 unless you need a different size. Ignore it for Food Kit models that §6 tells you to rescale. |
 
 The ground-contact validator checks every prop, character and primitive (not `room` or
 `ground` objects, which are only supports). Its support is the highest surface under the
@@ -937,6 +939,14 @@ Known limits of interpenetration:
   better.
 - `terrain/cliff_block_slope_rock` and `_stone` (3.6 m wide) overlap their neighbours on
   the 3 m grid: use the `_walls` variants there.
+
+**Scale sanity** (catalog assets only). The class is the first in this list (heights in m)
+with a keyword among the words of the ID's name, then of the tags; a character without
+one is a `person`: person (character, human, man, woman) 1-2.2, door
+1.9-2.6, lamp (streetlight, lantern) 0.2-6, chair (armchair) 0.6-1.3, stool 0.4-0.9, sofa
+(couch) 0.6-1.1, bed 0.3-1.5, desk 0.65-0.9, bench 0.35-1, shelf (bookcase, bookshelf)
+0.2-2.5, table 0.35-1.2, tree 1.5-30, car 1.2-2.2. A model whose own height does not fit
+its class is not checked; props get the size warning only outside 0.8-1.25.
 
 The framing validator checks only the IDs in `require_in_frame` (§4.5). It uses the
 subject's actual geometry (its projected vertices), so a camera that frames the subject
