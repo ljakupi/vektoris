@@ -850,7 +850,7 @@ subjects; without it they have nothing to check.
 | `LINE_OF_SIGHT_PARTLY_BLOCKED` | `line_of_sight` | warning | Same check; the visible fraction is at least 0.2 but below 0.6. `objects` and `details` as for `LINE_OF_SIGHT_BLOCKED`. | Same as for `LINE_OF_SIGHT_BLOCKED`. |
 | `GROUND_FLOATING` | `ground_contact` | warning | A prop, character or primitive hovers more than 0.02 m above its support. `objects` is the object, followed by the support object if there is one (`["cup", "table"]`; `["box"]` when the support is the implicit ground). `details`: `gap_m`. | Set `position_m[1]` to the height in the fix, which names the support. The value is absolute; for tilted objects see the note below. If the object is meant to hang or be wall-mounted, ignore this warning. |
 | `GROUND_SUNK` | `ground_contact` | warning | The object's bottom is more than 0.02 m below its support. `objects` as for `GROUND_FLOATING`. `details`: `depth_m`. | Raise `position_m[1]` to the height in the fix; for tilted objects see the note below. If it names a large object and a small one inside it, the small one is usually misplaced: move it onto the large object instead of raising the large one. |
-| `OBJECTS_INTERPENETRATE` | `interpenetration` | warning or error | Two objects overlap. `objects` is the pair, sorted by ID. `details`: `depth_m`, an estimate of the overlap: roughly the smallest move along one world axis (X, Y or Z) that separates the two objects. Overlaps up to 0.02 m are accepted. `warning` from more than 0.02 m up to 0.10 m (often invisible in a blockout), `error` from 0.10 m. The message names the two parts that overlap. Room walls and ceilings count; room floors and `ground` objects do not (sinking into those is `GROUND_SUNK`). | Move one of the two objects apart by at least `depth_m`, as the fix says. Several diagnostics for one object usually mean it is misplaced, not several objects. |
+| `OBJECTS_INTERPENETRATE` | `interpenetration` | warning or error | Two objects overlap. `objects` is the pair, sorted by ID. `details`: `depth_m`, an estimate of the overlap: roughly the smallest move along one world axis (X, Y or Z) that separates them. Overlaps up to 0.02 m are accepted. `warning` above 0.02 m up to 0.10 m (often invisible in a blockout), `error` from 0.10 m. The message names the two parts. Room walls and ceilings count; room floors and `ground` objects do not (sinking into those is `GROUND_SUNK`). | Do what the fix says: it names the axis and the sign, for example `move table by +0.40 m along Y, or platform by -0.40 m along Y`; a room is never told to move. Distances are rounded up to 0.01 m. Validate again after moving: in a few cases (turned objects, hollow models) it takes a second step. |
 
 The ground-contact validator checks every prop, character and primitive (not `room` or
 `ground` objects, which are only supports). Its support is the highest surface under the
@@ -870,15 +870,14 @@ bottom; for tilted objects add `depth_m` to, or subtract `gap_m` from, the curre
 Known limits of ground contact:
 
 - An object sunk deeper than 0.25 m into another object is measured against the surface
-  below it and may be reported as floating. `OBJECTS_INTERPENETRATE` reports it as well
-  (checked with a table sunk 0.4 m into a platform); trust that one.
+  below it and may be reported as floating. `OBJECTS_INTERPENETRATE` reports it as well;
+  trust that one.
 - A thin-legged object (a table on a platform, a car on a road) sunk into another object
-  may be missed by ground contact; `OBJECTS_INTERPENETRATE` reports it (checked with a
-  catalog table whose legs stand 0.2 m in a platform). Vehicles drive on road lanes at
-  `y = 0.06`; at `y = 0` the car is inside the road tile.
+  may be missed by ground contact; `OBJECTS_INTERPENETRATE` reports it. Vehicles drive on
+  road lanes at `y = 0.06`; at `y = 0` a car gets a warning of 0.06 m.
 - A floating object with something low under it may be missed. Check by eye.
-- A hollow or open object that overlaps something standing at the same height is not
-  reported here; `OBJECTS_INTERPENETRATE` does.
+- A hollow or open object that overlaps something standing at the same height is reported
+  by `OBJECTS_INTERPENETRATE`, except for the models listed in its limits below.
 - A closed container with a single-sheet bottom (for example `furniture/cardboard_box_closed`)
   may be reported as sunk into an item placed inside it. Ignore the warning.
 - An object on a room floor between 0.02 m and 0.25 m below `y = 0` (for objects lower than
@@ -888,12 +887,9 @@ Known limits of ground contact:
 **Interpenetration.** `interpenetration` compares every pair of props, characters,
 primitives and rooms (not `ground` objects, and not a room's floor). Each object counts as
 one solid made of all its parts, so overlapping parts of one object are never reported
-against each other. Vertical lines, and lines along X and Z, are cast through the region
-where the two objects' boxes overlap (a 16 x 16 grid per axis); where they run inside both
-objects the shifts that would separate them are measured, and `depth_m` is the smallest.
-Things that merely rest on or stand under another object are fine: a ball on the floor of
-a bathtub, books in an open carton, a person on a stair step, a cup on a table, a chair
-under a table, furniture on a rug.
+against each other. Things that rest on or stand under another object are fine: a ball on
+the floor of a bathtub, books in an open carton, a person on a stair step, a cup on a
+table, a chair under a table, furniture on a rug at `y = 0.021`.
 
 Known limits of interpenetration:
 
@@ -902,16 +898,22 @@ Known limits of interpenetration:
   borders, camp shelter panels, barriers on a road tile overlap on purpose). A
   `structure/*` piece is still compared with a room wall or a prop. Check the placement
   rules of section 6 by eye.
-- Single-sheet parts (cloth, carton sides) have no inside, so an object pushed through one
-  is not reported.
-- An overlap that is small compared with the objects (a thin post through a wide slab)
-  can fall between the sample lines and be missed; look at larger objects by eye.
+- Models made only of single or double sheets have no inside, so an object pushed through
+  one is not reported: cloth, `furniture/cardboard_box_open`, `furniture/cardboard_box_closed`,
+  `furniture/kitchen_cabinet_upper_double`, `prop/bucket`, `nature/grass_clump*`.
+  `furniture/potted_plant` and `furniture/lamp_wall` can be missed against a wall. Check
+  these by eye.
+- An object standing free inside a hollow model (a fridge, a washer) is not an overlap.
+- An overlap that is small compared with the objects can be missed: check thin parts of
+  large objects by eye.
+- Where only a thin or curved edge is in contact, `depth_m` can read low (0.03 m instead
+  of 0.05 m).
 - For objects turned away from the world axes, `depth_m` is measured along the axes and can
   be a little larger than the real overlap.
 - `structure/door_rotate_*` needs a room opening at least 0.93 m wide and 2.1 m high, and
   `structure/interior_doorway` one of 1.022 x 2.121 m; a narrower opening is reported
   against the room wall. Widen the opening in the room's `openings`.
-- Furniture at `y = 0` on a rug is reported as a warning; give it `y = 0.021`.
+- Furniture at `y = 0` on a rug gets a warning of 0.021 m; use `y = 0.021`.
 
 The framing validator checks only the IDs in `require_in_frame` (§4.5). It uses the
 subject's actual geometry (its projected vertices), so a camera that frames the subject
