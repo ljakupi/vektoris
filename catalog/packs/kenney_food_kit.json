@@ -1,0 +1,2608 @@
+{
+  "pack": "kenney_food_kit",
+  "source": "kenney",
+  "license": {
+    "spdx": "CC0-1.0",
+    "author": "Kenney",
+    "source_name": "Food Kit",
+    "source_url": "https://kenney.nl/assets/food-kit"
+  },
+  "normalize": {
+    "scale": 0.36,
+    "up": "+y",
+    "forward": "+x"
+  },
+  "files": [
+    {
+      "path": "Models/GLB format/advocado-half.glb",
+      "id": "food/avocado_half",
+      "tags": [
+        "avocado",
+        "half",
+        "fruit",
+        "cut",
+        "green",
+        "stone"
+      ],
+      "description": "Halved avocado with green flesh and a brown stone, cut face to the front, standing upright"
+    },
+    {
+      "path": "Models/GLB format/apple.glb",
+      "id": "food/apple",
+      "tags": [
+        "apple",
+        "fruit",
+        "red",
+        "whole",
+        "stem",
+        "leaf"
+      ],
+      "description": "Whole red apple with a brown stem and a single green leaf, standing upright"
+    },
+    {
+      "path": "Models/GLB format/apple-half.glb",
+      "id": "food/apple_half",
+      "tags": [
+        "apple",
+        "half",
+        "fruit",
+        "cut",
+        "red",
+        "seeds"
+      ],
+      "description": "Apple cut in half, standing upright with the cream cut face and two seeds to the front"
+    },
+    {
+      "path": "Models/GLB format/avocado.glb",
+      "id": "food/avocado",
+      "tags": [
+        "avocado",
+        "fruit",
+        "whole",
+        "dark",
+        "brown",
+        "green"
+      ],
+      "description": "Whole avocado with dark brown-black skin, pear shaped, standing upright"
+    },
+    {
+      "path": "Models/GLB format/bacon.glb",
+      "id": "food/bacon",
+      "tags": [
+        "bacon",
+        "meat",
+        "strip",
+        "cooked",
+        "rasher",
+        "breakfast"
+      ],
+      "description": "Single wavy strip of cooked bacon lying flat, dark brown with orange fat stripes"
+    },
+    {
+      "path": "Models/GLB format/bacon-raw.glb",
+      "id": "food/bacon_raw",
+      "tags": [
+        "bacon",
+        "meat",
+        "strip",
+        "raw",
+        "rasher",
+        "breakfast"
+      ],
+      "description": "Single wavy strip of raw bacon lying flat, the same shape as bacon but lighter orange stripes"
+    },
+    {
+      "path": "Models/GLB format/bag.glb",
+      "id": "kitchenware/bag",
+      "tags": [
+        "bag",
+        "paper",
+        "brown",
+        "packaging",
+        "takeaway",
+        "closed"
+      ],
+      "description": "Tall brown paper bag, closed with a flat folded top, standing upright"
+    },
+    {
+      "path": "Models/GLB format/bag-flat.glb",
+      "id": "kitchenware/bag_flat",
+      "tags": [
+        "bag",
+        "paper",
+        "brown",
+        "packaging",
+        "takeaway",
+        "flat"
+      ],
+      "description": "Brown paper bag lying flat, closed and folded, low and wide"
+    },
+    {
+      "path": "Models/GLB format/banana.glb",
+      "id": "food/banana",
+      "tags": [
+        "banana",
+        "fruit",
+        "yellow",
+        "curved",
+        "whole"
+      ],
+      "description": "Single yellow banana with brown tips, curved, lying flat on its side"
+    },
+    {
+      "path": "Models/GLB format/barrel.glb",
+      "id": "kitchenware/barrel",
+      "tags": [
+        "barrel",
+        "keg",
+        "cask",
+        "wooden",
+        "drink",
+        "tap"
+      ],
+      "description": "Small wooden keg lying on its side, brown with two blue-grey bands and a tap on the front end"
+    },
+    {
+      "path": "Models/GLB format/beet.glb",
+      "id": "food/beet",
+      "tags": [
+        "beet",
+        "beetroot",
+        "vegetable",
+        "purple",
+        "root",
+        "leaves"
+      ],
+      "description": "Purple beetroot with a pale grey root tip and long green leaves, standing upright"
+    },
+    {
+      "path": "Models/GLB format/bottle-ketchup.glb",
+      "id": "food/bottle_ketchup",
+      "tags": [
+        "bottle",
+        "ketchup",
+        "sauce",
+        "condiment",
+        "red",
+        "squeeze"
+      ],
+      "description": "Red squeeze bottle of ketchup with a pointed nozzle cap, standing upright"
+    },
+    {
+      "path": "Models/GLB format/bottle-musterd.glb",
+      "id": "food/bottle_mustard",
+      "tags": [
+        "bottle",
+        "mustard",
+        "sauce",
+        "condiment",
+        "yellow",
+        "squeeze"
+      ],
+      "description": "Yellow squeeze bottle of mustard with a pointed nozzle cap, standing upright"
+    },
+    {
+      "path": "Models/GLB format/bottle-oil.glb",
+      "id": "food/bottle_oil",
+      "tags": [
+        "bottle",
+        "oil",
+        "cooking",
+        "green",
+        "glass",
+        "cork"
+      ],
+      "description": "Green glass oil bottle with a beige label on the front and a brown stopper, standing upright"
+    },
+    {
+      "path": "Models/GLB format/bowl.glb",
+      "id": "kitchenware/bowl",
+      "tags": [
+        "bowl",
+        "empty",
+        "white",
+        "tableware",
+        "dish",
+        "kitchen"
+      ],
+      "description": "Empty white hexagonal bowl, wide and open"
+    },
+    {
+      "path": "Models/GLB format/bowl-broth.glb",
+      "id": "food/bowl_broth",
+      "tags": [
+        "bowl",
+        "broth",
+        "soup",
+        "egg",
+        "hot"
+      ],
+      "description": "Bowl with a purple band full of broth, two egg halves, green pieces and a spoon"
+    },
+    {
+      "path": "Models/GLB format/bowl-cereal.glb",
+      "id": "food/bowl_cereal",
+      "tags": [
+        "bowl",
+        "cereal",
+        "breakfast",
+        "porridge",
+        "grey",
+        "spoon"
+      ],
+      "description": "Grey bowl filled with orange cereal flecked with pink, a grey spoon leaning in it"
+    },
+    {
+      "path": "Models/GLB format/bowl-soup.glb",
+      "id": "food/bowl_soup",
+      "tags": [
+        "bowl",
+        "soup",
+        "stew",
+        "hot",
+        "white",
+        "vegetables"
+      ],
+      "description": "White bowl with a brown base, filled with orange-red soup, orange vegetable pieces and green herbs"
+    },
+    {
+      "path": "Models/GLB format/bread.glb",
+      "id": "food/bread",
+      "tags": [
+        "bread",
+        "slice",
+        "toast",
+        "baked",
+        "breakfast"
+      ],
+      "description": "Single slice of bread lying flat, with a golden crust around a pale crumb"
+    },
+    {
+      "path": "Models/GLB format/broccoli.glb",
+      "id": "food/broccoli",
+      "tags": [
+        "broccoli",
+        "vegetable",
+        "green",
+        "floret",
+        "stalk"
+      ],
+      "description": "Green broccoli head on a short stalk, standing upright"
+    },
+    {
+      "path": "Models/GLB format/burger.glb",
+      "id": "food/burger",
+      "tags": [
+        "burger",
+        "hamburger",
+        "cheese",
+        "lettuce",
+        "tomato",
+        "fastfood",
+        "snack"
+      ],
+      "description": "Hamburger with one patty, cheese, lettuce and tomato between two buns"
+    },
+    {
+      "path": "Models/GLB format/burger-cheese.glb",
+      "id": "food/burger_cheese",
+      "tags": [
+        "burger",
+        "cheeseburger",
+        "hamburger",
+        "cheese",
+        "fastfood",
+        "snack"
+      ],
+      "description": "Cheeseburger with one patty and one slice of cheese in a bun, no lettuce or tomato"
+    },
+    {
+      "path": "Models/GLB format/burger-cheese-double.glb",
+      "id": "food/burger_cheese_double",
+      "tags": [
+        "burger",
+        "cheeseburger",
+        "hamburger",
+        "double",
+        "cheese",
+        "fastfood"
+      ],
+      "description": "Double cheeseburger: two patties, each with a slice of cheese, in a bun without salad"
+    },
+    {
+      "path": "Models/GLB format/burger-double.glb",
+      "id": "food/burger_double",
+      "tags": [
+        "burger",
+        "hamburger",
+        "double",
+        "cheese",
+        "lettuce",
+        "tomato",
+        "fastfood"
+      ],
+      "description": "Double burger with two patties, cheese, lettuce and tomato and a middle bun"
+    },
+    {
+      "path": "Models/GLB format/cabbage.glb",
+      "id": "food/cabbage",
+      "tags": [
+        "cabbage",
+        "vegetable",
+        "green",
+        "leaf",
+        "leafy"
+      ],
+      "description": "Whole green cabbage with loose outer leaves, standing upright"
+    },
+    {
+      "path": "Models/GLB format/cake.glb",
+      "id": "food/cake",
+      "tags": [
+        "cake",
+        "dessert",
+        "sweet",
+        "strawberry",
+        "layered",
+        "cream"
+      ],
+      "description": "Round layered cake with white frosting, pink and chocolate layers and a ring of strawberries on top"
+    },
+    {
+      "path": "Models/GLB format/cake-birthday.glb",
+      "id": "food/cake_birthday",
+      "tags": [
+        "cake",
+        "birthday",
+        "dessert",
+        "sweet",
+        "candles",
+        "party"
+      ],
+      "description": "Round birthday cake with pink sprinkled frosting, chocolate layers and a ring of candles"
+    },
+    {
+      "path": "Models/GLB format/cake-slicer.glb",
+      "id": "kitchenware/cake_slicer",
+      "tags": [
+        "cake",
+        "slicer",
+        "server",
+        "spatula",
+        "utensil",
+        "kitchen"
+      ],
+      "description": "Cake server with a triangular grey blade and an orange wooden handle, lying flat, blade to -Z"
+    },
+    {
+      "path": "Models/GLB format/can.glb",
+      "id": "food/can",
+      "tags": [
+        "can",
+        "tin",
+        "canned",
+        "closed",
+        "red",
+        "metal"
+      ],
+      "description": "Closed red tin can with a grey rim and lid, standing upright"
+    },
+    {
+      "path": "Models/GLB format/can-open.glb",
+      "id": "food/can_open",
+      "tags": [
+        "can",
+        "tin",
+        "canned",
+        "open",
+        "green",
+        "food"
+      ],
+      "description": "Opened green tin can with the lid bent up and brown contents visible, standing upright"
+    },
+    {
+      "path": "Models/GLB format/can-small.glb",
+      "id": "food/can_small",
+      "tags": [
+        "can",
+        "tin",
+        "canned",
+        "small",
+        "closed",
+        "purple"
+      ],
+      "description": "Small flat round tin with a purple band and a grey lid with a pull tab, closed"
+    },
+    {
+      "path": "Models/GLB format/candy-bar.glb",
+      "id": "food/candy_bar",
+      "tags": [
+        "candy",
+        "bar",
+        "chocolate",
+        "sweet",
+        "snack",
+        "unwrapped"
+      ],
+      "description": "Plain brown candy bar with a rippled top, unwrapped, lying flat"
+    },
+    {
+      "path": "Models/GLB format/candy-bar-wrapper.glb",
+      "id": "food/candy_bar_wrapper",
+      "tags": [
+        "candy",
+        "bar",
+        "wrapper",
+        "wrapped",
+        "sweet",
+        "snack"
+      ],
+      "description": "Brown candy bar lying flat, half out of a red wrapper with white inner tips"
+    },
+    {
+      "path": "Models/GLB format/carrot.glb",
+      "id": "food/carrot",
+      "tags": [
+        "carrot",
+        "vegetable",
+        "orange",
+        "root",
+        "leaves"
+      ],
+      "description": "Orange carrot with a tuft of green leaves on top, standing upright"
+    },
+    {
+      "path": "Models/GLB format/carton.glb",
+      "id": "food/carton",
+      "tags": [
+        "carton",
+        "milk",
+        "drink",
+        "box",
+        "purple",
+        "white"
+      ],
+      "description": "Tall milk carton in purple and white with a grey panel on the front, purple cap and gabled top"
+    },
+    {
+      "path": "Models/GLB format/carton-small.glb",
+      "id": "food/carton_small",
+      "tags": [
+        "carton",
+        "juice",
+        "milk",
+        "drink",
+        "small",
+        "pink"
+      ],
+      "description": "Small carton in pink and white with a pink cap and a gabled top, standing upright"
+    },
+    {
+      "path": "Models/GLB format/cauliflower.glb",
+      "id": "food/cauliflower",
+      "tags": [
+        "cauliflower",
+        "vegetable",
+        "white",
+        "green",
+        "leaves"
+      ],
+      "description": "Cauliflower with a pale cream head wrapped in green leaves, standing upright"
+    },
+    {
+      "path": "Models/GLB format/celery-stick.glb",
+      "id": "food/celery_stick",
+      "tags": [
+        "celery",
+        "stick",
+        "vegetable",
+        "green",
+        "stalk"
+      ],
+      "description": "Single green celery stalk, grooved along its length, standing upright"
+    },
+    {
+      "path": "Models/GLB format/cheese.glb",
+      "id": "food/cheese",
+      "tags": [
+        "cheese",
+        "wheel",
+        "dairy",
+        "yellow",
+        "round",
+        "whole"
+      ],
+      "description": "Whole round yellow cheese wheel, low with a flat top, uncut"
+    },
+    {
+      "path": "Models/GLB format/cheese-cut.glb",
+      "id": "food/cheese_cut",
+      "tags": [
+        "cheese",
+        "slice",
+        "dairy",
+        "yellow",
+        "holes",
+        "cut"
+      ],
+      "description": "Thin yellow slice of cheese with holes, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cheese-slicer.glb",
+      "id": "kitchenware/cheese_slicer",
+      "tags": [
+        "cheese",
+        "slicer",
+        "utensil",
+        "kitchen",
+        "plane",
+        "grey"
+      ],
+      "description": "Cheese slicer with a grey slotted plate and a dark grey handle, lying flat, plate to -Z"
+    },
+    {
+      "path": "Models/GLB format/cherries.glb",
+      "id": "food/cherries",
+      "tags": [
+        "cherries",
+        "cherry",
+        "fruit",
+        "red",
+        "pair",
+        "stems"
+      ],
+      "description": "Pair of red cherries joined by brown stems with one green leaf, standing upright"
+    },
+    {
+      "path": "Models/GLB format/chinese.glb",
+      "id": "food/chinese",
+      "tags": [
+        "chinese",
+        "takeaway",
+        "box",
+        "chopsticks",
+        "takeout",
+        "meal"
+      ],
+      "description": "Red Chinese takeaway box with white flaps, filled with food and two brown chopsticks"
+    },
+    {
+      "path": "Models/GLB format/chocolate.glb",
+      "id": "food/chocolate",
+      "tags": [
+        "chocolate",
+        "bar",
+        "sweet",
+        "candy",
+        "snack",
+        "unwrapped"
+      ],
+      "description": "Brown chocolate bar with a grid of squares, unwrapped, lying flat"
+    },
+    {
+      "path": "Models/GLB format/chocolate-wrapper.glb",
+      "id": "food/chocolate_wrapper",
+      "tags": [
+        "chocolate",
+        "bar",
+        "wrapper",
+        "wrapped",
+        "sweet",
+        "purple"
+      ],
+      "description": "Chocolate bar lying flat, partly unwrapped from a purple and white wrapper"
+    },
+    {
+      "path": "Models/GLB format/chopstic-decorative.glb",
+      "id": "kitchenware/chopstick_decorative",
+      "tags": [
+        "chopstick",
+        "chopsticks",
+        "utensil",
+        "decorative",
+        "red",
+        "wooden"
+      ],
+      "description": "Single wooden chopstick with a red decorated band near one end, lying flat"
+    },
+    {
+      "path": "Models/GLB format/chopstick.glb",
+      "id": "kitchenware/chopstick",
+      "tags": [
+        "chopstick",
+        "chopsticks",
+        "utensil",
+        "wooden",
+        "asian",
+        "single"
+      ],
+      "description": "Single plain wooden chopstick, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cocktail.glb",
+      "id": "food/cocktail",
+      "tags": [
+        "cocktail",
+        "drink",
+        "glass",
+        "martini",
+        "straw",
+        "orange"
+      ],
+      "description": "Cocktail in a stemmed cone glass, red drink with an orange slice on the rim and a green straw"
+    },
+    {
+      "path": "Models/GLB format/coconut.glb",
+      "id": "food/coconut",
+      "tags": [
+        "coconut",
+        "fruit",
+        "nut",
+        "brown",
+        "whole"
+      ],
+      "description": "Whole brown coconut, a ball with a faceted husk"
+    },
+    {
+      "path": "Models/GLB format/coconut-half.glb",
+      "id": "food/coconut_half",
+      "tags": [
+        "coconut",
+        "half",
+        "fruit",
+        "nut",
+        "white",
+        "cut"
+      ],
+      "description": "Coconut half with a brown shell and white flesh, cut face up"
+    },
+    {
+      "path": "Models/GLB format/cookie.glb",
+      "id": "food/cookie",
+      "tags": [
+        "cookie",
+        "biscuit",
+        "chocolate",
+        "chip",
+        "sweet",
+        "snack",
+        "baked"
+      ],
+      "description": "Round tan cookie with three dark chocolate chips, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cookie-chocolate.glb",
+      "id": "food/cookie_chocolate",
+      "tags": [
+        "cookie",
+        "biscuit",
+        "sandwich",
+        "chocolate",
+        "cream",
+        "sweet"
+      ],
+      "description": "Dark chocolate sandwich cookie with white cream filling, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cooking-fork.glb",
+      "id": "kitchenware/cooking_fork",
+      "tags": [
+        "fork",
+        "cooking",
+        "utensil",
+        "kitchen",
+        "bbq",
+        "long"
+      ],
+      "description": "Long two-pronged cooking fork with an orange wooden handle, lying flat, prongs to -Z"
+    },
+    {
+      "path": "Models/GLB format/cooking-knife.glb",
+      "id": "kitchenware/cooking_knife",
+      "tags": [
+        "knife",
+        "cooking",
+        "kitchen",
+        "chef",
+        "blade",
+        "utensil"
+      ],
+      "description": "Kitchen knife with a grey blade and an orange wooden handle, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cooking-knife-chopping.glb",
+      "id": "kitchenware/cooking_knife_chopping",
+      "tags": [
+        "knife",
+        "cleaver",
+        "chopping",
+        "kitchen",
+        "butcher",
+        "blade"
+      ],
+      "description": "Cleaver with a wide grey rectangular blade with a hole and a dark handle, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cooking-spatula.glb",
+      "id": "kitchenware/cooking_spatula",
+      "tags": [
+        "spatula",
+        "turner",
+        "cooking",
+        "kitchen",
+        "utensil",
+        "slotted"
+      ],
+      "description": "Slotted spatula with a grey head and an orange wooden handle, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cooking-spoon.glb",
+      "id": "kitchenware/cooking_spoon",
+      "tags": [
+        "spoon",
+        "cooking",
+        "wooden",
+        "kitchen",
+        "utensil"
+      ],
+      "description": "Wooden cooking spoon in orange-brown with a rounded bowl, lying flat"
+    },
+    {
+      "path": "Models/GLB format/corn.glb",
+      "id": "food/corn",
+      "tags": [
+        "corn",
+        "maize",
+        "vegetable",
+        "cob",
+        "yellow",
+        "husk"
+      ],
+      "description": "Ear of yellow corn with green husk leaves, standing upright"
+    },
+    {
+      "path": "Models/GLB format/corn-dog.glb",
+      "id": "food/corn_dog",
+      "tags": [
+        "corn",
+        "dog",
+        "sausage",
+        "stick",
+        "fastfood",
+        "snack"
+      ],
+      "description": "Corn dog, a brown battered sausage on a wooden stick, lying flat"
+    },
+    {
+      "path": "Models/GLB format/croissant.glb",
+      "id": "food/croissant",
+      "tags": [
+        "croissant",
+        "pastry",
+        "bread",
+        "breakfast",
+        "baked",
+        "french"
+      ],
+      "description": "Golden-brown croissant, crescent shaped with layered folds"
+    },
+    {
+      "path": "Models/GLB format/cup.glb",
+      "id": "kitchenware/cup",
+      "tags": [
+        "cup",
+        "mug",
+        "empty",
+        "white",
+        "tableware",
+        "kitchen"
+      ],
+      "description": "Empty plain white mug with a handle pointing to +X"
+    },
+    {
+      "path": "Models/GLB format/cup-coffee.glb",
+      "id": "food/cup_coffee",
+      "tags": [
+        "cup",
+        "coffee",
+        "drink",
+        "hot",
+        "mug",
+        "beverage"
+      ],
+      "description": "White cup filled with dark coffee, the handle pointing to +X"
+    },
+    {
+      "path": "Models/GLB format/cup-saucer.glb",
+      "id": "kitchenware/cup_saucer",
+      "tags": [
+        "cup",
+        "saucer",
+        "plate",
+        "white",
+        "tableware",
+        "empty"
+      ],
+      "description": "White saucer only, a shallow round dish without a cup"
+    },
+    {
+      "path": "Models/GLB format/cup-tea.glb",
+      "id": "food/cup_tea",
+      "tags": [
+        "cup",
+        "tea",
+        "drink",
+        "hot",
+        "mug",
+        "teabag"
+      ],
+      "description": "White cup of light-brown tea with a green tea-bag label on the front, handle to +X"
+    },
+    {
+      "path": "Models/GLB format/cupcake.glb",
+      "id": "food/cupcake",
+      "tags": [
+        "cupcake",
+        "cake",
+        "dessert",
+        "sweet",
+        "cherry",
+        "frosting"
+      ],
+      "description": "Cupcake in a pink and white paper case with chocolate frosting and a cherry on top"
+    },
+    {
+      "path": "Models/GLB format/cutting-board.glb",
+      "id": "kitchenware/cutting_board",
+      "tags": [
+        "cutting",
+        "board",
+        "chopping",
+        "wooden",
+        "kitchen"
+      ],
+      "description": "Rectangular wooden cutting board with an inset rectangle, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cutting-board-japanese.glb",
+      "id": "kitchenware/cutting_board_japanese",
+      "tags": [
+        "cutting",
+        "board",
+        "japanese",
+        "wooden",
+        "chopping",
+        "kitchen"
+      ],
+      "description": "Thin plain wooden cutting board on two short feet, lying flat"
+    },
+    {
+      "path": "Models/GLB format/cutting-board-round.glb",
+      "id": "kitchenware/cutting_board_round",
+      "tags": [
+        "cutting",
+        "board",
+        "round",
+        "wooden",
+        "chopping",
+        "kitchen"
+      ],
+      "description": "Round wooden cutting board with an inset ring, lying flat"
+    },
+    {
+      "path": "Models/GLB format/dim-sum.glb",
+      "id": "food/dim_sum",
+      "tags": [
+        "dim",
+        "sum",
+        "dumpling",
+        "chinese",
+        "asian",
+        "steamed"
+      ],
+      "description": "Tan dumpling pouch gathered into a neck at the top and tied with a green band"
+    },
+    {
+      "path": "Models/GLB format/donut.glb",
+      "id": "food/donut",
+      "tags": [
+        "donut",
+        "doughnut",
+        "pastry",
+        "sweet",
+        "dessert",
+        "plain"
+      ],
+      "description": "Plain pale ring donut with a hole and no icing, lying flat"
+    },
+    {
+      "path": "Models/GLB format/donut-chocolate.glb",
+      "id": "food/donut_chocolate",
+      "tags": [
+        "donut",
+        "doughnut",
+        "chocolate",
+        "pastry",
+        "sweet",
+        "icing"
+      ],
+      "description": "Ring donut with brown chocolate icing, lying flat"
+    },
+    {
+      "path": "Models/GLB format/donut-sprinkles.glb",
+      "id": "food/donut_sprinkles",
+      "tags": [
+        "donut",
+        "doughnut",
+        "sprinkles",
+        "pastry",
+        "sweet",
+        "icing"
+      ],
+      "description": "Ring donut with pink icing and coloured sprinkles, lying flat"
+    },
+    {
+      "path": "Models/GLB format/egg.glb",
+      "id": "food/egg",
+      "tags": [
+        "egg",
+        "whole",
+        "brown",
+        "raw",
+        "breakfast"
+      ],
+      "description": "Whole brown egg, standing upright on its wider end"
+    },
+    {
+      "path": "Models/GLB format/egg-cooked.glb",
+      "id": "food/egg_cooked",
+      "tags": [
+        "egg",
+        "fried",
+        "cooked",
+        "yolk",
+        "breakfast"
+      ],
+      "description": "Fried egg lying flat, white with a round yellow yolk"
+    },
+    {
+      "path": "Models/GLB format/egg-cup.glb",
+      "id": "kitchenware/egg_cup",
+      "tags": [
+        "egg",
+        "cup",
+        "holder",
+        "breakfast",
+        "white",
+        "tableware"
+      ],
+      "description": "Empty white egg cup on a stem and a round foot, standing upright"
+    },
+    {
+      "path": "Models/GLB format/egg-half.glb",
+      "id": "food/egg_half",
+      "tags": [
+        "egg",
+        "half",
+        "cut",
+        "yolk",
+        "breakfast",
+        "shell"
+      ],
+      "description": "Brown egg standing upright with its top cut off in a zigzag, showing white and a yellow yolk"
+    },
+    {
+      "path": "Models/GLB format/eggplant.glb",
+      "id": "food/eggplant",
+      "tags": [
+        "eggplant",
+        "aubergine",
+        "vegetable",
+        "purple",
+        "green"
+      ],
+      "description": "Purple eggplant with a green cap, standing upright"
+    },
+    {
+      "path": "Models/GLB format/fish.glb",
+      "id": "food/fish",
+      "tags": [
+        "fish",
+        "seafood",
+        "whole",
+        "grey",
+        "blue"
+      ],
+      "description": "Whole grey-blue fish with fins and a tail, lying on its side with the head at -X"
+    },
+    {
+      "path": "Models/GLB format/fish-bones.glb",
+      "id": "food/fish_bones",
+      "tags": [
+        "fish",
+        "bones",
+        "skeleton",
+        "seafood",
+        "leftover"
+      ],
+      "description": "Pale fish skeleton with head, spine, ribs and tail, lying flat"
+    },
+    {
+      "path": "Models/GLB format/frappe.glb",
+      "id": "food/frappe",
+      "tags": [
+        "frappe",
+        "iced",
+        "coffee",
+        "drink",
+        "cup",
+        "milkshake"
+      ],
+      "description": "Iced coffee in a tall tan cup with a white whipped-cream dome and a dark straw"
+    },
+    {
+      "path": "Models/GLB format/fries.glb",
+      "id": "food/fries",
+      "tags": [
+        "fries",
+        "chips",
+        "potato",
+        "fastfood",
+        "snack",
+        "french"
+      ],
+      "description": "Golden french fries in a red carton, standing upright"
+    },
+    {
+      "path": "Models/GLB format/fries-empty.glb",
+      "id": "kitchenware/fries_empty",
+      "tags": [
+        "fries",
+        "carton",
+        "empty",
+        "packaging",
+        "red",
+        "chips"
+      ],
+      "description": "Empty red fries carton with a scooped dip at the front and back, standing upright"
+    },
+    {
+      "path": "Models/GLB format/frikandel-speciaal.glb",
+      "id": "food/frikandel_speciaal",
+      "tags": [
+        "frikandel",
+        "sausage",
+        "dutch",
+        "snack",
+        "fastfood",
+        "tray"
+      ],
+      "description": "Long brown sausage with red and white toppings in a white tray, lying flat"
+    },
+    {
+      "path": "Models/GLB format/frying-pan.glb",
+      "id": "kitchenware/frying_pan",
+      "tags": [
+        "frying",
+        "pan",
+        "skillet",
+        "cooking",
+        "kitchen",
+        "handle"
+      ],
+      "description": "Empty dark grey frying pan with a long orange handle pointing to +X"
+    },
+    {
+      "path": "Models/GLB format/frying-pan-lid.glb",
+      "id": "kitchenware/frying_pan_lid",
+      "tags": [
+        "frying",
+        "pan",
+        "lid",
+        "cover",
+        "cooking",
+        "kitchen"
+      ],
+      "description": "Grey frying pan lid with a pale blue opaque panel and a small white handle"
+    },
+    {
+      "path": "Models/GLB format/ginger-bread.glb",
+      "id": "food/ginger_bread",
+      "tags": [
+        "gingerbread",
+        "ginger",
+        "bread",
+        "cookie",
+        "man",
+        "biscuit"
+      ],
+      "description": "Gingerbread man cookie, brown with white icing buttons, lying flat"
+    },
+    {
+      "path": "Models/GLB format/ginger-bread-cutter.glb",
+      "id": "kitchenware/ginger_bread_cutter",
+      "tags": [
+        "gingerbread",
+        "cookie",
+        "cutter",
+        "baking",
+        "kitchen",
+        "metal"
+      ],
+      "description": "Grey metal cookie cutter outline in the shape of a gingerbread man, lying flat"
+    },
+    {
+      "path": "Models/GLB format/glass.glb",
+      "id": "kitchenware/glass",
+      "tags": [
+        "glass",
+        "tumbler",
+        "drinking",
+        "empty",
+        "tableware",
+        "kitchen"
+      ],
+      "description": "Empty tall pale grey tumbler, hexagonal and slightly tapered, standing upright"
+    },
+    {
+      "path": "Models/GLB format/glass-wine.glb",
+      "id": "kitchenware/glass_wine",
+      "tags": [
+        "glass",
+        "wine",
+        "stemmed",
+        "empty",
+        "tableware",
+        "goblet"
+      ],
+      "description": "Empty pale grey wine glass with a tall thin stem and a round foot, standing upright"
+    },
+    {
+      "path": "Models/GLB format/grapes.glb",
+      "id": "food/grapes",
+      "tags": [
+        "grapes",
+        "fruit",
+        "purple",
+        "bunch",
+        "vine"
+      ],
+      "description": "Purple bunch of grapes with a brown stem and green leaves, standing upright"
+    },
+    {
+      "path": "Models/GLB format/honey.glb",
+      "id": "food/honey",
+      "tags": [
+        "honey",
+        "jar",
+        "pot",
+        "sweet",
+        "spread",
+        "yellow"
+      ],
+      "description": "Brown honey pot with a gold band and an open mouth, standing upright"
+    },
+    {
+      "path": "Models/GLB format/hot-dog.glb",
+      "id": "food/hot_dog",
+      "tags": [
+        "hot",
+        "dog",
+        "hotdog",
+        "sausage",
+        "bun",
+        "ketchup",
+        "mustard",
+        "fastfood"
+      ],
+      "description": "Hot dog in a bun with zigzag lines of ketchup and mustard, lying flat"
+    },
+    {
+      "path": "Models/GLB format/hot-dog-raw.glb",
+      "id": "food/hot_dog_raw",
+      "tags": [
+        "hot",
+        "dog",
+        "hotdog",
+        "sausage",
+        "raw",
+        "plain"
+      ],
+      "description": "Plain pale sausage without a bun, long and thin, lying flat"
+    },
+    {
+      "path": "Models/GLB format/ice-cream.glb",
+      "id": "food/ice_cream",
+      "tags": [
+        "ice",
+        "cream",
+        "icecream",
+        "cone",
+        "dessert",
+        "scoop",
+        "pink"
+      ],
+      "description": "Ice cream cone with one pink scoop on a brown cone, standing upright"
+    },
+    {
+      "path": "Models/GLB format/ice-cream-cne.glb",
+      "id": "food/ice_cream_cone",
+      "tags": [
+        "ice",
+        "cream",
+        "icecream",
+        "cone",
+        "waffle",
+        "empty",
+        "dessert"
+      ],
+      "description": "Empty brown waffle cone with no ice cream, standing upright"
+    },
+    {
+      "path": "Models/GLB format/ice-cream-cup.glb",
+      "id": "food/ice_cream_cup",
+      "tags": [
+        "ice",
+        "cream",
+        "icecream",
+        "cup",
+        "empty",
+        "dessert"
+      ],
+      "description": "Empty tan ice cream cup, hexagonal and open at the top, standing upright"
+    },
+    {
+      "path": "Models/GLB format/ice-cream-scoop-chocolate.glb",
+      "id": "food/ice_cream_scoop_chocolate",
+      "tags": [
+        "ice",
+        "cream",
+        "icecream",
+        "scoop",
+        "chocolate",
+        "pink",
+        "topping"
+      ],
+      "description": "Scoop of pink ice cream with a chocolate cap on top, no cone"
+    },
+    {
+      "path": "Models/GLB format/ice-cream-scoop-mint.glb",
+      "id": "food/ice_cream_scoop_mint",
+      "tags": [
+        "ice",
+        "cream",
+        "icecream",
+        "scoop",
+        "mint",
+        "green"
+      ],
+      "description": "Single green mint ice cream scoop with a flat base, no cone"
+    },
+    {
+      "path": "Models/GLB format/knife-block.glb",
+      "id": "kitchenware/knife_block",
+      "tags": [
+        "knife",
+        "block",
+        "kitchen",
+        "wooden",
+        "holder",
+        "knives"
+      ],
+      "description": "Wooden knife block with three knife handles sticking out of its slanted top"
+    },
+    {
+      "path": "Models/GLB format/leek.glb",
+      "id": "food/leek",
+      "tags": [
+        "leek",
+        "vegetable",
+        "green",
+        "white",
+        "stalk"
+      ],
+      "description": "Leek with a grey-white stem and green leaves at the top, standing upright"
+    },
+    {
+      "path": "Models/GLB format/lemon.glb",
+      "id": "food/lemon",
+      "tags": [
+        "lemon",
+        "fruit",
+        "yellow",
+        "citrus",
+        "whole",
+        "sour"
+      ],
+      "description": "Whole yellow lemon with a small brown tip, standing upright"
+    },
+    {
+      "path": "Models/GLB format/lemon-half.glb",
+      "id": "food/lemon_half",
+      "tags": [
+        "lemon",
+        "half",
+        "fruit",
+        "citrus",
+        "cut",
+        "yellow"
+      ],
+      "description": "Lemon half with the cut face up, orange-yellow segments inside a white rind"
+    },
+    {
+      "path": "Models/GLB format/loaf.glb",
+      "id": "food/loaf",
+      "tags": [
+        "loaf",
+        "bread",
+        "baked",
+        "tin",
+        "sandwich"
+      ],
+      "description": "Rectangular tin loaf of bread, crumb end facing the front, lying on its base"
+    },
+    {
+      "path": "Models/GLB format/loaf-baguette.glb",
+      "id": "food/loaf_baguette",
+      "tags": [
+        "loaf",
+        "baguette",
+        "bread",
+        "french",
+        "baked",
+        "long"
+      ],
+      "description": "Baguette with diagonal slashes on top, lying flat"
+    },
+    {
+      "path": "Models/GLB format/loaf-round.glb",
+      "id": "food/loaf_round",
+      "tags": [
+        "loaf",
+        "round",
+        "bread",
+        "baked",
+        "boule",
+        "brown"
+      ],
+      "description": "Round brown bread loaf with slashes across the top"
+    },
+    {
+      "path": "Models/GLB format/lollypop.glb",
+      "id": "food/lollypop",
+      "tags": [
+        "lollipop",
+        "lollypop",
+        "candy",
+        "sweet",
+        "pink",
+        "swirl"
+      ],
+      "description": "Flat round pink and white lollipop on a brown stick, standing upright"
+    },
+    {
+      "path": "Models/GLB format/maki-roe.glb",
+      "id": "food/maki_roe",
+      "tags": [
+        "maki",
+        "sushi",
+        "roll",
+        "roe",
+        "japanese",
+        "seaweed"
+      ],
+      "description": "Maki sushi roll in dark seaweed topped with orange roe, standing on its end"
+    },
+    {
+      "path": "Models/GLB format/maki-salmon.glb",
+      "id": "food/maki_salmon",
+      "tags": [
+        "maki",
+        "sushi",
+        "roll",
+        "salmon",
+        "japanese",
+        "seaweed"
+      ],
+      "description": "Maki sushi roll in dark seaweed with white rice and an orange salmon centre, cut end up"
+    },
+    {
+      "path": "Models/GLB format/maki-vegetable.glb",
+      "id": "food/maki_vegetable",
+      "tags": [
+        "maki",
+        "sushi",
+        "roll",
+        "vegetable",
+        "japanese",
+        "seaweed"
+      ],
+      "description": "Maki sushi roll in dark seaweed with white rice and a green and orange centre, cut end up"
+    },
+    {
+      "path": "Models/GLB format/meat-cooked.glb",
+      "id": "food/meat_cooked",
+      "tags": [
+        "meat",
+        "steak",
+        "cooked",
+        "beef",
+        "bone",
+        "grilled"
+      ],
+      "description": "Cooked steak with a brown surface, green herb flecks and a small bone, lying flat"
+    },
+    {
+      "path": "Models/GLB format/meat-patty.glb",
+      "id": "food/meat_patty",
+      "tags": [
+        "meat",
+        "patty",
+        "burger",
+        "beef",
+        "grilled",
+        "cooked"
+      ],
+      "description": "Brown meat patty with dark grill marks, lying flat"
+    },
+    {
+      "path": "Models/GLB format/meat-raw.glb",
+      "id": "food/meat_raw",
+      "tags": [
+        "meat",
+        "steak",
+        "raw",
+        "beef",
+        "bone",
+        "fat"
+      ],
+      "description": "Raw steak, pink-orange with a white fat rim and a small white bone, lying flat"
+    },
+    {
+      "path": "Models/GLB format/meat-ribs.glb",
+      "id": "food/meat_ribs",
+      "tags": [
+        "meat",
+        "ribs",
+        "bbq",
+        "pork",
+        "bones",
+        "cooked"
+      ],
+      "description": "Rack of brown cooked ribs with bone ends, lying flat"
+    },
+    {
+      "path": "Models/GLB format/meat-sausage.glb",
+      "id": "food/meat_sausage",
+      "tags": [
+        "meat",
+        "sausage",
+        "cooked",
+        "grilled",
+        "curved"
+      ],
+      "description": "Brown cooked sausage, curved like a banana, lying flat"
+    },
+    {
+      "path": "Models/GLB format/meat-tenderizer.glb",
+      "id": "kitchenware/meat_tenderizer",
+      "tags": [
+        "meat",
+        "tenderizer",
+        "mallet",
+        "hammer",
+        "kitchen",
+        "grey"
+      ],
+      "description": "Grey meat tenderizer mallet with a textured head, lying flat"
+    },
+    {
+      "path": "Models/GLB format/mincemeat-pie.glb",
+      "id": "food/mincemeat_pie",
+      "tags": [
+        "mincemeat",
+        "pie",
+        "tart",
+        "dessert",
+        "pastry",
+        "christmas"
+      ],
+      "description": "Small mince pie with a decorated brown crust in a grey tin"
+    },
+    {
+      "path": "Models/GLB format/mortar.glb",
+      "id": "kitchenware/mortar",
+      "tags": [
+        "mortar",
+        "bowl",
+        "grinder",
+        "kitchen",
+        "grey",
+        "empty"
+      ],
+      "description": "Dark grey mortar bowl on a small foot, empty, pestle not included"
+    },
+    {
+      "path": "Models/GLB format/mortar-pestle.glb",
+      "id": "kitchenware/mortar_pestle",
+      "tags": [
+        "pestle",
+        "mortar",
+        "grinder",
+        "kitchen",
+        "grey",
+        "tool"
+      ],
+      "description": "Dark grey pestle only, a tall tapered rod, standing upright"
+    },
+    {
+      "path": "Models/GLB format/muffin.glb",
+      "id": "food/muffin",
+      "tags": [
+        "muffin",
+        "cake",
+        "pastry",
+        "baked",
+        "sweet",
+        "brown"
+      ],
+      "description": "Muffin with a domed brown top over a darker paper case, no frosting"
+    },
+    {
+      "path": "Models/GLB format/mug.glb",
+      "id": "kitchenware/mug",
+      "tags": [
+        "mug",
+        "tankard",
+        "wooden",
+        "beer",
+        "cup",
+        "drink"
+      ],
+      "description": "Wooden tankard with two blue-grey metal bands and a handle on the +Z side, empty"
+    },
+    {
+      "path": "Models/GLB format/mushroom.glb",
+      "id": "food/mushroom",
+      "tags": [
+        "mushroom",
+        "vegetable",
+        "fungus",
+        "brown",
+        "cap"
+      ],
+      "description": "Whole mushroom with a brown cap and a pale stem, standing upright"
+    },
+    {
+      "path": "Models/GLB format/mushroom-half.glb",
+      "id": "food/mushroom_half",
+      "tags": [
+        "mushroom",
+        "half",
+        "vegetable",
+        "fungus",
+        "cut",
+        "brown"
+      ],
+      "description": "Mushroom cut in half, pale flesh of the cut face to the front, standing upright"
+    },
+    {
+      "path": "Models/GLB format/mussel.glb",
+      "id": "food/mussel",
+      "tags": [
+        "mussel",
+        "shellfish",
+        "seafood",
+        "shell",
+        "closed",
+        "dark"
+      ],
+      "description": "Closed dark mussel shell, lying flat"
+    },
+    {
+      "path": "Models/GLB format/mussel-open.glb",
+      "id": "food/mussel_open",
+      "tags": [
+        "mussel",
+        "shellfish",
+        "seafood",
+        "shell",
+        "open",
+        "dark"
+      ],
+      "description": "Open mussel shell with pale orange flesh inside, lying flat"
+    },
+    {
+      "path": "Models/GLB format/onion.glb",
+      "id": "food/onion",
+      "tags": [
+        "onion",
+        "vegetable",
+        "brown",
+        "bulb",
+        "whole"
+      ],
+      "description": "Whole brown onion with a pointed top, standing upright"
+    },
+    {
+      "path": "Models/GLB format/onion-half.glb",
+      "id": "food/onion_half",
+      "tags": [
+        "onion",
+        "half",
+        "vegetable",
+        "cut",
+        "rings",
+        "layers"
+      ],
+      "description": "Onion cut in half, the layered rings of the cut face to the front, standing upright"
+    },
+    {
+      "path": "Models/GLB format/orange.glb",
+      "id": "food/orange",
+      "tags": [
+        "orange",
+        "fruit",
+        "citrus",
+        "whole",
+        "round"
+      ],
+      "description": "Whole orange with a small green calyx on top"
+    },
+    {
+      "path": "Models/GLB format/pan.glb",
+      "id": "kitchenware/pan",
+      "tags": [
+        "pan",
+        "shallow",
+        "cooking",
+        "kitchen",
+        "grey",
+        "handles"
+      ],
+      "description": "Shallow dark grey pan with two small handles at the sides, empty"
+    },
+    {
+      "path": "Models/GLB format/pan-stew.glb",
+      "id": "food/pan_stew",
+      "tags": [
+        "pan",
+        "stew",
+        "cooking",
+        "meal",
+        "hot",
+        "food"
+      ],
+      "description": "Dark grey two-handled pan filled with red-brown stew with chunks of meat and vegetables"
+    },
+    {
+      "path": "Models/GLB format/pancakes.glb",
+      "id": "food/pancakes",
+      "tags": [
+        "pancakes",
+        "pancake",
+        "breakfast",
+        "butter",
+        "syrup",
+        "stack"
+      ],
+      "description": "Stack of pancakes with a pat of butter on top and syrup running down, no plate"
+    },
+    {
+      "path": "Models/GLB format/paprika.glb",
+      "id": "food/paprika",
+      "tags": [
+        "paprika",
+        "pepper",
+        "bell",
+        "vegetable",
+        "red",
+        "capsicum"
+      ],
+      "description": "Red bell pepper with a green stem, standing upright"
+    },
+    {
+      "path": "Models/GLB format/paprika-slice.glb",
+      "id": "food/paprika_slice",
+      "tags": [
+        "paprika",
+        "pepper",
+        "slice",
+        "ring",
+        "red",
+        "vegetable"
+      ],
+      "description": "Ring-shaped slice of red bell pepper, lying flat"
+    },
+    {
+      "path": "Models/GLB format/peanut-butter.glb",
+      "id": "food/peanut_butter",
+      "tags": [
+        "peanut",
+        "butter",
+        "jar",
+        "spread",
+        "green",
+        "lid"
+      ],
+      "description": "Jar of peanut butter with a green band and a brown lid, standing upright"
+    },
+    {
+      "path": "Models/GLB format/pear.glb",
+      "id": "food/pear",
+      "tags": [
+        "pear",
+        "fruit",
+        "green",
+        "whole",
+        "stem",
+        "leaf"
+      ],
+      "description": "Whole green pear with a brown stem and one green leaf, standing upright"
+    },
+    {
+      "path": "Models/GLB format/pear-half.glb",
+      "id": "food/pear_half",
+      "tags": [
+        "pear",
+        "half",
+        "fruit",
+        "cut",
+        "green",
+        "seeds"
+      ],
+      "description": "Pear cut in half, cream flesh and seeds of the cut face to the front, standing upright"
+    },
+    {
+      "path": "Models/GLB format/pepper.glb",
+      "id": "food/pepper",
+      "tags": [
+        "pepper",
+        "chili",
+        "chilli",
+        "hot",
+        "spicy",
+        "red",
+        "vegetable"
+      ],
+      "description": "Red chilli pepper with a green stem, curved, lying flat"
+    },
+    {
+      "path": "Models/GLB format/pepper-mill.glb",
+      "id": "kitchenware/pepper_mill",
+      "tags": [
+        "pepper",
+        "mill",
+        "grinder",
+        "wooden",
+        "kitchen",
+        "spice"
+      ],
+      "description": "Turned wooden pepper mill with a round knob on top, standing upright"
+    },
+    {
+      "path": "Models/GLB format/pie.glb",
+      "id": "food/pie",
+      "tags": [
+        "pie",
+        "dessert",
+        "pastry",
+        "baked",
+        "lattice",
+        "tin"
+      ],
+      "description": "Round pie with a lattice crust in a grey tin"
+    },
+    {
+      "path": "Models/GLB format/pineapple.glb",
+      "id": "food/pineapple",
+      "tags": [
+        "pineapple",
+        "fruit",
+        "yellow",
+        "tropical",
+        "crown"
+      ],
+      "description": "Whole pineapple with a yellow-orange body and a green leafy crown, standing upright"
+    },
+    {
+      "path": "Models/GLB format/pizza.glb",
+      "id": "food/pizza",
+      "tags": [
+        "pizza",
+        "pepperoni",
+        "fastfood",
+        "italian",
+        "cheese",
+        "round"
+      ],
+      "description": "Whole round pizza with cheese and red, green and black toppings, lying flat"
+    },
+    {
+      "path": "Models/GLB format/pizza-box.glb",
+      "id": "kitchenware/pizza_box",
+      "tags": [
+        "pizza",
+        "box",
+        "empty",
+        "packaging",
+        "takeaway",
+        "cardboard"
+      ],
+      "description": "Empty grey-white pizza box with its lid open at the back, no pizza"
+    },
+    {
+      "path": "Models/GLB format/pizza-cutter.glb",
+      "id": "kitchenware/pizza_cutter",
+      "tags": [
+        "pizza",
+        "cutter",
+        "wheel",
+        "slicer",
+        "kitchen",
+        "utensil"
+      ],
+      "description": "Pizza cutter wheel with an orange wooden handle, lying flat, wheel to -Z"
+    },
+    {
+      "path": "Models/GLB format/plate.glb",
+      "id": "kitchenware/plate",
+      "tags": [
+        "plate",
+        "white",
+        "round",
+        "dinner",
+        "tableware",
+        "dish"
+      ],
+      "description": "Plain round white dinner plate, shallow and empty"
+    },
+    {
+      "path": "Models/GLB format/plate-broken.glb",
+      "id": "kitchenware/plate_broken",
+      "tags": [
+        "plate",
+        "broken",
+        "white",
+        "round",
+        "dish",
+        "tableware"
+      ],
+      "description": "Round white plate, shallow and empty, practically identical to plate despite its name"
+    },
+    {
+      "path": "Models/GLB format/plate-deep.glb",
+      "id": "kitchenware/plate_deep",
+      "tags": [
+        "plate",
+        "deep",
+        "soup",
+        "pasta",
+        "white",
+        "dish"
+      ],
+      "description": "Deep round white plate with a star-faceted well, empty"
+    },
+    {
+      "path": "Models/GLB format/plate-dinner.glb",
+      "id": "food/plate_dinner",
+      "tags": [
+        "plate",
+        "dinner",
+        "meal",
+        "meatballs",
+        "food",
+        "white"
+      ],
+      "description": "White plate with a dinner of two meatballs, a green vegetable and a pale side in sauce"
+    },
+    {
+      "path": "Models/GLB format/plate-rectangle.glb",
+      "id": "kitchenware/plate_rectangle",
+      "tags": [
+        "plate",
+        "rectangle",
+        "rectangular",
+        "white",
+        "dish",
+        "tableware"
+      ],
+      "description": "Rectangular white plate with a raised rim, empty"
+    },
+    {
+      "path": "Models/GLB format/plate-sauerkraut.glb",
+      "id": "food/plate_sauerkraut",
+      "tags": [
+        "plate",
+        "sauerkraut",
+        "cabbage",
+        "sausage",
+        "meal",
+        "german"
+      ],
+      "description": "White plate with a heap of sauerkraut with seeds and a curved brown sausage at the front"
+    },
+    {
+      "path": "Models/GLB format/popsicle.glb",
+      "id": "food/popsicle",
+      "tags": [
+        "popsicle",
+        "ice",
+        "lolly",
+        "dessert",
+        "yellow",
+        "stick"
+      ],
+      "description": "Yellow ice lolly on a wooden stick, standing upright"
+    },
+    {
+      "path": "Models/GLB format/popsicle-chocolate.glb",
+      "id": "food/popsicle_chocolate",
+      "tags": [
+        "popsicle",
+        "ice",
+        "lolly",
+        "chocolate",
+        "dessert",
+        "pink",
+        "stick"
+      ],
+      "description": "Pink ice lolly dipped in chocolate at the top, on a wooden stick, standing upright"
+    },
+    {
+      "path": "Models/GLB format/popsicle-stick.glb",
+      "id": "kitchenware/popsicle_stick",
+      "tags": [
+        "popsicle",
+        "stick",
+        "wooden",
+        "craft",
+        "lolly",
+        "ice"
+      ],
+      "description": "Bare wooden popsicle stick, plain and flat, standing upright"
+    },
+    {
+      "path": "Models/GLB format/pot.glb",
+      "id": "kitchenware/pot",
+      "tags": [
+        "pot",
+        "cooking",
+        "kitchen",
+        "grey",
+        "handles",
+        "empty",
+        "saucepan"
+      ],
+      "description": "Deep dark grey cooking pot with two side handles, empty and without a lid"
+    },
+    {
+      "path": "Models/GLB format/pot-lid.glb",
+      "id": "kitchenware/pot_lid",
+      "tags": [
+        "pot",
+        "lid",
+        "cover",
+        "cooking",
+        "kitchen",
+        "grey"
+      ],
+      "description": "Round grey pot lid with a slate-blue top panel and a small white handle"
+    },
+    {
+      "path": "Models/GLB format/pot-stew.glb",
+      "id": "food/pot_stew",
+      "tags": [
+        "pot",
+        "stew",
+        "soup",
+        "cooking",
+        "meal",
+        "hot"
+      ],
+      "description": "Deep dark grey pot with two handles, filled with red-brown stew and orange pieces"
+    },
+    {
+      "path": "Models/GLB format/pot-stew-lid.glb",
+      "id": "kitchenware/pot_stew_lid",
+      "tags": [
+        "pot",
+        "stew",
+        "lid",
+        "cover",
+        "cooking",
+        "kitchen"
+      ],
+      "description": "Round grey stew pot lid with a pale blue opaque top panel and a white handle"
+    },
+    {
+      "path": "Models/GLB format/pudding.glb",
+      "id": "food/pudding",
+      "tags": [
+        "pudding",
+        "flan",
+        "caramel",
+        "dessert",
+        "custard",
+        "sweet"
+      ],
+      "description": "Tan caramel pudding with a dark brown top, shaped like a tapered block, standing upright"
+    },
+    {
+      "path": "Models/GLB format/pumpkin.glb",
+      "id": "food/pumpkin",
+      "tags": [
+        "pumpkin",
+        "vegetable",
+        "orange",
+        "squash",
+        "halloween",
+        "autumn"
+      ],
+      "description": "Wide, lobed orange pumpkin with a green stem, standing upright"
+    },
+    {
+      "path": "Models/GLB format/pumpkin-basic.glb",
+      "id": "food/pumpkin_basic",
+      "tags": [
+        "pumpkin",
+        "vegetable",
+        "orange",
+        "squash",
+        "halloween",
+        "autumn"
+      ],
+      "description": "Smooth round orange pumpkin with a green stem and no lobes, standing upright"
+    },
+    {
+      "path": "Models/GLB format/radish.glb",
+      "id": "food/radish",
+      "tags": [
+        "radish",
+        "vegetable",
+        "root",
+        "pink",
+        "green",
+        "leaves"
+      ],
+      "description": "Radish with a small pink and white root and tall green leaves, standing upright"
+    },
+    {
+      "path": "Models/GLB format/rice-ball.glb",
+      "id": "food/rice_ball",
+      "tags": [
+        "rice",
+        "ball",
+        "onigiri",
+        "japanese",
+        "seaweed",
+        "snack"
+      ],
+      "description": "Domed white onigiri rice ball with a dark seaweed patch on the front, standing upright"
+    },
+    {
+      "path": "Models/GLB format/rollingPin.glb",
+      "id": "kitchenware/rolling_pin",
+      "tags": [
+        "rolling",
+        "pin",
+        "baking",
+        "wooden",
+        "kitchen",
+        "dough"
+      ],
+      "description": "Wooden rolling pin with two small handles, orange-brown, lying flat"
+    },
+    {
+      "path": "Models/GLB format/salad.glb",
+      "id": "food/salad",
+      "tags": [
+        "salad",
+        "vegetable",
+        "healthy",
+        "bowl",
+        "green",
+        "tomato"
+      ],
+      "description": "Wooden bowl of green salad leaves with red tomato pieces"
+    },
+    {
+      "path": "Models/GLB format/sandwich.glb",
+      "id": "food/sandwich",
+      "tags": [
+        "sandwich",
+        "snack",
+        "lunch",
+        "bread",
+        "toast",
+        "triangle"
+      ],
+      "description": "Triangle-cut sandwich with green lettuce between slices of bread, lying flat"
+    },
+    {
+      "path": "Models/GLB format/sausage.glb",
+      "id": "food/sausage",
+      "tags": [
+        "sausage",
+        "meat",
+        "pale",
+        "plain",
+        "short"
+      ],
+      "description": "Short thick pale sausage with pinched ends, lying flat"
+    },
+    {
+      "path": "Models/GLB format/sausage-half.glb",
+      "id": "food/sausage_half",
+      "tags": [
+        "sausage",
+        "half",
+        "meat",
+        "cut",
+        "pale"
+      ],
+      "description": "Pale sausage cut in half, the dark cut face with four light dots to the front, lying flat"
+    },
+    {
+      "path": "Models/GLB format/shaker-pepper.glb",
+      "id": "kitchenware/shaker_pepper",
+      "tags": [
+        "shaker",
+        "pepper",
+        "spice",
+        "seasoning",
+        "kitchen",
+        "table"
+      ],
+      "description": "Pepper shaker with a white body, a brown band and a grey cap, standing upright"
+    },
+    {
+      "path": "Models/GLB format/shaker-salt.glb",
+      "id": "kitchenware/shaker_salt",
+      "tags": [
+        "shaker",
+        "salt",
+        "spice",
+        "seasoning",
+        "kitchen",
+        "table"
+      ],
+      "description": "Salt shaker with a brown body, a white band and a grey cap, standing upright"
+    },
+    {
+      "path": "Models/GLB format/skewer.glb",
+      "id": "food/skewer",
+      "tags": [
+        "skewer",
+        "kebab",
+        "bbq",
+        "meat",
+        "stick",
+        "grill"
+      ],
+      "description": "Wooden skewer with three brown meat chunks, lying flat"
+    },
+    {
+      "path": "Models/GLB format/skewer-vegetables.glb",
+      "id": "food/skewer_vegetables",
+      "tags": [
+        "skewer",
+        "kebab",
+        "bbq",
+        "vegetables",
+        "meat",
+        "grill"
+      ],
+      "description": "Wooden skewer with three meat chunks and a red and a green vegetable slice between them, lying flat"
+    },
+    {
+      "path": "Models/GLB format/soda.glb",
+      "id": "food/soda",
+      "tags": [
+        "soda",
+        "soft",
+        "drink",
+        "cup",
+        "straw",
+        "purple",
+        "beverage"
+      ],
+      "description": "Purple paper soda cup with a white lid and a purple straw, standing upright"
+    },
+    {
+      "path": "Models/GLB format/soda-bottle.glb",
+      "id": "food/soda_bottle",
+      "tags": [
+        "soda",
+        "bottle",
+        "cola",
+        "drink",
+        "soft",
+        "brown",
+        "glass"
+      ],
+      "description": "Brown cola-style bottle with a red middle label and a red cap, standing upright"
+    },
+    {
+      "path": "Models/GLB format/soda-can.glb",
+      "id": "food/soda_can",
+      "tags": [
+        "soda",
+        "can",
+        "drink",
+        "soft",
+        "red",
+        "tin"
+      ],
+      "description": "Red soda can with a grey top and a pull tab, standing upright"
+    },
+    {
+      "path": "Models/GLB format/soda-can-crushed.glb",
+      "id": "food/soda_can_crushed",
+      "tags": [
+        "soda",
+        "can",
+        "crushed",
+        "drink",
+        "soft",
+        "red",
+        "tin"
+      ],
+      "description": "Crushed red soda can squashed into ridged folds, grey top with a pull tab, standing upright"
+    },
+    {
+      "path": "Models/GLB format/soda-glass.glb",
+      "id": "food/soda_glass",
+      "tags": [
+        "soda",
+        "glass",
+        "drink",
+        "soft",
+        "straw",
+        "purple",
+        "orange"
+      ],
+      "description": "Glass of purple soda with a white rim, a green straw and an orange slice on the edge"
+    },
+    {
+      "path": "Models/GLB format/soy.glb",
+      "id": "food/soy",
+      "tags": [
+        "soy",
+        "sauce",
+        "dish",
+        "condiment",
+        "dip",
+        "dark"
+      ],
+      "description": "Small shallow white dish filled with dark soy sauce"
+    },
+    {
+      "path": "Models/GLB format/steamer.glb",
+      "id": "kitchenware/steamer",
+      "tags": [
+        "steamer",
+        "bamboo",
+        "cooking",
+        "dim",
+        "sum",
+        "lid"
+      ],
+      "description": "Three-tier bamboo steamer with a lid and handle and crossed ties on the front, closed"
+    },
+    {
+      "path": "Models/GLB format/strawberry.glb",
+      "id": "food/strawberry",
+      "tags": [
+        "strawberry",
+        "fruit",
+        "red",
+        "berry",
+        "leaves",
+        "whole"
+      ],
+      "description": "Red strawberry with a green leafy crown, standing upright with the tip down"
+    },
+    {
+      "path": "Models/GLB format/styrofoam.glb",
+      "id": "kitchenware/styrofoam",
+      "tags": [
+        "styrofoam",
+        "takeaway",
+        "tray",
+        "box",
+        "empty",
+        "packaging"
+      ],
+      "description": "Empty white takeaway tray with three compartments and its lid open at the back"
+    },
+    {
+      "path": "Models/GLB format/styrofoam-dinner.glb",
+      "id": "food/styrofoam_dinner",
+      "tags": [
+        "styrofoam",
+        "takeaway",
+        "dinner",
+        "tray",
+        "box",
+        "meal",
+        "lunch"
+      ],
+      "description": "White takeaway tray with three compartments of food and its lid open at the back"
+    },
+    {
+      "path": "Models/GLB format/sub.glb",
+      "id": "food/sub",
+      "tags": [
+        "sub",
+        "sandwich",
+        "submarine",
+        "hoagie",
+        "baguette",
+        "lunch"
+      ],
+      "description": "Long sub sandwich in a bread roll with lettuce and tomato, lying flat"
+    },
+    {
+      "path": "Models/GLB format/sundae.glb",
+      "id": "food/sundae",
+      "tags": [
+        "sundae",
+        "ice",
+        "cream",
+        "icecream",
+        "dessert",
+        "cherry",
+        "glass"
+      ],
+      "description": "Ice cream sundae in a tall footed glass with pink and chocolate scoops, cream and a cherry"
+    },
+    {
+      "path": "Models/GLB format/sushi-egg.glb",
+      "id": "food/sushi_egg",
+      "tags": [
+        "sushi",
+        "nigiri",
+        "egg",
+        "tamago",
+        "japanese",
+        "rice"
+      ],
+      "description": "Nigiri sushi: a yellow egg omelette slice on white rice, held by a dark seaweed band"
+    },
+    {
+      "path": "Models/GLB format/sushi-salmon.glb",
+      "id": "food/sushi_salmon",
+      "tags": [
+        "sushi",
+        "nigiri",
+        "salmon",
+        "fish",
+        "japanese",
+        "rice"
+      ],
+      "description": "Nigiri sushi: an orange salmon slice on white rice"
+    },
+    {
+      "path": "Models/GLB format/taco.glb",
+      "id": "food/taco",
+      "tags": [
+        "taco",
+        "mexican",
+        "tortilla",
+        "shell",
+        "lettuce",
+        "snack"
+      ],
+      "description": "Taco shell lying open side up, filled with green lettuce, yellow cheese and red tomato bits"
+    },
+    {
+      "path": "Models/GLB format/tajine.glb",
+      "id": "kitchenware/tajine",
+      "tags": [
+        "tajine",
+        "tagine",
+        "moroccan",
+        "clay",
+        "dish",
+        "base"
+      ],
+      "description": "Shallow terracotta tajine base without its lid, a round dish, empty"
+    },
+    {
+      "path": "Models/GLB format/tajine-lid.glb",
+      "id": "kitchenware/tajine_lid",
+      "tags": [
+        "tajine",
+        "tagine",
+        "moroccan",
+        "clay",
+        "lid",
+        "cone"
+      ],
+      "description": "Conical terracotta tajine lid with a chimney at the top, lid only"
+    },
+    {
+      "path": "Models/GLB format/tomato.glb",
+      "id": "food/tomato",
+      "tags": [
+        "tomato",
+        "vegetable",
+        "fruit",
+        "red",
+        "whole"
+      ],
+      "description": "Whole red tomato with a green calyx on top"
+    },
+    {
+      "path": "Models/GLB format/tomato-slice.glb",
+      "id": "food/tomato_slice",
+      "tags": [
+        "tomato",
+        "slice",
+        "vegetable",
+        "red",
+        "cut",
+        "round"
+      ],
+      "description": "Round slice of red tomato, lying flat"
+    },
+    {
+      "path": "Models/GLB format/turkey.glb",
+      "id": "food/turkey",
+      "tags": [
+        "turkey",
+        "roast",
+        "poultry",
+        "meat",
+        "bird",
+        "thanksgiving"
+      ],
+      "description": "Whole roast turkey in brown with legs and wings, lying flat with the leg bones pointing to the front"
+    },
+    {
+      "path": "Models/GLB format/utensil-fork.glb",
+      "id": "kitchenware/utensil_fork",
+      "tags": [
+        "fork",
+        "cutlery",
+        "silverware",
+        "tableware",
+        "utensil",
+        "table"
+      ],
+      "description": "Silver table fork as a paper-thin flat sheet, lying flat, prongs to -Z"
+    },
+    {
+      "path": "Models/GLB format/utensil-knife.glb",
+      "id": "kitchenware/utensil_knife",
+      "tags": [
+        "knife",
+        "cutlery",
+        "silverware",
+        "tableware",
+        "utensil",
+        "table"
+      ],
+      "description": "Silver table knife as a paper-thin flat sheet, lying flat, blade to -Z"
+    },
+    {
+      "path": "Models/GLB format/utensil-spoon.glb",
+      "id": "kitchenware/utensil_spoon",
+      "tags": [
+        "spoon",
+        "cutlery",
+        "silverware",
+        "tableware",
+        "utensil",
+        "table"
+      ],
+      "description": "Silver table spoon as a paper-thin flat sheet, lying flat, bowl to -Z"
+    },
+    {
+      "path": "Models/GLB format/waffle.glb",
+      "id": "food/waffle",
+      "tags": [
+        "waffle",
+        "breakfast",
+        "dessert",
+        "sweet",
+        "grid",
+        "belgian"
+      ],
+      "description": "Rectangular waffle with a square grid pattern, lying flat"
+    },
+    {
+      "path": "Models/GLB format/watermelon.glb",
+      "id": "food/watermelon",
+      "tags": [
+        "watermelon",
+        "melon",
+        "fruit",
+        "green",
+        "whole",
+        "summer"
+      ],
+      "description": "Whole green watermelon with a small brown stem end, ball shaped"
+    },
+    {
+      "path": "Models/GLB format/whipped-cream.glb",
+      "id": "food/whipped_cream",
+      "tags": [
+        "whipped",
+        "cream",
+        "dessert",
+        "topping",
+        "white",
+        "swirl"
+      ],
+      "description": "White dollop of whipped cream with a peak, flat at the base"
+    },
+    {
+      "path": "Models/GLB format/whisk.glb",
+      "id": "kitchenware/whisk",
+      "tags": [
+        "whisk",
+        "kitchen",
+        "beating",
+        "wire",
+        "baking",
+        "cooking"
+      ],
+      "description": "Wire whisk with a dark grey handle and grey wire loops, lying flat, loops to -Z"
+    },
+    {
+      "path": "Models/GLB format/whole-ham.glb",
+      "id": "food/whole_ham",
+      "tags": [
+        "ham",
+        "meat",
+        "whole",
+        "leg",
+        "pork",
+        "bone"
+      ],
+      "description": "Brown ham leg with a bone end sticking out towards +X, lying flat"
+    },
+    {
+      "path": "Models/GLB format/wholer-ham.glb",
+      "id": "food/whole_ham_long",
+      "tags": [
+        "ham",
+        "meat",
+        "whole",
+        "leg",
+        "pork",
+        "bone",
+        "long"
+      ],
+      "description": "Longer, slimmer brown ham leg with a bone end towards +X, lying flat"
+    },
+    {
+      "path": "Models/GLB format/wine-red.glb",
+      "id": "food/wine_red",
+      "tags": [
+        "wine",
+        "red",
+        "bottle",
+        "drink",
+        "alcohol",
+        "glass"
+      ],
+      "description": "Dark red wine bottle with a red foil neck and a beige label on the front, standing upright"
+    },
+    {
+      "path": "Models/GLB format/wine-white.glb",
+      "id": "food/wine_white",
+      "tags": [
+        "wine",
+        "white",
+        "bottle",
+        "drink",
+        "alcohol",
+        "glass"
+      ],
+      "description": "Green white-wine bottle with a brown cork and a beige label on the front, standing upright"
+    }
+  ]
+}

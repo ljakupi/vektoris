@@ -63,8 +63,8 @@ Manifests: `kenney_furniture_kit.json` (140 models), `kenney_city_kit_suburban.j
 (40 models), `kenney_city_kit_commercial.json` (41), `kenney_city_kit_roads.json` (95),
 `kenney_car_kit.json` (50), `kenney_survival_kit.json` (80), `kenney_building_kit.json`
 (79), `kenney_nature_kit.json` (329, the complete kit: vegetation and props, then the terrain
-models `cliff_*`, `ground_*`, `rock_*`, `stone_*`). Later catalog issues add their kits with the same
-rules and append a row to `catalog/LICENSES/kenney.md`.
+models `cliff_*`, `ground_*`, `rock_*`, `stone_*`), `kenney_food_kit.json` (200). These are all nine staged
+kits (1054 models). Later kits follow the same rules and append a row to `catalog/LICENSES/kenney.md`.
 
 ### IDs and categories
 
@@ -92,14 +92,20 @@ rules and append a row to `catalog/LICENSES/kenney.md`.
   `tree-*` and `rock-*` -> `nature/<name>`; `patch-grass*` -> `terrain/patch_grass*`;
   everything else -> `prop/<name>`. Building Kit: every file -> `structure/<name>`. Nature Kit
   terrain: `cliff_*` and `ground_*` -> `terrain/<name>`, `rock_*` and `stone_*` -> `nature/<name>`
-  (`nature/rock_large_a`, `nature/stone_tall_j`; no clash with the Survival Kit's `rock_a`).
+  (`nature/rock_large_a`, `nature/stone_tall_j`; no clash with the Survival Kit's `rock_a`). Food Kit:
+  every name is the file stem in snake_case except the five typos `advocado-half` ->
+  `food/avocado_half`, `bottle-musterd` -> `food/bottle_mustard`, `chopstic-decorative` ->
+  `kitchenware/chopstick_decorative`, `ice-cream-cne` -> `food/ice_cream_cone`, `wholer-ham` ->
+  `food/whole_ham_long` (a second, longer ham leg); `rollingPin` -> `kitchenware/rolling_pin`.
 - Categories: `furniture` (indoor furniture, appliances, electronics, decor), `structure`
   (modular building parts: walls, floors, doorways, doors, windows, stairs, fences,
   gates, bridges), `building` (complete buildings), `street` (urban street props and
   paving, street furniture, signs, lights, poles, cones), `nature` (trees, plants, rocks),
   `road` (road, bridge and tile pieces), `vehicle` (cars, trucks, tractors, karts, wheels
   and car parts); `prop` (loose props: camp gear, tools, containers, tents), `terrain`
-  (flat ground patches, Nature Kit cliffs and ground tiles); later `food`, `kitchenware`.
+  (flat ground patches, Nature Kit cliffs and ground tiles), `food` (food and drinks, and the
+  containers shown with food or drink in them), `kitchenware` (empty cookware, tableware, utensils
+  and tools; see "Food Kit categories").
 - Furniture Kit room pieces (`wall*`, `floor*`, `doorway*`, `paneling`, `stairs*`) are
   `structure/interior_<name>`; the plain names `structure/wall`, `structure/floor_half`,
   ... stay free for the Building Kit.
@@ -156,7 +162,13 @@ panel, the open ends of both open tents and the face of `statue_head` are on -Z 
 small window of every tent is on +Z in the source. The terrain models of the same kit were looked
 at too: the cave opening of `cliff_cave_rock` and the water of `cliff_waterfall_rock` also face -Z
 in the source, so `-z` turns them to +Z and the terrain issue keeps this axis. The Survival Kit stays `+z` (the `chest` clasp is
-on +Z, the hinges on -Z; most other pieces are symmetric).
+on +Z, the hinges on -Z; most other pieces are symmetric). **The Food Kit uses `+x`**: the labels of
+bottles, shakers and cartons, the cut faces of halves and the loaf, the tap of `barrel`, the
+openings of boxes and the front of the take-away `chinese` box face +X in the source, so they face
++Z after normalisation. Not covered by one axis: cup handles point to +X (`kitchenware/cup`,
+`food/cup_coffee`, `food/cup_tea`; the handle of `kitchenware/mug` points to +Z), the handle of
+`frying_pan` to +X, cutlery and tools lie along Z with the head to -Z and the handle to +Z, the
+head of `food/fish` is at -X and the bone of the hams at +X.
 
 #### Scale: Furniture Kit
 
@@ -291,3 +303,66 @@ the tile centre towards the wall (-Z), `cliff_top` and `cliff_waterfall_top` 1.0
 file, rocks and stones included, is centred. `cliff_block_slope_rock` and `_stone` are 3.6 m wide and overhang their tile
 by 0.3 m on each side. The terrain fronts agree with `-z`: walls, caves, waterfalls, steps and slopes
 face +Z after normalisation.
+
+#### Scale: Food Kit
+
+The kit is modelled oversized and not to one scale, so one factor brings the plate, the bottle,
+the apple and the mug into range and individual models stay off (see "Caveats").
+
+| Reference | Raw size | Target | Result at 0.36 |
+|---|---|---|---|
+| `plate` | 0.892 wide | 0.24-0.34 m | 0.32 m |
+| `wine-red` | 0.699 high | 0.24-0.36 m | 0.25 m |
+| `apple` | 0.191 high | 0.06-0.11 m | 0.069 m |
+| `mug` | 0.273 high | 0.08-0.13 m | 0.098 m |
+
+Allowed range from these four: about 0.343-0.381. **Chosen: 0.36.** **Forward axis `+x`**, reasoning
+in "Forward axis" above. Every file is placed by the centre of its own bounding box.
+
+#### Food Kit categories
+
+All 200 files have an ID. `food/` holds food, drinks and containers shown with food or drink in
+them (`bowl_soup`, `bowl_broth`, `bowl_cereal`, `pan_stew`, `pot_stew`, `plate_dinner`,
+`plate_sauerkraut`, `styrofoam_dinner`, `can_open`, `chinese`, `cup_coffee`, `cup_tea`, `soda_glass`,
+`cocktail`, `sundae`, `soy`, `fries`, `frikandel_speciaal`, `salad`, `soda`, `frappe`, `honey`,
+`peanut_butter`). `kitchenware/` holds empty cookware, tableware, utensils and tools. Decision for the
+borderline files, "is it shown with food in it?": **all eight go to `kitchenware/`** because they show
+nothing edible: `bag`, `bag_flat` (closed paper bags), `barrel` (closed keg), `fries_empty`,
+`pizza_box` (empty, lid open), `popsicle_stick` (a bare stick), `steamer` (closed, lid on) and
+`styrofoam` (empty tray). The empty `ice_cream_cone` and `ice_cream_cup` stay in `food/` (the
+dessert's name) and the empty `egg_cup`, `cup`, `mug`, `glass`, `bowl` stay in `kitchenware/`.
+
+#### Food Kit caveats
+
+- **Not to one scale.** Too large (1.3-2 times): `strawberry`, `can`, `pie`, `cupcake`, `muffin`,
+  `plate`. Too small (1.5-2 times): `watermelon`, `pumpkin`, `pineapple`, `corn`, `coconut`, `cabbage`,
+  `cauliflower`, `barrel` (a keg of 0.27 m), `rice_ball`. Correct single objects with `scale`.
+- **Zero thickness.** `utensil_fork`, `utensil_knife` and `utensil_spoon` are single sheets whose
+  head lies in the base plane: at exactly the table height they z-fight, 0.002 m above it they
+  render cleanly. The bowl of `cooking_spoon` has doubled faces too and shows an artefact at table
+  height (clean at 0.001 m); `cooking_fork` does not.
+- **Off-centre parts.** The pan of `frying_pan` has its centre at x = -0.071 m (the handle is on
+  +X); the tray of `styrofoam` and `styrofoam_dinner` lies at z = +0.094 m with the open lid behind.
+- **Heights that worked in a render** (offset above the base object's ground point): `pot_lid` on
+  `pot` 0.115 m and on `pan` 0.05 m, `frying_pan_lid` on `frying_pan` 0.03 m and x -0.071 m, `egg`
+  on `egg_cup` 0.03 m, `cup_coffee` or `cup` on `cup_saucer` 0.004 m, `mortar_pestle` in `mortar`
+  0.02 m, `pizza` in `pizza_box` 0.012 m.
+- **On their side or cut:** `barrel` lies on its side with the tap to +Z; the halves (`apple_half`,
+  `pear_half`, `avocado_half`, `onion_half`, `mushroom_half`) stand with the cut face to +Z, and
+  `lemon_half`, `coconut_half` and `egg_half` have it facing up.
+- **Misleading names.** `cup_saucer` is only a saucer, `mortar_pestle` only the pestle, `mortar` only
+  the bowl, `tajine` only the base (`tajine_lid` the lid), `pot_stew_lid` only a lid, `plate_broken`
+  looks like an intact plate, `shaker_pepper` is white with a brown band and `shaker_salt` brown with
+  a white band, `paprika` is a red bell pepper and `pepper` a red chilli, `peanut_butter` is a jar
+  with a green band, `soda` a purple paper cup with lid and straw, `cookie_chocolate` a dark sandwich
+  cookie, `ice_cream_scoop_chocolate` a pink scoop with chocolate topping, `mug` a wooden tankard,
+  `cup` a plain white mug, `hot_dog_raw` a plain sausage without a bun.
+- **Look-alikes.** `bacon` and `bacon_raw` differ only in colour; `burger` has cheese, lettuce and
+  tomato, `burger_cheese` only patty and cheese; `pan` is shallow and `pot` deep (both with two
+  handles), `frying_pan` has one long handle. The pale blue panels of `pot_stew_lid` and
+  `frying_pan_lid` are opaque.
+- Content: shown with content are `bowl_broth`, `bowl_cereal` (with spoon), `bowl_soup`, `pan_stew`,
+  `pot_stew`, `salad`, `plate_dinner`, `plate_sauerkraut`, `styrofoam_dinner`, `can_open`, `chinese`,
+  `cup_coffee`, `cup_tea`, `soda_glass`, `cocktail`, `sundae`, `soy`, `fries`, `frikandel_speciaal`;
+  empty are `bowl`, `pan`, `pot`, `cup`, `mug`, `glass`, `glass_wine`, `egg_cup`, `mortar`, `tajine`,
+  `fries_empty`, `pizza_box`, `styrofoam`, `ice_cream_cone`, `ice_cream_cup`.

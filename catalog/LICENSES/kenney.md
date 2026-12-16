@@ -17,3 +17,4 @@ file is bundled unchanged under `catalog/core/kenney/<staging folder>/`.
 | Survival Kit 2.0 | `kenney_survival_kit` | https://kenney.nl/assets/survival-kit | 80 |
 | Building Kit 1.0 | `kenney_building_kit` | https://kenney.nl/assets/building-kit | 79 |
 | Nature Kit 2.1 | `kenney_nature_kit` | https://kenney.nl/assets/nature-kit | 329 (trees, crops, plants, fences, bridges, paths, props, cliffs, ground tiles, rocks and stones) |
+| Food Kit 2.0 | `kenney_food_kit` | https://kenney.nl/assets/food-kit | 200 (fruit, vegetables, meals, drinks, sweets, cookware, tableware and utensils) |
