@@ -11,6 +11,7 @@ pub mod interpenetration;
 pub mod line_of_sight;
 pub mod registry;
 pub mod report;
+pub mod scale;
 pub mod validator;
 pub mod world;
 
@@ -25,5 +26,6 @@ pub use interpenetration::Interpenetration;
 pub use line_of_sight::LineOfSight;
 pub use registry::default_validators;
 pub use report::{Counts, Report};
+pub use scale::ScaleSanity;
 pub use validator::{Validator, run_validators};
 pub use world::{CollisionWorld, Hit, ObjectGeometry, Part};

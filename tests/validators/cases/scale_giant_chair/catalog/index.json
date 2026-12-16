@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "entries": [
+    {
+      "id": "furniture/chair_wood",
+      "kind": "prop",
+      "tags": ["chair", "wooden"],
+      "description": "Plain box with the size of a wooden chair",
+      "file": "core/chair_wood.gltf",
+      "location": "core",
+      "normalize": {
+        "scale": 1.0,
+        "up": "+y",
+        "forward": "+z",
+        "offset_m": [0.0, 0.0, 0.0]
+      },
+      "dimensions_m": [0.5, 0.9, 0.5],
+      "sha256": "c266ff68f4bea7e5087e50b84c86d08aeac9d771371751c1ba6517899662b016",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Vektoris project",
+        "source_name": "Made for the Vektoris validator tests",
+        "source_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
+  ]
+}

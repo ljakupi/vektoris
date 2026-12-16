@@ -1,0 +1,6 @@
+{
+  "diagnostics": [
+    { "code": "SCALE_IMPLAUSIBLE_SIZE", "severity": "warning", "objects": ["chair"] },
+    { "code": "SCALE_UNUSUAL_FACTOR", "severity": "info", "objects": ["chair"] }
+  ]
+}
