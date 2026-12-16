@@ -91,8 +91,8 @@ rules and append a row to `catalog/LICENSES/kenney.md`.
   `nature/tree_pine`, `tree_pine_tall`, `tree_pine_autumn`, `tree_pine_autumn_tall`; other
   `tree-*` and `rock-*` -> `nature/<name>`; `patch-grass*` -> `terrain/patch_grass*`;
   everything else -> `prop/<name>`. Building Kit: every file -> `structure/<name>`. Nature Kit
-terrain: `cliff_*` and `ground_*` -> `terrain/<name>`, `rock_*` and `stone_*` -> `nature/<name>`
-(`nature/rock_large_a`, `nature/stone_tall_j`; no clash with the Survival Kit's `rock_a`).
+  terrain: `cliff_*` and `ground_*` -> `terrain/<name>`, `rock_*` and `stone_*` -> `nature/<name>`
+  (`nature/rock_large_a`, `nature/stone_tall_j`; no clash with the Survival Kit's `rock_a`).
 - Categories: `furniture` (indoor furniture, appliances, electronics, decor), `structure`
   (modular building parts: walls, floors, doorways, doors, windows, stairs, fences,
   gates, bridges), `building` (complete buildings), `street` (urban street props and
@@ -254,8 +254,8 @@ Zero-thickness `terrain/patch_grass*` needs `y = 0.01` over a ground.
 
 One manifest for the whole kit (329 files, all ingested); the vegetation and props issue created it,
 the terrain issue appended `cliff_*`, `ground_*`, `rock_*`, `stone_*` with the same `normalize` block and
-licence. Cliffs, ground tiles, rocks and stones are named by their file names, so the stone variant of
-every `rock_*` has the same shape (`rock_large_a`, `stone_large_a`).
+licence. Each `stone_<shape>` has the geometry of `rock_<shape>` (`stone_large_a`, `rock_large_a`) with
+grey stone instead of grass on earth, except `stone_tall_f` and `stone_tall_g`, which are mirrored (x flipped).
 
 | Reference | Raw size | Target | Result at 3.0 |
 |---|---|---|---|
@@ -288,6 +288,6 @@ bed at the origin and its grass rim 0.15 m higher, and `ground_grass`, `ground_p
 the tile centre towards the wall (-Z), `cliff_top` and `cliff_waterfall_top` 1.097 m, `cliff_large` and
 `cliff_half` 0.872 m, the corner posts 1.247, 1.097 and 0.872 m on both axes, `cliff_diagonal` 0.253 m,
 `cliff_top_diagonal` 0.403 m, `cliff_steps` and `cliff_steps_corner` 0.075 m; every other terrain
-file, rocks and stones included, is centred. `cliff_block_slope_*` is 3.6 m wide and overhangs its tile
+file, rocks and stones included, is centred. `cliff_block_slope_rock` and `_stone` are 3.6 m wide and overhang their tile
 by 0.3 m on each side. The terrain fronts agree with `-z`: walls, caves, waterfalls, steps and slopes
 face +Z after normalisation.

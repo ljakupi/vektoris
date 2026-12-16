@@ -9621,9 +9621,9 @@
         "large",
         "wide",
         "flat",
-        "ledge"
+        "notch"
       ],
-      "description": "Large grass-topped earth rock: wide flat lump with a low ledge on one side, 3.2 x 3.0 m, 1.0 m high",
+      "description": "Large grass-topped earth rock: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeC.glb",
       "location": "core",
       "normalize": {
@@ -9661,9 +9661,9 @@
         "large",
         "tall",
         "mound",
-        "rounded"
+        "notch"
       ],
-      "description": "Large grass-topped earth rock: tall rounded mound with a lower lobe on one side, 3.2 x 3.1 m, 1.7 m high",
+      "description": "Large grass-topped earth rock: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeD.glb",
       "location": "core",
       "normalize": {
@@ -9703,7 +9703,7 @@
         "flat",
         "slab"
       ],
-      "description": "Large grass-topped earth rock: low wide slab with a pentagonal top, 3.3 x 2.8 m, 0.9 m high",
+      "description": "Large grass-topped earth rock: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeE.glb",
       "location": "core",
       "normalize": {
@@ -10034,7 +10034,7 @@
         "hexagon",
         "blocky"
       ],
-      "description": "Small grass-topped earth rock: six-sided block, near-vertical sides, wide flat top, 1.3 x 1.1 m, 0.7 m high",
+      "description": "Small grass-topped earth rock: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallD.glb",
       "location": "core",
       "normalize": {
@@ -10073,7 +10073,7 @@
         "tower",
         "tiered"
       ],
-      "description": "Small grass-topped earth rock: wide six-sided base with a shorter, narrower tower on top, 1.1 x 0.9 m, 0.8 m high",
+      "description": "Small grass-topped earth rock: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallE.glb",
       "location": "core",
       "normalize": {
@@ -10112,7 +10112,7 @@
         "tower",
         "tiered"
       ],
-      "description": "Small grass-topped earth rock: wide six-sided base with a taller, narrow tower on top, 1.1 x 0.9 m, 0.7 m high",
+      "description": "Small grass-topped earth rock: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallF.glb",
       "location": "core",
       "normalize": {
@@ -10152,7 +10152,7 @@
         "slab",
         "low"
       ],
-      "description": "Small grass-topped earth rock: flat many-sided slab, nearly round, 1.5 x 1.3 m, 0.2 m high",
+      "description": "Small grass-topped earth rock: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallFlatA.glb",
       "location": "core",
       "normalize": {
@@ -10192,7 +10192,7 @@
         "slab",
         "low"
       ],
-      "description": "Small grass-topped earth rock: flat elongated six-sided slab, 1.3 x 1.2 m, 0.2 m high",
+      "description": "Small grass-topped earth rock: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallFlatB.glb",
       "location": "core",
       "normalize": {
@@ -10312,7 +10312,7 @@
         "ball",
         "faceted"
       ],
-      "description": "Small grass-topped earth rock: round faceted lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high",
+      "description": "Small grass-topped earth rock: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallH.glb",
       "location": "core",
       "normalize": {
@@ -10348,10 +10348,11 @@
         "dirt",
         "grass",
         "small",
-        "boxy",
+        "round",
+        "faceted",
         "hexagon"
       ],
-      "description": "Small grass-topped earth rock: boxy six-sided lump with a small flat top, 1.1 x 1.2 m, 0.8 m high",
+      "description": "Small grass-topped earth rock: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallI.glb",
       "location": "core",
       "normalize": {
@@ -10709,7 +10710,7 @@
         "ledge",
         "stepped"
       ],
-      "description": "Tall grass-topped earth rock: tall pillar with two side ledges and a narrower top, 1.3 x 1.5 m, 2.3 m high",
+      "description": "Tall grass-topped earth rock: pillar: wide low step, mid ledge, narrower top, 1.3 x 1.5 m, 2.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallG.glb",
       "location": "core",
       "normalize": {
@@ -10829,7 +10830,7 @@
         "leaning",
         "spire"
       ],
-      "description": "Tall grass-topped earth rock: leaning pillar with a diagonal split in its top, 1.5 x 1.6 m, 1.9 m high",
+      "description": "Tall grass-topped earth rock: leaning pillar, large ledge at half height, split top, 1.5 x 1.6 m, 1.9 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallJ.glb",
       "location": "core",
       "normalize": {
@@ -10945,9 +10946,9 @@
         "large",
         "wide",
         "flat",
-        "ledge"
+        "notch"
       ],
-      "description": "Large grey stone rock, no grass: wide flat lump with a low ledge on one side, 3.2 x 3.0 m, 1.0 m high",
+      "description": "Large grey stone rock, no grass: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeC.glb",
       "location": "core",
       "normalize": {
@@ -10985,9 +10986,9 @@
         "large",
         "tall",
         "mound",
-        "rounded"
+        "notch"
       ],
-      "description": "Large grey stone rock, no grass: tall rounded mound with a lower lobe on one side, 3.2 x 3.1 m, 1.7 m high",
+      "description": "Large grey stone rock, no grass: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeD.glb",
       "location": "core",
       "normalize": {
@@ -11027,7 +11028,7 @@
         "flat",
         "slab"
       ],
-      "description": "Large grey stone rock, no grass: low wide slab with a pentagonal top, 3.3 x 2.8 m, 0.9 m high",
+      "description": "Large grey stone rock, no grass: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeE.glb",
       "location": "core",
       "normalize": {
@@ -11224,7 +11225,7 @@
         "hexagon",
         "blocky"
       ],
-      "description": "Small grey stone rock, no grass: six-sided block, near-vertical sides, wide flat top, 1.3 x 1.1 m, 0.7 m high",
+      "description": "Small grey stone rock, no grass: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallD.glb",
       "location": "core",
       "normalize": {
@@ -11263,7 +11264,7 @@
         "tower",
         "tiered"
       ],
-      "description": "Small grey stone rock, no grass: wide six-sided base with a shorter, narrower tower on top, 1.1 x 0.9 m, 0.8 m high",
+      "description": "Small grey stone rock, no grass: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallE.glb",
       "location": "core",
       "normalize": {
@@ -11302,7 +11303,7 @@
         "tower",
         "tiered"
       ],
-      "description": "Small grey stone rock, no grass: wide six-sided base with a taller, narrow tower on top, 1.1 x 0.9 m, 0.7 m high",
+      "description": "Small grey stone rock, no grass: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallF.glb",
       "location": "core",
       "normalize": {
@@ -11342,7 +11343,7 @@
         "slab",
         "low"
       ],
-      "description": "Small grey stone rock, no grass: flat many-sided slab, nearly round, 1.5 x 1.3 m, 0.2 m high",
+      "description": "Small grey stone rock, no grass: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallFlatA.glb",
       "location": "core",
       "normalize": {
@@ -11382,7 +11383,7 @@
         "slab",
         "low"
       ],
-      "description": "Small grey stone rock, no grass: flat elongated six-sided slab, 1.3 x 1.2 m, 0.2 m high",
+      "description": "Small grey stone rock, no grass: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallFlatB.glb",
       "location": "core",
       "normalize": {
@@ -11502,7 +11503,7 @@
         "ball",
         "faceted"
       ],
-      "description": "Small grey stone rock, no grass: round faceted lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high",
+      "description": "Small grey stone rock, no grass: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallH.glb",
       "location": "core",
       "normalize": {
@@ -11538,10 +11539,11 @@
         "grey",
         "gray",
         "small",
-        "boxy",
+        "round",
+        "faceted",
         "hexagon"
       ],
-      "description": "Small grey stone rock, no grass: boxy six-sided lump with a small flat top, 1.1 x 1.2 m, 0.8 m high",
+      "description": "Small grey stone rock, no grass: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallI.glb",
       "location": "core",
       "normalize": {
@@ -11859,7 +11861,7 @@
         "pillar",
         "stepped"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with a wide lower step and a narrower top, 1.3 x 1.5 m, 1.7 m high",
+      "description": "Tall grey stone rock, no grass: pillar with a wide lower step and a narrower top, mirrored, 1.3 x 1.5 m, 1.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallF.glb",
       "location": "core",
       "normalize": {
@@ -11899,7 +11901,7 @@
         "ledge",
         "stepped"
       ],
-      "description": "Tall grey stone rock, no grass: tall pillar with two side ledges and a narrower top, 1.3 x 1.5 m, 2.3 m high",
+      "description": "Tall grey stone rock, no grass: pillar: wide low step, mid ledge, narrower top, mirrored, 1.3 x 1.5 m, 2.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallG.glb",
       "location": "core",
       "normalize": {
@@ -12019,7 +12021,7 @@
         "leaning",
         "spire"
       ],
-      "description": "Tall grey stone rock, no grass: leaning pillar with a diagonal split in its top, 1.5 x 1.6 m, 1.9 m high",
+      "description": "Tall grey stone rock, no grass: leaning pillar, large ledge at half height, split top, 1.5 x 1.6 m, 1.9 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallJ.glb",
       "location": "core",
       "normalize": {
@@ -31997,7 +31999,7 @@
         "bank",
         "wide"
       ],
-      "description": "Wide earth area open to -Z with a thin grass bank along the +Z edge",
+      "description": "Wide earth area open to -X, +X and -Z with a thin grass bank along the +Z edge",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathSide.glb",
       "location": "core",
       "normalize": {
@@ -32040,7 +32042,7 @@
         "edge",
         "wide"
       ],
-      "description": "Flat earth area open to +Z with two raised grass corner blocks at -Z leaving a gap for a path",
+      "description": "Flat earth area open to -X, +X and +Z with two raised grass corner blocks at -Z leaving a path exit",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathSideOpen.glb",
       "location": "core",
       "normalize": {
@@ -32580,7 +32582,7 @@
         "bank",
         "wide"
       ],
-      "description": "Wide pool of water open to -Z with an earth and grass bank along the +Z edge",
+      "description": "Wide pool of water open to -X, +X and -Z with an earth and grass bank along the +Z edge",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverSide.glb",
       "location": "core",
       "normalize": {
@@ -32622,7 +32624,7 @@
         "edge",
         "wide"
       ],
-      "description": "Flat water area open to +Z with two raised earth and grass corner blocks at -Z leaving a channel",
+      "description": "Flat water area open to -X, +X and +Z, two raised earth and grass corner blocks at -Z leave a channel exit",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverSideOpen.glb",
       "location": "core",
       "normalize": {

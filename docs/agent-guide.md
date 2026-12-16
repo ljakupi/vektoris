@@ -436,8 +436,7 @@ snake_case. All assets are scaled to real-world metres; the three city kits shar
 road tile is 6 m wide, a sedan is 1.9 m wide), so roads, buildings, street props and cars fit
 together. The Survival Kit is scaled to real-world size (a fence 1.35 m, a barrel 0.9 m) and the
 Building Kit already is (a wall is 2.0 m wide and 2.4 m high). In the Nature Kit a fence is 1.04 m
-high, a tent 1.7 m and a tree 2.7 to 6.2 m; its cliff blocks and ground tiles are 3 m squares and its
-rocks 0.2 to 3 m high. More kits will extend this table.
+high, a tent 1.7 m and a tree 2.7 to 6.2 m; its cliff blocks and ground tiles are 3 m squares. More kits will extend this table.
 
 | Category | Holds | Example IDs |
 |---|---|---|
@@ -448,8 +447,8 @@ rocks 0.2 to 3 m high. More kits will extend this table.
 | `road` | Road tiles on a 6 m grid (straight, bends, crossroads, T-junctions, roundabout, crossing, ramps, bridge), `*_barrier` guard strips, bridge pillars, `tile_*` blocks. Larger pieces span 2-3 cells (`road_curve` 12 x 12 m, `road_split` 6 x 12 m, `road_slant_curve` 12 x 6 m, `road_roundabout` 18 x 18 m); read `dimensions_m` | `road/road_straight`, `road/road_crossroad`, `road/road_roundabout`, `road/road_bridge` |
 | `vehicle` | Cars, trucks, tractors, karts (facing +Z), wheels and car parts (tag `part`) | `vehicle/sedan`, `vehicle/police`, `vehicle/taxi`, `vehicle/firetruck`, `vehicle/wheel_default` |
 | `prop` | Loose props: barrels, boxes, bottles, bucket, bedrolls, campfires, chest, fish, resource piles, signposts, tents, tools (axe, hammer, hoe, pickaxe, shovel; `*_upgraded` have a dark metal handle), workbenches; Nature Kit: `bed`, `bed_floor`, `canoe`, `canoe_paddle`, `campfire_bricks`, `campfire_logs`, `campfire_planks`, `campfire_stones`, `pot_large`, `pot_small`, `sign`, `statue_*`, `tent_small_*`, `tent_detailed_*` | `prop/cardboard_box`, `prop/box`, `prop/barrel`, `prop/tent`, `prop/tool_axe`, `prop/campfire_pit`, `prop/chest`, `prop/workbench`, `prop/canoe`, `prop/tent_detailed_closed`, `prop/statue_obelisk`, `prop/campfire_logs` |
-| `nature` | Trees, rocks, grass; Nature Kit: eleven tree shapes (`tree_oak`, `tree_cone`, `tree_thin`, ...) each in a base, `_dark` and `_fall` colour, pines (`tree_pine_default_*`, `tree_pine_ground_*`, `tree_pine_round_*`, `tree_pine_small_*`, `tree_pine_tall_*`), palms (`tree_palm*`), bushes and plants (`plant_*`), flowers (`flower_*`), mushrooms, stumps, logs, lilies, cacti, crops (`crop_*`, `crops_*`), `hanging_moss` and 60 rocks: `rock_large_*`, `rock_small_*`, `rock_tall_*` (grass on earth) and `stone_*` (the same 30 shapes in grey stone, no grass) | `nature/tree_poplar_large`, `nature/tree_pine`, `nature/tree_log`, `nature/rock_a`, `nature/grass_clump`, `nature/tree_oak`, `nature/tree_oak_fall`, `nature/tree_pine_tall_a_detailed`, `nature/tree_palm`, `nature/flower_red_a`, `nature/plant_bush`, `nature/mushroom_red`, `nature/crops_corn_stage_d`, `nature/cactus_tall`, `nature/stump_old`, `nature/rock_large_a`, `nature/rock_tall_a`, `nature/stone_large_a`, `nature/stone_tall_j` |
-| `terrain` | Flat ground patches; Nature Kit: stepping-stone and plank paths (`terrain/path_stone*`, `terrain/path_wood*`), small ground platforms (`terrain/platform_*`), 56 cliff pieces (`cliff_*`, each in `_rock` and `_stone`) and 29 ground tiles (`ground_grass`, `ground_path_*`, `ground_river_*`) on a 3 m grid, see "Nature Kit terrain" | `terrain/patch_grass`, `terrain/patch_grass_large`, `terrain/path_stone`, `terrain/path_wood`, `terrain/platform_grass`, `terrain/cliff_block_rock`, `terrain/cliff_steps_stone`, `terrain/ground_grass`, `terrain/ground_river_straight`, `terrain/ground_path_bend` |
+| `nature` | Trees, rocks, grass; Nature Kit: eleven tree shapes (`tree_oak`, `tree_cone`, `tree_thin`, ...) each in a base, `_dark` and `_fall` colour, pines (`tree_pine_default_*`, `tree_pine_ground_*`, `tree_pine_round_*`, `tree_pine_small_*`, `tree_pine_tall_*`), palms (`tree_palm*`), bushes and plants (`plant_*`), flowers (`flower_*`), mushrooms, stumps, logs, lilies, cacti, crops (`crop_*`, `crops_*`), `hanging_moss`, rocks `rock_large_*`, `rock_small_*`, `rock_tall_*` (grass on earth) and `stone_*` (matching shapes in grey stone) | `nature/tree_poplar_large`, `nature/tree_pine`, `nature/tree_log`, `nature/rock_a`, `nature/grass_clump`, `nature/tree_oak`, `nature/tree_oak_fall`, `nature/tree_pine_tall_a_detailed`, `nature/tree_palm`, `nature/flower_red_a`, `nature/plant_bush`, `nature/mushroom_red`, `nature/crops_corn_stage_d`, `nature/cactus_tall`, `nature/stump_old`, `nature/rock_large_a`, `nature/stone_large_a` |
+| `terrain` | Flat ground patches; Nature Kit: stepping-stone and plank paths (`terrain/path_stone*`, `terrain/path_wood*`), platforms (`terrain/platform_*`), 56 cliff pieces (`cliff_*`, each `_rock` and `_stone`) and 29 ground tiles (`ground_*`), see "Nature Kit terrain" | `terrain/patch_grass`, `terrain/patch_grass_large`, `terrain/path_stone`, `terrain/path_wood`, `terrain/platform_grass`, `terrain/cliff_block_rock`, `terrain/ground_grass`, `terrain/ground_river_straight` |
 
 Facing and directions (at `yaw_deg: 0`):
 
@@ -569,47 +568,39 @@ the raised bridge centre and for the moss; this is expected, do not follow its f
 }
 ```
 
-**Nature Kit terrain** (`terrain/cliff_*`, `terrain/ground_*`; the rocks `nature/rock_large_*`,
-`rock_small_*`, `rock_tall_*` and `nature/stone_*` are loose props, centred, no offset; each
-`nature/stone_<shape>` has the geometry of `nature/rock_<shape>`, e.g. `stone_tall_j` and `rock_tall_j`,
-and differs only in colour). Colours: grass renders
-teal, earth salmon-tan, stone pale grey-blue, water near-white pale blue. Cliff blocks and ground tiles
-are **3 m squares** on one grid: put a tile at the grid point `(xt, h, zt)`, no offset. Heights:
+**Nature Kit terrain** (`terrain/cliff_*`, `terrain/ground_*`; rocks and stones are centred props).
+Cliff blocks and ground tiles are **3 m squares** on one grid; put a tile at its grid point `(xt, h, zt)`. `nature/stone_<shape>` is `nature/rock_<shape>` in
+grey stone, except `stone_tall_f` and `stone_tall_g`, which are mirrored.
 
-| Pieces | Shape | y |
-|---|---|---|
-| `ground_path_*`, `ground_river_*` except the two `_open` | 0.15 m thick: bed at the origin, grass rim 0.15 m higher | `h` |
-| `ground_path_open`, `ground_river_open` | flat, no thickness | `h` |
-| `ground_grass`, cliffs and rocks next to a tile with a rim | flat or solid | `h + 0.15` |
-
-Flat tiles z-fight with a `ground` at `y = 0`, and the beds are at the origin too, so over a ground
-use `h = 0.01` (grass and cliffs at 0.16). `validate` then reports `GROUND_FLOATING` for them;
-this is expected, do not follow its fix. Cliff pieces are 3 m high, except the half-height ones
-(`cliff_block_half`, `cliff_block_slope_half_walls`, `cliff_half*`, 1.5 m) and `cliff_block_quarter` (0.75 m).
-
-Path and river tiles are the same shapes (N = -Z, S = +Z, E = +X, W = -X); the channel of a
-`straight` is about 1.3 m wide at the bed. Open sides at `yaw_deg: 0`; each +90 of yaw turns N to W to S to E, so a
-bend opens W+N, S+W, E+S, N+E at 0, 90, 180, 270 and a straight runs along Z at 0 and 180 (unlike
-`terrain/path_stone`, which runs along X):
-
-| `ground_path_*` / `ground_river_*` | Open towards |
+| Pieces | y |
 |---|---|
-| `straight`, `rocks` | N and S |
+| `ground_path_*`, `ground_river_*` except the two `_open` (0.15 m thick: bed at the origin, rim 0.15 m up) | `h` |
+| `ground_path_open`, `ground_river_open` (flat) | `h` |
+| `ground_grass`, cliffs, rocks next to a rimmed tile | `h + 0.15` |
+
+Flat tiles z-fight with a `ground` at `y = 0`: use `h = 0.01`. `validate` then reports `GROUND_FLOATING` for the
+raised pieces; this is expected, do not follow its fix.
+
+Path and river tiles share 14 shapes (N = -Z, S = +Z, E = +X, W = -X). A yaw of 90 turns N to W to S to E, so a
+`bend` opens W+N, S+W, E+S, N+E at yaw 0, 90, 180, 270.
+
+| `ground_path_*`, `ground_river_*` | Open towards (yaw 0) |
+|---|---|
+| `straight`, `rocks` | N and S (`terrain/path_stone` runs along X) |
 | `bend`, `bend_bank` | W and N |
-| `split` | W, E, N (bank along S) |
+| `split` | W, E, N; bank along S |
 | `cross` | all four |
-| `end`, `end_closed` | N; at the S side a ramp up to grass (`end`) or a rounded end (`end_closed`) |
-| `corner` | wide area to W and N, banks on E and S |
-| `corner_small` | all sides, raised grass corner at N+E |
-| `side`, `side_open` | `side`: wide to N, bank along S; `side_open`: wide to S, channel exit at N |
-| `open`, `tile` | `open`: flat all over; `tile`: closed hollow or pond |
+| `end`, `end_closed` | N; ramp up to grass (`end`) or rounded end (`end_closed`) at S |
+| `corner` | wide to W and N; banks on E and S |
+| `corner_small` | all; raised corner at N+E |
+| `side` | W, N, E; bank along S |
+| `side_open` | W, S, E; channel exit at N |
+| `open`, `tile` | flat all over; closed hollow or pond |
 
-Cliff walls stand on the N edge of their tile and face S (+Z); the high ground lies behind them.
-Offsets at `yaw_deg: 0` from the tile centre (turn them with the yaw rule above). Pieces not in the
-table are centred: blocks, inner corners, `cliff_steps_corner_inner`, slopes (`cliff_block_slope*`,
-3.6 m wide) and ground tiles. Blocks, steps and slopes take the cell of a plateau block:
+Cliff pieces (`_rock` or `_stone`), offsets from the tile centre at yaw 0 (turn them with the yaw rule); pieces not
+listed are centred:
 
-| Piece (`_rock` or `_stone`) | dx | dz |
+| Piece | dx | dz |
 |---|---|---|
 | `cliff`, `cliff_cave`, `cliff_waterfall` | 0 | -1.247 |
 | `cliff_top`, `cliff_waterfall_top` | 0 | -1.097 |
@@ -619,46 +610,46 @@ table are centred: blocks, inner corners, `cliff_steps_corner_inner`, slopes (`c
 | `cliff_corner_large`, `cliff_half_corner` | 0.872 | -0.872 |
 | `cliff_diagonal` (on the cut face of `cliff_block_diagonal`, solid at N+E) | -0.253 | 0.253 |
 | `cliff_top_diagonal` | -0.403 | 0.403 |
-| `cliff_steps` (five 0.6 m steps, low at S, high at N) | 0 | 0.075 |
+| `cliff_steps` (five 0.6 m steps, low at S) | 0 | 0.075 |
 | `cliff_steps_corner` | -0.075 | 0.075 |
 
-To fence a plateau of blocks, use for every ground tile next to it: a wall on the side where the
-plateau is (N: yaw 0, W: 90, S: 180, E: 270); an inner corner (`cliff_corner_inner*`,
-`cliff_half_corner_inner`) where it touches two sides (N+E: 0, W+N: 90, S+W: 180, E+S: 270); an
-outer corner where it only touches a diagonal (NE: 0, NW: 90, SW: 180, SE: 270). Steps and slopes
-take the yaw of the wall of the side they climb to. A cap or second level goes **3 m higher** (`y`
-plus 3, on blocks or plain pieces) with `cliff_top`, `cliff_corner_top`, `cliff_corner_inner_top`,
-`cliff_top_diagonal` and `cliff_waterfall_top` using the same sides and yaws as the lower pieces
-(`cliff_waterfall_top` above `cliff_waterfall`). `cliff_block_cave` has a closed back; `cliff_cave`
-is an open arch. `cliff_steps_corner` and `cliff_steps_corner_inner` take the block cell that has
-plateau on N, NE and E; they are highest at N+E.
+Around a plateau of blocks, every ground cell that touches it gets one piece, at this yaw:
 
-River, grass and a two-block cliff with steps (the river tiles are at `h`, the grass, blocks, steps
-and walls at `h + 0.15`; `validate` reports the nine expected `GROUND_FLOATING` warnings):
+| The plateau lies | yaw 0 | 90 | 180 | 270 |
+|---|---|---|---|---|
+| on one side: walls (`cliff`, `cliff_large`, `cliff_half`, `cliff_top`, `cliff_cave`, `cliff_waterfall*`), `cliff_steps`, `cliff_block_slope*` | N | W | S | E |
+| on two sides: `cliff_corner_inner*`, `cliff_half_corner_inner`, `cliff_steps_corner_inner` | N+E | W+N | S+W | E+S |
+| only at a corner: `cliff_corner`, `_corner_large`, `_corner_top`, `cliff_half_corner`, `cliff_steps_corner` | NE | NW | SW | SE |
+
+Steps and slopes fill the whole cell instead of the wall; `cliff_steps_corner` joins two `cliff_steps` flights.
+`cliff_block_slope_rock` and `_stone` are 3.6 m wide, the `_walls` variants 3.0 m. The top pieces (`cliff_top`,
+`cliff_corner_top`, `cliff_corner_inner_top`, `cliff_top_diagonal`, `cliff_waterfall_top`) are full 3 m walls with a
+grass rim: use them instead of the plain pieces for the highest level, at the plateau's `y`; for two levels use plain
+pieces below and top pieces at `y + 3` around a second layer of blocks.
+
+River, banks and a cliff with steps (river at `h`, the rest at `h + 0.15`; `validate` gives seven expected
+`GROUND_FLOATING` warnings; the grass under the steps fills the cell):
 
 ```json shot
 {
-  "shot": "river_cliff",
+  "shot": "r_cliff",
   "duration_s": 1.0,
   "fps": 24,
   "set": [
     { "id": "ground", "generator": "ground", "size_m": [30.0, 0.0, 30.0] },
-    { "id": "bank_w0", "asset": "catalog:terrain/ground_grass", "position_m": [-3, 0.16, -3] },
-    { "id": "river0", "asset": "catalog:terrain/ground_river_straight", "position_m": [0, 0.01, -3] },
-    { "id": "bank_e0", "asset": "catalog:terrain/ground_grass", "position_m": [3, 0.16, -3] },
-    { "id": "bank_w1", "asset": "catalog:terrain/ground_grass", "position_m": [-3, 0.16, 0] },
-    { "id": "river1", "asset": "catalog:terrain/ground_river_straight", "position_m": [0, 0.01, 0] },
-    { "id": "bank_e1", "asset": "catalog:terrain/ground_grass", "position_m": [3, 0.16, 0] },
-    { "id": "bank_w2", "asset": "catalog:terrain/ground_grass", "position_m": [-3, 0.16, 3] },
-    { "id": "river2", "asset": "catalog:terrain/ground_river_straight", "position_m": [0, 0.01, 3] },
-    { "id": "bank_e2", "asset": "catalog:terrain/ground_grass", "position_m": [3, 0.16, 3] },
-    { "id": "block_n", "asset": "catalog:terrain/cliff_block_rock", "position_m": [6, 0.16, -3] },
+    { "id": "bw0", "asset": "catalog:terrain/ground_grass", "position_m": [-3, 0.16, 0] },
+    { "id": "r0", "asset": "catalog:terrain/ground_river_straight", "position_m": [0, 0.01, 0] },
+    { "id": "be0", "asset": "catalog:terrain/ground_grass", "position_m": [3, 0.16, 0] },
+    { "id": "bw1", "asset": "catalog:terrain/ground_grass", "position_m": [-3, 0.16, 3] },
+    { "id": "r1", "asset": "catalog:terrain/ground_river_straight", "position_m": [0, 0.01, 3] },
+    { "id": "be1", "asset": "catalog:terrain/ground_grass", "position_m": [3, 0.16, 3] },
+    { "id": "under", "asset": "catalog:terrain/ground_grass", "position_m": [6, 0.16, 0] },
     { "id": "steps", "asset": "catalog:terrain/cliff_steps_rock", "position_m": [5.925, 0.16, 0], "yaw_deg": 270 },
+    { "id": "block_e", "asset": "catalog:terrain/cliff_block_rock", "position_m": [9, 0.16, 0] },
     { "id": "block_s", "asset": "catalog:terrain/cliff_block_rock", "position_m": [6, 0.16, 3] },
-    { "id": "wall_n", "asset": "catalog:terrain/cliff_rock", "position_m": [4.247, 0.16, -3], "yaw_deg": 270 },
     { "id": "wall_s", "asset": "catalog:terrain/cliff_rock", "position_m": [4.247, 0.16, 3], "yaw_deg": 270 }
   ],
-  "camera": { "position_m": [-5.0, 9.0, 10.0], "look_at": [3.0, 1.0, 0.0], "focal_length_mm": 35.0 }
+  "camera": { "position_m": [-5.0, 9.0, 10.0], "look_at": [4.0, 1.0, 1.5], "focal_length_mm": 35.0 }
 }
 ```
 
