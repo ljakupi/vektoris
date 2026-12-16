@@ -135,9 +135,9 @@ pub(crate) struct Crossing {
 }
 
 /// The crossing of the vertical line at `(x, z)` with triangle `t`, if the line hits it. The
-/// edges and corners of the triangle count (barycentric weights down to `-1e-9`), and so does
-/// a line that lies on a neighbouring triangle's edge: of two triangles that share an edge
-/// both report the crossing. Edge-on triangles are ignored. Computed in `f64`.
+/// edges and corners of the triangle count (barycentric weights down to `-1e-9`), so a line
+/// on an edge shared by two triangles crosses both. Edge-on (vertical) triangles are ignored.
+/// Computed in `f64`.
 pub(crate) fn triangle_crossing(t: &[Vec3; 3], x: f64, z: f64) -> Option<Crossing> {
     let p = t.map(|v| [f64::from(v.x), f64::from(v.y), f64::from(v.z)]);
     let edge = |a: [f64; 3], b: [f64; 3]| (b[0] - a[0]) * (z - a[2]) - (b[2] - a[2]) * (x - a[0]);
@@ -295,10 +295,13 @@ impl CollisionWorld {
     /// Nearest surface hit along `direction` (normalised internally; zero → `None`)
     /// within `max_m`, over the objects accepted by `filter`.
     ///
-    /// Vertical rays (`direction` along ±Y, exactly) count hits on the edges and corners
-    /// of triangles: parry3d's ray cast can miss a triangle when the ray lies on the edge of
-    /// its bounding box, depending on the ray's start and length, so the nearer of parry's
-    /// hit and an own test of every triangle over the ray is returned.
+    /// Exactly vertical rays (`direction` along ±Y, with x and z exactly 0) are answered by
+    /// an own triangle test (`triangle_crossing`) alone, not by parry3d: hits on the edges
+    /// and corners of triangles count, and edge-on (vertical) triangles are ignored. parry3d's
+    /// ray cast can miss a
+    /// triangle when the ray lies on the edge of its bounding box, and can report a hit on an
+    /// edge-on triangle, both depending on the ray's start and length. A ray that is almost but
+    /// not exactly vertical goes through parry3d.
     pub fn cast_ray(
         &self,
         origin: Vec3,
