@@ -79,7 +79,7 @@ mesh is imported unchanged, for two reasons:
   models without a bottom. With one layer dropped such a container would count as filled,
   and things placed inside it would be reported as overlapping it.
 - Its first-drawn layer mixes outer and inner triangles, so the directed edges do not match
-  although there is no hole (five trees and `terrain/cliff_waterfall_stone`).
+  although there is no hole (for example five trees and `terrain/cliff_waterfall_stone`).
 
 Files with invalid indices or non-finite positions are not cleaned and give the usual import
 errors. Entries keep the source file unchanged; the clean-up happens at import and does not

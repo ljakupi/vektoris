@@ -900,7 +900,8 @@ table, a chair under a table, furniture on a rug at `y = 0.021`.
 Known limits of interpenetration:
 
 - An object 0.02 m thick or less along a world axis is never reported, because overlaps up
-  to 0.02 m are accepted: cutlery (`kitchenware/utensil_*`, `kitchenware/chopstick*`,
+  to 0.02 m are accepted (compare `dimensions_m`), for example cutlery
+  (`kitchenware/cooking_knife*`, `kitchenware/utensil_*`, `kitchenware/chopstick*`,
   `kitchenware/cheese_slicer`, `kitchenware/cooking_spoon`), `food/pizza`,
   `food/*_slice`, `food/bread`, `kitchenware/cup_saucer`, thin primitives.
 - Modular pieces of the same category are not compared with each other: two `structure/*`
@@ -909,7 +910,7 @@ Known limits of interpenetration:
   `structure/*` piece is still compared with a room wall or a prop. Check the placement
   rules of section 6 by eye.
 - Models without an inside are never reported when they overlap something, also when turned
-  or enlarged: `furniture/cardboard_box_*`, `prop/bucket`; `nature/grass*`,
+  (`yaw_deg`) or enlarged: `furniture/cardboard_box_*`, `prop/bucket`; `nature/grass*`,
   `nature/plant_bush*`, `nature/flower_yellow_b`, `nature/crops_wheat_stage_a`; the trees
   `nature/tree_blocks_fall`, `tree_cone_dark`, `tree_default_fall`, `tree_small_dark`,
   `tree_tall_fall`; `terrain/cliff_top_diagonal_stone`, `cliff_waterfall_stone`;
@@ -922,10 +923,10 @@ Known limits of interpenetration:
   `nature/crops_corn_stage_a`, `_b`, `_c`, `nature/crop_carrot`, `nature/plant_flat_*`,
   `nature/tree_palm`, `nature/tree_palm_bend`, `nature/flower_*_a`, `nature/rock_flat_grass`;
   `prop/tent_small_*`, `prop/tent_detailed_*`; the tiles `terrain/ground_path_<shape>` and
-  `terrain/ground_river_<shape>` with the shape `straight` or `rocks` (found mostly when the
-  tile is aligned with the axes) or `bend`, `bend_bank`, `corner_small`, `cross`, `side_open`
-  or `split` (found only when the tile is turned to a yaw that is not a multiple of 90);
-  `terrain/cliff_corner_inner_stone`;
+  `terrain/ground_river_<shape>` with the shape `straight` or `rocks` (found in some
+  positions when the tile's yaw is a multiple of 90, otherwise almost never) or `bend`,
+  `bend_bank`, `corner_small`, `cross`, `side_open` or `split` (found only when the tile is
+  turned to a yaw that is not a multiple of 90); `terrain/cliff_corner_inner_stone`;
   `structure/camp_metal_panel_screws*`, `structure/camp_shelter_metal_floor`,
   `structure/camp_shelter_canvas`, `structure/camp_shelter_metal_roof`;
   `road/road_end_round_barrier`; `furniture/kitchen_cabinet_upper_double`,
