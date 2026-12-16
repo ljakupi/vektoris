@@ -1084,9 +1084,62 @@ already written stay in the directory; rerunning overwrites them.
 
 ## 11. Worked examples
 
-*Not yet available (first complete example in #103).* Every example in this guide that is
+### 11.1 Kitchen, static
+
+The file is `examples/shots/kitchen_static.json`. Check it with `vektoris validate
+examples/shots/kitchen_static.json` and look at it with `vektoris preview
+examples/shots/kitchen_static.json --out preview/`. Every example in this guide that is
 tagged `json shot`, `ron shot`, `json sequence` or `ron sequence` is checked by the test
 suite, so examples always match the current schema.
+
+```json shot
+{
+  "shot": "kitchen_static",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 640, "height_px": 360 },
+  "set": [
+    {
+      "id": "kitchen",
+      "generator": "room",
+      "size_m": [6.0, 2.6, 6.0],
+      "openings": [
+        { "wall": "north", "kind": "window", "offset_m": -0.72, "width_m": 1.4, "height_m": 1.2, "sill_m": 1.0 },
+        { "wall": "west", "kind": "door", "offset_m": -1.1, "width_m": 0.9, "height_m": 2.0 }
+      ]
+    },
+    { "id": "fridge", "asset": "catalog:furniture/kitchen_fridge_small", "position_m": [-2.54, 0.0, -2.69] },
+    { "id": "stove", "asset": "catalog:furniture/kitchen_stove", "position_m": [-1.63, 0.0, -2.52] },
+    { "id": "sink", "asset": "catalog:furniture/kitchen_sink", "position_m": [-0.72, 0.0, -2.52] },
+    { "id": "cabinet", "asset": "catalog:furniture/kitchen_cabinet_drawer", "position_m": [0.19, 0.0, -2.52] },
+    { "id": "shelf", "asset": "catalog:furniture/bookcase_open_low", "position_m": [1.07, 0.0, -2.72] },
+    { "id": "lamp", "asset": "catalog:furniture/lamp_square_table", "position_m": [1.15, 0.777, -2.72] },
+    { "id": "table", "asset": "catalog:furniture/table", "position_m": [0.1, 0.0, -0.5] },
+    { "id": "chair_north", "asset": "catalog:furniture/chair", "position_m": [0.1, 0.0, -1.22] },
+    { "id": "chair_west", "asset": "catalog:furniture/chair", "position_m": [-1.05, 0.0, -0.5], "yaw_deg": 90.0 },
+    { "id": "chair_south", "asset": "catalog:furniture/chair", "position_m": [0.3, 0.0, 0.22], "yaw_deg": 180.0 },
+    { "id": "plate", "asset": "catalog:kitchenware/plate", "position_m": [0.3, 0.686, -0.25] },
+    { "id": "coffee", "asset": "catalog:food/cup_coffee", "position_m": [0.55, 0.686, -0.35] },
+    { "id": "bowl", "asset": "catalog:kitchenware/bowl", "position_m": [0.6, 0.686, -0.55] },
+    { "id": "apple", "asset": "catalog:food/apple", "position_m": [0.564, 0.709, -0.57] },
+    { "id": "orange", "asset": "catalog:food/orange", "position_m": [0.634, 0.709, -0.57] },
+    { "id": "lemon", "asset": "catalog:food/lemon", "position_m": [0.6, 0.709, -0.51] },
+    { "id": "pot", "asset": "catalog:kitchenware/pot", "position_m": [-1.45, 0.924, -2.35] },
+    { "id": "plant", "asset": "catalog:furniture/plant_small1", "position_m": [0.4, 0.882, -2.6] },
+    { "id": "books", "asset": "catalog:furniture/books", "position_m": [1.0, 0.273, -2.72] }
+  ],
+  "camera": { "position_m": [2.4, 1.5, 2.3], "look_at": "table", "focal_length_mm": 30.0 }
+}
+```
+
+- The room is centred on the origin, so the inner face of the north wall is at `z = -3`;
+  openings use `offset_m` from the wall's centre.
+- `position_m` is the ground point: a 0.945 m deep unit against that wall has its centre at
+  `z = -2.52`. Chairs face +Z, so `yaw_deg` 0, 90 and 180 turn them towards the table.
+- For things on things, `y` is the support height: table top 0.686, worktop 0.882, shelf board
+  0.777. `validate` reports `GROUND_FLOATING` or `GROUND_SUNK` and the fix names that height.
+- `look_at: "table"` aims at the centre of the table's bounds. There is no `lighting`, so the
+  default rig applies.
 
 ## 12. Limits and known gaps
 
