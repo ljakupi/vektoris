@@ -194,8 +194,12 @@ fn kitchen_has_the_required_objects_and_camera() {
     assert_eq!(openings(OpeningKind::Window), 1, "windows");
 
     assert!(count_of(&shot, &["furniture/chair"]) >= 2, "two chairs");
-    assert_eq!(count_of(&shot, &["furniture/bookcase_open"]), 1, "shelf");
-    assert_eq!(count_of(&shot, &["furniture/lamp_square_floor"]), 1, "lamp");
+    assert_eq!(
+        count_of(&shot, &["furniture/bookcase_open_low"]),
+        1,
+        "shelf"
+    );
+    assert_eq!(count_of(&shot, &["furniture/lamp_square_table"]), 1, "lamp");
     let table = shot
         .set
         .iter()

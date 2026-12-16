@@ -4,7 +4,7 @@
   "fps": 24,
   "output": { "width_px": 320, "height_px": 240 },
   "set": [
-    { "id": "ground", "generator": "ground", "size_m": [20.0, 0.0, 20.0] },
+    { "id": "ground", "generator": "ground", "size_m": [20.0, 0.0, 20.0], "position_m": [0.0, -0.1, 0.0] },
     {
       "id": "room",
       "generator": "room",
