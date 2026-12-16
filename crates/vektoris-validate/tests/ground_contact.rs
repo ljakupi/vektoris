@@ -1279,6 +1279,104 @@ fn ball_under_a_rod_is_not_floating() {
     });
 }
 
+// #145 Scope, review round 2: a sign on a rod 5 mm or 1 cm thick hangs wherever the scene
+// stands: at the origin and around x = z = 30 and 50, where an f32 step of x · z is as large as
+// a part of the rod's end. 0.10 m lower, the sign floats 1.5 m above the ground.
+#[test]
+fn sign_on_a_thin_rod_hangs_far_from_the_origin() {
+    let mut silent = Vec::new();
+    let mut false_alarms = Vec::new();
+    for centre in [0.0_f32, 30.0, 50.0] {
+        for rod_m in [0.005, 0.01] {
+            for (dx, dz) in [
+                (0.16, -0.11),
+                (-0.33, 0.07),
+                (0.05, 0.13),
+                (0.21, 0.02),
+                (-0.14, -0.06),
+                (0.38, 0.1),
+                (-0.07, 0.04),
+                (0.29, -0.14),
+            ] {
+                for drop_m in [0.0, 0.1] {
+                    let mut ts = empty_scene();
+                    add(&mut ts, "slab", [3.0, 0.1, 2.0], [centre, 2.5, centre]);
+                    for (id, x) in [("pillar_a", -1.2), ("pillar_b", 1.2)] {
+                        add(&mut ts, id, [0.1, 2.5, 0.1], [centre + x, 0.0, centre]);
+                    }
+                    let rod_at = [centre + dx, 2.0, centre + dz];
+                    add(&mut ts, "rod", [rod_m, 0.5, rod_m], rod_at);
+                    let sign_at = [centre, 1.6 - drop_m, centre];
+                    add(&mut ts, "sign", [1.0, 0.4, 0.4], sign_at);
+
+                    let scene = format!("rod {rod_m} at {rod_at:?}");
+                    let found = about(&ts, "sign");
+                    if drop_m == 0.0 {
+                        if !found.is_empty() {
+                            false_alarms.push(scene);
+                        }
+                    } else if found.len() != 1
+                        || found[0].code != FLOATING
+                        || (found[0].details["gap_m"] - 1.5).abs() > 1e-4
+                    {
+                        silent.push(scene);
+                    }
+                }
+            }
+        }
+    }
+    assert!(silent.is_empty(), "0.10 m lower, not floating: {silent:#?}");
+    assert!(
+        false_alarms.is_empty(),
+        "{} hanging signs are reported: {false_alarms:#?}",
+        false_alarms.len()
+    );
+}
+
+// #145 Scope, review round 2: a floating box whose top is level with a slab's underside, but
+// which stands beside the slab: the two share an edge and no area, so the slab does not hold
+// the box. World positions are f32 (steps of 4e-6 m at 50 m), so the shared edge may open or
+// overlap by some of these steps.
+#[test]
+fn box_that_shares_only_an_edge_with_a_slab_floats() {
+    let mut silent = Vec::new();
+    for centre in [0.0_f32, 5.0, 20.0, 50.0] {
+        for (step, yaw_deg) in [0.0_f32, 0.0, 0.0, 30.0, 45.0, 10.0, 70.0, 0.0]
+            .into_iter()
+            .enumerate()
+        {
+            let x = centre + f32::from(u8::try_from(step).expect("few steps")) * 0.113;
+            let (sin, cos) = yaw_deg.to_radians().sin_cos();
+            // Half the slab's length plus half the box.
+            let beside = 1.5 + 0.2;
+            let mut ts = empty_scene();
+            for (id, size, at) in [
+                ("slab", [3.0, 0.1, 2.0], [x, 2.5, centre]),
+                ("pillar", [0.1, 2.5, 0.1], [x, 0.0, centre]),
+                (
+                    "box",
+                    [0.4; 3],
+                    [x + cos * beside, 2.1, centre - sin * beside],
+                ),
+            ] {
+                ts.add_box(id, PRIMITIVE, size, at, yaw_deg);
+            }
+            let found = about(&ts, "box");
+            if found.len() != 1
+                || found[0].code != FLOATING
+                || (found[0].details["gap_m"] - 2.1).abs() > 1e-4
+            {
+                silent.push(format!("slab at ({x}, {centre}), yaw {yaw_deg}: {found:?}"));
+            }
+        }
+    }
+    assert!(
+        silent.is_empty(),
+        "{} floating boxes are not reported: {silent:#?}",
+        silent.len()
+    );
+}
+
 // #145 clarification 1, review round 1: the arm is sunk 0.03 m into a tray that floats, so it
 // is not held up and cannot hold the lamp under its free end.
 #[test]
