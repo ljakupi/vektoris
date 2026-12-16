@@ -10,7 +10,9 @@ use sha2::{Digest, Sha256};
 use vektoris_core::glam::Vec3;
 use vektoris_core::id::ObjectId;
 
-use crate::gltf_import::{ImportError, ImportedModel, decode_uri, import_gltf, validate_uri};
+use crate::gltf_import::{
+    ColorEncoding, ImportError, ImportedModel, decode_uri, import_gltf, validate_uri,
+};
 use crate::ingest::{normalize_relative, slash_path};
 use crate::normalize::Normalization;
 
@@ -42,6 +44,9 @@ pub struct CatalogEntry {
     pub location: Location,
     /// Normalisation applied at load.
     pub normalize: Normalization,
+    /// Encoding of `baseColorFactor`; glTF says linear.
+    #[serde(default, skip_serializing_if = "ColorEncoding::is_linear")]
+    pub base_color_encoding: ColorEncoding,
     /// Size of the normalised bounds in metres (x, y, z).
     pub dimensions_m: [f32; 3],
     /// Lowercase hex SHA-256 of the file.

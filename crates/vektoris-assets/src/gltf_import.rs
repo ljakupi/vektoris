@@ -22,6 +22,7 @@ use std::path::{Path, PathBuf};
 
 use std::collections::BTreeMap;
 
+use serde::{Deserialize, Serialize};
 use vektoris_core::Transform;
 use vektoris_core::color::{LinearRgb, Srgb8};
 use vektoris_core::geometry::Aabb;
@@ -30,6 +31,24 @@ use vektoris_core::mesh::{Mesh, MeshError};
 
 mod doubled;
 mod texture;
+
+/// How `baseColorFactor` values are encoded.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ColorEncoding {
+    /// Linear values, as the glTF specification requires.
+    #[default]
+    Linear,
+    /// sRGB-encoded values, written by some exporters against the specification.
+    Srgb,
+}
+
+impl ColorEncoding {
+    /// Whether this is [`ColorEncoding::Linear`], the default that is not written to files.
+    pub fn is_linear(&self) -> bool {
+        matches!(self, Self::Linear)
+    }
+}
 
 /// A primitive whose base-colour texture could not be baked and fell back to the factor
 /// colour; crate-internal data for ingestion.

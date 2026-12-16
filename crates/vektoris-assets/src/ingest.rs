@@ -13,7 +13,7 @@ use vektoris_core::id::ObjectId;
 use crate::catalog::{
     Catalog, CatalogEntry, CatalogError, CatalogIndex, DependencyFile, EntryKind, License, Location,
 };
-use crate::gltf_import::{ImportError, decode_uri, import_gltf_with_report};
+use crate::gltf_import::{ColorEncoding, ImportError, decode_uri, import_gltf_with_report};
 use crate::normalize::{Axis, Normalization};
 
 /// A pack manifest (`catalog/packs/<pack>.json`), curated by an agent.
@@ -29,6 +29,9 @@ pub struct PackManifest {
     /// Normalisation rule shared by every file of the pack; a file can set its own
     /// `forward` (see [`PackFile::forward`]).
     pub normalize: PackNormalization,
+    /// Encoding of `baseColorFactor`; glTF says linear.
+    #[serde(default, skip_serializing_if = "ColorEncoding::is_linear")]
+    pub base_color_encoding: ColorEncoding,
     /// The files to ingest.
     pub files: Vec<PackFile>,
 }
@@ -199,6 +202,8 @@ pub fn ingest_pack(
             file: format!("{pack_dir}/{}", slash_path(rel)),
             location: Location::Core,
             normalize,
+            // RED placeholder (#146): the manifest's setting is not used yet.
+            base_color_encoding: ColorEncoding::Linear,
             dimensions_m: bounds.size().to_array(),
             sha256: hex_sha256(&bytes),
             license: pack.license.clone(),

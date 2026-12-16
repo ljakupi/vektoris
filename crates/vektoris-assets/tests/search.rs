@@ -20,6 +20,7 @@
 
 use tempfile::TempDir;
 use vektoris_assets::catalog::{Catalog, CatalogEntry, CatalogIndex, EntryKind, License, Location};
+use vektoris_assets::gltf_import::ColorEncoding;
 use vektoris_assets::normalize::{Axis, Normalization};
 use vektoris_assets::search::{SearchHit, SearchQuery, search_index};
 
@@ -46,6 +47,7 @@ fn entry(id: &str, tags: &[&str], description: &str, dimensions_m: [f32; 3]) -> 
             source_url: "https://example.invalid".into(),
         },
         dependencies: Vec::new(),
+        base_color_encoding: ColorEncoding::Linear,
     }
 }
 
