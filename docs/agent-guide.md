@@ -1124,7 +1124,7 @@ suite, so examples always match the current schema.
     { "id": "apple", "asset": "catalog:food/apple", "position_m": [0.564, 0.709, -0.57] },
     { "id": "orange", "asset": "catalog:food/orange", "position_m": [0.634, 0.709, -0.57] },
     { "id": "lemon", "asset": "catalog:food/lemon", "position_m": [0.6, 0.709, -0.51] },
-    { "id": "pot", "asset": "catalog:kitchenware/pot", "position_m": [-1.45, 0.924, -2.35] },
+    { "id": "pot", "asset": "catalog:kitchenware/pot", "position_m": [-1.456, 0.924, -2.44] },
     { "id": "plant", "asset": "catalog:furniture/plant_small1", "position_m": [0.4, 0.882, -2.6] },
     { "id": "books", "asset": "catalog:furniture/books", "position_m": [1.0, 0.273, -2.72] }
   ],
@@ -1132,14 +1132,15 @@ suite, so examples always match the current schema.
 }
 ```
 
-- The room is centred on the origin, so the inner face of the north wall is at `z = -3`;
-  openings use `offset_m` from the wall's centre.
-- `position_m` is the ground point: a 0.945 m deep unit against that wall has its centre at
-  `z = -2.52`. Chairs face +Z, so `yaw_deg` 0, 90 and 180 turn them towards the table.
-- For things on things, `y` is the support height: table top 0.686, worktop 0.882, shelf board
-  0.777. `validate` reports `GROUND_FLOATING` or `GROUND_SUNK` and the fix names that height.
-- `look_at: "table"` aims at the centre of the table's bounds. There is no `lighting`, so the
-  default rig applies.
+- The room is centred on the origin: the north wall's inner face is at `z = -3`; openings use
+  `offset_m` from the wall's centre.
+- `position_m` is the ground point: a 0.945 m deep unit against that wall is centred at
+  `z = -2.52`. Chairs face +Z; `yaw_deg` 0, 90 and 180 turn them towards the table.
+- Things on things: `y` is the support height (table top 0.686, worktop 0.882, lower shelf
+  board 0.273, stove grate 0.924, bowl floor 0.709). If unsure, start above the support:
+  `validate` reports `GROUND_FLOATING` and the fix names the height, rounded to 0.01 m (a
+  bowl: its rim, 0.76). An object left at `y = 0` under a table is not reported (§8.2 limits).
+- `look_at: "table"` aims at the table's bounds centre. No `lighting` means the default rig.
 
 ## 12. Limits and known gaps
 

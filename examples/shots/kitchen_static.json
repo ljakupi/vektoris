@@ -29,7 +29,7 @@
     { "id": "apple", "asset": "catalog:food/apple", "position_m": [0.564, 0.709, -0.57] },
     { "id": "orange", "asset": "catalog:food/orange", "position_m": [0.634, 0.709, -0.57] },
     { "id": "lemon", "asset": "catalog:food/lemon", "position_m": [0.6, 0.709, -0.51] },
-    { "id": "pot", "asset": "catalog:kitchenware/pot", "position_m": [-1.45, 0.924, -2.35] },
+    { "id": "pot", "asset": "catalog:kitchenware/pot", "position_m": [-1.456, 0.924, -2.44] },
     { "id": "plant", "asset": "catalog:furniture/plant_small1", "position_m": [0.4, 0.882, -2.6] },
     { "id": "books", "asset": "catalog:furniture/books", "position_m": [1.0, 0.273, -2.72] }
   ],
