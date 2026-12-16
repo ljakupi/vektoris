@@ -9,7 +9,7 @@ use self::surfaces::{Facing, crossings};
 use crate::context::{ObjectKind, ValidationContext};
 use crate::diagnostic::{Diagnostic, Severity};
 use crate::validator::Validator;
-use crate::world::ObjectGeometry;
+use crate::world::{CollisionWorld, ObjectGeometry};
 
 /// Allowed gap or overlap between an object's bottom and its support, metres.
 pub const TOLERANCE_M: f32 = 0.02;
@@ -187,6 +187,35 @@ fn sunk_surface(
     best
 }
 
+/// Whether the support ray of the next check finds the surface of `o` at `(x, z)` after the
+/// fix `h` is followed. The two searches must agree, or the advice alternates: parry misses a
+/// vertical ray on the edge of a triangle's bounding box, and whether it does depends on the
+/// ray's start and length. Two rays are cast from `offset_m` above the object's bottom (the
+/// support ray's start): one for the bottom at `h`, one for the bottom at `h` rounded to 2
+/// decimals (the fix text), where the real ray starts. The second is skipped when it would
+/// start within a millimetre of the surface, which parry cannot tell from inside it.
+fn confirmed_after_fix(
+    world: &CollisionWorld,
+    o: &ObjectGeometry,
+    (x, z): (f32, f32),
+    h: f32,
+    offset_m: f32,
+) -> bool {
+    let fixed = fmt_m(h).parse::<f32>().unwrap_or(h);
+    [h, fixed].into_iter().all(|bottom| {
+        let start = bottom + offset_m;
+        (bottom != h && start < h + 1e-3)
+            || world
+                .cast_ray(
+                    Vec3::new(x, start, z),
+                    -Vec3::Y,
+                    start + MAX_DROP_M,
+                    &|c: &ObjectGeometry| c.id == o.id,
+                )
+                .is_some_and(|hit| (start - hit.distance_m - h).abs() <= 1e-3)
+    })
+}
+
 /// Whether the top surface of `o` at height `h` is ground or a room floor.
 fn is_floor_like(o: &ObjectGeometry, h: f32) -> bool {
     o.kind == ObjectKind::Ground
@@ -287,20 +316,8 @@ fn find(
             let Some(span) = *span.get_or_insert_with(|| OwnSpan::at(object, x, z)) else {
                 break;
             };
-            // A sunk surface counts only if the support ray that the next check would cast
-            // after following the fix (from the fixed height plus the probe offset, down
-            // `max_m`) also finds it. The two searches must agree, or the advice alternates
-            // (parry misses a vertical ray on a triangle's bounding-box edge, and the result
-            // depends on the ray's length, so a short confirming ray would not do).
             if let Some(h) = sunk_surface(span, o, (x, z), probe_y, y_min)
-                && world
-                    .cast_ray(
-                        Vec3::new(x, h + (probe_y - y_min), z),
-                        -Vec3::Y,
-                        max_m,
-                        &|c: &ObjectGeometry| c.id == o.id,
-                    )
-                    .is_some_and(|q| q.distance_m <= probe_y - y_min + TIE_EPSILON_M)
+                && confirmed_after_fix(world, o, (x, z), h, probe_y - y_min)
                 && best.as_ref().is_none_or(|s| s.loses_to(&o.id, h))
             {
                 best = Some(Support {

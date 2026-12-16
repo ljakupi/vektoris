@@ -888,7 +888,7 @@ Known limits of ground contact:
 - A floating object with something low under it may be missed. Check by eye.
 - An object that hangs from something that itself counts as floating (a lamp under a
   wall-mounted cabinet) is still reported as floating, and so may be one that is sunk into
-  both a floating and a held object. Very thin round wires (about 2 mm or less) and five
+  both a floating and a held object. Very thin round wires (3 mm or less) and five
   models whose top has no up-facing surface near their highest point (`nature/tree_trunk`,
   `nature/tree_autumn_trunk`, `nature/lily_large`, `nature/plant_flat_short`,
   `nature/plant_flat_tall`) are also still reported when they hang.

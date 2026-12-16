@@ -81,8 +81,8 @@ fn triangle_crossing(t: &[Vec3; 3], x: f64, z: f64) -> Option<Crossing> {
 /// however long they are; 1e-4 m is a factor of 10 above the first and below the second.
 /// The width is measured per pair of triangles, so a round part whose cap is a fan of thin
 /// wedges (a cylinder cap has 32, about 0.5 mm wide on a 1 cm rod) can fall under it: round
-/// wires of about 2 mm or less can be missed (measured: 2 mm missed, 3 mm found). A larger
-/// limit would miss thicker rods.
+/// wires of 3 mm or less can be missed (measured: 2 mm always, 3 mm in some placements, 4 mm
+/// never). A larger limit would miss thicker rods.
 const MIN_OVERLAP_WIDTH_M: f64 = 1e-4;
 
 /// Whether the top of `lower` touches the underside of `upper`: an up-facing triangle of
