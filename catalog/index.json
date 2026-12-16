@@ -9015,7 +9015,7 @@
         "storage",
         "wall",
         "cupboard",
-        "white"
+        "brown"
       ],
       "description": "Bathroom wall cabinet with a door",
       "file": "core/kenney/kenney_furniture_kit/Models/GLTF format/bathroomCabinet.glb",
@@ -9030,6 +9030,7 @@
           0.30449998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.483,
         0.819,
@@ -9066,6 +9067,7 @@
           0.60899997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.99069214,
@@ -9101,6 +9103,7 @@
           -0.04914
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.63281393,
         0.9127125,
@@ -9137,6 +9140,7 @@
           0.30449998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.714,
         1.1759999,
@@ -9173,6 +9177,7 @@
           0.63
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         1.218,
@@ -9208,6 +9213,7 @@
           0.588
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.499,
         0.8819999,
@@ -9244,6 +9250,7 @@
           1.14975
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1991,
         1.7849998,
@@ -9280,6 +9287,7 @@
           1.18125
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.0075998,
         0.78749996,
@@ -9316,6 +9324,7 @@
           1.18125
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1990999,
         0.78749996,
@@ -9352,6 +9361,7 @@
           0.21
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.84,
         0.9869999,
@@ -9388,6 +9398,7 @@
           0.21
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.84,
         0.96599996,
@@ -9424,6 +9435,7 @@
           0.20999998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.88199997,
         0.42,
@@ -9461,6 +9473,7 @@
           0.2625
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.84,
         1.7849998,
@@ -9498,6 +9511,7 @@
           0.2625
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.84,
         1.7849998,
@@ -9534,6 +9548,7 @@
           0.2625
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.68,
         1.6589998,
@@ -9571,6 +9586,7 @@
           0.2625
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.84,
         1.8479998,
@@ -9607,6 +9623,7 @@
           0.2625
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.84,
         0.84,
@@ -9643,6 +9660,7 @@
           0.09922499
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.31593993,
         0.21819474,
@@ -9679,6 +9697,7 @@
           0.20475
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.55859995,
         0.48972002,
@@ -9715,6 +9734,7 @@
           0.202335
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.55859995,
         0.55271995,
@@ -9752,6 +9772,7 @@
           0.202335
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.55859995,
         0.55271995,
@@ -9789,6 +9810,7 @@
           0.2625
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.68,
         0.65099996,
@@ -9827,6 +9849,7 @@
           0.25199997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.68,
         0.65099996,
@@ -9863,6 +9886,7 @@
           0.22312498
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.44624996,
         0.59009993,
@@ -9899,6 +9923,7 @@
           0.22312498
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.78093743,
         0.59009993,
@@ -9935,6 +9960,7 @@
           0.0025082827
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.954945,
         0.2808078,
@@ -9972,6 +9998,7 @@
           0.21
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.42,
         0.9869999,
@@ -10009,6 +10036,7 @@
           0.21
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.42,
         0.96599996,
@@ -10045,6 +10073,7 @@
           0.33001396
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.70339495,
         1.27596,
@@ -10081,6 +10110,7 @@
           0.21
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.42,
         0.96599996,
@@ -10118,6 +10148,7 @@
           0.21
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.42,
         0.96599996,
@@ -10154,6 +10185,7 @@
           0.21
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.42,
         0.95549995,
@@ -10190,6 +10222,7 @@
           0.14111999
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.94079995,
         0.588,
@@ -10226,6 +10259,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.57287997,
         1.6169999,
@@ -10261,6 +10295,7 @@
           0.12410159
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.59262,
         0.057867598,
@@ -10296,6 +10331,7 @@
           0.08935898
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.10436999,
         0.049501196,
@@ -10333,6 +10369,7 @@
           0.10920419
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.8246448,
         0.6179989,
@@ -10371,6 +10408,7 @@
           0.38608497
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.5423983,
         0.8072558,
@@ -10408,6 +10446,7 @@
           1.0231992
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.0463984,
         0.8072558,
@@ -10444,6 +10483,7 @@
           0.33599997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.819,
         0.9869999,
@@ -10480,6 +10520,7 @@
           0.29914498
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.7760166,
@@ -10516,6 +10557,7 @@
           0.29914498
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.8390166,
@@ -10551,6 +10593,7 @@
           0.22049998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.8819999,
@@ -10587,6 +10630,7 @@
           0.22049998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.21328124,
         0.8819999,
@@ -10622,6 +10666,7 @@
           0.114574686
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.28523493,
         0.47779197,
@@ -10658,6 +10703,7 @@
           0.47249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.94499993,
@@ -10694,6 +10740,7 @@
           0.48299998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.96599996,
         0.94499993,
@@ -10730,6 +10777,7 @@
           0.47249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.94499993,
         0.94499993,
@@ -10766,6 +10814,7 @@
           0.47249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.94499993,
@@ -10802,6 +10851,7 @@
           0.20999998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.819,
@@ -10839,6 +10889,7 @@
           0.22049998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.4515,
         0.819,
@@ -10876,6 +10927,7 @@
           0.20999998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.819,
@@ -10913,6 +10965,7 @@
           0.20999998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.4095,
@@ -10949,6 +11002,7 @@
           0.2521754
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.398034,
         0.3727269,
@@ -10984,6 +11038,7 @@
           0.28553057
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         1.9319999,
@@ -11021,6 +11076,7 @@
           0.47249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         1.8243704,
@@ -11059,6 +11115,7 @@
           0.29223377
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0919999,
         1.9319999,
@@ -11096,6 +11153,7 @@
           0.28553057
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         1.2605172,
@@ -11131,6 +11189,7 @@
           0.22049998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.60899997,
         0.37799996,
@@ -11167,6 +11226,7 @@
           0.47249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         1.0289999,
@@ -11204,6 +11264,7 @@
           0.47249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.94499993,
@@ -11241,6 +11302,7 @@
           0.47249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.903,
         0.94499993,
@@ -11277,6 +11339,7 @@
           0.126
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.31928277,
         1.806,
@@ -11313,6 +11376,7 @@
           0.126
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.31928277,
         0.6599249,
@@ -11348,6 +11412,7 @@
           0.126
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.252,
         0.48299998,
@@ -11384,6 +11449,7 @@
           0.126
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.252,
         1.806,
@@ -11420,6 +11486,7 @@
           0.126
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.252,
         0.60899997,
@@ -11454,6 +11521,7 @@
           -0.1578528
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.47593427,
         0.19487998,
@@ -11490,6 +11558,7 @@
           0.2520684
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.5544,
         0.33979973,
@@ -11526,6 +11595,7 @@
           0.4305
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0289999,
         0.96599996,
@@ -11563,6 +11633,7 @@
           0.7084273
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0289999,
         1.323,
@@ -11600,6 +11671,7 @@
           0.4305
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.53215,
         0.84,
@@ -11637,6 +11709,7 @@
           0.4305
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.352,
         0.84,
@@ -11675,6 +11748,7 @@
           1.4173199
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.8346398,
         0.84,
@@ -11711,6 +11785,7 @@
           0.4305
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.0579998,
         0.96599996,
@@ -11747,6 +11822,7 @@
           1.0289999
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.0579998,
         0.96599996,
@@ -11783,6 +11859,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.0579998,
         0.96599996,
@@ -11821,6 +11898,7 @@
           -0.3885
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.92363995,
         0.48299998,
@@ -11856,6 +11934,7 @@
           0.092907764
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.48299998,
         0.46654212,
@@ -11892,6 +11971,7 @@
           0.06655944
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.48299998,
         0.26987562,
@@ -11929,6 +12009,7 @@
           0.092907764
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0848086,
         0.46654212,
@@ -11965,6 +12046,7 @@
           0.092907764
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.81180865,
         0.46654212,
@@ -12001,6 +12083,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.19878753,
         0.294,
@@ -12037,6 +12120,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.19878753,
         0.294,
@@ -12073,6 +12157,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.20579998,
         0.30449998,
@@ -12110,6 +12195,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.44532445,
         1.3734353,
@@ -12145,6 +12231,7 @@
           0.102375
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.6615,
         0.47920123,
@@ -12181,6 +12268,7 @@
           0.24885948
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.90152997,
         0.020999998,
@@ -12217,6 +12305,7 @@
           0.96599996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.2969997,
         0.020999998,
@@ -12253,6 +12342,7 @@
           0.96599996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.9319999,
         0.020999998,
@@ -12288,6 +12378,7 @@
           0.96599996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.2969997,
         0.020999998,
@@ -12323,6 +12414,7 @@
           0.96599996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8990843,
         0.020999998,
@@ -12358,6 +12450,7 @@
           0.56888163
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1797632,
         2.2974696,
@@ -12393,6 +12486,7 @@
           0.5898816
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1797632,
         2.2974699,
@@ -12429,6 +12523,7 @@
           0.20999998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1223984,
         0.8072558,
@@ -12467,6 +12562,7 @@
           0.20758498
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1223984,
         0.8072558,
@@ -12502,6 +12598,7 @@
           0.1554
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.3108,
         1.3364398,
@@ -12538,6 +12635,7 @@
           0.13985999
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.3108,
         0.6257572,
@@ -12574,6 +12672,7 @@
           0.24137166
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.55742395,
         0.91349995,
@@ -12610,6 +12709,7 @@
           0.24137165
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.32234997,
         0.8504999,
@@ -12647,6 +12747,7 @@
           0.46974197
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7671247,
         0.6861413,
@@ -12683,6 +12784,7 @@
           0.46974197
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7671247,
         0.6861413,
@@ -12720,6 +12822,7 @@
           0.21000001
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3880917,
         0.48299998,
@@ -12756,6 +12859,7 @@
           0.21000001
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3880917,
         0.48299998,
@@ -12793,6 +12897,7 @@
           0.21000001
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.84,
         0.48299998,
@@ -12829,6 +12934,7 @@
           0.21000001
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.84,
         0.48299998,
@@ -12865,6 +12971,7 @@
           0.46974194
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7894518,
         0.72956795,
@@ -12903,6 +13010,7 @@
           0.46974194
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7894518,
         0.72956795,
@@ -12938,6 +13046,7 @@
           0.46974197
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7671247,
         0.6861413,
@@ -12974,6 +13083,7 @@
           0.84
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4549226,
         0.77014124,
@@ -13011,6 +13121,7 @@
           0.259875
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.818394,
         0.94499993,
@@ -13048,6 +13159,7 @@
           0.08399999
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.5555082,
         0.21574198,
@@ -13085,6 +13197,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.43808,
         0.95497495,
@@ -13122,6 +13235,7 @@
           0.28349996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.861,
         0.5669999,
@@ -13157,6 +13271,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.39476582,
         0.27299997,
@@ -13192,6 +13307,7 @@
           -0.5010355
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.65635496,
         0.94702643,
@@ -13227,6 +13343,7 @@
           0.40653554
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.637602,
         0.9470265,
@@ -13265,6 +13382,7 @@
           -0.0113938525
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.43615627,
         0.8985185,
@@ -13301,6 +13419,7 @@
           0.32549998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.819,
         0.9869999,
@@ -13339,6 +13458,7 @@
           0.32549998
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.819,
         1.9739999,
@@ -15654,6 +15774,7 @@
           0.09373388
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0249848,
         1.599,
@@ -15691,6 +15812,7 @@
           0.11118451
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1887498,
         2.25,
@@ -15729,6 +15851,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0294259,
         1.8582112,
@@ -15767,6 +15890,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2528,
         1.0439999,
@@ -15805,6 +15929,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3238103,
         1.00149,
@@ -15843,6 +15968,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0294259,
         1.982007,
@@ -15882,6 +16008,7 @@
           -0.021671563
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0202837,
         1.6469998,
@@ -15922,6 +16049,7 @@
           -0.021671563
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0202837,
         2.6699998,
@@ -15962,6 +16090,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.912606,
         1.5,
@@ -16002,6 +16131,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.912606,
         3.0,
@@ -16042,6 +16172,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.912606,
         3.75,
@@ -16083,6 +16214,7 @@
           -2.9802322e-8
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3247148,
         3.75,
@@ -16109,7 +16241,7 @@
         "farm",
         "brown"
       ],
-      "description": "Two parallel raised strips of brown soil for planting, 3 m long",
+      "description": "Two parallel raised strips of orange-brown soil for planting, 3 m long",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtDoubleRow.glb",
       "location": "core",
       "normalize": {
@@ -16122,6 +16254,7 @@
           0.092999995
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -16150,7 +16283,7 @@
         "farm",
         "brown"
       ],
-      "description": "Corner of a double soil row: two curved strips of brown soil turning 90 degrees",
+      "description": "Corner of a double soil row: two curved strips of orange-brown soil turning 90 degrees",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtDoubleRowCorner.glb",
       "location": "core",
       "normalize": {
@@ -16163,6 +16296,7 @@
           0.092999995
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.8140001,
         0.15,
@@ -16190,7 +16324,7 @@
         "farm",
         "brown"
       ],
-      "description": "End piece of a double soil row: two short strips of brown soil, 1.8 m long",
+      "description": "End piece of a double soil row: two short strips of orange-brown soil, 1.8 m long",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtDoubleRowEnd.glb",
       "location": "core",
       "normalize": {
@@ -16203,6 +16337,7 @@
           0.092999995
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8,
         0.15,
@@ -16229,7 +16364,7 @@
         "farm",
         "brown"
       ],
-      "description": "One raised strip of brown soil for planting, 3 m long",
+      "description": "One raised strip of orange-brown soil for planting, 3 m long",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtRow.glb",
       "location": "core",
       "normalize": {
@@ -16242,6 +16377,7 @@
           0.093000025
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -16270,7 +16406,7 @@
         "farm",
         "brown"
       ],
-      "description": "Corner of a single soil row: one strip of brown soil turning 90 degrees",
+      "description": "Corner of a single soil row: one strip of orange-brown soil turning 90 degrees",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtRowCorner.glb",
       "location": "core",
       "normalize": {
@@ -16283,6 +16419,7 @@
           0.33150002
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.337,
         0.15,
@@ -16310,7 +16447,7 @@
         "farm",
         "brown"
       ],
-      "description": "End piece of a single soil row: a short strip of brown soil, 1.8 m long",
+      "description": "End piece of a single soil row: a short strip of orange-brown soil, 1.8 m long",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtRowEnd.glb",
       "location": "core",
       "normalize": {
@@ -16323,6 +16460,7 @@
           0.093000025
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8,
         0.15,
@@ -16349,7 +16487,7 @@
         "farm",
         "brown"
       ],
-      "description": "Single round mound of brown soil with a flat top, a spot for one plant",
+      "description": "Single round mound of orange-brown soil with a flat top, a spot for one plant",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_dirtSingle.glb",
       "location": "core",
       "normalize": {
@@ -16362,6 +16500,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2,
         0.3,
@@ -16401,6 +16540,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1681356,
         1.2812243,
@@ -16440,6 +16580,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1681356,
         2.0312243,
@@ -16480,6 +16621,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.6188236,
         1.0048071,
@@ -16506,9 +16648,10 @@
         "cream",
         "farm",
         "field",
-        "harvest"
+        "harvest",
+        "tan"
       ],
-      "description": "Ripe wheat, stage B: a patch of tall pale cream stalks with pointed ears",
+      "description": "Ripe wheat, stage B: a patch of tall light tan stalks with pointed ears",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/crops_wheatStageB.glb",
       "location": "core",
       "normalize": {
@@ -16521,6 +16664,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.6188236,
         1.6048069,
@@ -16560,6 +16704,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.47729254,
         0.72749996,
@@ -16599,6 +16744,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.6220037,
         0.62549996,
@@ -16638,6 +16784,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.54179096,
         0.5475,
@@ -16657,7 +16804,6 @@
       "tags": [
         "flower",
         "red",
-        "pink",
         "plant",
         "bloom",
         "garden",
@@ -16676,6 +16822,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.47729254,
         0.87749994,
@@ -16695,7 +16842,6 @@
       "tags": [
         "flower",
         "red",
-        "pink",
         "plant",
         "bloom",
         "garden",
@@ -16714,6 +16860,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.6220037,
         0.77549994,
@@ -16733,7 +16880,6 @@
       "tags": [
         "flower",
         "red",
-        "pink",
         "plant",
         "bloom",
         "garden",
@@ -16752,6 +16898,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.54179096,
         0.6975,
@@ -16775,9 +16922,10 @@
         "plant",
         "bloom",
         "garden",
-        "tulip"
+        "tulip",
+        "orange"
       ],
-      "description": "Yellow tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves",
+      "description": "Orange-yellow tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_yellowA.glb",
       "location": "core",
       "normalize": {
@@ -16790,6 +16938,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.47729254,
         0.5775,
@@ -16813,9 +16962,10 @@
         "plant",
         "bloom",
         "garden",
-        "wide"
+        "wide",
+        "orange"
       ],
-      "description": "Yellow flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves",
+      "description": "Orange-yellow flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_yellowB.glb",
       "location": "core",
       "normalize": {
@@ -16828,6 +16978,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.6220037,
         0.4755,
@@ -16851,9 +17002,10 @@
         "plant",
         "bloom",
         "garden",
-        "bowl"
+        "bowl",
+        "orange"
       ],
-      "description": "Yellow flower with an open bowl-shaped bloom and a white centre, on a stem with leaves",
+      "description": "Orange-yellow flower with an open bowl-shaped bloom and a white centre, on a stem with leaves",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/flower_yellowC.glb",
       "location": "core",
       "normalize": {
@@ -16866,6 +17018,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.54179096,
         0.39750004,
@@ -16904,6 +17057,7 @@
           -0.12974207
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1432221,
         0.76199996,
@@ -17028,6 +17182,7 @@
           -0.024452984
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2269936,
         0.76199996,
@@ -17066,6 +17221,7 @@
           -0.014316857
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.703458,
         0.4275,
@@ -17105,6 +17261,7 @@
           0.0017756224
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4276915,
         0.4275,
@@ -17143,6 +17300,7 @@
           1.4475
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.47950077,
         1.4354403,
@@ -17182,6 +17340,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.81558806,
         0.294,
@@ -17220,6 +17379,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.5663806,
         0.12,
@@ -17257,6 +17417,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.701883,
         0.5196153,
@@ -17295,6 +17456,7 @@
           0.06575796
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.2501583,
@@ -17333,6 +17495,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2741514,
         1.0392306,
@@ -17372,6 +17535,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.9018829,
         1.0392308,
@@ -17409,6 +17573,7 @@
           0.015094072
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.52190167,
         0.6084,
@@ -17447,6 +17612,7 @@
           0.045254067
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.80889297,
         0.751464,
@@ -17484,6 +17650,7 @@
           0.010716811
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.37055016,
         0.751464,
@@ -17521,6 +17688,7 @@
           0.0150940865
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.5740918,
         0.46168908,
@@ -17559,6 +17727,7 @@
           0.045254067
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.80889297,
         0.751464,
@@ -17596,6 +17765,7 @@
           0.010716811
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.37055016,
         0.751464,
@@ -17632,6 +17802,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.188,
         0.7333307,
@@ -17670,6 +17841,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8076311,
         1.0812328,
@@ -17708,6 +17880,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1229299,
         0.728799,
@@ -17746,6 +17919,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2230723,
         0.5079826,
@@ -17783,6 +17957,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1489315,
         0.6218775,
@@ -17820,6 +17995,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0932968,
         0.88661087,
@@ -17857,6 +18033,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.83285964,
         0.7052381,
@@ -17894,6 +18071,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.81496686,
         0.8529283,
@@ -18150,6 +18328,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.35472,
         0.77932787,
@@ -18189,6 +18368,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.3001454,
         1.2907621,
@@ -18229,6 +18409,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.1932297,
         0.963336,
@@ -18269,6 +18450,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.2063305,
         1.7047799,
@@ -18309,6 +18491,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.2863762,
         0.8767439,
@@ -18349,6 +18532,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.2863762,
         1.4368861,
@@ -18522,6 +18706,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0824,
         0.57367206,
@@ -18561,6 +18746,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0824,
         0.530376,
@@ -18601,6 +18787,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0824,
         0.368016,
@@ -18640,6 +18827,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.277232,
         0.692736,
@@ -18679,6 +18867,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0824,
         0.7685039,
@@ -18718,6 +18907,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.060752,
         0.736032,
@@ -18758,6 +18948,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4873692,
         0.19483197,
@@ -18798,6 +18989,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2885239,
         0.19483197,
@@ -18838,6 +19030,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4111358,
         0.194832,
@@ -18878,6 +19071,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7810335,
         0.736032,
@@ -18918,6 +19112,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.385472,
         1.2221757,
@@ -18958,6 +19153,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.074994,
         0.83344793,
@@ -18998,6 +19194,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4632027,
         0.65999997,
@@ -19039,6 +19236,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8664309,
         0.8399999,
@@ -19079,6 +19277,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.9492066,
         2.9877777,
@@ -19119,6 +19318,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.2943654,
         2.6513388,
@@ -19159,6 +19359,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3685833,
         2.348808,
@@ -19198,6 +19399,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3285091,
         2.316336,
@@ -19238,6 +19440,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3685833,
         1.331352,
@@ -19277,6 +19480,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3310881,
         1.7210159,
@@ -19317,6 +19521,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2748449,
         2.348808,
@@ -19357,6 +19562,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7247901,
         2.132328,
@@ -19398,6 +19604,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3685833,
         2.4354,
@@ -19439,6 +19646,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4638427,
         1.86,
@@ -19463,9 +19671,10 @@
         "gray",
         "large",
         "low",
-        "elongated"
+        "elongated",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: low elongated lump, wedge-shaped in plan, 2.4 x 3.0 m, 0.8 m high",
+      "description": "Large blue-grey stone rock, no grass: low elongated lump, wedge-shaped in plan, 2.4 x 3.0 m, 0.8 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeA.glb",
       "location": "core",
       "normalize": {
@@ -19478,6 +19687,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.35472,
         0.77932787,
@@ -19502,9 +19712,10 @@
         "gray",
         "large",
         "tall",
-        "blocky"
+        "blocky",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: same plan as variant A but taller, steep flat sides, 2.3 x 3.0 m, 1.3 m high",
+      "description": "Large blue-grey stone rock, no grass: same plan as variant A but taller, steep flat sides, 2.3 x 3.0 m, 1.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeB.glb",
       "location": "core",
       "normalize": {
@@ -19517,6 +19728,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.3001454,
         1.2907621,
@@ -19542,9 +19754,10 @@
         "large",
         "wide",
         "flat",
-        "notch"
+        "notch",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high",
+      "description": "Large blue-grey stone rock, no grass: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeC.glb",
       "location": "core",
       "normalize": {
@@ -19557,6 +19770,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.1932297,
         0.963336,
@@ -19582,9 +19796,10 @@
         "large",
         "tall",
         "mound",
-        "notch"
+        "notch",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high",
+      "description": "Large blue-grey stone rock, no grass: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeD.glb",
       "location": "core",
       "normalize": {
@@ -19597,6 +19812,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.2063305,
         1.7047799,
@@ -19622,9 +19838,10 @@
         "large",
         "wide",
         "flat",
-        "slab"
+        "slab",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high",
+      "description": "Large blue-grey stone rock, no grass: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeE.glb",
       "location": "core",
       "normalize": {
@@ -19637,6 +19854,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.2863762,
         0.8767439,
@@ -19662,9 +19880,10 @@
         "large",
         "wide",
         "mound",
-        "faceted"
+        "faceted",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: wide faceted mound with steep sides and a flat top, 3.3 x 2.7 m, 1.4 m high",
+      "description": "Large blue-grey stone rock, no grass: wide faceted mound with steep sides and a flat top, 3.3 x 2.7 m, 1.4 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeF.glb",
       "location": "core",
       "normalize": {
@@ -19677,6 +19896,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.2863762,
         1.4368861,
@@ -19701,9 +19921,10 @@
         "gray",
         "small",
         "tapered",
-        "pentagon"
+        "pentagon",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: tapered five-sided block with a narrow flat top, 1.1 x 1.1 m, 0.6 m high",
+      "description": "Small blue-grey stone rock, no grass: tapered five-sided block with a narrow flat top, 1.1 x 1.1 m, 0.6 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallA.glb",
       "location": "core",
       "normalize": {
@@ -19716,6 +19937,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0824,
         0.57367206,
@@ -19740,9 +19962,10 @@
         "gray",
         "small",
         "tapered",
-        "lopsided"
+        "lopsided",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: tapered lopsided block with a narrow top, 1.1 x 1.1 m, 0.5 m high",
+      "description": "Small blue-grey stone rock, no grass: tapered lopsided block with a narrow top, 1.1 x 1.1 m, 0.5 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallB.glb",
       "location": "core",
       "normalize": {
@@ -19755,6 +19978,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0824,
         0.530376,
@@ -19780,9 +20004,10 @@
         "small",
         "squat",
         "low",
-        "pyramid"
+        "pyramid",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: very squat tapered pyramid with a tiny top, 1.1 x 1.1 m, 0.4 m high",
+      "description": "Small blue-grey stone rock, no grass: very squat tapered pyramid with a tiny top, 1.1 x 1.1 m, 0.4 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallC.glb",
       "location": "core",
       "normalize": {
@@ -19795,6 +20020,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0824,
         0.368016,
@@ -19819,9 +20045,10 @@
         "gray",
         "small",
         "hexagon",
-        "blocky"
+        "blocky",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high",
+      "description": "Small blue-grey stone rock, no grass: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallD.glb",
       "location": "core",
       "normalize": {
@@ -19834,6 +20061,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.277232,
         0.692736,
@@ -19858,9 +20086,10 @@
         "gray",
         "small",
         "tower",
-        "tiered"
+        "tiered",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high",
+      "description": "Small blue-grey rock, no grass: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallE.glb",
       "location": "core",
       "normalize": {
@@ -19873,6 +20102,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0824,
         0.7685039,
@@ -19897,9 +20127,10 @@
         "gray",
         "small",
         "tower",
-        "tiered"
+        "tiered",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high",
+      "description": "Small blue-grey rock, no grass: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallF.glb",
       "location": "core",
       "normalize": {
@@ -19912,6 +20143,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.060752,
         0.736032,
@@ -19937,9 +20169,10 @@
         "small",
         "flat",
         "slab",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high",
+      "description": "Small blue-grey stone rock, no grass: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallFlatA.glb",
       "location": "core",
       "normalize": {
@@ -19952,6 +20185,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4873692,
         0.19483197,
@@ -19977,9 +20211,10 @@
         "small",
         "flat",
         "slab",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high",
+      "description": "Small blue-grey stone rock, no grass: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallFlatB.glb",
       "location": "core",
       "normalize": {
@@ -19992,6 +20227,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2885239,
         0.19483197,
@@ -20017,9 +20253,10 @@
         "small",
         "flat",
         "slab",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: flat irregular slab with a notched corner, 1.4 x 1.1 m, 0.2 m high",
+      "description": "Small blue-grey stone rock, no grass: flat irregular slab with a notched corner, 1.4 x 1.1 m, 0.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallFlatC.glb",
       "location": "core",
       "normalize": {
@@ -20032,6 +20269,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4111358,
         0.194832,
@@ -20057,9 +20295,10 @@
         "small",
         "wide",
         "hexagon",
-        "drum"
+        "drum",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: wide flat hexagonal drum with a hexagonal top, 1.8 x 2.1 m, 0.7 m high",
+      "description": "Small blue-grey stone rock, no grass: wide flat hexagonal drum with a hexagonal top, 1.8 x 2.1 m, 0.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallG.glb",
       "location": "core",
       "normalize": {
@@ -20072,6 +20311,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7810335,
         0.736032,
@@ -20097,9 +20337,10 @@
         "small",
         "round",
         "ball",
-        "faceted"
+        "faceted",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high",
+      "description": "Small blue-grey stone rock, no grass: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallH.glb",
       "location": "core",
       "normalize": {
@@ -20112,6 +20353,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.385472,
         1.2221757,
@@ -20137,9 +20379,10 @@
         "small",
         "round",
         "faceted",
-        "hexagon"
+        "hexagon",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high",
+      "description": "Small blue-grey stone rock, no grass: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallI.glb",
       "location": "core",
       "normalize": {
@@ -20152,6 +20395,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.074994,
         0.83344793,
@@ -20177,9 +20421,10 @@
         "small",
         "tiered",
         "knob",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: pentagonal stepped rock with a small knob on top, 1.5 x 1.5 m, 0.7 m high",
+      "description": "Small blue-grey stone rock, no grass: pentagonal stepped rock with a small knob on top, 1.5 x 1.5 m, 0.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallTopA.glb",
       "location": "core",
       "normalize": {
@@ -20192,6 +20437,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4632027,
         0.65999997,
@@ -20218,9 +20464,10 @@
         "wide",
         "tiered",
         "knob",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: wide stepped rock with a knob on top and a tiny bump, 1.9 x 1.9 m, 0.8 m high",
+      "description": "Small blue-grey stone rock, no grass: wide stepped rock with a knob on top and a tiny bump, 1.9 x 1.9 m, 0.8 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallTopB.glb",
       "location": "core",
       "normalize": {
@@ -20233,6 +20480,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8664309,
         0.8399999,
@@ -20258,9 +20506,10 @@
         "tall",
         "tower",
         "stack",
-        "cluster"
+        "cluster",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: tall tower with lower blocks and ledges around it, 2.9 x 2.0 m, 3.0 m high",
+      "description": "Tall blue-grey stone rock, no grass: tall tower with lower blocks and ledges around it, 2.9 x 2.0 m, 3.0 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallA.glb",
       "location": "core",
       "normalize": {
@@ -20273,6 +20522,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.9492066,
         2.9877777,
@@ -20298,9 +20548,10 @@
         "tall",
         "tower",
         "stack",
-        "cluster"
+        "cluster",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: tall tower rising from a cluster of lower blocks, 2.3 x 2.3 m, 2.7 m high",
+      "description": "Tall blue-grey stone rock, no grass: tall tower rising from a cluster of lower blocks, 2.3 x 2.3 m, 2.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallB.glb",
       "location": "core",
       "normalize": {
@@ -20313,6 +20564,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.2943654,
         2.6513388,
@@ -20338,9 +20590,10 @@
         "tall",
         "pillar",
         "slab",
-        "ledge"
+        "ledge",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high",
+      "description": "Tall blue-grey stone rock, no grass: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallC.glb",
       "location": "core",
       "normalize": {
@@ -20353,6 +20606,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3685833,
         2.348808,
@@ -20377,9 +20631,10 @@
         "gray",
         "tall",
         "pillar",
-        "spire"
+        "spire",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: tall pillar with a narrower upper block, 1.3 x 1.4 m, 2.3 m high",
+      "description": "Tall blue-grey stone rock, no grass: tall pillar with a narrower upper block, 1.3 x 1.4 m, 2.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallD.glb",
       "location": "core",
       "normalize": {
@@ -20392,6 +20647,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3285091,
         2.316336,
@@ -20417,9 +20673,10 @@
         "tall",
         "pillar",
         "stump",
-        "short"
+        "short",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high",
+      "description": "Tall blue-grey stone rock, no grass: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallE.glb",
       "location": "core",
       "normalize": {
@@ -20432,6 +20689,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3685833,
         1.331352,
@@ -20456,9 +20714,10 @@
         "gray",
         "tall",
         "pillar",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with a lower level at 0.8 m, top at 1.7 m, mirrored, 1.3 x 1.5 m, 1.7 m high",
+      "description": "Tall blue-grey stone rock, no grass: pillar with a lower level at 0.8 m, top at 1.7 m, mirrored, 1.3 x 1.5 m, 1.7 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallF.glb",
       "location": "core",
       "normalize": {
@@ -20471,6 +20730,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3310881,
         1.7210159,
@@ -20496,9 +20756,10 @@
         "tall",
         "pillar",
         "ledge",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with levels at 1.1, 1.6 and 2.3 m, mirrored, 1.3 x 1.5 m, 2.3 m high",
+      "description": "Tall blue-grey stone rock, no grass: pillar with levels at 1.1, 1.6 and 2.3 m, mirrored, 1.3 x 1.5 m, 2.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallG.glb",
       "location": "core",
       "normalize": {
@@ -20511,6 +20772,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2748449,
         2.348808,
@@ -20536,9 +20798,10 @@
         "tall",
         "pillar",
         "ledge",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high",
+      "description": "Tall blue-grey stone rock, no grass: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallH.glb",
       "location": "core",
       "normalize": {
@@ -20551,6 +20814,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.7247901,
         2.132328,
@@ -20577,9 +20841,10 @@
         "pillar",
         "slim",
         "spire",
-        "ledge"
+        "ledge",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high",
+      "description": "Tall blue-grey stone rock, no grass: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallI.glb",
       "location": "core",
       "normalize": {
@@ -20592,6 +20857,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3685833,
         2.4354,
@@ -20618,9 +20884,10 @@
         "pillar",
         "leaning",
         "spire",
-        "ledge"
+        "ledge",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high",
+      "description": "Tall blue-grey stone rock, no grass: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallJ.glb",
       "location": "core",
       "normalize": {
@@ -20633,6 +20900,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4638427,
         1.86,
@@ -20671,6 +20939,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.069581,
         0.79949987,
@@ -20710,6 +20979,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.069581,
         1.9994999,
@@ -20747,6 +21017,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.963886,
         0.6195,
@@ -20785,6 +21056,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.069581,
         0.6195,
@@ -20822,6 +21094,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0787605,
         0.9,
@@ -20861,6 +21134,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.3199999,
         0.6,
@@ -20901,6 +21175,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.92,
         0.6,
@@ -20979,6 +21254,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8000001,
         3.5550003,
@@ -21016,6 +21292,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8000001,
         3.5550003,
@@ -21053,6 +21330,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8000001,
         3.5550003,
@@ -21088,6 +21366,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.588991,
         4.2909985,
@@ -21110,9 +21389,9 @@
         "forest",
         "dark",
         "brown",
-        "pink"
+        "terracotta"
       ],
-      "description": "Tall cone-shaped tree, 4.3 m, dusty pink-brown crown and trunk",
+      "description": "Tall cone-shaped tree, 4.3 m, terracotta-brown crown and trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_cone_dark.glb",
       "location": "core",
       "normalize": {
@@ -21125,6 +21404,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.588991,
         4.2909985,
@@ -21149,7 +21429,7 @@
         "fall",
         "orange"
       ],
-      "description": "Tall cone-shaped tree, 4.3 m, tan-orange autumn crown on a cream trunk",
+      "description": "Tall cone-shaped tree, 4.3 m, orange autumn crown on a cream trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_cone_fall.glb",
       "location": "core",
       "normalize": {
@@ -21162,6 +21442,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.588991,
         4.2909985,
@@ -21197,6 +21478,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.265,
         5.123662,
@@ -21234,6 +21516,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.265,
         5.123662,
@@ -21271,6 +21554,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.265,
         5.123662,
@@ -21306,6 +21590,7 @@
           0.02599585
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.5413451,
         3.997251,
@@ -21343,6 +21628,7 @@
           0.02599585
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.5413451,
         3.997251,
@@ -21367,7 +21653,7 @@
         "fall",
         "orange"
       ],
-      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, tan-orange autumn crown on a cream trunk",
+      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, orange autumn crown on a cream trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_detailed_fall.glb",
       "location": "core",
       "normalize": {
@@ -21380,6 +21666,7 @@
           0.02599585
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.5413451,
         3.997251,
@@ -21415,6 +21702,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.265,
         3.4511623,
@@ -21452,6 +21740,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.265,
         3.4511623,
@@ -21476,7 +21765,7 @@
         "fall",
         "orange"
       ],
-      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, tan-orange autumn crown on a cream trunk",
+      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, orange autumn crown on a cream trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_fat_fall.glb",
       "location": "core",
       "normalize": {
@@ -21489,6 +21778,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.265,
         3.4511623,
@@ -21613,6 +21903,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.921662,
         3.6787198,
@@ -21650,6 +21941,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.921662,
         3.6787198,
@@ -21674,7 +21966,7 @@
         "fall",
         "orange"
       ],
-      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, tan-orange autumn crown on a cream trunk",
+      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, orange autumn crown on a cream trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_oak_fall.glb",
       "location": "core",
       "normalize": {
@@ -21687,6 +21979,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.921662,
         3.6787198,
@@ -21725,6 +22018,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.8064692,
         4.5437717,
@@ -21762,6 +22056,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.8064692,
         4.1397324,
@@ -21800,6 +22095,7 @@
           0.0077012777
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.1029873,
         3.3721194,
@@ -21838,6 +22134,7 @@
           0.0077012777
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.1029873,
         4.270401,
@@ -21875,6 +22172,7 @@
           0.007700801
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.1029875,
         3.1686954,
@@ -21912,6 +22210,7 @@
           0.007700801
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.1029875,
         4.066977,
@@ -22083,6 +22382,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.59588,
         4.637507,
@@ -22124,6 +22424,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.59588,
         4.637224,
@@ -22164,6 +22465,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4411532,
         2.7434058,
@@ -22204,6 +22506,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4411532,
         3.1259015,
@@ -22244,6 +22547,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8510565,
         4.099312,
@@ -22284,6 +22588,7 @@
           0.0030481815
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.596632,
         3.5877495,
@@ -22324,6 +22629,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4411528,
         3.7585592,
@@ -22364,6 +22670,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4411528,
         3.24515,
@@ -22404,6 +22711,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.59588,
         3.7639067,
@@ -22444,6 +22752,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.59588,
         3.7636247,
@@ -22484,6 +22793,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.5,
         2.9016,
@@ -22524,6 +22834,7 @@
           -0.009860337
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1588187,
         3.025867,
@@ -22564,6 +22875,7 @@
           0.05250004
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1588187,
         3.3692093,
@@ -22604,6 +22916,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.07085,
         2.866709,
@@ -22688,6 +23001,7 @@
           0.0061845183
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1588187,
         4.588818,
@@ -22729,6 +23043,7 @@
           0.0061845183
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1588187,
         4.588818,
@@ -22769,6 +23084,7 @@
           0.0061845183
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1588187,
         5.803818,
@@ -22810,6 +23126,7 @@
           0.0061845183
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1588187,
         5.803818,
@@ -22850,6 +23167,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4411528,
         5.0114965,
@@ -22891,6 +23209,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4411528,
         5.0114965,
@@ -22931,6 +23250,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4411528,
         6.2264967,
@@ -22972,6 +23292,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4411528,
         6.2264967,
@@ -23007,6 +23328,7 @@
           0.0059249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8352184,
         3.7480197,
@@ -23044,6 +23366,7 @@
           0.0059249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8352184,
         3.7480197,
@@ -23068,7 +23391,7 @@
         "fall",
         "orange"
       ],
-      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, tan-orange autumn crown on a cream trunk",
+      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, orange autumn crown on a cream trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_plateau_fall.glb",
       "location": "core",
       "normalize": {
@@ -23081,6 +23404,7 @@
           0.0059249997
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8352184,
         3.7480197,
@@ -23203,6 +23527,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.063912,
         4.5583105,
@@ -23240,6 +23565,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.063912,
         4.5583105,
@@ -23264,7 +23590,7 @@
         "fall",
         "orange"
       ],
-      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, tan-orange autumn crown on a cream trunk",
+      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, orange autumn crown on a cream trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_simple_fall.glb",
       "location": "core",
       "normalize": {
@@ -23277,6 +23603,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.063912,
         4.5583105,
@@ -23312,6 +23639,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.063912,
         3.3301125,
@@ -23334,9 +23662,9 @@
         "forest",
         "dark",
         "brown",
-        "pink"
+        "terracotta"
       ],
-      "description": "Small oval-crowned tree on a short trunk, 3.3 m, dusty pink-brown crown and trunk",
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, terracotta-brown crown and trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_small_dark.glb",
       "location": "core",
       "normalize": {
@@ -23349,6 +23677,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.063912,
         3.3301125,
@@ -23373,7 +23702,7 @@
         "fall",
         "orange"
       ],
-      "description": "Small oval-crowned tree on a short trunk, 3.3 m, tan-orange autumn crown on a cream trunk",
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, orange autumn crown on a cream trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_small_fall.glb",
       "location": "core",
       "normalize": {
@@ -23386,6 +23715,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.063912,
         3.3301125,
@@ -23421,6 +23751,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1987498,
         5.0631566,
@@ -23458,6 +23789,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1987498,
         5.0631566,
@@ -23482,7 +23814,7 @@
         "fall",
         "orange"
       ],
-      "description": "Very tall narrow tree on a short trunk, 5.1 m, tan-orange autumn crown and trunk",
+      "description": "Very tall narrow tree on a short trunk, 5.1 m, orange autumn crown and trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_tall_fall.glb",
       "location": "core",
       "normalize": {
@@ -23495,6 +23827,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.1987498,
         5.0631566,
@@ -23530,6 +23863,7 @@
           0.17036217
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.0413094,
         4.470894,
@@ -23567,6 +23901,7 @@
           0.17036217
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.0413094,
         4.470894,
@@ -23591,7 +23926,7 @@
         "fall",
         "orange"
       ],
-      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, tan-orange autumn crown on a cream trunk",
+      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, orange autumn crown on a cream trunk",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/tree_thin_fall.glb",
       "location": "core",
       "normalize": {
@@ -23604,6 +23939,7 @@
           0.17036217
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.0413094,
         4.470894,
@@ -23772,6 +24108,7 @@
           -0.009494603
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0045929,
         0.8212167,
@@ -23810,6 +24147,7 @@
           -0.009494603
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.960876,
         0.27615958,
@@ -24267,9 +24605,10 @@
         "ring",
         "bricks",
         "stone",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Campfire ring of eight pale grey stone bricks laid in an octagon around an empty centre",
+      "description": "Campfire ring of eight light blue-grey stone bricks laid in an octagon around an empty centre",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/campfire_bricks.glb",
       "location": "core",
       "normalize": {
@@ -24282,6 +24621,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.4075999,
         0.2028,
@@ -24352,7 +24692,7 @@
         "firewood",
         "pile"
       ],
-      "description": "Campfire of eight short light brown logs laid in a star, crossing in the middle",
+      "description": "Campfire of eight short orange-brown logs laid in a star, crossing in the middle",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/campfire_logs.glb",
       "location": "core",
       "normalize": {
@@ -24365,6 +24705,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.87555695,
         0.18779948,
@@ -24433,7 +24774,7 @@
         "wooden",
         "pile"
       ],
-      "description": "Campfire of eight flat light brown planks laid like the spokes of a star",
+      "description": "Campfire of eight flat orange-brown planks laid like the spokes of a star",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/campfire_planks.glb",
       "location": "core",
       "normalize": {
@@ -24446,6 +24787,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.05,
         0.12,
@@ -24513,9 +24855,10 @@
         "ring",
         "stones",
         "rocks",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Campfire ring of many irregular pale grey stones around an empty centre",
+      "description": "Campfire ring of many irregular light blue-grey stones around an empty centre",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/campfire_stones.glb",
       "location": "core",
       "normalize": {
@@ -24528,6 +24871,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.6225137,
         0.233253,
@@ -24551,7 +24895,7 @@
         "wood",
         "watercraft"
       ],
-      "description": "Light brown wooden canoe, 3.45 m long, with pointed ends, an orange-tan floor and one thwart",
+      "description": "Orange-brown wooden canoe, 3.45 m long, with pointed ends, an orange floor and one thwart",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/canoe.glb",
       "location": "core",
       "normalize": {
@@ -24564,6 +24908,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.90000004,
         0.5475,
@@ -24587,7 +24932,7 @@
         "wooden",
         "wood"
       ],
-      "description": "Wooden canoe paddle with a long light brown shaft and a single wide blade",
+      "description": "Wooden canoe paddle with a long orange shaft and a single wide blade",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/canoe_paddle.glb",
       "location": "core",
       "normalize": {
@@ -24600,6 +24945,7 @@
           -0.119006395
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.2301642,
         0.10831258,
@@ -24810,6 +25156,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.6907892,
         0.6,
@@ -24848,6 +25195,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.97034883,
         0.8039999,
@@ -25057,6 +25405,7 @@
           -0.052500002
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.90000004,
         1.2263114,
@@ -25167,9 +25516,10 @@
         "pedestal",
         "stone",
         "cube",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Cube-shaped pale grey stone block, 1.2 m, with a recessed square panel on its sides and a square recess on top",
+      "description": "Cube-shaped light blue-grey stone block, 1.2 m, with a recessed square panel on its sides and a square recess on top",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_block.glb",
       "location": "core",
       "normalize": {
@@ -25182,6 +25532,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2,
         1.2,
@@ -25204,9 +25555,10 @@
         "pillar",
         "stone",
         "grey",
-        "plinth"
+        "plinth",
+        "blue"
       ],
-      "description": "Tall pale grey stone column on a square plinth, with a recessed panel on the shaft and a wider top",
+      "description": "Tall light blue-grey stone column on a square plinth, with a recessed panel on the shaft and a wider top",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_column.glb",
       "location": "core",
       "normalize": {
@@ -25219,6 +25571,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.90000004,
         3.0,
@@ -25242,7 +25595,8 @@
         "stone",
         "grey",
         "broken",
-        "ruin"
+        "ruin",
+        "blue"
       ],
       "description": "Broken stone column: a square plinth with a short shaft stub and four tall jagged corner shards",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_columnDamaged.glb",
@@ -25257,6 +25611,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.90000004,
         2.1,
@@ -25279,7 +25634,8 @@
         "face",
         "stone",
         "grey",
-        "moai"
+        "moai",
+        "blue"
       ],
       "description": "Stone head statue: a tall tapering slab with a brow, a nose and a ring at each side",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_head.glb",
@@ -25294,6 +25650,7 @@
           -0.11163041
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.178,
         3.0,
@@ -25315,9 +25672,10 @@
         "obelisk",
         "monument",
         "stone",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Tall pale grey stone obelisk with a pointed tip on a stepped base",
+      "description": "Tall light blue-grey stone obelisk with a pointed tip on a stepped base",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_obelisk.glb",
       "location": "core",
       "normalize": {
@@ -25330,6 +25688,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.92105603,
         2.6261914,
@@ -25352,7 +25711,8 @@
         "hoop",
         "stone",
         "grey",
-        "monument"
+        "monument",
+        "blue"
       ],
       "description": "Stone ring: an upright six-sided hoop on a square plinth",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/statue_ring.glb",
@@ -25367,6 +25727,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8000001,
         2.3892305,
@@ -25538,6 +25899,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.624784,
         1.6833925,
@@ -25576,6 +25938,7 @@
           -0.045000017
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.624784,
         1.6833925,
@@ -25614,6 +25977,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.6427999,
         1.6833925,
@@ -25652,6 +26016,7 @@
           -0.045000017
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.6427999,
         1.6833925,
@@ -31821,7 +32186,7 @@
         "rail",
         "section"
       ],
-      "description": "Middle section of a pale grey stone bridge: flat deck with a low rail on each side and no end posts",
+      "description": "Middle section of a light blue-grey stone bridge: flat deck with a low rail on each side and no end posts",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_center_stone.glb",
       "location": "core",
       "normalize": {
@@ -31834,6 +32199,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.9,
@@ -31873,6 +32239,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.59999996,
@@ -31899,7 +32266,7 @@
         "rail",
         "section"
       ],
-      "description": "Middle section of a wooden bridge: pale deck with a light brown wooden rail on each side and no end posts",
+      "description": "Middle section of a wooden bridge: light blue deck with an orange-brown wooden rail on each side and no end posts",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_center_wood.glb",
       "location": "core",
       "normalize": {
@@ -31912,6 +32279,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.9,
@@ -31939,7 +32307,7 @@
         "section",
         "thin"
       ],
-      "description": "Middle section of a wooden bridge, thinner, with a grey-blue inset panel in the pale deck and no posts",
+      "description": "Middle section of a wooden bridge, thinner, with a grey-blue inset panel in the light blue deck and no posts",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_center_woodRound.glb",
       "location": "core",
       "normalize": {
@@ -31952,6 +32320,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.59999996,
@@ -31990,6 +32359,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.06,
         1.2,
@@ -32031,6 +32401,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.06,
         1.3499999,
@@ -32057,7 +32428,7 @@
         "rail",
         "post"
       ],
-      "description": "End section of a wooden bridge: deck with light brown rails and a post at each corner of one end",
+      "description": "End section of a wooden bridge: deck with orange-brown rails and a post at each corner of one end",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_side_wood.glb",
       "location": "core",
       "normalize": {
@@ -32070,6 +32441,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.06,
         1.2,
@@ -32112,6 +32484,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.06,
         1.3499999,
@@ -32136,7 +32509,7 @@
         "post",
         "footbridge"
       ],
-      "description": "Complete pale grey stone bridge, 3.1 m square, with a post at each of the four corners and a flat underside",
+      "description": "Complete light blue-grey stone bridge, 3.1 m square, with a post at each of the four corners and a flat underside",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_stone.glb",
       "location": "core",
       "normalize": {
@@ -32149,6 +32522,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.12,
         1.2,
@@ -32187,6 +32561,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.12,
         1.05,
@@ -32227,6 +32602,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.12,
         1.3499999,
@@ -32268,6 +32644,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.12,
         1.2,
@@ -32293,7 +32670,7 @@
         "post",
         "footbridge"
       ],
-      "description": "Complete wooden bridge, 3.1 m square, with light brown rails, four corner posts and a flat underside",
+      "description": "Complete wooden bridge, 3.1 m square, with orange-brown rails, four corner posts and a flat underside",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/bridge_wood.glb",
       "location": "core",
       "normalize": {
@@ -32306,6 +32683,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.12,
         1.2,
@@ -32345,6 +32723,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.12,
         1.05,
@@ -32386,6 +32765,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.12,
         1.3499999,
@@ -32428,6 +32808,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.12,
         1.2,
@@ -34381,6 +34762,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34419,6 +34801,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34455,6 +34838,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34492,6 +34876,7 @@
           -1.395
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34570,6 +34955,7 @@
           -1.43385
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34607,6 +34993,7 @@
           -1.4879048
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34643,6 +35030,7 @@
           -1.395
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34680,6 +35068,7 @@
           -1.395
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34717,6 +35106,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34755,6 +35145,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.0350819,
@@ -34792,6 +35183,7 @@
           -1.395
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.1236176,
         1.0350819,
@@ -34830,6 +35222,7 @@
           -1.395
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.1236176,
         0.58508193,
@@ -35297,6 +35690,7 @@
           0.09355499
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0205998,
         2.1200166,
@@ -35334,6 +35728,7 @@
           0.09355499
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0205998,
         2.1200166,
@@ -35371,6 +35766,7 @@
           0.09355499
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.0205998,
         2.1200166,
@@ -35407,6 +35803,7 @@
           0.5775
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.155,
         0.105,
@@ -35444,6 +35841,7 @@
           0.5775
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.155,
         0.105,
@@ -35480,6 +35878,7 @@
           1.05
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.1,
         0.105,
@@ -35516,6 +35915,7 @@
           1.05
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.05,
         0.105,
@@ -35553,6 +35953,7 @@
           -0.0315
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.05,
         1.2490082,
@@ -35589,6 +35990,7 @@
           0.8294999
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.829213,
         2.8130164,
@@ -35625,6 +36027,7 @@
           1.4970841
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.724752,
         2.8130164,
@@ -35661,6 +36064,7 @@
           0.8294999
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.829213,
         2.8130164,
@@ -35698,6 +36102,7 @@
           0.8294999
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.829213,
         2.8130164,
@@ -35733,6 +36138,7 @@
           0.0525
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.1,
         2.7080164,
@@ -35768,6 +36174,7 @@
           0.5775
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.155,
         2.7080164,
@@ -35805,6 +36212,7 @@
           0.5775
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.155,
         2.7080164,
@@ -35842,6 +36250,7 @@
           0.052500002
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.1,
         2.7080164,
@@ -35880,6 +36289,7 @@
           0.052500002
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.1,
         2.7080164,
@@ -35916,6 +36326,7 @@
           0.0525
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.05,
         2.7080164,
@@ -35952,6 +36363,7 @@
           0.052500002
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.1,
         2.7080164,
@@ -35990,6 +36402,7 @@
           0.052500002
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.1,
         2.7080164,
@@ -37814,6 +38227,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -37842,9 +38256,10 @@
         "cave",
         "arch",
         "opening",
-        "tunnel"
+        "tunnel",
+        "blue"
       ],
-      "description": "3 m block of grey stone with an arched cave opening in the +Z face and a grass top; the back is closed",
+      "description": "3 m block of blue-grey stone with an arched cave opening in the +Z face and a grass top; the back is closed",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockCave_stone.glb",
       "location": "core",
       "normalize": {
@@ -37857,6 +38272,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -37901,6 +38317,7 @@
           2.9802322e-7
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -37929,9 +38346,10 @@
         "diagonal",
         "triangle",
         "half",
-        "wedge"
+        "wedge",
+        "blue"
       ],
-      "description": "Half of a 3 m grey stone block cut along the diagonal, a triangular prism with a grass top",
+      "description": "Half of a 3 m blue-grey stone block cut along the diagonal, a triangular prism with a grass top",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockDiagonal_stone.glb",
       "location": "core",
       "normalize": {
@@ -37944,6 +38362,7 @@
           2.9802322e-7
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -37986,6 +38405,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.5,
@@ -38012,9 +38432,10 @@
         "grass",
         "block",
         "half",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Half-height 3 m block of grey stone, 1.5 m high, with a grass top",
+      "description": "Half-height 3 m block of blue-grey stone, 1.5 m high, with a grass top",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockHalf_stone.glb",
       "location": "core",
       "normalize": {
@@ -38027,6 +38448,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.5,
@@ -38070,6 +38492,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.75,
@@ -38097,9 +38520,10 @@
         "block",
         "quarter",
         "slab",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Quarter-height 3 m slab of grey stone, only 0.75 m high, with a grass top",
+      "description": "Quarter-height 3 m slab of blue-grey stone, only 0.75 m high, with a grass top",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockQuarter_stone.glb",
       "location": "core",
       "normalize": {
@@ -38112,6 +38536,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.75,
@@ -38154,6 +38579,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38198,6 +38624,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.5,
@@ -38226,9 +38653,10 @@
         "slope",
         "ramp",
         "walls",
-        "half"
+        "half",
+        "blue"
       ],
-      "description": "Grass ramp rising 1.5 m to the back between two grey stone side walls, a half-height block",
+      "description": "Grass ramp rising 1.5 m to the back between two blue-grey stone side walls, a half-height block",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlopeHalfWalls_stone.glb",
       "location": "core",
       "normalize": {
@@ -38241,6 +38669,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.5,
@@ -38284,6 +38713,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.6,
         3.0,
@@ -38311,9 +38741,10 @@
         "block",
         "slope",
         "ramp",
-        "hill"
+        "hill",
+        "blue"
       ],
-      "description": "Grass ramp over a 3 m block of grey stone, 3.6 m wide with ragged edges, rising to the back and with no side walls",
+      "description": "Grass ramp over a 3 m block of blue-grey stone, 3.6 m wide with ragged edges, rising to the back and with no side walls",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlope_stone.glb",
       "location": "core",
       "normalize": {
@@ -38326,6 +38757,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.6,
         3.0,
@@ -38369,6 +38801,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38396,9 +38829,10 @@
         "block",
         "slope",
         "ramp",
-        "walls"
+        "walls",
+        "blue"
       ],
-      "description": "Grass ramp rising 3 m to the back between two grey stone side walls, a 3 m block",
+      "description": "Grass ramp rising 3 m to the back between two blue-grey stone side walls, a 3 m block",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlopeWalls_stone.glb",
       "location": "core",
       "normalize": {
@@ -38411,6 +38845,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38437,9 +38872,10 @@
         "grass",
         "block",
         "cube",
-        "solid"
+        "solid",
+        "blue"
       ],
-      "description": "Solid 3 m cube of grey stone with a grass top, the basic cliff block",
+      "description": "Solid 3 m cube of blue-grey stone with a grass top, the basic cliff block",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_block_stone.glb",
       "location": "core",
       "normalize": {
@@ -38452,6 +38888,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38495,6 +38932,7 @@
           1.24725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38522,9 +38960,10 @@
         "arch",
         "opening",
         "tunnel",
-        "wall"
+        "wall",
+        "blue"
       ],
-      "description": "Thin cliff wall of grey stone with a large arched cave opening, 3 m wide and high, bare top with no grass",
+      "description": "Thin cliff wall of blue-grey stone with a large arched cave opening, 3 m wide and high, bare top with no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cave_stone.glb",
       "location": "core",
       "normalize": {
@@ -38537,6 +38976,7 @@
           1.24725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38580,6 +39020,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38607,9 +39048,10 @@
         "inner",
         "large",
         "thick",
-        "inside"
+        "inside",
+        "blue"
       ],
-      "description": "Inner corner for the thick cliff wall: two thick grey stone walls at a right angle, 3 m high, bare top with no grass",
+      "description": "Inner corner for the thick cliff wall: two thick blue-grey stone walls at right angles, 3 m high, bare top with no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInnerLarge_stone.glb",
       "location": "core",
       "normalize": {
@@ -38622,6 +39064,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38663,6 +39106,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38688,9 +39132,10 @@
         "gray",
         "corner",
         "inner",
-        "inside"
+        "inside",
+        "blue"
       ],
-      "description": "Inner cliff corner of grey stone, two thin walls at a right angle, 3 m high, bare top with no grass",
+      "description": "Inner cliff corner of blue-grey stone, two thin walls at a right angle, 3 m high, bare top with no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInner_stone.glb",
       "location": "core",
       "normalize": {
@@ -38703,6 +39148,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38746,6 +39192,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38773,9 +39220,10 @@
         "corner",
         "inner",
         "top",
-        "inside"
+        "inside",
+        "blue"
       ],
-      "description": "Inner cliff corner of grey stone with a grass top, two walls at a right angle, 3 m high",
+      "description": "Inner cliff corner of blue-grey stone with a grass top, two walls at a right angle, 3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInnerTop_stone.glb",
       "location": "core",
       "normalize": {
@@ -38788,6 +39236,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -38831,6 +39280,7 @@
           0.87225
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2555001,
         3.0,
@@ -38858,9 +39308,10 @@
         "outer",
         "large",
         "thick",
-        "post"
+        "post",
+        "blue"
       ],
-      "description": "Outer corner post for the thick cliff wall, 1.3 m square and 3 m high, of grey stone, bare top with no grass",
+      "description": "Outer corner post for the thick cliff wall, 1.3 m square and 3 m high, of blue-grey stone, bare top with no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerLarge_stone.glb",
       "location": "core",
       "normalize": {
@@ -38873,6 +39324,7 @@
           0.87225
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2555001,
         3.0,
@@ -38915,6 +39367,7 @@
           1.2472501
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.5055,
         3.0,
@@ -38941,9 +39394,10 @@
         "corner",
         "outer",
         "post",
-        "thin"
+        "thin",
+        "blue"
       ],
-      "description": "Thin outer cliff corner post of grey stone, 0.5 m square and 3 m high, bare top with no grass",
+      "description": "Thin outer cliff corner post of blue-grey stone, 0.5 m square and 3 m high, bare top with no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_corner_stone.glb",
       "location": "core",
       "normalize": {
@@ -38956,6 +39410,7 @@
           1.2472501
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.5055,
         3.0,
@@ -38999,6 +39454,7 @@
           1.09725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.80550003,
         3.0,
@@ -39026,9 +39482,10 @@
         "corner",
         "outer",
         "top",
-        "post"
+        "post",
+        "blue"
       ],
-      "description": "Outer cliff corner post of grey stone with a grass top, 0.8 m square and 3 m high",
+      "description": "Outer cliff corner post of blue-grey stone with a grass top, 0.8 m square and 3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerTop_stone.glb",
       "location": "core",
       "normalize": {
@@ -39041,6 +39498,7 @@
           1.09725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         0.80550003,
         3.0,
@@ -39083,6 +39541,7 @@
           -0.25275004
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.5055,
         3.0,
@@ -39109,9 +39568,10 @@
         "diagonal",
         "wall",
         "thin",
-        "slanted"
+        "slanted",
+        "blue"
       ],
-      "description": "Thin diagonal cliff wall of grey stone running corner to corner of a 3 m tile, 3 m high, bare top with no grass",
+      "description": "Thin diagonal cliff wall of blue-grey stone running corner to corner of a 3 m tile, 3 m high, bare top with no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_diagonal_stone.glb",
       "location": "core",
       "normalize": {
@@ -39124,6 +39584,7 @@
           -0.25275004
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.5055,
         3.0,
@@ -39168,6 +39629,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.5,
@@ -39196,9 +39658,10 @@
         "corner",
         "inner",
         "inside",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Inner corner of a half-height cliff of grey stone, 1.5 m high, with a grass top",
+      "description": "Inner corner of a half-height cliff of blue-grey stone, 1.5 m high, with a grass top",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_halfCornerInner_stone.glb",
       "location": "core",
       "normalize": {
@@ -39211,6 +39674,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.5,
@@ -39255,6 +39719,7 @@
           0.87224996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2555001,
         1.5,
@@ -39283,9 +39748,10 @@
         "corner",
         "outer",
         "post",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Outer corner post of a half-height cliff of grey stone, 1.3 m square and 1.5 m high, with a grass top",
+      "description": "Outer corner post of a half-height cliff of blue-grey stone, 1.3 m square and 1.5 m high, with a grass top",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_halfCorner_stone.glb",
       "location": "core",
       "normalize": {
@@ -39298,6 +39764,7 @@
           0.87224996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.2555001,
         1.5,
@@ -39341,6 +39808,7 @@
           0.87224996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.5,
@@ -39368,9 +39836,10 @@
         "half",
         "wall",
         "thick",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Half-height cliff wall of grey stone, 3 m wide, 1.5 m high and 1.3 m thick, with a grass top",
+      "description": "Half-height cliff wall of blue-grey stone, 3 m wide, 1.5 m high and 1.3 m thick, with a grass top",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_half_stone.glb",
       "location": "core",
       "normalize": {
@@ -39383,6 +39852,7 @@
           0.87224996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         1.5,
@@ -39424,6 +39894,7 @@
           0.87224996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39449,9 +39920,10 @@
         "gray",
         "large",
         "wall",
-        "thick"
+        "thick",
+        "blue"
       ],
-      "description": "Thick cliff wall of grey stone, 3 m wide, 3 m high and 1.3 m thick, bare top with no grass",
+      "description": "Thick cliff wall of blue-grey stone, 3 m wide, 3 m high and 1.3 m thick, bare top with no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_large_stone.glb",
       "location": "core",
       "normalize": {
@@ -39464,6 +39936,7 @@
           0.87224996
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39505,6 +39978,7 @@
           1.24725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39550,6 +40024,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39579,9 +40054,10 @@
         "staircase",
         "corner",
         "inner",
-        "inside"
+        "inside",
+        "blue"
       ],
-      "description": "Stairs for an inside corner: five grass-topped grey stone steps rising 3 m between two solid walls",
+      "description": "Stairs for an inside corner: five grass-topped blue-grey stone steps rising 3 m between two solid walls",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_stepsCornerInner_stone.glb",
       "location": "core",
       "normalize": {
@@ -39594,6 +40070,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39639,6 +40116,7 @@
           -0.07500005
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.15,
         3.0,
@@ -39668,9 +40146,10 @@
         "staircase",
         "corner",
         "outer",
-        "curved"
+        "curved",
+        "blue"
       ],
-      "description": "Stairs round an outside corner: five curved grass-topped grey stone steps rising 3 m, 3.15 m wide",
+      "description": "Stairs round an outside corner: five curved grass-topped blue-grey stone steps rising 3 m, 3.15 m wide",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_stepsCorner_stone.glb",
       "location": "core",
       "normalize": {
@@ -39683,6 +40162,7 @@
           -0.07500005
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.15,
         3.0,
@@ -39726,6 +40206,7 @@
           -0.07500005
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39753,9 +40234,10 @@
         "steps",
         "stairs",
         "staircase",
-        "straight"
+        "straight",
+        "blue"
       ],
-      "description": "Straight stairs of five grass-topped grey stone steps rising 3 m, 3 m wide, low at +Z and high at -Z",
+      "description": "Straight stairs of five grass-topped blue-grey stone steps rising 3 m, 3 m wide, low at +Z and high at -Z",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_steps_stone.glb",
       "location": "core",
       "normalize": {
@@ -39768,6 +40250,7 @@
           -0.07500005
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39793,9 +40276,10 @@
         "gray",
         "wall",
         "thin",
-        "plain"
+        "plain",
+        "blue"
       ],
-      "description": "Thin cliff wall of grey stone, 3 m wide and 3 m high, with a bare grey stone top and no grass",
+      "description": "Thin cliff wall of blue-grey stone, 3 m wide and 3 m high, with a bare blue-grey stone top and no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_stone.glb",
       "location": "core",
       "normalize": {
@@ -39808,6 +40292,7 @@
           1.24725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39851,6 +40336,7 @@
           -0.40275002
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.8055,
         3.0,
@@ -39878,9 +40364,10 @@
         "top",
         "diagonal",
         "wall",
-        "slanted"
+        "slanted",
+        "blue"
       ],
-      "description": "Diagonal cliff wall of grey stone running corner to corner of a tile, 3 m high, grass top, for the highest level",
+      "description": "Diagonal cliff wall of blue-grey stone running corner to corner of a tile, 3 m high, grass top, for the highest level",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_topDiagonal_stone.glb",
       "location": "core",
       "normalize": {
@@ -39893,6 +40380,7 @@
           -0.40275002
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.8055,
         3.0,
@@ -39935,6 +40423,7 @@
           1.09725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -39961,9 +40450,10 @@
         "grass",
         "top",
         "wall",
-        "upper"
+        "upper",
+        "blue"
       ],
-      "description": "Cliff wall of grey stone with a grass top, 3 m wide and high and 0.8 m thick, for the highest level",
+      "description": "Cliff wall of blue-grey stone with a grass top, 3 m wide and high and 0.8 m thick, for the highest level",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_top_stone.glb",
       "location": "core",
       "normalize": {
@@ -39976,6 +40466,7 @@
           1.09725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -40005,7 +40496,7 @@
         "wall",
         "river"
       ],
-      "description": "Cliff wall of earth with a pale blue waterfall in a recessed channel about 1.5 m wide, bare top with no grass",
+      "description": "Cliff wall of earth with a light blue waterfall in a recessed channel about 1.5 m wide, bare top with no grass",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_waterfall_rock.glb",
       "location": "core",
       "normalize": {
@@ -40018,6 +40509,7 @@
           1.24725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -40043,9 +40535,10 @@
         "gray",
         "waterfall",
         "wall",
-        "channel"
+        "channel",
+        "blue"
       ],
-      "description": "Cliff wall of grey stone with a recessed 1.5 m channel for a waterfall; no water is visible",
+      "description": "Cliff wall of blue-grey stone with a recessed 1.5 m channel for a waterfall; no water is visible",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_waterfall_stone.glb",
       "location": "core",
       "normalize": {
@@ -40058,6 +40551,7 @@
           1.24725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -40090,7 +40584,7 @@
         "upper",
         "river"
       ],
-      "description": "Cliff wall with grass corners and a pale blue waterfall in the middle gap between earth sides, 0.8 m thick",
+      "description": "Cliff wall with grass corners and a light blue waterfall in the middle gap between earth sides, 0.8 m thick",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_waterfallTop_rock.glb",
       "location": "core",
       "normalize": {
@@ -40103,6 +40597,7 @@
           1.09725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -40132,9 +40627,10 @@
         "top",
         "wall",
         "upper",
-        "river"
+        "river",
+        "blue"
       ],
-      "description": "Cliff wall with grass corners and a pale blue waterfall in the middle gap between grey stone sides, 0.8 m thick",
+      "description": "Cliff wall with grass corners and a light blue waterfall in the middle gap between blue-grey stone sides, 0.8 m thick",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_waterfallTop_stone.glb",
       "location": "core",
       "normalize": {
@@ -40147,6 +40643,7 @@
           1.09725
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         3.0,
@@ -40187,6 +40684,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.0,
@@ -40229,6 +40727,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40272,6 +40771,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40314,6 +40814,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40356,6 +40857,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40399,6 +40901,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40442,6 +40945,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40485,6 +40989,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40526,6 +41031,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.0,
@@ -40568,6 +41074,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40611,6 +41118,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40654,6 +41162,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40697,6 +41206,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40737,6 +41247,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40780,6 +41291,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40808,7 +41320,7 @@
         "curve",
         "turn"
       ],
-      "description": "River bend: a sunken channel of pale blue water, about 1.3 m wide, turns from the -X edge to the -Z edge",
+      "description": "River bend: a sunken channel of light blue water, about 1.3 m wide, turns from the -X edge to the -Z edge",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverBend.glb",
       "location": "core",
       "normalize": {
@@ -40821,6 +41333,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40863,6 +41376,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40891,7 +41405,7 @@
         "wide",
         "bank"
       ],
-      "description": "River corner: a wide sunken pool of pale blue water open to -X and -Z, banks on the +X and +Z sides",
+      "description": "River corner: a wide sunken pool of light blue water open to -X and -Z, banks on the +X and +Z sides",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverCorner.glb",
       "location": "core",
       "normalize": {
@@ -40904,6 +41418,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40945,6 +41460,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -40987,6 +41503,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41029,6 +41546,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41071,6 +41589,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41098,7 +41617,7 @@
         "flat",
         "plain"
       ],
-      "description": "Flat tile of pale blue water with no thickness and no banks, for wide rivers and lakes",
+      "description": "Flat tile of light blue water with no thickness and no banks, for wide rivers and lakes",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverOpen.glb",
       "location": "core",
       "normalize": {
@@ -41111,6 +41630,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.0,
@@ -41139,7 +41659,7 @@
         "straight",
         "stones"
       ],
-      "description": "Straight river along Z, open at +Z and -Z, with two small grey rocks in the water",
+      "description": "Straight river along Z, open at +Z and -Z, with two small blue-grey rocks in the water",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverRocks.glb",
       "location": "core",
       "normalize": {
@@ -41152,6 +41672,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41194,6 +41715,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41236,6 +41758,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41278,6 +41801,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41317,6 +41841,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41346,7 +41871,7 @@
         "pond",
         "ring"
       ],
-      "description": "Closed river tile: a small pond of pale blue water inside a ring of earth bank, no exits",
+      "description": "Closed river tile: a small pond of light blue water inside a ring of earth bank, no exits",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverTile.glb",
       "location": "core",
       "normalize": {
@@ -41359,6 +41884,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41469,9 +41995,10 @@
         "stepping",
         "walkway",
         "grey",
-        "straight"
+        "straight",
+        "blue"
       ],
-      "description": "Straight 3 m stretch of path made of six separate flat pale grey hexagonal stones",
+      "description": "Straight 3 m stretch of path made of six separate flat light blue-grey hexagonal stones",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_stone.glb",
       "location": "core",
       "normalize": {
@@ -41484,6 +42011,7 @@
           -0.030741543
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41507,9 +42035,10 @@
         "stepping",
         "circle",
         "round",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Round patch of seven flat pale grey hexagonal stones: one in the centre and six around it",
+      "description": "Round patch of seven flat light blue-grey hexagonal stones: one in the centre and six around it",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_stoneCircle.glb",
       "location": "core",
       "normalize": {
@@ -41522,6 +42051,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.7971222,
         0.15,
@@ -41545,9 +42075,10 @@
         "stepping",
         "corner",
         "bend",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Path corner made of five separate flat pale grey hexagonal stones",
+      "description": "Path corner made of five separate flat light blue-grey hexagonal stones",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_stoneCorner.glb",
       "location": "core",
       "normalize": {
@@ -41560,6 +42091,7 @@
           0.25568485
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.2148087,
         0.15,
@@ -41582,9 +42114,10 @@
         "stones",
         "stepping",
         "end",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Path end made of four separate flat pale grey hexagonal stones",
+      "description": "Path end made of four separate flat light blue-grey hexagonal stones",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_stoneEnd.glb",
       "location": "core",
       "normalize": {
@@ -41597,6 +42130,7 @@
           -0.02233392
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8547003,
         0.15,
@@ -41622,7 +42156,7 @@
         "boardwalk",
         "straight"
       ],
-      "description": "Straight 3 m stretch of path made of five separate light brown wooden planks",
+      "description": "Straight 3 m stretch of path made of five separate orange-brown wooden planks",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_wood.glb",
       "location": "core",
       "normalize": {
@@ -41635,6 +42169,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         3.0,
         0.15,
@@ -41661,7 +42196,7 @@
         "corner",
         "bend"
       ],
-      "description": "Path corner made of five light brown wooden planks fanned out around the bend",
+      "description": "Path corner made of five orange-brown wooden planks fanned out around the bend",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_woodCorner.glb",
       "location": "core",
       "normalize": {
@@ -41674,6 +42209,7 @@
           0.375
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.25,
         0.15,
@@ -41699,7 +42235,7 @@
         "boardwalk",
         "end"
       ],
-      "description": "Path end made of three light brown wooden planks",
+      "description": "Path end made of three orange-brown wooden planks",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/path_woodEnd.glb",
       "location": "core",
       "normalize": {
@@ -41712,6 +42248,7 @@
           -0.0
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         1.8445485,
         0.15,
@@ -41749,6 +42286,7 @@
           0.02412057
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.6795912,
         0.24749999,
@@ -41773,7 +42311,7 @@
         "green",
         "dirt"
       ],
-      "description": "Flat low platform with a teal-green grass top and a brown dirt edge, 2.7 m wide",
+      "description": "Flat low platform with a teal-green grass top and an orange-brown dirt edge, 2.7 m wide",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/platform_grass.glb",
       "location": "core",
       "normalize": {
@@ -41786,6 +42324,7 @@
           0.02412057
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.6795912,
         0.24749999,
@@ -41808,9 +42347,10 @@
         "rock",
         "island",
         "ground",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Flat low platform of pale grey stone with a ragged outline, 2.7 m wide",
+      "description": "Flat low platform of light blue-grey stone with a ragged outline, 2.7 m wide",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/platform_stone.glb",
       "location": "core",
       "normalize": {
@@ -41823,6 +42363,7 @@
           0.02412057
         ]
       },
+      "base_color_encoding": "srgb",
       "dimensions_m": [
         2.6795912,
         0.24749999,

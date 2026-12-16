@@ -11,7 +11,7 @@ use vektoris_core::glam::Vec3;
 use vektoris_core::id::ObjectId;
 
 use crate::gltf_import::{
-    ColorEncoding, ImportError, ImportedModel, decode_uri, import_gltf, validate_uri,
+    ColorEncoding, ImportError, ImportedModel, decode_uri, import_gltf_encoded, validate_uri,
 };
 use crate::ingest::{normalize_relative, slash_path};
 use crate::normalize::Normalization;
@@ -185,10 +185,12 @@ impl Catalog {
             .get(id)
             .ok_or_else(|| CatalogError::UnknownId(id.to_string()))?;
         let path = self.entry_path(entry);
-        let model = import_gltf(&path).map_err(|source| CatalogError::Import {
-            id: entry.id.clone(),
-            path,
-            source,
+        let model = import_gltf_encoded(&path, entry.base_color_encoding).map_err(|source| {
+            CatalogError::Import {
+                id: entry.id.clone(),
+                path,
+                source,
+            }
         })?;
         entry
             .normalize
@@ -380,7 +382,7 @@ impl Catalog {
 
         self.verify_dependencies(entry, &path, &mut push);
 
-        let model = match import_gltf(&path) {
+        let model = match import_gltf_encoded(&path, entry.base_color_encoding) {
             Ok(m) => m,
             Err(source) => {
                 push(

@@ -12,6 +12,7 @@
     "up": "+y",
     "forward": "-z"
   },
+  "base_color_encoding": "srgb",
   "files": [
     {
       "path": "Models/GLTF format/bed.glb",
@@ -53,7 +54,7 @@
         "rail",
         "section"
       ],
-      "description": "Middle section of a pale grey stone bridge: flat deck with a low rail on each side and no end posts"
+      "description": "Middle section of a light blue-grey stone bridge: flat deck with a low rail on each side and no end posts"
     },
     {
       "path": "Models/GLTF format/bridge_center_stoneRound.glb",
@@ -83,7 +84,7 @@
         "rail",
         "section"
       ],
-      "description": "Middle section of a wooden bridge: pale deck with a light brown wooden rail on each side and no end posts"
+      "description": "Middle section of a wooden bridge: light blue deck with an orange-brown wooden rail on each side and no end posts"
     },
     {
       "path": "Models/GLTF format/bridge_center_woodRound.glb",
@@ -99,7 +100,7 @@
         "section",
         "thin"
       ],
-      "description": "Middle section of a wooden bridge, thinner, with a grey-blue inset panel in the pale deck and no posts"
+      "description": "Middle section of a wooden bridge, thinner, with a grey-blue inset panel in the light blue deck and no posts"
     },
     {
       "path": "Models/GLTF format/bridge_side_stone.glb",
@@ -145,7 +146,7 @@
         "rail",
         "post"
       ],
-      "description": "End section of a wooden bridge: deck with light brown rails and a post at each corner of one end"
+      "description": "End section of a wooden bridge: deck with orange-brown rails and a post at each corner of one end"
     },
     {
       "path": "Models/GLTF format/bridge_side_woodRound.glb",
@@ -176,7 +177,7 @@
         "post",
         "footbridge"
       ],
-      "description": "Complete pale grey stone bridge, 3.1 m square, with a post at each of the four corners and a flat underside"
+      "description": "Complete light blue-grey stone bridge, 3.1 m square, with a post at each of the four corners and a flat underside"
     },
     {
       "path": "Models/GLTF format/bridge_stoneNarrow.glb",
@@ -237,7 +238,7 @@
         "post",
         "footbridge"
       ],
-      "description": "Complete wooden bridge, 3.1 m square, with light brown rails, four corner posts and a flat underside"
+      "description": "Complete wooden bridge, 3.1 m square, with orange-brown rails, four corner posts and a flat underside"
     },
     {
       "path": "Models/GLTF format/bridge_woodNarrow.glb",
@@ -325,9 +326,10 @@
         "ring",
         "bricks",
         "stone",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Campfire ring of eight pale grey stone bricks laid in an octagon around an empty centre"
+      "description": "Campfire ring of eight light blue-grey stone bricks laid in an octagon around an empty centre"
     },
     {
       "path": "Models/GLTF format/campfire_logs.glb",
@@ -341,7 +343,7 @@
         "firewood",
         "pile"
       ],
-      "description": "Campfire of eight short light brown logs laid in a star, crossing in the middle"
+      "description": "Campfire of eight short orange-brown logs laid in a star, crossing in the middle"
     },
     {
       "path": "Models/GLTF format/campfire_planks.glb",
@@ -354,7 +356,7 @@
         "wooden",
         "pile"
       ],
-      "description": "Campfire of eight flat light brown planks laid like the spokes of a star"
+      "description": "Campfire of eight flat orange-brown planks laid like the spokes of a star"
     },
     {
       "path": "Models/GLTF format/campfire_stones.glb",
@@ -366,9 +368,10 @@
         "ring",
         "stones",
         "rocks",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Campfire ring of many irregular pale grey stones around an empty centre"
+      "description": "Campfire ring of many irregular light blue-grey stones around an empty centre"
     },
     {
       "path": "Models/GLTF format/canoe.glb",
@@ -380,7 +383,7 @@
         "wood",
         "watercraft"
       ],
-      "description": "Light brown wooden canoe, 3.45 m long, with pointed ends, an orange-tan floor and one thwart"
+      "description": "Orange-brown wooden canoe, 3.45 m long, with pointed ends, an orange floor and one thwart"
     },
     {
       "path": "Models/GLTF format/canoe_paddle.glb",
@@ -392,7 +395,7 @@
         "wooden",
         "wood"
       ],
-      "description": "Wooden canoe paddle with a long light brown shaft and a single wide blade"
+      "description": "Wooden canoe paddle with a long orange shaft and a single wide blade"
     },
     {
       "path": "Models/GLTF format/crop_carrot.glb",
@@ -559,7 +562,7 @@
         "farm",
         "brown"
       ],
-      "description": "Two parallel raised strips of brown soil for planting, 3 m long"
+      "description": "Two parallel raised strips of orange-brown soil for planting, 3 m long"
     },
     {
       "path": "Models/GLTF format/crops_dirtDoubleRowCorner.glb",
@@ -576,7 +579,7 @@
         "farm",
         "brown"
       ],
-      "description": "Corner of a double soil row: two curved strips of brown soil turning 90 degrees"
+      "description": "Corner of a double soil row: two curved strips of orange-brown soil turning 90 degrees"
     },
     {
       "path": "Models/GLTF format/crops_dirtDoubleRowEnd.glb",
@@ -592,7 +595,7 @@
         "farm",
         "brown"
       ],
-      "description": "End piece of a double soil row: two short strips of brown soil, 1.8 m long"
+      "description": "End piece of a double soil row: two short strips of orange-brown soil, 1.8 m long"
     },
     {
       "path": "Models/GLTF format/crops_dirtRow.glb",
@@ -607,7 +610,7 @@
         "farm",
         "brown"
       ],
-      "description": "One raised strip of brown soil for planting, 3 m long"
+      "description": "One raised strip of orange-brown soil for planting, 3 m long"
     },
     {
       "path": "Models/GLTF format/crops_dirtRowCorner.glb",
@@ -624,7 +627,7 @@
         "farm",
         "brown"
       ],
-      "description": "Corner of a single soil row: one strip of brown soil turning 90 degrees"
+      "description": "Corner of a single soil row: one strip of orange-brown soil turning 90 degrees"
     },
     {
       "path": "Models/GLTF format/crops_dirtRowEnd.glb",
@@ -640,7 +643,7 @@
         "farm",
         "brown"
       ],
-      "description": "End piece of a single soil row: a short strip of brown soil, 1.8 m long"
+      "description": "End piece of a single soil row: a short strip of orange-brown soil, 1.8 m long"
     },
     {
       "path": "Models/GLTF format/crops_dirtSingle.glb",
@@ -655,7 +658,7 @@
         "farm",
         "brown"
       ],
-      "description": "Single round mound of brown soil with a flat top, a spot for one plant"
+      "description": "Single round mound of orange-brown soil with a flat top, a spot for one plant"
     },
     {
       "path": "Models/GLTF format/crops_leafsStageA.glb",
@@ -716,9 +719,10 @@
         "cream",
         "farm",
         "field",
-        "harvest"
+        "harvest",
+        "tan"
       ],
-      "description": "Ripe wheat, stage B: a patch of tall pale cream stalks with pointed ears"
+      "description": "Ripe wheat, stage B: a patch of tall light tan stalks with pointed ears"
     },
     {
       "path": "Models/GLTF format/fence_bend.glb",
@@ -927,7 +931,6 @@
       "tags": [
         "flower",
         "red",
-        "pink",
         "plant",
         "bloom",
         "garden",
@@ -941,7 +944,6 @@
       "tags": [
         "flower",
         "red",
-        "pink",
         "plant",
         "bloom",
         "garden",
@@ -955,7 +957,6 @@
       "tags": [
         "flower",
         "red",
-        "pink",
         "plant",
         "bloom",
         "garden",
@@ -973,9 +974,10 @@
         "plant",
         "bloom",
         "garden",
-        "tulip"
+        "tulip",
+        "orange"
       ],
-      "description": "Yellow tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves"
+      "description": "Orange-yellow tulip-like flower: a tall cup-shaped bloom on a stem with teal-green leaves"
     },
     {
       "path": "Models/GLTF format/flower_yellowB.glb",
@@ -987,9 +989,10 @@
         "plant",
         "bloom",
         "garden",
-        "wide"
+        "wide",
+        "orange"
       ],
-      "description": "Yellow flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves"
+      "description": "Orange-yellow flower with a wide flat-topped bloom shaped like a rounded triangle, on a stem with leaves"
     },
     {
       "path": "Models/GLTF format/flower_yellowC.glb",
@@ -1001,9 +1004,10 @@
         "plant",
         "bloom",
         "garden",
-        "bowl"
+        "bowl",
+        "orange"
       ],
-      "description": "Yellow flower with an open bowl-shaped bloom and a white centre, on a stem with leaves"
+      "description": "Orange-yellow flower with an open bowl-shaped bloom and a white centre, on a stem with leaves"
     },
     {
       "path": "Models/GLTF format/grass.glb",
@@ -1252,9 +1256,10 @@
         "stepping",
         "walkway",
         "grey",
-        "straight"
+        "straight",
+        "blue"
       ],
-      "description": "Straight 3 m stretch of path made of six separate flat pale grey hexagonal stones"
+      "description": "Straight 3 m stretch of path made of six separate flat light blue-grey hexagonal stones"
     },
     {
       "path": "Models/GLTF format/path_stoneCircle.glb",
@@ -1266,9 +1271,10 @@
         "stepping",
         "circle",
         "round",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Round patch of seven flat pale grey hexagonal stones: one in the centre and six around it"
+      "description": "Round patch of seven flat light blue-grey hexagonal stones: one in the centre and six around it"
     },
     {
       "path": "Models/GLTF format/path_stoneCorner.glb",
@@ -1280,9 +1286,10 @@
         "stepping",
         "corner",
         "bend",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Path corner made of five separate flat pale grey hexagonal stones"
+      "description": "Path corner made of five separate flat light blue-grey hexagonal stones"
     },
     {
       "path": "Models/GLTF format/path_stoneEnd.glb",
@@ -1293,9 +1300,10 @@
         "stones",
         "stepping",
         "end",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Path end made of four separate flat pale grey hexagonal stones"
+      "description": "Path end made of four separate flat light blue-grey hexagonal stones"
     },
     {
       "path": "Models/GLTF format/path_wood.glb",
@@ -1309,7 +1317,7 @@
         "boardwalk",
         "straight"
       ],
-      "description": "Straight 3 m stretch of path made of five separate light brown wooden planks"
+      "description": "Straight 3 m stretch of path made of five separate orange-brown wooden planks"
     },
     {
       "path": "Models/GLTF format/path_woodCorner.glb",
@@ -1324,7 +1332,7 @@
         "corner",
         "bend"
       ],
-      "description": "Path corner made of five light brown wooden planks fanned out around the bend"
+      "description": "Path corner made of five orange-brown wooden planks fanned out around the bend"
     },
     {
       "path": "Models/GLTF format/path_woodEnd.glb",
@@ -1338,7 +1346,7 @@
         "boardwalk",
         "end"
       ],
-      "description": "Path end made of three light brown wooden planks"
+      "description": "Path end made of three orange-brown wooden planks"
     },
     {
       "path": "Models/GLTF format/plant_bush.glb",
@@ -1470,7 +1478,7 @@
         "green",
         "dirt"
       ],
-      "description": "Flat low platform with a teal-green grass top and a brown dirt edge, 2.7 m wide"
+      "description": "Flat low platform with a teal-green grass top and an orange-brown dirt edge, 2.7 m wide"
     },
     {
       "path": "Models/GLTF format/platform_stone.glb",
@@ -1481,9 +1489,10 @@
         "rock",
         "island",
         "ground",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Flat low platform of pale grey stone with a ragged outline, 2.7 m wide"
+      "description": "Flat low platform of light blue-grey stone with a ragged outline, 2.7 m wide"
     },
     {
       "path": "Models/GLTF format/pot_large.glb",
@@ -1535,9 +1544,10 @@
         "pedestal",
         "stone",
         "cube",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Cube-shaped pale grey stone block, 1.2 m, with a recessed square panel on its sides and a square recess on top"
+      "description": "Cube-shaped light blue-grey stone block, 1.2 m, with a recessed square panel on its sides and a square recess on top"
     },
     {
       "path": "Models/GLTF format/statue_column.glb",
@@ -1548,9 +1558,10 @@
         "pillar",
         "stone",
         "grey",
-        "plinth"
+        "plinth",
+        "blue"
       ],
-      "description": "Tall pale grey stone column on a square plinth, with a recessed panel on the shaft and a wider top"
+      "description": "Tall light blue-grey stone column on a square plinth, with a recessed panel on the shaft and a wider top"
     },
     {
       "path": "Models/GLTF format/statue_columnDamaged.glb",
@@ -1562,7 +1573,8 @@
         "stone",
         "grey",
         "broken",
-        "ruin"
+        "ruin",
+        "blue"
       ],
       "description": "Broken stone column: a square plinth with a short shaft stub and four tall jagged corner shards"
     },
@@ -1575,7 +1587,8 @@
         "face",
         "stone",
         "grey",
-        "moai"
+        "moai",
+        "blue"
       ],
       "description": "Stone head statue: a tall tapering slab with a brow, a nose and a ring at each side"
     },
@@ -1587,9 +1600,10 @@
         "obelisk",
         "monument",
         "stone",
-        "grey"
+        "grey",
+        "blue"
       ],
-      "description": "Tall pale grey stone obelisk with a pointed tip on a stepped base"
+      "description": "Tall light blue-grey stone obelisk with a pointed tip on a stepped base"
     },
     {
       "path": "Models/GLTF format/statue_ring.glb",
@@ -1600,7 +1614,8 @@
         "hoop",
         "stone",
         "grey",
-        "monument"
+        "monument",
+        "blue"
       ],
       "description": "Stone ring: an upright six-sided hoop on a square plinth"
     },
@@ -1817,9 +1832,9 @@
         "forest",
         "dark",
         "brown",
-        "pink"
+        "terracotta"
       ],
-      "description": "Tall cone-shaped tree, 4.3 m, dusty pink-brown crown and trunk"
+      "description": "Tall cone-shaped tree, 4.3 m, terracotta-brown crown and trunk"
     },
     {
       "path": "Models/GLTF format/tree_cone_fall.glb",
@@ -1832,7 +1847,7 @@
         "fall",
         "orange"
       ],
-      "description": "Tall cone-shaped tree, 4.3 m, tan-orange autumn crown on a cream trunk"
+      "description": "Tall cone-shaped tree, 4.3 m, orange autumn crown on a cream trunk"
     },
     {
       "path": "Models/GLTF format/tree_default.glb",
@@ -1906,7 +1921,7 @@
         "fall",
         "orange"
       ],
-      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, tan-orange autumn crown on a cream trunk"
+      "description": "Tree with a branching trunk, a big boxy crown and smaller boxy crowns, 4 m, orange autumn crown on a cream trunk"
     },
     {
       "path": "Models/GLTF format/tree_fat.glb",
@@ -1943,7 +1958,7 @@
         "fall",
         "orange"
       ],
-      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, tan-orange autumn crown on a cream trunk"
+      "description": "Fat egg-shaped tree with a very short trunk, 3.5 m, orange autumn crown on a cream trunk"
     },
     {
       "path": "Models/GLTF format/tree_oak.glb",
@@ -1980,7 +1995,7 @@
         "fall",
         "orange"
       ],
-      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, tan-orange autumn crown on a cream trunk"
+      "description": "Oak with a rounded boxy crown and root flares at the base, 3.7 m, orange autumn crown on a cream trunk"
     },
     {
       "path": "Models/GLTF format/tree_palm.glb",
@@ -2456,7 +2471,7 @@
         "fall",
         "orange"
       ],
-      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, tan-orange autumn crown on a cream trunk"
+      "description": "Tree with a flat-topped crown and two smaller crowns lower down, 3.75 m, orange autumn crown on a cream trunk"
     },
     {
       "path": "Models/GLTF format/tree_simple.glb",
@@ -2493,7 +2508,7 @@
         "fall",
         "orange"
       ],
-      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, tan-orange autumn crown on a cream trunk"
+      "description": "Slender tree with an oval crown on a long trunk, 4.6 m, orange autumn crown on a cream trunk"
     },
     {
       "path": "Models/GLTF format/tree_small.glb",
@@ -2515,9 +2530,9 @@
         "forest",
         "dark",
         "brown",
-        "pink"
+        "terracotta"
       ],
-      "description": "Small oval-crowned tree on a short trunk, 3.3 m, dusty pink-brown crown and trunk"
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, terracotta-brown crown and trunk"
     },
     {
       "path": "Models/GLTF format/tree_small_fall.glb",
@@ -2530,7 +2545,7 @@
         "fall",
         "orange"
       ],
-      "description": "Small oval-crowned tree on a short trunk, 3.3 m, tan-orange autumn crown on a cream trunk"
+      "description": "Small oval-crowned tree on a short trunk, 3.3 m, orange autumn crown on a cream trunk"
     },
     {
       "path": "Models/GLTF format/tree_tall.glb",
@@ -2567,7 +2582,7 @@
         "fall",
         "orange"
       ],
-      "description": "Very tall narrow tree on a short trunk, 5.1 m, tan-orange autumn crown and trunk"
+      "description": "Very tall narrow tree on a short trunk, 5.1 m, orange autumn crown and trunk"
     },
     {
       "path": "Models/GLTF format/tree_thin.glb",
@@ -2604,7 +2619,7 @@
         "fall",
         "orange"
       ],
-      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, tan-orange autumn crown on a cream trunk"
+      "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, orange autumn crown on a cream trunk"
     },
     {
       "path": "Models/GLTF format/cliff_blockCave_rock.glb",
@@ -2641,9 +2656,10 @@
         "cave",
         "arch",
         "opening",
-        "tunnel"
+        "tunnel",
+        "blue"
       ],
-      "description": "3 m block of grey stone with an arched cave opening in the +Z face and a grass top; the back is closed"
+      "description": "3 m block of blue-grey stone with an arched cave opening in the +Z face and a grass top; the back is closed"
     },
     {
       "path": "Models/GLTF format/cliff_blockDiagonal_rock.glb",
@@ -2680,9 +2696,10 @@
         "diagonal",
         "triangle",
         "half",
-        "wedge"
+        "wedge",
+        "blue"
       ],
-      "description": "Half of a 3 m grey stone block cut along the diagonal, a triangular prism with a grass top"
+      "description": "Half of a 3 m blue-grey stone block cut along the diagonal, a triangular prism with a grass top"
     },
     {
       "path": "Models/GLTF format/cliff_blockHalf_rock.glb",
@@ -2715,9 +2732,10 @@
         "grass",
         "block",
         "half",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Half-height 3 m block of grey stone, 1.5 m high, with a grass top"
+      "description": "Half-height 3 m block of blue-grey stone, 1.5 m high, with a grass top"
     },
     {
       "path": "Models/GLTF format/cliff_blockQuarter_rock.glb",
@@ -2752,9 +2770,10 @@
         "block",
         "quarter",
         "slab",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Quarter-height 3 m slab of grey stone, only 0.75 m high, with a grass top"
+      "description": "Quarter-height 3 m slab of blue-grey stone, only 0.75 m high, with a grass top"
     },
     {
       "path": "Models/GLTF format/cliff_blockSlopeHalfWalls_rock.glb",
@@ -2791,9 +2810,10 @@
         "slope",
         "ramp",
         "walls",
-        "half"
+        "half",
+        "blue"
       ],
-      "description": "Grass ramp rising 1.5 m to the back between two grey stone side walls, a half-height block"
+      "description": "Grass ramp rising 1.5 m to the back between two blue-grey stone side walls, a half-height block"
     },
     {
       "path": "Models/GLTF format/cliff_blockSlopeWalls_rock.glb",
@@ -2828,9 +2848,10 @@
         "block",
         "slope",
         "ramp",
-        "walls"
+        "walls",
+        "blue"
       ],
-      "description": "Grass ramp rising 3 m to the back between two grey stone side walls, a 3 m block"
+      "description": "Grass ramp rising 3 m to the back between two blue-grey stone side walls, a 3 m block"
     },
     {
       "path": "Models/GLTF format/cliff_blockSlope_rock.glb",
@@ -2865,9 +2886,10 @@
         "block",
         "slope",
         "ramp",
-        "hill"
+        "hill",
+        "blue"
       ],
-      "description": "Grass ramp over a 3 m block of grey stone, 3.6 m wide with ragged edges, rising to the back and with no side walls"
+      "description": "Grass ramp over a 3 m block of blue-grey stone, 3.6 m wide with ragged edges, rising to the back and with no side walls"
     },
     {
       "path": "Models/GLTF format/cliff_block_rock.glb",
@@ -2900,9 +2922,10 @@
         "grass",
         "block",
         "cube",
-        "solid"
+        "solid",
+        "blue"
       ],
-      "description": "Solid 3 m cube of grey stone with a grass top, the basic cliff block"
+      "description": "Solid 3 m cube of blue-grey stone with a grass top, the basic cliff block"
     },
     {
       "path": "Models/GLTF format/cliff_cave_rock.glb",
@@ -2937,9 +2960,10 @@
         "arch",
         "opening",
         "tunnel",
-        "wall"
+        "wall",
+        "blue"
       ],
-      "description": "Thin cliff wall of grey stone with a large arched cave opening, 3 m wide and high, bare top with no grass"
+      "description": "Thin cliff wall of blue-grey stone with a large arched cave opening, 3 m wide and high, bare top with no grass"
     },
     {
       "path": "Models/GLTF format/cliff_cornerInnerLarge_rock.glb",
@@ -2974,9 +2998,10 @@
         "inner",
         "large",
         "thick",
-        "inside"
+        "inside",
+        "blue"
       ],
-      "description": "Inner corner for the thick cliff wall: two thick grey stone walls at a right angle, 3 m high, bare top with no grass"
+      "description": "Inner corner for the thick cliff wall: two thick blue-grey stone walls at right angles, 3 m high, bare top with no grass"
     },
     {
       "path": "Models/GLTF format/cliff_cornerInnerTop_rock.glb",
@@ -3011,9 +3036,10 @@
         "corner",
         "inner",
         "top",
-        "inside"
+        "inside",
+        "blue"
       ],
-      "description": "Inner cliff corner of grey stone with a grass top, two walls at a right angle, 3 m high"
+      "description": "Inner cliff corner of blue-grey stone with a grass top, two walls at a right angle, 3 m high"
     },
     {
       "path": "Models/GLTF format/cliff_cornerInner_rock.glb",
@@ -3044,9 +3070,10 @@
         "gray",
         "corner",
         "inner",
-        "inside"
+        "inside",
+        "blue"
       ],
-      "description": "Inner cliff corner of grey stone, two thin walls at a right angle, 3 m high, bare top with no grass"
+      "description": "Inner cliff corner of blue-grey stone, two thin walls at a right angle, 3 m high, bare top with no grass"
     },
     {
       "path": "Models/GLTF format/cliff_cornerLarge_rock.glb",
@@ -3081,9 +3108,10 @@
         "outer",
         "large",
         "thick",
-        "post"
+        "post",
+        "blue"
       ],
-      "description": "Outer corner post for the thick cliff wall, 1.3 m square and 3 m high, of grey stone, bare top with no grass"
+      "description": "Outer corner post for the thick cliff wall, 1.3 m square and 3 m high, of blue-grey stone, bare top with no grass"
     },
     {
       "path": "Models/GLTF format/cliff_cornerTop_rock.glb",
@@ -3118,9 +3146,10 @@
         "corner",
         "outer",
         "top",
-        "post"
+        "post",
+        "blue"
       ],
-      "description": "Outer cliff corner post of grey stone with a grass top, 0.8 m square and 3 m high"
+      "description": "Outer cliff corner post of blue-grey stone with a grass top, 0.8 m square and 3 m high"
     },
     {
       "path": "Models/GLTF format/cliff_corner_rock.glb",
@@ -3153,9 +3182,10 @@
         "corner",
         "outer",
         "post",
-        "thin"
+        "thin",
+        "blue"
       ],
-      "description": "Thin outer cliff corner post of grey stone, 0.5 m square and 3 m high, bare top with no grass"
+      "description": "Thin outer cliff corner post of blue-grey stone, 0.5 m square and 3 m high, bare top with no grass"
     },
     {
       "path": "Models/GLTF format/cliff_diagonal_rock.glb",
@@ -3188,9 +3218,10 @@
         "diagonal",
         "wall",
         "thin",
-        "slanted"
+        "slanted",
+        "blue"
       ],
-      "description": "Thin diagonal cliff wall of grey stone running corner to corner of a 3 m tile, 3 m high, bare top with no grass"
+      "description": "Thin diagonal cliff wall of blue-grey stone running corner to corner of a 3 m tile, 3 m high, bare top with no grass"
     },
     {
       "path": "Models/GLTF format/cliff_halfCornerInner_rock.glb",
@@ -3227,9 +3258,10 @@
         "corner",
         "inner",
         "inside",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Inner corner of a half-height cliff of grey stone, 1.5 m high, with a grass top"
+      "description": "Inner corner of a half-height cliff of blue-grey stone, 1.5 m high, with a grass top"
     },
     {
       "path": "Models/GLTF format/cliff_halfCorner_rock.glb",
@@ -3266,9 +3298,10 @@
         "corner",
         "outer",
         "post",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Outer corner post of a half-height cliff of grey stone, 1.3 m square and 1.5 m high, with a grass top"
+      "description": "Outer corner post of a half-height cliff of blue-grey stone, 1.3 m square and 1.5 m high, with a grass top"
     },
     {
       "path": "Models/GLTF format/cliff_half_rock.glb",
@@ -3303,9 +3336,10 @@
         "half",
         "wall",
         "thick",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Half-height cliff wall of grey stone, 3 m wide, 1.5 m high and 1.3 m thick, with a grass top"
+      "description": "Half-height cliff wall of blue-grey stone, 3 m wide, 1.5 m high and 1.3 m thick, with a grass top"
     },
     {
       "path": "Models/GLTF format/cliff_large_rock.glb",
@@ -3336,9 +3370,10 @@
         "gray",
         "large",
         "wall",
-        "thick"
+        "thick",
+        "blue"
       ],
-      "description": "Thick cliff wall of grey stone, 3 m wide, 3 m high and 1.3 m thick, bare top with no grass"
+      "description": "Thick cliff wall of blue-grey stone, 3 m wide, 3 m high and 1.3 m thick, bare top with no grass"
     },
     {
       "path": "Models/GLTF format/cliff_rock.glb",
@@ -3394,9 +3429,10 @@
         "staircase",
         "corner",
         "inner",
-        "inside"
+        "inside",
+        "blue"
       ],
-      "description": "Stairs for an inside corner: five grass-topped grey stone steps rising 3 m between two solid walls"
+      "description": "Stairs for an inside corner: five grass-topped blue-grey stone steps rising 3 m between two solid walls"
     },
     {
       "path": "Models/GLTF format/cliff_stepsCorner_rock.glb",
@@ -3435,9 +3471,10 @@
         "staircase",
         "corner",
         "outer",
-        "curved"
+        "curved",
+        "blue"
       ],
-      "description": "Stairs round an outside corner: five curved grass-topped grey stone steps rising 3 m, 3.15 m wide"
+      "description": "Stairs round an outside corner: five curved grass-topped blue-grey stone steps rising 3 m, 3.15 m wide"
     },
     {
       "path": "Models/GLTF format/cliff_steps_rock.glb",
@@ -3472,9 +3509,10 @@
         "steps",
         "stairs",
         "staircase",
-        "straight"
+        "straight",
+        "blue"
       ],
-      "description": "Straight stairs of five grass-topped grey stone steps rising 3 m, 3 m wide, low at +Z and high at -Z"
+      "description": "Straight stairs of five grass-topped blue-grey stone steps rising 3 m, 3 m wide, low at +Z and high at -Z"
     },
     {
       "path": "Models/GLTF format/cliff_stone.glb",
@@ -3488,9 +3526,10 @@
         "gray",
         "wall",
         "thin",
-        "plain"
+        "plain",
+        "blue"
       ],
-      "description": "Thin cliff wall of grey stone, 3 m wide and 3 m high, with a bare grey stone top and no grass"
+      "description": "Thin cliff wall of blue-grey stone, 3 m wide and 3 m high, with a bare blue-grey stone top and no grass"
     },
     {
       "path": "Models/GLTF format/cliff_topDiagonal_rock.glb",
@@ -3525,9 +3564,10 @@
         "top",
         "diagonal",
         "wall",
-        "slanted"
+        "slanted",
+        "blue"
       ],
-      "description": "Diagonal cliff wall of grey stone running corner to corner of a tile, 3 m high, grass top, for the highest level"
+      "description": "Diagonal cliff wall of blue-grey stone running corner to corner of a tile, 3 m high, grass top, for the highest level"
     },
     {
       "path": "Models/GLTF format/cliff_top_rock.glb",
@@ -3560,9 +3600,10 @@
         "grass",
         "top",
         "wall",
-        "upper"
+        "upper",
+        "blue"
       ],
-      "description": "Cliff wall of grey stone with a grass top, 3 m wide and high and 0.8 m thick, for the highest level"
+      "description": "Cliff wall of blue-grey stone with a grass top, 3 m wide and high and 0.8 m thick, for the highest level"
     },
     {
       "path": "Models/GLTF format/cliff_waterfallTop_rock.glb",
@@ -3583,7 +3624,7 @@
         "upper",
         "river"
       ],
-      "description": "Cliff wall with grass corners and a pale blue waterfall in the middle gap between earth sides, 0.8 m thick"
+      "description": "Cliff wall with grass corners and a light blue waterfall in the middle gap between earth sides, 0.8 m thick"
     },
     {
       "path": "Models/GLTF format/cliff_waterfallTop_stone.glb",
@@ -3601,9 +3642,10 @@
         "top",
         "wall",
         "upper",
-        "river"
+        "river",
+        "blue"
       ],
-      "description": "Cliff wall with grass corners and a pale blue waterfall in the middle gap between grey stone sides, 0.8 m thick"
+      "description": "Cliff wall with grass corners and a light blue waterfall in the middle gap between blue-grey stone sides, 0.8 m thick"
     },
     {
       "path": "Models/GLTF format/cliff_waterfall_rock.glb",
@@ -3621,7 +3663,7 @@
         "wall",
         "river"
       ],
-      "description": "Cliff wall of earth with a pale blue waterfall in a recessed channel about 1.5 m wide, bare top with no grass"
+      "description": "Cliff wall of earth with a light blue waterfall in a recessed channel about 1.5 m wide, bare top with no grass"
     },
     {
       "path": "Models/GLTF format/cliff_waterfall_stone.glb",
@@ -3635,9 +3677,10 @@
         "gray",
         "waterfall",
         "wall",
-        "channel"
+        "channel",
+        "blue"
       ],
-      "description": "Cliff wall of grey stone with a recessed 1.5 m channel for a waterfall; no water is visible"
+      "description": "Cliff wall of blue-grey stone with a recessed 1.5 m channel for a waterfall; no water is visible"
     },
     {
       "path": "Models/GLTF format/ground_grass.glb",
@@ -3927,7 +3970,7 @@
         "curve",
         "turn"
       ],
-      "description": "River bend: a sunken channel of pale blue water, about 1.3 m wide, turns from the -X edge to the -Z edge"
+      "description": "River bend: a sunken channel of light blue water, about 1.3 m wide, turns from the -X edge to the -Z edge"
     },
     {
       "path": "Models/GLTF format/ground_riverBendBank.glb",
@@ -3962,7 +4005,7 @@
         "wide",
         "bank"
       ],
-      "description": "River corner: a wide sunken pool of pale blue water open to -X and -Z, banks on the +X and +Z sides"
+      "description": "River corner: a wide sunken pool of light blue water open to -X and -Z, banks on the +X and +Z sides"
     },
     {
       "path": "Models/GLTF format/ground_riverCornerSmall.glb",
@@ -4049,7 +4092,7 @@
         "flat",
         "plain"
       ],
-      "description": "Flat tile of pale blue water with no thickness and no banks, for wide rivers and lakes"
+      "description": "Flat tile of light blue water with no thickness and no banks, for wide rivers and lakes"
     },
     {
       "path": "Models/GLTF format/ground_riverRocks.glb",
@@ -4066,7 +4109,7 @@
         "straight",
         "stones"
       ],
-      "description": "Straight river along Z, open at +Z and -Z, with two small grey rocks in the water"
+      "description": "Straight river along Z, open at +Z and -Z, with two small blue-grey rocks in the water"
     },
     {
       "path": "Models/GLTF format/ground_riverSide.glb",
@@ -4153,7 +4196,7 @@
         "pond",
         "ring"
       ],
-      "description": "Closed river tile: a small pond of pale blue water inside a ring of earth bank, no exits"
+      "description": "Closed river tile: a small pond of light blue water inside a ring of earth bank, no exits"
     },
     {
       "path": "Models/GLTF format/rock_largeA.glb",
@@ -4640,9 +4683,10 @@
         "gray",
         "large",
         "low",
-        "elongated"
+        "elongated",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: low elongated lump, wedge-shaped in plan, 2.4 x 3.0 m, 0.8 m high"
+      "description": "Large blue-grey stone rock, no grass: low elongated lump, wedge-shaped in plan, 2.4 x 3.0 m, 0.8 m high"
     },
     {
       "path": "Models/GLTF format/stone_largeB.glb",
@@ -4655,9 +4699,10 @@
         "gray",
         "large",
         "tall",
-        "blocky"
+        "blocky",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: same plan as variant A but taller, steep flat sides, 2.3 x 3.0 m, 1.3 m high"
+      "description": "Large blue-grey stone rock, no grass: same plan as variant A but taller, steep flat sides, 2.3 x 3.0 m, 1.3 m high"
     },
     {
       "path": "Models/GLTF format/stone_largeC.glb",
@@ -4671,9 +4716,10 @@
         "large",
         "wide",
         "flat",
-        "notch"
+        "notch",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high"
+      "description": "Large blue-grey stone rock, no grass: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high"
     },
     {
       "path": "Models/GLTF format/stone_largeD.glb",
@@ -4687,9 +4733,10 @@
         "large",
         "tall",
         "mound",
-        "notch"
+        "notch",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high"
+      "description": "Large blue-grey stone rock, no grass: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high"
     },
     {
       "path": "Models/GLTF format/stone_largeE.glb",
@@ -4703,9 +4750,10 @@
         "large",
         "wide",
         "flat",
-        "slab"
+        "slab",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high"
+      "description": "Large blue-grey stone rock, no grass: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high"
     },
     {
       "path": "Models/GLTF format/stone_largeF.glb",
@@ -4719,9 +4767,10 @@
         "large",
         "wide",
         "mound",
-        "faceted"
+        "faceted",
+        "blue"
       ],
-      "description": "Large grey stone rock, no grass: wide faceted mound with steep sides and a flat top, 3.3 x 2.7 m, 1.4 m high"
+      "description": "Large blue-grey stone rock, no grass: wide faceted mound with steep sides and a flat top, 3.3 x 2.7 m, 1.4 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallA.glb",
@@ -4734,9 +4783,10 @@
         "gray",
         "small",
         "tapered",
-        "pentagon"
+        "pentagon",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: tapered five-sided block with a narrow flat top, 1.1 x 1.1 m, 0.6 m high"
+      "description": "Small blue-grey stone rock, no grass: tapered five-sided block with a narrow flat top, 1.1 x 1.1 m, 0.6 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallB.glb",
@@ -4749,9 +4799,10 @@
         "gray",
         "small",
         "tapered",
-        "lopsided"
+        "lopsided",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: tapered lopsided block with a narrow top, 1.1 x 1.1 m, 0.5 m high"
+      "description": "Small blue-grey stone rock, no grass: tapered lopsided block with a narrow top, 1.1 x 1.1 m, 0.5 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallC.glb",
@@ -4765,9 +4816,10 @@
         "small",
         "squat",
         "low",
-        "pyramid"
+        "pyramid",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: very squat tapered pyramid with a tiny top, 1.1 x 1.1 m, 0.4 m high"
+      "description": "Small blue-grey stone rock, no grass: very squat tapered pyramid with a tiny top, 1.1 x 1.1 m, 0.4 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallD.glb",
@@ -4780,9 +4832,10 @@
         "gray",
         "small",
         "hexagon",
-        "blocky"
+        "blocky",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high"
+      "description": "Small blue-grey stone rock, no grass: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallE.glb",
@@ -4795,9 +4848,10 @@
         "gray",
         "small",
         "tower",
-        "tiered"
+        "tiered",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high"
+      "description": "Small blue-grey rock, no grass: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallF.glb",
@@ -4810,9 +4864,10 @@
         "gray",
         "small",
         "tower",
-        "tiered"
+        "tiered",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high"
+      "description": "Small blue-grey rock, no grass: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallFlatA.glb",
@@ -4826,9 +4881,10 @@
         "small",
         "flat",
         "slab",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high"
+      "description": "Small blue-grey stone rock, no grass: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallFlatB.glb",
@@ -4842,9 +4898,10 @@
         "small",
         "flat",
         "slab",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high"
+      "description": "Small blue-grey stone rock, no grass: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallFlatC.glb",
@@ -4858,9 +4915,10 @@
         "small",
         "flat",
         "slab",
-        "low"
+        "low",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: flat irregular slab with a notched corner, 1.4 x 1.1 m, 0.2 m high"
+      "description": "Small blue-grey stone rock, no grass: flat irregular slab with a notched corner, 1.4 x 1.1 m, 0.2 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallG.glb",
@@ -4874,9 +4932,10 @@
         "small",
         "wide",
         "hexagon",
-        "drum"
+        "drum",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: wide flat hexagonal drum with a hexagonal top, 1.8 x 2.1 m, 0.7 m high"
+      "description": "Small blue-grey stone rock, no grass: wide flat hexagonal drum with a hexagonal top, 1.8 x 2.1 m, 0.7 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallH.glb",
@@ -4890,9 +4949,10 @@
         "small",
         "round",
         "ball",
-        "faceted"
+        "faceted",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high"
+      "description": "Small blue-grey stone rock, no grass: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallI.glb",
@@ -4906,9 +4966,10 @@
         "small",
         "round",
         "faceted",
-        "hexagon"
+        "hexagon",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high"
+      "description": "Small blue-grey stone rock, no grass: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallTopA.glb",
@@ -4922,9 +4983,10 @@
         "small",
         "tiered",
         "knob",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: pentagonal stepped rock with a small knob on top, 1.5 x 1.5 m, 0.7 m high"
+      "description": "Small blue-grey stone rock, no grass: pentagonal stepped rock with a small knob on top, 1.5 x 1.5 m, 0.7 m high"
     },
     {
       "path": "Models/GLTF format/stone_smallTopB.glb",
@@ -4939,9 +5001,10 @@
         "wide",
         "tiered",
         "knob",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Small grey stone rock, no grass: wide stepped rock with a knob on top and a tiny bump, 1.9 x 1.9 m, 0.8 m high"
+      "description": "Small blue-grey stone rock, no grass: wide stepped rock with a knob on top and a tiny bump, 1.9 x 1.9 m, 0.8 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallA.glb",
@@ -4955,9 +5018,10 @@
         "tall",
         "tower",
         "stack",
-        "cluster"
+        "cluster",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: tall tower with lower blocks and ledges around it, 2.9 x 2.0 m, 3.0 m high"
+      "description": "Tall blue-grey stone rock, no grass: tall tower with lower blocks and ledges around it, 2.9 x 2.0 m, 3.0 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallB.glb",
@@ -4971,9 +5035,10 @@
         "tall",
         "tower",
         "stack",
-        "cluster"
+        "cluster",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: tall tower rising from a cluster of lower blocks, 2.3 x 2.3 m, 2.7 m high"
+      "description": "Tall blue-grey stone rock, no grass: tall tower rising from a cluster of lower blocks, 2.3 x 2.3 m, 2.7 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallC.glb",
@@ -4987,9 +5052,10 @@
         "tall",
         "pillar",
         "slab",
-        "ledge"
+        "ledge",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high"
+      "description": "Tall blue-grey stone rock, no grass: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallD.glb",
@@ -5002,9 +5068,10 @@
         "gray",
         "tall",
         "pillar",
-        "spire"
+        "spire",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: tall pillar with a narrower upper block, 1.3 x 1.4 m, 2.3 m high"
+      "description": "Tall blue-grey stone rock, no grass: tall pillar with a narrower upper block, 1.3 x 1.4 m, 2.3 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallE.glb",
@@ -5018,9 +5085,10 @@
         "tall",
         "pillar",
         "stump",
-        "short"
+        "short",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high"
+      "description": "Tall blue-grey stone rock, no grass: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallF.glb",
@@ -5033,9 +5101,10 @@
         "gray",
         "tall",
         "pillar",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with a lower level at 0.8 m, top at 1.7 m, mirrored, 1.3 x 1.5 m, 1.7 m high"
+      "description": "Tall blue-grey stone rock, no grass: pillar with a lower level at 0.8 m, top at 1.7 m, mirrored, 1.3 x 1.5 m, 1.7 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallG.glb",
@@ -5049,9 +5118,10 @@
         "tall",
         "pillar",
         "ledge",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with levels at 1.1, 1.6 and 2.3 m, mirrored, 1.3 x 1.5 m, 2.3 m high"
+      "description": "Tall blue-grey stone rock, no grass: pillar with levels at 1.1, 1.6 and 2.3 m, mirrored, 1.3 x 1.5 m, 2.3 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallH.glb",
@@ -5065,9 +5135,10 @@
         "tall",
         "pillar",
         "ledge",
-        "stepped"
+        "stepped",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high"
+      "description": "Tall blue-grey stone rock, no grass: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallI.glb",
@@ -5082,9 +5153,10 @@
         "pillar",
         "slim",
         "spire",
-        "ledge"
+        "ledge",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high"
+      "description": "Tall blue-grey stone rock, no grass: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high"
     },
     {
       "path": "Models/GLTF format/stone_tallJ.glb",
@@ -5099,9 +5171,10 @@
         "pillar",
         "leaning",
         "spire",
-        "ledge"
+        "ledge",
+        "blue"
       ],
-      "description": "Tall grey stone rock, no grass: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high"
+      "description": "Tall blue-grey stone rock, no grass: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high"
     }
   ]
 }

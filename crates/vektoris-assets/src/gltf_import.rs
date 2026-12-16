@@ -3,7 +3,8 @@
 //!
 //! Only the default scene (or scene 0) is imported. Each triangle primitive becomes one
 //! [`Mesh`] with the material's `baseColorFactor` RGB as linear base colour (glTF default
-//! white without a material). Vertex colours and extensions are ignored. Skins and
+//! white without a material); a pack can declare the factors sRGB-encoded
+//! ([`ColorEncoding::Srgb`]), which are then decoded to linear first. Vertex colours and extensions are ignored. Skins and
 //! animations are not imported here.
 //!
 //! # Texture colours
@@ -122,12 +123,21 @@ impl ImportedModel {
 /// primitive has no positions, a required extension is unsupported, or mesh data is
 /// invalid.
 pub fn import_gltf(path: &Path) -> Result<ImportedModel, ImportError> {
-    import_gltf_with_report(path).map(|(model, _)| model)
+    import_gltf_encoded(path, ColorEncoding::Linear)
 }
 
-/// As [`import_gltf`], also returning the texture fallbacks as data.
+/// As [`import_gltf`], reading `baseColorFactor` with the given encoding.
+pub(crate) fn import_gltf_encoded(
+    path: &Path,
+    encoding: ColorEncoding,
+) -> Result<ImportedModel, ImportError> {
+    import_gltf_with_report(path, encoding).map(|(model, _)| model)
+}
+
+/// As [`import_gltf_encoded`], also returning the texture fallbacks as data.
 pub(crate) fn import_gltf_with_report(
     path: &Path,
+    encoding: ColorEncoding,
 ) -> Result<(ImportedModel, Vec<TextureFallback>), ImportError> {
     let io_error = |e: std::io::Error| ImportError::Io {
         path: path.to_path_buf(),
@@ -163,6 +173,7 @@ pub(crate) fn import_gltf_with_report(
     let mut importer = Importer {
         buffers: &buffers,
         base,
+        encoding,
         transform_extension_used: document
             .extensions_used()
             .any(|e| e == "KHR_texture_transform"),
@@ -182,6 +193,15 @@ pub(crate) fn import_gltf_with_report(
         importer.model.roots.push(index);
     }
     Ok((importer.model, importer.fallbacks))
+}
+
+/// The sRGB transfer function, decoding a float channel value to linear.
+fn srgb_to_linear(c: f32) -> f32 {
+    if c <= 0.04045 {
+        c / 12.92
+    } else {
+        ((c + 0.055) / 1.055).powf(2.4)
+    }
 }
 
 /// Ok if `uri` is a `data:` URI or percent-decodes to valid UTF-8.
@@ -245,6 +265,8 @@ struct Importer<'a> {
     buffers: &'a [gltf::buffer::Data],
     /// Directory of the glTF file, for external images.
     base: Option<&'a Path>,
+    /// Encoding of `baseColorFactor`.
+    encoding: ColorEncoding,
     transform_extension_used: bool,
     /// Decoded images by glTF image index (decoded at most once).
     images: BTreeMap<usize, Result<gltf::image::Data, String>>,
@@ -323,7 +345,10 @@ impl Importer<'_> {
                 reader.read_normals().map(|n| n.map(Vec3::from).collect());
             let pbr = primitive.material().pbr_metallic_roughness();
             let [r, g, b, _] = pbr.base_color_factor();
-            let factor = [r, g, b];
+            let factor = match self.encoding {
+                ColorEncoding::Linear => [r, g, b],
+                ColorEncoding::Srgb => [srgb_to_linear(r), srgb_to_linear(g), srgb_to_linear(b)],
+            };
 
             let groups = match pbr.base_color_texture() {
                 Some(info) if geometry_is_valid(&positions, normals.as_deref(), &indices) => {

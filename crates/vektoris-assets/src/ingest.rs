@@ -144,8 +144,8 @@ pub fn ingest_pack(
     let mut entries = Vec::new();
     let mut report = IngestReport::default();
     for (file, rel, source) in &files {
-        let (model, fallbacks) =
-            import_gltf_with_report(source).map_err(|e| IngestError::Import {
+        let (model, fallbacks) = import_gltf_with_report(source, pack.base_color_encoding)
+            .map_err(|e| IngestError::Import {
                 path: source.clone(),
                 source: e,
             })?;
@@ -202,8 +202,7 @@ pub fn ingest_pack(
             file: format!("{pack_dir}/{}", slash_path(rel)),
             location: Location::Core,
             normalize,
-            // RED placeholder (#146): the manifest's setting is not used yet.
-            base_color_encoding: ColorEncoding::Linear,
+            base_color_encoding: pack.base_color_encoding,
             dimensions_m: bounds.size().to_array(),
             sha256: hex_sha256(&bytes),
             license: pack.license.clone(),
