@@ -1,7 +1,8 @@
 //! Scale-sanity validator (issue #31 with its amendments) at crate level.
 //!
 //! The height of an object is its catalog height times its scale. It is compared with the
-//! range of the object's class only if the catalog height itself lies in that range.
+//! range of the object's class only if the catalog height itself lies in that range and, except
+//! for characters, only if the scale is outside the usual factors 0.8 to 1.25.
 //! All expected values are hand-computed. Limits are tested with the factors 0.5 and 2,
 //! which are exact in `f32`.
 //!
@@ -337,6 +338,34 @@ fn catalog_height_at_the_class_limits_is_checked() {
     assert_eq!(door(1.899, 0.5), [FACTOR]);
     assert_eq!(door(2.6, 2.0), [SIZE, FACTOR]);
     assert_eq!(door(2.601, 2.0), [FACTOR]);
+}
+
+// ---------------------------------------------------------------------------------------
+// Second addition: usual factors give no size warning, except for characters
+// ---------------------------------------------------------------------------------------
+
+// Second addition: a chair of 1.276 m is 1.595 m tall at 1.25 (chairs: up to 1.3 m), a desk
+// of 0.807 m is 0.646 m tall at 0.8 (desks: from 0.65 m). Both factors are usual (inclusive).
+#[test]
+fn props_at_usual_factors_get_no_size_warning() {
+    let chair = |scale| codes(PROP, "furniture/chair_desk", 1.276, scale);
+    assert_eq!(chair(1.1), NOTHING);
+    assert_eq!(chair(1.25), NOTHING);
+    assert_eq!(chair(1.251), [SIZE, FACTOR]);
+
+    let desk = |scale| codes(PROP, "furniture/desk", 0.807, scale);
+    assert_eq!(desk(0.8), NOTHING);
+    assert_eq!(desk(0.799), [SIZE, FACTOR]);
+}
+
+// Second addition: characters are always checked: 1.2 m at 0.8 is 0.96 m (people: from 1 m),
+// 2.0 m at 1.25 is 2.5 m (up to 2.2 m). The kind decides: a statue is a prop.
+#[test]
+fn characters_at_usual_factors_get_the_size_warning() {
+    let character = |height_m, scale| codes(CHARACTER, "characters/teen", height_m, scale);
+    assert_eq!(character(1.2, 0.8), [SIZE]);
+    assert_eq!(character(2.0, 1.25), [SIZE]);
+    assert_eq!(codes(PROP, "props/statue_man", 1.2, 0.8), NOTHING);
 }
 
 // ---------------------------------------------------------------------------------------

@@ -83,6 +83,16 @@ fn bundled_catalog_at_scale_1_gives_no_diagnostics() {
     assert_eq!(check_whole_catalog(&catalog, 1.0), []);
 }
 
+// Second addition: nor does any entry at a usual factor, both limits included. Without that
+// rule, walls with a doorway (tagged `door`) and fire engines (tagged `car`) are "too tall".
+#[test]
+fn bundled_catalog_at_usual_factors_gives_no_diagnostics() {
+    let catalog = Catalog::bundled().expect("bundled catalog");
+    for scale in [0.8, 1.1, 1.25] {
+        assert_eq!(check_whole_catalog(&catalog, scale), [], "at {scale}");
+    }
+}
+
 // Amendment 1: at scale 3 every entry gets the hint. Ordinary furniture, doors and cars are
 // also too large. Models whose class comes from a word that does not describe them (a pillow
 // tagged `sofa`, a keyboard tagged `desk`, a log named `tree_log`, a building tagged `door`)
