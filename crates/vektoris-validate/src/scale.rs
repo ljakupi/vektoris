@@ -190,7 +190,7 @@ impl Validator for ScaleSanity {
                         vec![id.to_owned()],
                         ctx.time_range(),
                         format!(
-                            "{id}: scale {scale} is far from 1; catalog assets are already real-world size"
+                            "{id}: scale {scale} is outside the usual {MIN_FACTOR}-{MAX_FACTOR}; catalog assets are already real-world size"
                         ),
                         "catalog assets are already real-world size; use scale 1 unless you need a different size",
                     )
