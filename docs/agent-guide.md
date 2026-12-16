@@ -854,7 +854,7 @@ subjects; without it they have nothing to check.
 | `CAMERA_TOO_CLOSE` | `camera_clearance` | warning | The camera is less than 0.25 m from the nearest surface. `ground` objects do not count (low-angle shots over the ground are fine), and neither do objects the camera is inside (reported as `CAMERA_INSIDE_OBJECT`). At most one diagnostic, for the nearest object (ties: smaller ID). `details`: `distance_m`. | Move the camera at least 0.25 m away from the object. |
 | `LINE_OF_SIGHT_BLOCKED` | `line_of_sight` | error | Other objects hide a `require_in_frame` subject: the camera sees less than 0.2 of its sample points. `visible_fraction` is the share of the subject's in-frame sample points (up to 64 of its vertices) that the camera can see along a straight line; blocked points are counted only if a surface of another object lies between the camera and the point. `objects` is the subject followed by the blockers (the objects that hide at least one sample point), sorted by ID. `details`: `visible_fraction` (0..1), `samples` (number of in-frame sample points). | Move the camera or the blockers so the camera sees the subject, or raise the camera to look over them. |
 | `LINE_OF_SIGHT_PARTLY_BLOCKED` | `line_of_sight` | warning | Same check; the visible fraction is at least 0.2 but below 0.6. `objects` and `details` as for `LINE_OF_SIGHT_BLOCKED`. | Same as for `LINE_OF_SIGHT_BLOCKED`. |
-| `GROUND_FLOATING` | `ground_contact` | warning | A prop, character or primitive hovers more than 0.02 m above its support. `objects` is the object, followed by the support object if there is one (`["cup", "table"]`; `["box"]` when the support is the implicit ground). `details`: `gap_m`. | Set `position_m[1]` to the height in the fix, which names the support. The value is absolute; for tilted objects see the note below. If the object is meant to hang or be wall-mounted, ignore this warning. |
+| `GROUND_FLOATING` | `ground_contact` | warning | A prop, character or primitive hovers more than 0.02 m above its support. `objects` is the object, followed by the support object if there is one (`["cup", "table"]`; `["box"]` when the support is the implicit ground). `details`: `gap_m`. | Set `position_m[1]` to the height in the fix, which names the support. The value is absolute; for tilted objects see the note below. An object whose top touches a ceiling or the underside of something that is held up without it is not reported. If the object is mounted on a wall, ignore this warning. |
 | `GROUND_SUNK` | `ground_contact` | warning | The object's bottom is more than 0.02 m below its support. `objects` as for `GROUND_FLOATING`. `details`: `depth_m`. | Raise `position_m[1]` to the height in the fix; for tilted objects see the note below. If it names a large object and a small one inside it, the small one is usually misplaced: move it onto the large object instead of raising the large one. |
 | `OBJECTS_INTERPENETRATE` | `interpenetration` | warning or error | Two objects overlap. `objects` is the pair, sorted by ID. `details`: `depth_m`, an estimate of the overlap: roughly the smallest move along one world axis (X, Y or Z) that separates them. Overlaps up to 0.02 m are accepted. `warning` above 0.02 m up to 0.10 m (often invisible in a blockout), `error` from 0.10 m. The message names the two parts. Room walls and ceilings count; room floors and `ground` objects do not (sinking into those is `GROUND_SUNK`). | Do what the fix says: one move of one object, for example `move table by +0.40 m along Y`. The smaller object moves sideways; an object that sank into its support, or stands in a road tile, moves up (a larger object only up to 0.25 m, and only off something that carries it); nothing moves into the ground, and a room moves only if the other object is a room. The distance can be larger than `depth_m`, and is rounded up to 0.01 m. Validate again after moving; if the fix alternates between two directions, move the object sideways until it is clear. |
 | `SCALE_IMPLAUSIBLE_SIZE` | `scale` | warning | A catalog object's height (catalog height x `scale`) is outside the range of its class. `details`: `height_m`, `min_m`, `max_m`, `scale`. | Use scale 1 or pick a different asset. |
@@ -884,6 +884,10 @@ Known limits of ground contact:
   may be missed by ground contact; `OBJECTS_INTERPENETRATE` reports it. Vehicles drive on
   road lanes at `y = 0.06`; at `y = 0` a car gets a warning of 0.06 m.
 - A floating object with something low under it may be missed. Check by eye.
+- An object that hangs from something that itself counts as floating (a lamp under a
+  wall-mounted cabinet) is still reported as floating.
+- A thin object sunk into a single-sheet top (`furniture/table_glass`) may get no ground
+  advice or misleading advice; `OBJECTS_INTERPENETRATE` reports it.
 - A hollow or open object that overlaps something standing at the same height is reported
   by `OBJECTS_INTERPENETRATE`, except for the models listed in its limits below.
 - A closed container with a single-sheet bottom (for example `furniture/cardboard_box_closed`)
@@ -1040,7 +1044,7 @@ Text output (stdout): one line per diagnostic, then the summary line. A clean sh
 `0 errors, 0 warnings, 0 infos`.
 
 ```text
-warning GROUND_FLOATING [crate] 0.000-2.000 s: crate floats 0.30 m above the ground Fix: set crate's position_m[1] to 0.00 so it stands on the ground
+warning GROUND_FLOATING [crate] 0.000-2.000 s: crate floats 0.30 m above the ground Fix: set crate's position_m[1] to 0.00 so it stands on the ground; ignore this if crate is mounted on a wall
 0 errors, 1 warnings, 0 infos
 ```
 
@@ -1168,5 +1172,7 @@ suite, so examples always match the current schema.
 - Motion clips come from game-oriented libraries; everyday actions (cooking, typing,
   hugging) are thin.
 - Rendering is tested on Apple Silicon (Metal).
-- Objects that hang or are wall-mounted (hanging lamps, wall shelves, pictures) are reported
-  as `GROUND_FLOATING` (warning); there is no opt-out yet.
+- Wall-mounted objects (wall shelves, pictures) are reported as `GROUND_FLOATING` (warning),
+  because a chair floating next to a wall must be reported too; the fix says to ignore it
+  for such objects. Objects that hang (a lamp whose top touches a ceiling or the underside
+  of a slab) are not reported. There is no opt-out yet.

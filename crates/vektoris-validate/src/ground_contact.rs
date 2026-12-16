@@ -1,7 +1,11 @@
 //! Ground contact: objects stand on the ground or on the surface below them.
 
+mod hanging;
+mod surfaces;
+
 use vektoris_core::glam::Vec3;
 
+use self::surfaces::{Facing, crossings};
 use crate::context::{ObjectKind, ValidationContext};
 use crate::diagnostic::{Diagnostic, Severity};
 use crate::validator::Validator;
@@ -94,8 +98,80 @@ fn footprint_samples(min: Vec3, max: Vec3) -> Vec<(f32, f32)> {
     samples
 }
 
-/// The diagnostic for one object, if any.
+/// The diagnostic for one object, if any. An object that hangs from something held up
+/// without it is not reported as floating.
 fn check_object(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> Option<Diagnostic> {
+    let diagnostic = find(ctx, object, &[])?;
+    if diagnostic.code == FLOATING && hanging::hangs(ctx, object) {
+        return None;
+    }
+    Some(diagnostic)
+}
+
+/// The height of the surface of `o` that `object` is sunk into at the footprint sample
+/// `(x, z)`, if any. Such a surface lies above the support ray's start `probe_y` and at most
+/// [`PROBE_HEIGHT_M`] above the object's bottom `y_min`, and the object's underside is below
+/// it. Unless it is a room floor or ground, `o` must also reach below the object and have
+/// material under the surface that overlaps the object.
+fn sunk_surface(
+    object: &ObjectGeometry,
+    o: &ObjectGeometry,
+    (x, z): (f32, f32),
+    probe_y: f32,
+    y_min: f32,
+) -> Option<f32> {
+    let other_bounds = o.bounds?;
+    if other_bounds.max.y < probe_y {
+        return None;
+    }
+    let all = f32::NEG_INFINITY..=f32::INFINITY;
+    let own = crossings(object, x, z, &all);
+    let underside = own.first()?.y;
+    let top = own.last()?.y;
+    let line = crossings(o, x, z, &all);
+    let mut best = None;
+    for (i, c) in line.iter().enumerate() {
+        let h = c.y;
+        if c.facing != Facing::Up
+            || h <= probe_y
+            || h > y_min + PROBE_HEIGHT_M
+            || underside >= h - TOLERANCE_M
+        {
+            continue;
+        }
+        if !is_floor_like(o, h) {
+            if other_bounds.min.y >= y_min - TOLERANCE_M {
+                continue;
+            }
+            // The underside of `o` right below the surface, or the surface itself (a sheet).
+            let below = match i.checked_sub(1).map(|j| line[j]) {
+                Some(prev) if prev.facing == Facing::Down => prev.y,
+                _ => h,
+            };
+            if top - below <= TOLERANCE_M.min((top - underside) / 2.0) {
+                continue;
+            }
+        }
+        best = Some(h);
+    }
+    best
+}
+
+/// Whether the top surface of `o` at height `h` is ground or a room floor.
+fn is_floor_like(o: &ObjectGeometry, h: f32) -> bool {
+    o.kind == ObjectKind::Ground
+        || (o.kind == ObjectKind::Room
+            && o.parts
+                .iter()
+                .any(|p| p.name().ends_with("/floor") && (p.bounds().max.y - h).abs() < 1e-4))
+}
+
+/// The diagnostic for `object` when the objects in `excluded` are ignored, if any.
+fn find(
+    ctx: &ValidationContext<'_>,
+    object: &ObjectGeometry,
+    excluded: &[String],
+) -> Option<Diagnostic> {
     let world = ctx.world();
     let b = object.bounds?;
     let id = object.id.as_str();
@@ -125,7 +201,9 @@ fn check_object(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> Option<
         };
         let mut skipped: Vec<String> = Vec::new();
         loop {
-            let filter = |o: &ObjectGeometry| o.id != id && !skipped.contains(&o.id);
+            let filter = |o: &ObjectGeometry| {
+                o.id != id && !skipped.contains(&o.id) && !excluded.contains(&o.id)
+            };
             let Some(hit) = world.cast_ray(Vec3::new(x, probe_y, z), -Vec3::Y, max_m, &filter)
             else {
                 break;
@@ -167,6 +245,19 @@ fn check_object(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> Option<
             }
             break;
         }
+        for o in world.objects() {
+            if o.id == id || excluded.contains(&o.id) {
+                continue;
+            }
+            if let Some(h) = sunk_surface(object, o, (x, z), probe_y, y_min)
+                && best.as_ref().is_none_or(|s| s.loses_to(&o.id, h))
+            {
+                best = Some(Support {
+                    height_m: h,
+                    object: Some(o.id.clone()),
+                });
+            }
+        }
     }
 
     let support = best.unwrap_or(Support {
@@ -192,7 +283,7 @@ fn check_object(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> Option<
                 ctx.time_range(),
                 format!("{id} floats {} m above {target}", fmt_m(gap)),
                 format!(
-                    "set {id}'s position_m[1] to {} so it stands on {target}",
+                    "set {id}'s position_m[1] to {} so it stands on {target}; ignore this if {id} is mounted on a wall",
                     fmt_m(s)
                 ),
             )
