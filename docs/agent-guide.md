@@ -461,11 +461,15 @@ Facing and directions (at `yaw_deg: 0`):
 
 - Furniture, vehicles, commercial buildings (shop fronts and main entrances) and most other
   assets face **+Z**.
-- Exceptions: the 21 suburban houses (`building/house_a` to `house_u`) front **-Z**; use
-  `yaw_deg: 180` to turn the front to +Z. Road signs (`street/road_sign_*`, including the
-  `*_object_*` plates), traffic lights (`street/traffic_light*`) and highway gantries
-  (`street/sign_highway*`) show their faces to **-X** (seen by traffic driving along +X);
-  use `yaw_deg: 90` to face +Z.
+- The 21 suburban houses (`building/house_a` to `house_u`) face **+Z** too: the planters,
+  garage door or porch are on the +Z side, no turn is needed.
+- Road signs (`street/road_sign_*`, including the `*_object_*` plates), traffic lights
+  (`street/traffic_light*`) and highway gantries (`street/sign_highway*`) show their faces
+  to **+Z**. Exceptions: `street/road_sign_street` has two plates at right angles, so only
+  one faces +Z; `street/road_sign_empty` is a plain post without a face; the blank
+  `street/road_sign_empty_hanging` is a post with an arm, has no clear front, and its arm
+  reaches away from the +Z side. Gantry boards span along X, i.e. across a road that runs
+  along Z (`road_straight` runs along X).
 - Road tiles are 6 m cells. `road_straight`, `road_straight_half`, `road_crossing`,
   `road_driveway_*`, `road_side*` and `road_slant*` run along X. `road_end*` have their open
   end at +X (the cap is at -X) and `road_split` has its single end at +X (the fork is at

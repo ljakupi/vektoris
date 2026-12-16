@@ -16,6 +16,7 @@
     {
       "path": "Models/GLB format/building-type-a.glb",
       "id": "building/house_a",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -33,6 +34,7 @@
     {
       "path": "Models/GLB format/building-type-b.glb",
       "id": "building/house_b",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -51,6 +53,7 @@
     {
       "path": "Models/GLB format/building-type-c.glb",
       "id": "building/house_c",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -69,6 +72,7 @@
     {
       "path": "Models/GLB format/building-type-d.glb",
       "id": "building/house_d",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -87,6 +91,7 @@
     {
       "path": "Models/GLB format/building-type-e.glb",
       "id": "building/house_e",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -104,6 +109,7 @@
     {
       "path": "Models/GLB format/building-type-f.glb",
       "id": "building/house_f",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -121,6 +127,7 @@
     {
       "path": "Models/GLB format/building-type-g.glb",
       "id": "building/house_g",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -138,6 +145,7 @@
     {
       "path": "Models/GLB format/building-type-h.glb",
       "id": "building/house_h",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -155,6 +163,7 @@
     {
       "path": "Models/GLB format/building-type-i.glb",
       "id": "building/house_i",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -173,6 +182,7 @@
     {
       "path": "Models/GLB format/building-type-j.glb",
       "id": "building/house_j",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -191,6 +201,7 @@
     {
       "path": "Models/GLB format/building-type-k.glb",
       "id": "building/house_k",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -209,6 +220,7 @@
     {
       "path": "Models/GLB format/building-type-l.glb",
       "id": "building/house_l",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -227,6 +239,7 @@
     {
       "path": "Models/GLB format/building-type-m.glb",
       "id": "building/house_m",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -245,6 +258,7 @@
     {
       "path": "Models/GLB format/building-type-n.glb",
       "id": "building/house_n",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -263,6 +277,7 @@
     {
       "path": "Models/GLB format/building-type-o.glb",
       "id": "building/house_o",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -281,6 +296,7 @@
     {
       "path": "Models/GLB format/building-type-p.glb",
       "id": "building/house_p",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -299,6 +315,7 @@
     {
       "path": "Models/GLB format/building-type-q.glb",
       "id": "building/house_q",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -317,6 +334,7 @@
     {
       "path": "Models/GLB format/building-type-r.glb",
       "id": "building/house_r",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -335,6 +353,7 @@
     {
       "path": "Models/GLB format/building-type-s.glb",
       "id": "building/house_s",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -353,6 +372,7 @@
     {
       "path": "Models/GLB format/building-type-t.glb",
       "id": "building/house_t",
+      "forward": "-z",
       "tags": [
         "house",
         "home",
@@ -371,6 +391,7 @@
     {
       "path": "Models/GLB format/building-type-u.glb",
       "id": "building/house_u",
+      "forward": "-z",
       "tags": [
         "house",
         "home",

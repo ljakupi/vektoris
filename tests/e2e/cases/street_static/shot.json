@@ -17,7 +17,7 @@
     { "id": "fence_east", "asset": "catalog:structure/fence", "position_m": [2.1, 0.0, -1.6] },
     { "id": "fence_far_west", "asset": "catalog:structure/fence", "position_m": [-4.5, 0.0, -1.6] },
     { "id": "fence_far_east", "asset": "catalog:structure/fence", "position_m": [4.5, 0.0, -1.6] },
-    { "id": "house", "asset": "catalog:building/house_a", "position_m": [0.0, 0.0, -8.0], "yaw_deg": 180.0 },
+    { "id": "house", "asset": "catalog:building/house_a", "position_m": [0.0, 0.0, -8.0] },
     { "id": "tree", "asset": "catalog:nature/tree_poplar_large", "position_m": [-5.0, 0.0, -3.4] }
   ],
   "camera": { "position_m": [1.6, 1.7, 8.5], "look_at": [-0.4, 1.7, -1.5], "focal_length_mm": 28.0 },

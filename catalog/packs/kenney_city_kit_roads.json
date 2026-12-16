@@ -927,6 +927,7 @@
     {
       "path": "Models/GLB format/road-sign-object-stop.glb",
       "id": "street/road_sign_object_stop",
+      "forward": "-x",
       "tags": [
         "sign",
         "street",
@@ -941,6 +942,7 @@
     {
       "path": "Models/GLB format/road-sign-object-street.glb",
       "id": "street/road_sign_object_street",
+      "forward": "-x",
       "tags": [
         "sign",
         "street",
@@ -954,6 +956,7 @@
     {
       "path": "Models/GLB format/road-sign-object-warning.glb",
       "id": "street/road_sign_object_warning",
+      "forward": "-x",
       "tags": [
         "sign",
         "street",
@@ -968,6 +971,7 @@
     {
       "path": "Models/GLB format/road-sign-stop.glb",
       "id": "street/road_sign_stop",
+      "forward": "-x",
       "tags": [
         "sign",
         "street",
@@ -982,6 +986,7 @@
     {
       "path": "Models/GLB format/road-sign-street.glb",
       "id": "street/road_sign_street",
+      "forward": "-x",
       "tags": [
         "sign",
         "street",
@@ -996,6 +1001,7 @@
     {
       "path": "Models/GLB format/road-sign-warning.glb",
       "id": "street/road_sign_warning",
+      "forward": "-x",
       "tags": [
         "sign",
         "street",
@@ -1298,6 +1304,7 @@
     {
       "path": "Models/GLB format/sign-highway-detailed.glb",
       "id": "street/sign_highway_detailed",
+      "forward": "-x",
       "tags": [
         "sign",
         "highway",
@@ -1315,6 +1322,7 @@
     {
       "path": "Models/GLB format/sign-highway-wide.glb",
       "id": "street/sign_highway_wide",
+      "forward": "-x",
       "tags": [
         "sign",
         "highway",
@@ -1332,6 +1340,7 @@
     {
       "path": "Models/GLB format/sign-highway.glb",
       "id": "street/sign_highway",
+      "forward": "-x",
       "tags": [
         "sign",
         "highway",
@@ -1407,6 +1416,7 @@
     {
       "path": "Models/GLB format/traffic-light-hanging.glb",
       "id": "street/traffic_light_hanging",
+      "forward": "-x",
       "tags": [
         "traffic",
         "light",
@@ -1423,6 +1433,7 @@
     {
       "path": "Models/GLB format/traffic-light-object-hanging.glb",
       "id": "street/traffic_light_object_hanging",
+      "forward": "-x",
       "tags": [
         "traffic",
         "light",
@@ -1438,6 +1449,7 @@
     {
       "path": "Models/GLB format/traffic-light-object-horizontal.glb",
       "id": "street/traffic_light_object_horizontal",
+      "forward": "-x",
       "tags": [
         "traffic",
         "light",
@@ -1453,6 +1465,7 @@
     {
       "path": "Models/GLB format/traffic-light-object-vertical.glb",
       "id": "street/traffic_light_object_vertical",
+      "forward": "-x",
       "tags": [
         "traffic",
         "light",
@@ -1468,6 +1481,7 @@
     {
       "path": "Models/GLB format/traffic-light.glb",
       "id": "street/traffic_light",
+      "forward": "-x",
       "tags": [
         "traffic",
         "light",

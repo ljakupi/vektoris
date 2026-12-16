@@ -732,7 +732,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -780,7 +780,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -828,7 +828,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -876,7 +876,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -923,7 +923,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -1.6243007e-15,
@@ -970,11 +970,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -2.3841858e-7,
+          2.3841858e-7,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -1017,7 +1017,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1064,7 +1064,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1112,7 +1112,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1160,7 +1160,7 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
@@ -1208,9 +1208,9 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          -1.1920929e-7,
+          1.1920929e-7,
           -0.0,
           -0.0
         ]
@@ -1256,11 +1256,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -1304,11 +1304,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          2.3841858e-7
+          -2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -1352,11 +1352,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          2.3841858e-7
+          -2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -1400,9 +1400,9 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          2.3841858e-7,
+          -2.3841858e-7,
           -0.0,
           -0.0
         ]
@@ -1448,11 +1448,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          -1.1920929e-7
+          1.1920929e-7
         ]
       },
       "dimensions_m": [
@@ -1496,11 +1496,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           5.293893e-18,
-          -0.12476373
+          0.12476373
         ]
       },
       "dimensions_m": [
@@ -1544,11 +1544,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          2.3841858e-7
+          -2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -1592,11 +1592,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
           -0.0,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -1640,9 +1640,9 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          0.040763855,
+          -0.040763855,
           -0.0,
           -0.0
         ]
@@ -1688,11 +1688,11 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-z",
         "offset_m": [
-          4.7683716e-7,
+          -4.7683716e-7,
           -0.0,
-          -2.3841858e-7
+          2.3841858e-7
         ]
       },
       "dimensions_m": [
@@ -30379,17 +30379,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.007499911,
+          -0.0,
           0.3769428,
-          -0.0
+          -0.0074999183
         ]
       },
       "dimensions_m": [
-        0.46499997,
+        0.75388557,
         0.7538856,
-        0.7538856
+        0.465
       ],
       "sha256": "9691bb7ff4a7b911f9713d71cf473e0b8f30ac3964052650fd2395cd19dc36e4",
       "license": {
@@ -30422,17 +30422,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          -0.0,
+          -0.44999936,
           0.18000011,
-          -0.44999936
+          -0.0
         ]
       },
       "dimensions_m": [
-        0.255,
+        1.1549988,
         0.3600001,
-        1.1549988
+        0.25500003
       ],
       "sha256": "c44690d1d12f1a45dd1a24254fecf95c62c1ba088ef6104d677bf716f2a1cad3",
       "license": {
@@ -30466,17 +30466,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.0061142743,
+          -0.0,
           0.40093827,
-          -0.0
+          -0.0061142743
         ]
       },
       "dimensions_m": [
-        0.46407622,
+        0.80283946,
         0.8028395,
-        0.8028395
+        0.46407622
       ],
       "sha256": "5c9608d70854ba7ad3bca061b643d5731f2040c650653d4daca564f5a2b487c2",
       "license": {
@@ -30510,17 +30510,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.0759238,
+          1.4901161e-8,
           -0.0,
-          -0.0
+          -0.07592379
         ]
       },
       "dimensions_m": [
-        0.46500003,
+        0.8292742,
         2.9644494,
-        0.8292742
+        0.46500003
       ],
       "sha256": "0991181f37171daf8d2501e436a688e46ea2bcebb5e27aa451640fcbaab107ef",
       "license": {
@@ -30554,17 +30554,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.4387501,
+          -0.43874937,
           -0.0,
-          -0.43874937
+          -0.4387501
         ]
       },
       "dimensions_m": [
-        1.1775001,
+        1.1774987,
         2.8500001,
-        1.1774987
+        1.1775001
       ],
       "sha256": "570ab030366f549575f0b111fca3965aa8d103043bd3a002f40fad2a3f8175c1",
       "license": {
@@ -30598,17 +30598,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.075461864,
+          1.4901161e-8,
           -0.0,
-          -0.0
+          -0.07546186
         ]
       },
       "dimensions_m": [
-        0.46407616,
+        0.8831234,
         2.991374,
-        0.8831234
+        0.46407616
       ],
       "sha256": "db8049a51eb60c77e40253e8b5a9d41359a49d2a9083223dce361cfb0605c3a9",
       "license": {
@@ -30644,17 +30644,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.24712472,
           -0.0,
-          -0.0
+          -0.0,
+          -0.24712467
         ]
       },
       "dimensions_m": [
-        0.7942494,
+        5.9999986,
         4.24425,
-        5.999999
+        0.79424965
       ],
       "sha256": "95858108df403b7051f97598a78b93ddc398ac6cac85ad8abc0bf9198a9fe282",
       "license": {
@@ -30691,17 +30691,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.24712507,
           -0.0,
-          -0.0
+          -0.0,
+          -0.24712503
         ]
       },
       "dimensions_m": [
-        0.79425013,
+        5.9999986,
         4.9327497,
-        5.999999
+        0.79425037
       ],
       "sha256": "122d293bc9ee3378ab2492242ac615fee1c791066ec747599829a801f6a5b99d",
       "license": {
@@ -30738,17 +30738,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.24712507,
           -0.0,
-          -0.0
+          -0.0,
+          -0.24712503
         ]
       },
       "dimensions_m": [
-        0.79425013,
+        5.9999986,
         4.24425,
-        5.999999
+        0.79425037
       ],
       "sha256": "9b133033576388d10fdced59d2ef92bc30409fda3dfb40d6334f35276729d1fd",
       "license": {
@@ -30872,17 +30872,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.0828,
+          -0.0,
           -1.3534909e-16,
-          -0.0
+          -0.08279997
         ]
       },
       "dimensions_m": [
-        0.70559996,
+        0.54,
         3.09,
-        0.53999996
+        0.70559996
       ],
       "sha256": "6c9ee253b7370e1043168493b2e662b349484a0cdd02100cff04d9d8d1bd9abb",
       "license": {
@@ -30918,17 +30918,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.082799986,
+          0.6150002,
           -0.0,
-          0.61500025
+          -0.08279993
         ]
       },
       "dimensions_m": [
-        0.7055999,
+        1.7700003,
         3.0545626,
-        1.7700005
+        0.7055999
       ],
       "sha256": "a433ad0e253da289f40a859fd4f3fe35dd6b575804c5f8262fec7fad331b9522",
       "license": {
@@ -30963,17 +30963,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.067799866,
+          -0.0,
           0.4295625,
-          -0.0
+          -0.06779986
         ]
       },
       "dimensions_m": [
-        0.5855999,
+        0.36637503,
         0.859125,
-        0.36637503
+        0.58559984
       ],
       "sha256": "67aa6068344ae6c17683aa80fcfc59224253b9136759e27e220dbe1ba43ca641",
       "license": {
@@ -31008,17 +31008,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.067800105,
+          -0.0,
           0.18318751,
-          -0.0
+          -0.067800105
         ]
       },
       "dimensions_m": [
-        0.5856004,
+        0.85912496,
         0.36637503,
-        0.859125
+        0.5856004
       ],
       "sha256": "882fbe0b1934445282ee4499b354f63b3d837615ffe1898ec679ecbb95cbb3a1",
       "license": {
@@ -31053,17 +31053,17 @@
       "normalize": {
         "scale": 6.0,
         "up": "+y",
-        "forward": "+z",
+        "forward": "-x",
         "offset_m": [
-          0.067799866,
+          -0.0,
           0.4295625,
-          -0.0
+          -0.06779986
         ]
       },
       "dimensions_m": [
-        0.5855999,
+        0.36637503,
         0.859125,
-        0.36637503
+        0.58559984
       ],
       "sha256": "0e620c08dd25cd4eee700ff983f35ce2e7ebd20f1027e13b01c020fd961d0730",
       "license": {

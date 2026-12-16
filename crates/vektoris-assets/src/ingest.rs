@@ -26,7 +26,8 @@ pub struct PackManifest {
     pub source: String,
     /// License and attribution, copied into every entry; only `CC0-1.0` is accepted.
     pub license: License,
-    /// Normalisation rule shared by every file of the pack.
+    /// Normalisation rule shared by every file of the pack; a file can set its own
+    /// `forward` (see [`PackFile::forward`]).
     pub normalize: PackNormalization,
     /// The files to ingest.
     pub files: Vec<PackFile>,
@@ -56,6 +57,9 @@ pub struct PackFile {
     pub tags: Vec<String>,
     /// Short human-readable description.
     pub description: String,
+    /// The source axis this file faces; overrides the pack's `normalize.forward`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub forward: Option<Axis>,
 }
 
 /// What an ingestion run changed.
@@ -156,7 +160,7 @@ pub fn ingest_pack(
         let mut normalize = Normalization {
             scale: pack.normalize.scale,
             up: pack.normalize.up,
-            forward: pack.normalize.forward,
+            forward: file.forward.unwrap_or(pack.normalize.forward),
             offset_m: [0.0; 3],
         };
         let invalid = || CatalogError::InvalidNormalization {

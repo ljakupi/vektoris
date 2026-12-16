@@ -41,6 +41,9 @@ is idempotent. Nothing is written if any check fails.
 - `license`: only `CC0-1.0` is accepted; copied into every entry.
 - `normalize`: one rule for the whole pack (scale to metres, source up axis, source
   forward axis). `offset_m` is computed per file so the ground point is at the origin.
+- `files[].forward` (optional): the source axis this file faces; it replaces
+  `normalize.forward` for that file only (dimensions and `offset_m` use it). Omitted: the
+  pack's value. A value parallel to the pack's `up` is `InvalidNormalization` for that ID.
 - `files[].path`: path inside the staging pack; `id`: `"<category>/<name>"` in
   snake_case; `tags`, `description`: search data.
 
@@ -146,9 +149,12 @@ against the roads.
 All Kenney packs use `"up": "+y"`. `forward` is the direction the front of the model
 faces in the source file: `+z` for every pack except **City Kit Commercial, which uses
 `-z`** (its shop fronts, entrances and low-detail fronts face -Z in the source, so they
-face +Z after normalisation). The Suburban houses also front -Z in the source but are
-kept at `+z` (a later issue changes that); signs, traffic lights and highway gantries face
--X in the source (one `forward` per pack cannot fix that). Symmetric commercial pieces
+face +Z after normalisation). The Suburban houses also front -Z in the source and the
+Roads kit's signs, traffic lights and highway gantries (including their loose `*_object_*`
+parts) face -X in the source; a pack-wide value would also turn the neighbouring pieces, so
+those files carry a per-file `"forward": "-z"` / `"-x"` (`files[].forward`, see "Format").
+`street/road_sign_empty_hanging` is a post with a side arm and no face; it keeps the
+pack's `+z`. Symmetric commercial pieces
 (awnings, overhangs, parasols) are unaffected. **The Building Kit uses `+x`**: its walls are
 thin along X, and every asymmetric piece agrees that +X is the outside of a building (the
 corner columns and plinths sit on the +X/+Z outer corner, the siding ribs of `plating*`, the

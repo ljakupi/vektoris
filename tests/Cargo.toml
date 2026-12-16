@@ -31,6 +31,10 @@ name = "catalog_city"
 path = "catalog_city.rs"
 
 [[test]]
+name = "catalog_facing"
+path = "catalog_facing.rs"
+
+[[test]]
 name = "catalog_survival_building"
 path = "catalog_survival_building.rs"
 
