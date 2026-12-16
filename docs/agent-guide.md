@@ -886,6 +886,12 @@ Known limits of ground contact:
   may be missed by ground contact; `OBJECTS_INTERPENETRATE` reports it. Vehicles drive on
   road lanes at `y = 0.06`; at `y = 0` a car gets a warning of 0.06 m.
 - A floating object with something low under it may be missed. Check by eye.
+- An item centred exactly on a seam of its support can still get wrong advice at some yaws
+  (`food/fish` centred on `furniture/cardboard_box_closed`, whose two lid flaps end at
+  different heights: at support yaw 180 the fix is 0.54, the lower side, and at 0.58 it
+  says to go down to 0.54). The same happens where separate parts of a model meet
+  (`kitchenware/barrel` centred on `food/watermelon` at yaw 30 or 180 gets fix 0.00). Place
+  the item 1 cm to one side of the seam, then 1 cm to the other, and use the higher fix.
 - An object that hangs from something that itself counts as floating (a lamp under a
   wall-mounted cabinet) is still reported as floating, and so may be one that is sunk into
   both a floating and a held object. Five models whose top has no up-facing surface near

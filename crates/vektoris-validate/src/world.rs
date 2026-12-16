@@ -94,7 +94,8 @@ impl Part {
             let Some(c) = triangle_crossing(&t, x, z) else {
                 continue;
             };
-            // A start on the surface hits at 0, whatever the rounding.
+            // A start on the surface hits at 0; so does one at most 1e-6 m beyond it, which
+            // covers f64 rounding of the height (not f32 steps: above about 16 m they are larger).
             let d = if up { c.y - origin.y } else { origin.y - c.y };
             let d = if d > -1e-6 { d.max(0.0) } else { continue };
             if d <= max_m && best.is_none_or(|n| d < n) {
@@ -295,13 +296,12 @@ impl CollisionWorld {
     /// Nearest surface hit along `direction` (normalised internally; zero → `None`)
     /// within `max_m`, over the objects accepted by `filter`.
     ///
-    /// Exactly vertical rays (`direction` along ±Y, with x and z exactly 0) are answered by
-    /// an own triangle test (`triangle_crossing`) alone, not by parry3d: hits on the edges
-    /// and corners of triangles count, and edge-on (vertical) triangles are ignored. parry3d's
-    /// ray cast can miss a
-    /// triangle when the ray lies on the edge of its bounding box, and can report a hit on an
-    /// edge-on triangle, both depending on the ray's start and length. A ray that is almost but
-    /// not exactly vertical goes through parry3d.
+    /// Exactly vertical rays (`direction` along ±Y, with x and z exactly 0) are answered by a
+    /// separate f64 triangle test alone, not by parry3d: hits on the edges and corners of
+    /// triangles count, and edge-on (vertical) triangles are ignored. parry3d's ray cast can
+    /// miss a triangle when the ray lies on the edge of its bounding box, and can report a hit
+    /// on an edge-on triangle, both depending on the ray's start and length. A ray that is
+    /// almost but not exactly vertical goes through parry3d.
     pub fn cast_ray(
         &self,
         origin: Vec3,
