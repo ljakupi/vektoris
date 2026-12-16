@@ -1139,7 +1139,7 @@ suite, so examples always match the current schema.
 - Things on things: `y` is the support height (table top 0.686, worktop 0.882, lower shelf
   board 0.273, stove grate 0.924, bowl floor 0.709). If unsure, start above the support:
   `validate` reports `GROUND_FLOATING` and the fix names the height, rounded to 0.01 m (a
-  bowl: its rim, 0.76). An object left at `y = 0` under a table is not reported (§8.2 limits).
+  bowl: 0.71 to 0.76, the rim for the apple). An object left at `y = 0` under a table is not reported (§8.2).
 - `look_at: "table"` aims at the table's bounds centre. No `lighting` means the default rig.
 
 ## 12. Limits and known gaps
