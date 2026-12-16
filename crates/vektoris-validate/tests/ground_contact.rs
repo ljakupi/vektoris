@@ -10,6 +10,9 @@
 //! (3) a surface above the object's bottom that the object merely straddles (a storage box
 //! under a table top) is not a support; (4) neither is something the object carries (a ball in
 //! a tub), and only skipped objects that reach below the object suppress GROUND_FLOATING.
+//!
+//! Issue #145: an object that hangs is not floating, the fix of GROUND_FLOATING ends with a
+//! wall hint, and a thin object is measured against the surface it is sunk into.
 
 mod common;
 
@@ -187,7 +190,7 @@ fn box_above_the_implicit_ground_floats() {
         FLOATING,
         &["box"],
         0.3,
-        "set box's position_m[1] to 0.00 so it stands on the ground",
+        "set box's position_m[1] to 0.00 so it stands on the ground; ignore this if box is mounted on a wall",
     );
 }
 
@@ -199,7 +202,7 @@ fn message_rounds_the_distance() {
         FLOATING,
         &["box"],
         0.377,
-        "set box's position_m[1] to 0.00 so it stands on the ground",
+        "set box's position_m[1] to 0.00 so it stands on the ground; ignore this if box is mounted on a wall",
     );
 }
 
@@ -214,7 +217,7 @@ fn ground_object_wins_the_tie_with_the_implicit_ground() {
             FLOATING,
             &["box", "ground"],
             f64::from(y),
-            "set box's position_m[1] to 0.00 so it stands on ground",
+            "set box's position_m[1] to 0.00 so it stands on ground; ignore this if box is mounted on a wall",
         );
     }
 }
@@ -243,7 +246,7 @@ fn implicit_ground_is_above_a_lower_floor() {
         FLOATING,
         &["box"],
         0.3,
-        "set box's position_m[1] to 0.00 so it stands on the ground",
+        "set box's position_m[1] to 0.00 so it stands on the ground; ignore this if box is mounted on a wall",
     );
 }
 
@@ -375,7 +378,7 @@ fn cup_above_the_table_floats() {
         FLOATING,
         &["cup", "table"],
         0.1,
-        "set cup's position_m[1] to 0.75 so it stands on table",
+        "set cup's position_m[1] to 0.75 so it stands on table; ignore this if cup is mounted on a wall",
     );
 }
 
@@ -434,7 +437,7 @@ fn posts_between_the_samples_are_not_found() {
             FLOATING,
             &["plate"],
             0.5,
-            "set plate's position_m[1] to 0.00 so it stands on the ground",
+            "set plate's position_m[1] to 0.00 so it stands on the ground; ignore this if plate is mounted on a wall",
         );
     }
 }
@@ -450,7 +453,7 @@ fn highest_support_over_the_samples_wins() {
             FLOATING,
             &["plate", "high"],
             0.1,
-            "set plate's position_m[1] to 0.40 so it stands on high",
+            "set plate's position_m[1] to 0.40 so it stands on high; ignore this if plate is mounted on a wall",
         );
     }
 }
@@ -468,7 +471,7 @@ fn equally_high_supports_report_the_smaller_id() {
                 FLOATING,
                 &["plate", "alpha"],
                 0.125,
-                "set plate's position_m[1] to 0.38 so it stands on alpha",
+                "set plate's position_m[1] to 0.38 so it stands on alpha; ignore this if plate is mounted on a wall",
             );
         }
     }
@@ -571,7 +574,7 @@ fn props_characters_and_primitives_are_checked() {
             FLOATING,
             &["thing"],
             0.3,
-            "set thing's position_m[1] to 0.00 so it stands on the ground",
+            "set thing's position_m[1] to 0.00 so it stands on the ground; ignore this if thing is mounted on a wall",
         );
     }
 }
@@ -701,7 +704,7 @@ fn floating_is_suppressed_when_a_hit_was_skipped() {
         FLOATING,
         &["table"],
         0.1,
-        "set table's position_m[1] to 0.00 so it stands on the ground",
+        "set table's position_m[1] to 0.00 so it stands on the ground; ignore this if table is mounted on a wall",
     );
     add_storage(&mut ts, 0.0);
     assert_eq!(check(&ts), []);
@@ -719,7 +722,7 @@ fn table_floating_above_a_low_object_is_reported() {
         FLOATING,
         &["table", "storage"],
         0.2,
-        "set table's position_m[1] to 0.20 so it stands on storage",
+        "set table's position_m[1] to 0.20 so it stands on storage; ignore this if table is mounted on a wall",
     );
 }
 
@@ -967,7 +970,7 @@ fn floating_tub_with_content_is_reported() {
             FLOATING,
             &["tub"],
             0.3,
-            "set tub's position_m[1] to 0.00 so it stands on the ground",
+            "set tub's position_m[1] to 0.00 so it stands on the ground; ignore this if tub is mounted on a wall",
         );
         ts.add_ground("ground", [20.0, 20.0]);
         assert_single(
@@ -975,7 +978,7 @@ fn floating_tub_with_content_is_reported() {
             FLOATING,
             &["tub", "ground"],
             0.3,
-            "set tub's position_m[1] to 0.00 so it stands on ground",
+            "set tub's position_m[1] to 0.00 so it stands on ground; ignore this if tub is mounted on a wall",
         );
     }
 }
@@ -993,7 +996,9 @@ fn table_floating_with_a_low_object_is_reported() {
             FLOATING,
             &[id],
             0.3,
-            &format!("set {id}'s position_m[1] to 0.00 so it stands on the ground"),
+            &format!(
+                "set {id}'s position_m[1] to 0.00 so it stands on the ground; ignore this if {id} is mounted on a wall"
+            ),
         );
     }
 }
@@ -1088,6 +1093,193 @@ fn hit_inside_own_material_is_compared_with_the_tolerance() {
         0.07,
         "raise tub's position_m[1] to 0.07",
     );
+}
+
+// ---------------------------------------------------------------------------------------
+// Issue #145: hanging objects, the wall hint and thin sunk objects
+// ---------------------------------------------------------------------------------------
+
+/// Adds a slab 2 × 0.1 × 1 with its underside at y = 1 on two pillars, which stand under the
+/// slab's samples at x = ±0.8.
+fn add_slab_on_pillars(ts: &mut TestScene) {
+    add(ts, "slab", [2.0, 0.1, 1.0], [0.0, 1.0, 0.0]);
+    add(ts, "pillar_a", [0.1, 1.0, 0.1], [-0.807, 0.0, 0.003]);
+    add(ts, "pillar_b", [0.1, 1.0, 0.1], [0.807, 0.0, 0.003]);
+}
+
+// #145 AC2: a box 0.3 m high under the slab: touching (within 0.02 m, above or below the
+// underside) it hangs, 0.10 m lower it floats.
+#[test]
+fn box_touching_the_underside_of_a_slab_is_not_floating() {
+    let scene = |top: f32| {
+        let mut ts = empty_scene();
+        add_slab_on_pillars(&mut ts);
+        add(&mut ts, "box", [0.3; 3], [0.1, top - 0.3, 0.05]);
+        ts
+    };
+    for top in [1.0, 0.985, 1.015] {
+        assert_eq!(check(&scene(top)), [], "top at {top}");
+    }
+    for (top, gap_m) in [(0.9, 0.6), (0.97, 0.67)] {
+        assert_single(
+            &check(&scene(top)),
+            FLOATING,
+            &["box"],
+            gap_m,
+            "set box's position_m[1] to 0.00 so it stands on the ground; ignore this if box is \
+             mounted on a wall",
+        );
+    }
+}
+
+// #145 AC2: the top that touches may be small and beside the 9 footprint samples: a tray
+// 0.6 × 0.05 × 0.6 on a rod 0.04 m thick at (0.17, 0.11).
+#[test]
+fn object_hanging_by_a_thin_rod_is_not_floating() {
+    let mut ts = empty_scene();
+    add_slab_on_pillars(&mut ts);
+    add_parts(
+        &mut ts,
+        "fan",
+        &[
+            ([0.6, 0.05, 0.6], [0.0; 3]),
+            ([0.04, 0.25, 0.04], [0.17, 0.05, 0.11]),
+        ],
+        [0.0, 0.7, 0.0],
+    );
+    assert_eq!(check(&ts), []);
+}
+
+// #145 AC2: a lamp under a beam that itself hangs under the slab.
+#[test]
+fn object_under_a_hanging_object_is_not_floating() {
+    let mut ts = empty_scene();
+    add_slab_on_pillars(&mut ts);
+    add(&mut ts, "beam", [0.8, 0.1, 0.1], [0.0, 0.9, 0.0]);
+    add(&mut ts, "lamp", [0.2, 0.3, 0.2], [0.2, 0.6, 0.0]);
+    assert_eq!(check(&ts), []);
+}
+
+// #145 Scope: "An object that is sunk is still reported", also if its top touches the slab.
+#[test]
+fn sunk_object_touching_a_slab_is_reported() {
+    let mut ts = empty_scene();
+    add_slab_on_pillars(&mut ts);
+    add(&mut ts, "platform", [0.6, 0.2, 0.6], [0.0; 3]);
+    add(&mut ts, "cabinet", [0.3, 0.85, 0.3], [0.0, 0.15, 0.0]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["cabinet", "platform"],
+        0.05,
+        "raise cabinet's position_m[1] to 0.20",
+    );
+}
+
+// #145 AC6: something that merely stands on a floating object does not hold it: the stack is
+// still reported, at its lowest box.
+#[test]
+fn floating_stack_is_still_reported() {
+    let mut ts = empty_scene();
+    add(&mut ts, "low", [0.5; 3], [0.0, 0.3, 0.0]);
+    add(&mut ts, "middle", [0.3; 3], [0.0, 0.8, 0.0]);
+    add(&mut ts, "high", [0.2; 3], [0.0, 1.1, 0.0]);
+    let found = check(&ts);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert_eq!(found[0].code, FLOATING);
+    assert_eq!(found[0].objects, ["low"]);
+}
+
+// #145 AC3: a chair 0.3 m above the floor, its back at the north wall (z = −1.5).
+#[test]
+fn chair_floating_at_a_wall_is_reported_with_the_wall_hint() {
+    let mut ts = empty_scene();
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0; 3]);
+    add(&mut ts, "chair", [0.45, 0.9, 0.45], [0.5, 0.3, -1.275]);
+    assert_single(
+        &check(&ts),
+        FLOATING,
+        &["chair", "room"],
+        0.3,
+        "set chair's position_m[1] to 0.00 so it stands on room; ignore this if chair is \
+         mounted on a wall",
+    );
+}
+
+// #145 AC4: plates thinner than twice their depth, 0.03 m deep in the 0.05 m thick top of a
+// table (0.75). At the height of the fix nothing is reported.
+#[test]
+fn thin_plate_in_a_table_top_is_sunk() {
+    for thickness in [0.02, 0.03, 0.04] {
+        let scene = |y: f32| {
+            let mut ts = empty_scene();
+            add_legged_table(&mut ts, CORNER_LEGS, [0.0; 3]);
+            add(&mut ts, "plate", [0.3, thickness, 0.2], [0.1, y, 0.05]);
+            ts
+        };
+        assert_single(
+            &check(&scene(0.72)),
+            SUNK,
+            &["plate", "table"],
+            0.03,
+            "raise plate's position_m[1] to 0.75",
+        );
+        assert_eq!(
+            check(&scene(0.75)),
+            [],
+            "{thickness} m thick, after the fix"
+        );
+    }
+}
+
+// #145 Scope: less than 0.25 m deep in a surface, also if that is many times the thickness:
+// in a solid platform (top at 0.5), and in the floor of a room at y = 1.
+#[test]
+fn thin_plate_deep_in_a_surface_is_sunk() {
+    for depth in [0.03_f32, 0.1, 0.24] {
+        let mut ts = empty_scene();
+        add(&mut ts, "platform", [2.0, 0.5, 2.0], [0.0; 3]);
+        add(&mut ts, "plate", [0.3, 0.02, 0.2], [0.1, 0.5 - depth, 0.05]);
+        assert_single(
+            &check(&ts),
+            SUNK,
+            &["plate", "platform"],
+            f64::from(depth),
+            "raise plate's position_m[1] to 0.50",
+        );
+    }
+
+    let mut ts = empty_scene();
+    ts.add_room("room", [4.0, 2.5, 3.0], [0.0, 1.0, 0.0]);
+    add(&mut ts, "plate", [0.3, 0.02, 0.2], [0.1, 0.97, 0.05]);
+    assert_single(
+        &check(&ts),
+        SUNK,
+        &["plate", "room"],
+        0.03,
+        "raise plate's position_m[1] to 1.00",
+    );
+}
+
+// #145 AC5: a plate 0.02 m thick on the low board (top at 0.12) of a shelf whose next board
+// (0.19 to 0.21) is 0.05 m above the plate: less than 0.25 m above the plate's bottom, but the
+// plate is not in it.
+#[test]
+fn thin_plate_under_a_close_board_gives_no_diagnostics() {
+    let mut ts = empty_scene();
+    add_parts(
+        &mut ts,
+        "shelf",
+        &[
+            ([0.02, 1.0, 0.4], [-0.49, 0.0, 0.0]),
+            ([0.02, 1.0, 0.4], [0.49, 0.0, 0.0]),
+            ([0.96, 0.02, 0.4], [0.0, 0.1, 0.0]),
+            ([0.96, 0.02, 0.4], [0.0, 0.19, 0.0]),
+        ],
+        [0.0; 3],
+    );
+    add(&mut ts, "plate", [0.25, 0.02, 0.2], [0.02, 0.12, 0.01]);
+    assert_eq!(check(&ts), []);
 }
 
 // ---------------------------------------------------------------------------------------
