@@ -3,6 +3,7 @@
 use crate::clearance::CameraClearance;
 use crate::framing::Framing;
 use crate::ground_contact::GroundContact;
+use crate::interpenetration::Interpenetration;
 use crate::line_of_sight::LineOfSight;
 use crate::validator::Validator;
 
@@ -13,5 +14,6 @@ pub fn default_validators() -> Vec<Box<dyn Validator>> {
         Box::new(CameraClearance),
         Box::new(LineOfSight),
         Box::new(GroundContact),
+        Box::new(Interpenetration),
     ]
 }

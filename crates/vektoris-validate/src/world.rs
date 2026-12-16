@@ -67,6 +67,18 @@ impl Part {
     pub fn is_closed(&self) -> bool {
         self.closed
     }
+
+    /// The triangles of the collision shape (duplicate vertices merged), wound
+    /// counter-clockwise seen from outside; empty without a shape.
+    pub(crate) fn triangles(&self) -> impl Iterator<Item = [Vec3; 3]> + '_ {
+        self.shape.iter().flat_map(|shape| {
+            let vertices = shape.vertices();
+            shape
+                .indices()
+                .iter()
+                .map(|&[a, b, c]| [a, b, c].map(|i| vertices[i as usize]))
+        })
+    }
 }
 
 /// A surface hit.
