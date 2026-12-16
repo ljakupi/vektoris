@@ -10553,7 +10553,7 @@
         "slab",
         "ledge"
       ],
-      "description": "Tall grass-topped earth rock: wide ledge at 1.9 m beside a narrow tip at 2.35 m, 1.4 x 1.3 m, 2.3 m high",
+      "description": "Tall grass-topped earth rock: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallC.glb",
       "location": "core",
       "normalize": {
@@ -11747,7 +11747,7 @@
         "slab",
         "ledge"
       ],
-      "description": "Tall grey stone rock, no grass: wide ledge at 1.9 m beside a narrow tip at 2.35 m, 1.4 x 1.3 m, 2.3 m high",
+      "description": "Tall grey stone rock, no grass: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high",
       "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallC.glb",
       "location": "core",
       "normalize": {
