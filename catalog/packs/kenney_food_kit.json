@@ -61,7 +61,7 @@
         "whole",
         "dark",
         "brown",
-        "green"
+        "skin"
       ],
       "description": "Whole avocado with dark brown-black skin, pear shaped, standing upright"
     },
@@ -127,7 +127,7 @@
         "curved",
         "whole"
       ],
-      "description": "Single yellow banana with brown tips, curved, lying flat on its side"
+      "description": "Single yellow banana with brown tips, resting on its curved belly with both ends up"
     },
     {
       "path": "Models/GLB format/barrel.glb",
@@ -217,7 +217,7 @@
         "egg",
         "hot"
       ],
-      "description": "Bowl with a purple band full of broth, two egg halves, green pieces and a spoon"
+      "description": "Bowl with a purple band full of broth, two egg halves, a brown slab, a green lump and green flecks"
     },
     {
       "path": "Models/GLB format/bowl-cereal.glb",
@@ -243,7 +243,7 @@
         "white",
         "vegetables"
       ],
-      "description": "White bowl with a brown base, filled with orange-red soup, orange vegetable pieces and green herbs"
+      "description": "Bowl with a white rim, brown middle band and pale base, full of orange-red soup, orange pieces and herbs"
     },
     {
       "path": "Models/GLB format/bread.glb",
@@ -411,7 +411,7 @@
         "closed",
         "purple"
       ],
-      "description": "Small flat round tin with a purple band and a grey lid with a pull tab, closed"
+      "description": "Flat round tin with a purple band and a grey lid with a pull tab, closed"
     },
     {
       "path": "Models/GLB format/candy-bar.glb",
@@ -627,9 +627,9 @@
         "glass",
         "martini",
         "straw",
-        "orange"
+        "lemon"
       ],
-      "description": "Cocktail in a stemmed cone glass, red drink with an orange slice on the rim and a green straw"
+      "description": "Cocktail in a stemmed cone glass, red drink with a lemon slice on the rim and a green straw"
     },
     {
       "path": "Models/GLB format/coconut.glb",
@@ -976,7 +976,7 @@
         "white",
         "tableware"
       ],
-      "description": "Empty white egg cup on a stem and a round foot, standing upright"
+      "description": "Empty white egg cup on a stem and a foot, standing upright"
     },
     {
       "path": "Models/GLB format/egg-half.glb",
@@ -1013,7 +1013,7 @@
         "grey",
         "blue"
       ],
-      "description": "Whole grey-blue fish with fins and a tail, lying on its side with the head at -X"
+      "description": "Whole grey-blue fish upright, belly down with the dorsal fin up and a tail fin, head at -X"
     },
     {
       "path": "Models/GLB format/fish-bones.glb",
@@ -1038,7 +1038,7 @@
         "cup",
         "milkshake"
       ],
-      "description": "Iced coffee in a tall tan cup with a white whipped-cream dome and a dark straw"
+      "description": "Iced coffee in a tall tan cup with a white domed lid and a dark straw through it"
     },
     {
       "path": "Models/GLB format/fries.glb",
@@ -1077,7 +1077,7 @@
         "fastfood",
         "tray"
       ],
-      "description": "Long brown sausage with red and white toppings in a white tray, lying flat"
+      "description": "Long brown sausage with sauce and onions in a white tray, lying flat"
     },
     {
       "path": "Models/GLB format/frying-pan.glb",
@@ -1155,7 +1155,7 @@
         "tableware",
         "goblet"
       ],
-      "description": "Empty pale grey wine glass with a tall thin stem and a round foot, standing upright"
+      "description": "Empty pale grey wine glass with a tall thin stem and a foot, standing upright"
     },
     {
       "path": "Models/GLB format/grapes.glb",
@@ -1178,9 +1178,9 @@
         "pot",
         "sweet",
         "spread",
-        "yellow"
+        "closed"
       ],
-      "description": "Brown honey pot with a gold band and an open mouth, standing upright"
+      "description": "Closed honey jar, tan and dark brown with a gold band and a brown lid with a shallow recess"
     },
     {
       "path": "Models/GLB format/hot-dog.glb",
@@ -1359,13 +1359,13 @@
       "id": "food/loaf_round",
       "tags": [
         "loaf",
-        "round",
+        "oval",
         "bread",
         "baked",
         "boule",
         "brown"
       ],
-      "description": "Round brown bread loaf with slashes across the top"
+      "description": "Oval brown bread loaf, longer than wide, with slashes across the top"
     },
     {
       "path": "Models/GLB format/lollypop.glb",
@@ -1376,9 +1376,9 @@
         "candy",
         "sweet",
         "pink",
-        "swirl"
+        "rings"
       ],
-      "description": "Flat round pink and white lollipop on a brown stick, standing upright"
+      "description": "Flat round pink and white lollipop with concentric rings on a brown stick, standing upright"
     },
     {
       "path": "Models/GLB format/maki-roe.glb",
@@ -1507,7 +1507,7 @@
         "pastry",
         "christmas"
       ],
-      "description": "Small mince pie with a decorated brown crust in a grey tin"
+      "description": "Mince pie with a decorated brown crust in a grey tin"
     },
     {
       "path": "Models/GLB format/mortar.glb",
@@ -1673,7 +1673,7 @@
         "hot",
         "food"
       ],
-      "description": "Dark grey two-handled pan filled with red-brown stew with chunks of meat and vegetables"
+      "description": "Dark grey two-handled pan filled with red-brown stew with chunks"
     },
     {
       "path": "Models/GLB format/pancakes.glb",
@@ -1868,7 +1868,7 @@
         "dish",
         "tableware"
       ],
-      "description": "Round white plate, shallow and empty, practically identical to plate despite its name"
+      "description": "Round white plate built from eight fitted pieces, looks intact, shallow and empty"
     },
     {
       "path": "Models/GLB format/plate-deep.glb",
@@ -1894,7 +1894,7 @@
         "food",
         "white"
       ],
-      "description": "White plate with a dinner of two meatballs, a green vegetable and a pale side in sauce"
+      "description": "White plate with a dinner of two brown balls, a green vegetable and a pale side in sauce"
     },
     {
       "path": "Models/GLB format/plate-rectangle.glb",
@@ -2052,7 +2052,7 @@
         "halloween",
         "autumn"
       ],
-      "description": "Smooth round orange pumpkin with a green stem and no lobes, standing upright"
+      "description": "Faceted six-sided orange pumpkin with a green stem, no lobes, standing upright"
     },
     {
       "path": "Models/GLB format/radish.glb",
@@ -2104,7 +2104,7 @@
         "green",
         "tomato"
       ],
-      "description": "Wooden bowl of green salad leaves with red tomato pieces"
+      "description": "Brown bowl of green salad leaves with red tomato pieces"
     },
     {
       "path": "Models/GLB format/sandwich.glb",
@@ -2115,9 +2115,10 @@
         "lunch",
         "bread",
         "toast",
-        "triangle"
+        "triangle",
+        "meat"
       ],
-      "description": "Triangle-cut sandwich with green lettuce between slices of bread, lying flat"
+      "description": "Triangle-cut sandwich with lettuce and brown meat between slices of bread, lying flat"
     },
     {
       "path": "Models/GLB format/sausage.glb",
@@ -2154,7 +2155,7 @@
         "kitchen",
         "table"
       ],
-      "description": "Pepper shaker with a white body, a brown band and a grey cap, standing upright"
+      "description": "Pepper shaker with a white body, a brown label on the front and a grey cap, standing upright"
     },
     {
       "path": "Models/GLB format/shaker-salt.glb",
@@ -2167,7 +2168,7 @@
         "kitchen",
         "table"
       ],
-      "description": "Salt shaker with a brown body, a white band and a grey cap, standing upright"
+      "description": "Salt shaker with a brown body, a white label on the front and a grey cap, standing upright"
     },
     {
       "path": "Models/GLB format/skewer.glb",
@@ -2260,9 +2261,9 @@
         "soft",
         "straw",
         "purple",
-        "orange"
+        "lemon"
       ],
-      "description": "Glass of purple soda with a white rim, a green straw and an orange slice on the edge"
+      "description": "Glass of purple soda with a white rim, a green straw and a lemon slice on the edge"
     },
     {
       "path": "Models/GLB format/soy.glb",
@@ -2339,9 +2340,10 @@
         "submarine",
         "hoagie",
         "baguette",
-        "lunch"
+        "lunch",
+        "meat"
       ],
-      "description": "Long sub sandwich in a bread roll with lettuce and tomato, lying flat"
+      "description": "Long sub sandwich in a bread roll with lettuce, brown meat and tomato slices, lying flat"
     },
     {
       "path": "Models/GLB format/sundae.glb",
@@ -2497,7 +2499,7 @@
         "utensil",
         "table"
       ],
-      "description": "Silver table spoon as a paper-thin flat sheet, lying flat, bowl to -Z"
+      "description": "Silver table spoon as a thin sheet with a hollowed bowl, lying flat, bowl to -Z"
     },
     {
       "path": "Models/GLB format/waffle.glb",
@@ -2510,7 +2512,7 @@
         "grid",
         "belgian"
       ],
-      "description": "Rectangular waffle with a square grid pattern, lying flat"
+      "description": "Square waffle with a grid pattern, lying flat"
     },
     {
       "path": "Models/GLB format/watermelon.glb",
@@ -2589,7 +2591,7 @@
         "alcohol",
         "glass"
       ],
-      "description": "Dark red wine bottle with a red foil neck and a beige label on the front, standing upright"
+      "description": "Near-black bottle of red wine with a red foil neck, brown cork and a beige label on the front"
     },
     {
       "path": "Models/GLB format/wine-white.glb",

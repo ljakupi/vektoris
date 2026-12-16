@@ -167,7 +167,7 @@ bottles, shakers and cartons, the cut faces of halves and the loaf, the tap of `
 openings of boxes and the front of the take-away `chinese` box face +X in the source, so they face
 +Z after normalisation. Not covered by one axis: cup handles point to +X (`kitchenware/cup`,
 `food/cup_coffee`, `food/cup_tea`; the handle of `kitchenware/mug` points to +Z), the handle of
-`frying_pan` to +X, cutlery and tools lie along Z with the head to -Z and the handle to +Z, the
+`frying_pan` to +X, cutlery and tools lie along Z with the head to -Z and the handle to +Z (the two chopsticks lie along X), the
 head of `food/fish` is at -X and the bone of the hams at +X.
 
 #### Scale: Furniture Kit
@@ -334,9 +334,12 @@ dessert's name) and the empty `egg_cup`, `cup`, `mug`, `glass`, `bowl` stay in `
 
 #### Food Kit caveats
 
-- **Not to one scale.** Too large (1.3-2 times): `strawberry`, `can`, `pie`, `cupcake`, `muffin`,
-  `plate`. Too small (1.5-2 times): `watermelon`, `pumpkin`, `pineapple`, `corn`, `coconut`, `cabbage`,
-  `cauliflower`, `barrel` (a keg of 0.27 m), `rice_ball`. Correct single objects with `scale`.
+- **Not to one scale** (factors from `dimensions_m` against a real size). Too large: `strawberry`
+  (0.066 m high, about 2 times), `cupcake` (0.153 m, about 2), `muffin` (0.089 m, 1.3), `pie` (0.34 m
+  wide, 1.4), `mincemeat_pie` (0.22 m wide, a real one is about 0.07 m: 3). Too small: `watermelon`
+  (0.17 m, 1.8), `pumpkin` (0.15 m wide, 1.7), `pineapple` (0.17 m, 1.8), `corn` (0.11 m, 1.7),
+  `loaf_baguette` (0.30 m long, 2), `barrel` (0.27 m, 2), `rice_ball` (0.05 m, 1.7). Correct single
+  objects with `scale`.
 - **Zero thickness.** `utensil_fork`, `utensil_knife` and `utensil_spoon` are single sheets whose
   head lies in the base plane: at exactly the table height they z-fight, 0.002 m above it they
   render cleanly. The bowl of `cooking_spoon` has doubled faces too and shows an artefact at table
@@ -352,8 +355,8 @@ dessert's name) and the empty `egg_cup`, `cup`, `mug`, `glass`, `bowl` stay in `
   `lemon_half`, `coconut_half` and `egg_half` have it facing up.
 - **Misleading names.** `cup_saucer` is only a saucer, `mortar_pestle` only the pestle, `mortar` only
   the bowl, `tajine` only the base (`tajine_lid` the lid), `pot_stew_lid` only a lid, `plate_broken`
-  looks like an intact plate, `shaker_pepper` is white with a brown band and `shaker_salt` brown with
-  a white band, `paprika` is a red bell pepper and `pepper` a red chilli, `peanut_butter` is a jar
+  looks like an intact plate, `shaker_pepper` is white with a brown label on the front and `shaker_salt` brown
+  with a white label on the front, `paprika` is a red bell pepper and `pepper` a red chilli, `peanut_butter` is a jar
   with a green band, `soda` a purple paper cup with lid and straw, `cookie_chocolate` a dark sandwich
   cookie, `ice_cream_scoop_chocolate` a pink scoop with chocolate topping, `mug` a wooden tankard,
   `cup` a plain white mug, `hot_dog_raw` a plain sausage without a bun.

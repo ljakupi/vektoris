@@ -2786,7 +2786,7 @@
         "whole",
         "dark",
         "brown",
-        "green"
+        "skin"
       ],
       "description": "Whole avocado with dark brown-black skin, pear shaped, standing upright",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/avocado.glb",
@@ -2959,7 +2959,7 @@
         "curved",
         "whole"
       ],
-      "description": "Single yellow banana with brown tips, curved, lying flat on its side",
+      "description": "Single yellow banana with brown tips, resting on its curved belly with both ends up",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/banana.glb",
       "location": "core",
       "normalize": {
@@ -3173,7 +3173,7 @@
         "egg",
         "hot"
       ],
-      "description": "Bowl with a purple band full of broth, two egg halves, green pieces and a spoon",
+      "description": "Bowl with a purple band full of broth, two egg halves, a brown slab, a green lump and green flecks",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/bowl-broth.glb",
       "location": "core",
       "normalize": {
@@ -3259,7 +3259,7 @@
         "white",
         "vegetables"
       ],
-      "description": "White bowl with a brown base, filled with orange-red soup, orange vegetable pieces and green herbs",
+      "description": "Bowl with a white rim, brown middle band and pale base, full of orange-red soup, orange pieces and herbs",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/bowl-soup.glb",
       "location": "core",
       "normalize": {
@@ -3774,7 +3774,7 @@
         "closed",
         "purple"
       ],
-      "description": "Small flat round tin with a purple band and a grey lid with a pull tab, closed",
+      "description": "Flat round tin with a purple band and a grey lid with a pull tab, closed",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/can-small.glb",
       "location": "core",
       "normalize": {
@@ -4371,9 +4371,9 @@
         "glass",
         "martini",
         "straw",
-        "orange"
+        "lemon"
       ],
-      "description": "Cocktail in a stemmed cone glass, red drink with an orange slice on the rim and a green straw",
+      "description": "Cocktail in a stemmed cone glass, red drink with a lemon slice on the rim and a green straw",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/cocktail.glb",
       "location": "core",
       "normalize": {
@@ -5186,7 +5186,7 @@
         "grey",
         "blue"
       ],
-      "description": "Whole grey-blue fish with fins and a tail, lying on its side with the head at -X",
+      "description": "Whole grey-blue fish upright, belly down with the dorsal fin up and a tail fin, head at -X",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/fish.glb",
       "location": "core",
       "normalize": {
@@ -5271,7 +5271,7 @@
         "cup",
         "milkshake"
       ],
-      "description": "Iced coffee in a tall tan cup with a white whipped-cream dome and a dark straw",
+      "description": "Iced coffee in a tall tan cup with a white domed lid and a dark straw through it",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/frappe.glb",
       "location": "core",
       "normalize": {
@@ -5357,7 +5357,7 @@
         "fastfood",
         "tray"
       ],
-      "description": "Long brown sausage with red and white toppings in a white tray, lying flat",
+      "description": "Long brown sausage with sauce and onions in a white tray, lying flat",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/frikandel-speciaal.glb",
       "location": "core",
       "normalize": {
@@ -5483,9 +5483,9 @@
         "pot",
         "sweet",
         "spread",
-        "yellow"
+        "closed"
       ],
-      "description": "Brown honey pot with a gold band and an open mouth, standing upright",
+      "description": "Closed honey jar, tan and dark brown with a gold band and a brown lid with a shallow recess",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/honey.glb",
       "location": "core",
       "normalize": {
@@ -6041,13 +6041,13 @@
       "kind": "prop",
       "tags": [
         "loaf",
-        "round",
+        "oval",
         "bread",
         "baked",
         "boule",
         "brown"
       ],
-      "description": "Round brown bread loaf with slashes across the top",
+      "description": "Oval brown bread loaf, longer than wide, with slashes across the top",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/loaf-round.glb",
       "location": "core",
       "normalize": {
@@ -6088,9 +6088,9 @@
         "candy",
         "sweet",
         "pink",
-        "swirl"
+        "rings"
       ],
-      "description": "Flat round pink and white lollipop on a brown stick, standing upright",
+      "description": "Flat round pink and white lollipop with concentric rings on a brown stick, standing upright",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/lollypop.glb",
       "location": "core",
       "normalize": {
@@ -6476,7 +6476,7 @@
         "pastry",
         "christmas"
       ],
-      "description": "Small mince pie with a decorated brown crust in a grey tin",
+      "description": "Mince pie with a decorated brown crust in a grey tin",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/mincemeat-pie.glb",
       "location": "core",
       "normalize": {
@@ -6860,7 +6860,7 @@
         "hot",
         "food"
       ],
-      "description": "Dark grey two-handled pan filled with red-brown stew with chunks of meat and vegetables",
+      "description": "Dark grey two-handled pan filled with red-brown stew with chunks",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/pan-stew.glb",
       "location": "core",
       "normalize": {
@@ -7333,7 +7333,7 @@
         "food",
         "white"
       ],
-      "description": "White plate with a dinner of two meatballs, a green vegetable and a pale side in sauce",
+      "description": "White plate with a dinner of two brown balls, a green vegetable and a pale side in sauce",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/plate-dinner.glb",
       "location": "core",
       "normalize": {
@@ -7635,7 +7635,7 @@
         "halloween",
         "autumn"
       ],
-      "description": "Smooth round orange pumpkin with a green stem and no lobes, standing upright",
+      "description": "Faceted six-sided orange pumpkin with a green stem, no lobes, standing upright",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/pumpkin-basic.glb",
       "location": "core",
       "normalize": {
@@ -7764,7 +7764,7 @@
         "green",
         "tomato"
       ],
-      "description": "Wooden bowl of green salad leaves with red tomato pieces",
+      "description": "Brown bowl of green salad leaves with red tomato pieces",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/salad.glb",
       "location": "core",
       "normalize": {
@@ -7805,9 +7805,10 @@
         "lunch",
         "bread",
         "toast",
-        "triangle"
+        "triangle",
+        "meat"
       ],
-      "description": "Triangle-cut sandwich with green lettuce between slices of bread, lying flat",
+      "description": "Triangle-cut sandwich with lettuce and brown meat between slices of bread, lying flat",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/sandwich.glb",
       "location": "core",
       "normalize": {
@@ -8194,9 +8195,9 @@
         "soft",
         "straw",
         "purple",
-        "orange"
+        "lemon"
       ],
-      "description": "Glass of purple soda with a white rim, a green straw and an orange slice on the edge",
+      "description": "Glass of purple soda with a white rim, a green straw and a lemon slice on the edge",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/soda-glass.glb",
       "location": "core",
       "normalize": {
@@ -8367,9 +8368,10 @@
         "submarine",
         "hoagie",
         "baguette",
-        "lunch"
+        "lunch",
+        "meat"
       ],
-      "description": "Long sub sandwich in a bread roll with lettuce and tomato, lying flat",
+      "description": "Long sub sandwich in a bread roll with lettuce, brown meat and tomato slices, lying flat",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/sub.glb",
       "location": "core",
       "normalize": {
@@ -8713,7 +8715,7 @@
         "grid",
         "belgian"
       ],
-      "description": "Rectangular waffle with a square grid pattern, lying flat",
+      "description": "Square waffle with a grid pattern, lying flat",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/waffle.glb",
       "location": "core",
       "normalize": {
@@ -8929,7 +8931,7 @@
         "alcohol",
         "glass"
       ],
-      "description": "Dark red wine bottle with a red foil neck and a beige label on the front, standing upright",
+      "description": "Near-black bottle of red wine with a red foil neck, brown cork and a beige label on the front",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/wine-red.glb",
       "location": "core",
       "normalize": {
@@ -14133,7 +14135,7 @@
         "white",
         "tableware"
       ],
-      "description": "Empty white egg cup on a stem and a round foot, standing upright",
+      "description": "Empty white egg cup on a stem and a foot, standing upright",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/egg-cup.glb",
       "location": "core",
       "normalize": {
@@ -14391,7 +14393,7 @@
         "tableware",
         "goblet"
       ],
-      "description": "Empty pale grey wine glass with a tall thin stem and a round foot, standing upright",
+      "description": "Empty pale grey wine glass with a tall thin stem and a foot, standing upright",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/glass-wine.glb",
       "location": "core",
       "normalize": {
@@ -14864,7 +14866,7 @@
         "dish",
         "tableware"
       ],
-      "description": "Round white plate, shallow and empty, practically identical to plate despite its name",
+      "description": "Round white plate built from eight fitted pieces, looks intact, shallow and empty",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/plate-broken.glb",
       "location": "core",
       "normalize": {
@@ -15209,7 +15211,7 @@
         "kitchen",
         "table"
       ],
-      "description": "Pepper shaker with a white body, a brown band and a grey cap, standing upright",
+      "description": "Pepper shaker with a white body, a brown label on the front and a grey cap, standing upright",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/shaker-pepper.glb",
       "location": "core",
       "normalize": {
@@ -15252,7 +15254,7 @@
         "kitchen",
         "table"
       ],
-      "description": "Salt shaker with a brown body, a white band and a grey cap, standing upright",
+      "description": "Salt shaker with a brown body, a white label on the front and a grey cap, standing upright",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/shaker-salt.glb",
       "location": "core",
       "normalize": {
@@ -15553,7 +15555,7 @@
         "utensil",
         "table"
       ],
-      "description": "Silver table spoon as a paper-thin flat sheet, lying flat, bowl to -Z",
+      "description": "Silver table spoon as a thin sheet with a hollowed bowl, lying flat, bowl to -Z",
       "file": "core/kenney/kenney_food_kit/Models/GLB format/utensil-spoon.glb",
       "location": "core",
       "normalize": {

@@ -437,11 +437,11 @@ road tile is 6 m wide, a sedan is 1.9 m wide), so roads, buildings, street props
 together. The Survival Kit is scaled to real-world size (a fence 1.35 m, a barrel 0.9 m) and the
 Building Kit already is (a wall is 2.0 m wide and 2.4 m high). In the Nature Kit a fence is 1.04 m
 high, a tent 1.7 m and a tree 2.7 to 6.2 m; its cliff blocks and ground tiles are 3 m squares. The Food Kit is real-size on average (plate 0.32 m,
-wine bottle 0.25 m) but not to one scale: `food/strawberry`, `cupcake`, `muffin` and `pie` are 1.3 to 2
-times too large; `watermelon`, `pumpkin`, `pineapple`, `corn`, `cabbage` and `coconut` 1.5 to 2 times too small;
+wine bottle 0.25 m) but not to one scale: `food/strawberry`, `cupcake`, `muffin`, `pie` and `mincemeat_pie` are 1.3 to 3
+times too large; `watermelon`, `pumpkin`, `pineapple`, `corn` and `loaf_baguette` 1.7 to 2 times too small;
 fix with `scale`. Zero-thickness `kitchenware/utensil_fork`, `_knife` and `_spoon` flicker on a table: place
 them at `y: 0.002` above it. Misleading names: `cup_saucer` is only a saucer, `mortar` and `mortar_pestle` the
-bowl and the pestle, `tajine` the base, `plate_broken` looks intact, `food/paprika` is a bell pepper, `food/pepper` a chilli.
+bowl and the pestle, `plate_broken` looks intact, `food/paprika` is a bell pepper, `food/pepper` a chilli.
 
 | Category | Holds | Example IDs |
 |---|---|---|
