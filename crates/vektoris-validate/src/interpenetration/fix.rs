@@ -10,13 +10,20 @@
 //!
 //! 1. **Sideways** (X, Z): the smaller object moves; smaller is the smaller volume of the
 //!    bounds, and with equal volumes (relative tolerance [`EQUAL_VOLUME`]) the second object.
-//! 2. **Up**: `o` may be lifted if its lowest point is more than [`LIFT_MARGIN_M`] above the
-//!    lowest point of the other object (it sank into what it stands on), or if the other
-//!    object is a catalog `road/` piece and `o` is not a catalog `building/`. Being the
-//!    smaller object is not enough.
-//! 3. **Down**: only if the object stays at or above `y = 0` and hangs from above (its
-//!    highest point is above that of the other object). If no move at all is allowed, the
-//!    smaller object moves down if it can stay above `y = 0`, and is lifted otherwise.
+//! 2. **Up**: `o` may be lifted if one of these holds:
+//!    - (a) the other object is a catalog `road/` piece and `o` is not a catalog `building/`;
+//!    - (b) `o`'s lowest point is more than [`LIFT_MARGIN_M`] above the lowest point of the
+//!      other object (it sank into what it stands on), and `o` is the smaller object or of
+//!      equal volume;
+//!    - (c) the same lowest-point condition, `o` is the larger object, the distance is at
+//!      most [`MAX_LARGER_LIFT_M`], and the bounds of the other object cover at least
+//!      [`MIN_SUPPORT_COVER`] of the footprint of `o` (overlap area of the bounds in X and
+//!      Z divided by the footprint area of `o`). A house is not lifted off a car or a
+//!      low box, only off something that carries it.
+//! 3. **Down**: only if the object stays at or above `y = 0`, hangs from above (its
+//!    highest point is above that of the other object) and is not the larger object. If no
+//!    move at all is allowed, the smaller object moves down if it can stay above `y = 0`,
+//!    and is lifted otherwise.
 //! 4. **A room never moves.** Its partner then moves sideways whatever the sizes. Of two rooms
 //!    the second moves sideways.
 //!
@@ -32,6 +39,13 @@ const EQUAL_VOLUME: f64 = 1e-4;
 /// metres.
 const LIFT_MARGIN_M: f64 = 0.02;
 
+/// The longest distance a larger object is lifted, metres.
+const MAX_LARGER_LIFT_M: f64 = 0.25;
+
+/// The share of the footprint of a larger object that the bounds of the other object must
+/// cover for the larger object to be lifted.
+const MIN_SUPPORT_COVER: f64 = 0.2;
+
 /// Shifts closer than this are equal, metres.
 const EQUAL_SHIFT_M: f64 = 1e-4;
 
@@ -46,11 +60,38 @@ pub(super) struct Party<'a> {
     pub min_y: f64,
     /// Highest point of the candidate parts, metres.
     pub max_y: f64,
+    /// Lower corner of the bounds in X and Z, metres.
+    pub min_xz: [f64; 2],
+    /// Upper corner of the bounds in X and Z, metres.
+    pub max_xz: [f64; 2],
     /// Volume of the bounds of the candidate parts, cubic metres.
     pub volume: f64,
 }
 
 impl Party<'_> {
+    /// Whether `self` is larger than `other` (volumes within [`EQUAL_VOLUME`] are equal).
+    fn is_larger_than(&self, other: &Party) -> bool {
+        self.volume > other.volume
+            && (self.volume - other.volume).abs() > EQUAL_VOLUME * self.volume.max(other.volume)
+    }
+
+    fn footprint_m2(&self) -> f64 {
+        (self.max_xz[0] - self.min_xz[0]) * (self.max_xz[1] - self.min_xz[1])
+    }
+
+    /// Share of the footprint of `self` that the bounds of `other` cover.
+    fn cover_by(&self, other: &Party) -> f64 {
+        let overlap = |k: usize| {
+            (self.max_xz[k].min(other.max_xz[k]) - self.min_xz[k].max(other.min_xz[k])).max(0.0)
+        };
+        let footprint = self.footprint_m2();
+        if footprint > 0.0 {
+            overlap(0) * overlap(1) / footprint
+        } else {
+            0.0
+        }
+    }
+
     fn is_catalog(&self, category: &str) -> bool {
         self.catalog
             .and_then(|id| id.split_once('/'))
@@ -126,10 +167,16 @@ fn allowed(m: &Move, a: &Party, b: &Party) -> bool {
     }
     match (m.axis, m.positive) {
         (1, true) => {
-            o.min_y - other.min_y > LIFT_MARGIN_M
-                || (other.is_catalog("road") && !o.is_catalog("building"))
+            let sunk = o.min_y - other.min_y > LIFT_MARGIN_M;
+            let carried = !o.is_larger_than(other)
+                || (m.distance_m <= MAX_LARGER_LIFT_M && o.cover_by(other) >= MIN_SUPPORT_COVER);
+            (sunk && carried) || (other.is_catalog("road") && !o.is_catalog("building"))
         }
-        (1, false) => o.max_y > other.max_y && o.min_y - m.distance_m >= -EQUAL_SHIFT_M,
+        (1, false) => {
+            o.max_y > other.max_y
+                && o.min_y - m.distance_m >= -EQUAL_SHIFT_M
+                && !o.is_larger_than(other)
+        }
         _ => other.is_room || m.mover == smaller(a, b),
     }
 }

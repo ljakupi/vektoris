@@ -18,9 +18,10 @@
 //! the count reaches 0, or at the object's bounds. No axis is dropped.
 //!
 //! The fix names one move of one object (private module `fix`): the smallest of the allowed
-//! moves, sideways for the smaller object, up for an object that sank into its support or
-//! stands in a road tile, down only for what hangs and stays above the ground; a room never
-//! moves. Its distance can be larger than the depth, which is the smallest shift of all.
+//! moves, sideways for the smaller object, up for an object that sank into its support (a
+//! larger one only a little and only off something that carries it) or stands in a road tile,
+//! down only for what hangs, is not the larger object and stays above the ground; a room
+//! moves only if the other object is a room. Its distance can be larger than the depth, which is the smallest shift of all.
 //!
 //! Limits: single sheets (cloth, carton sides) have no inside; an overlap that is small
 //! against the objects can fall between the sample lines; and the depth is measured along
@@ -211,6 +212,8 @@ fn party<'a>(ctx: &'a ValidationContext<'_>, object: &ObjectGeometry, solid: &So
             .map(|c| c.id.as_str()),
         min_y: solid.min[1],
         max_y: solid.max[1],
+        min_xz: [solid.min[0], solid.min[2]],
+        max_xz: [solid.max[0], solid.max[2]],
         volume: (0..3).map(|k| solid.max[k] - solid.min[k]).product(),
     }
 }
