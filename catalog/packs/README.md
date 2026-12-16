@@ -62,9 +62,9 @@ Every model of a Kenney kit becomes one catalog entry (`catalog/core/kenney/<pac
 Manifests: `kenney_furniture_kit.json` (140 models), `kenney_city_kit_suburban.json`
 (40 models), `kenney_city_kit_commercial.json` (41), `kenney_city_kit_roads.json` (95),
 `kenney_car_kit.json` (50), `kenney_survival_kit.json` (80), `kenney_building_kit.json`
-(79), `kenney_nature_kit.json` (184 of the kit's 329; the terrain models `cliff_*`, `ground_*`,
-`rock_*`, `stone_*` are appended by a later issue). Later catalog issues add their kits with the same rules and append a row to
-`catalog/LICENSES/kenney.md`.
+(79), `kenney_nature_kit.json` (329, the complete kit: vegetation and props, then the terrain
+models `cliff_*`, `ground_*`, `rock_*`, `stone_*`). Later catalog issues add their kits with the same
+rules and append a row to `catalog/LICENSES/kenney.md`.
 
 ### IDs and categories
 
@@ -90,14 +90,16 @@ Manifests: `kenney_furniture_kit.json` (140 models), `kenney_city_kit_suburban.j
   `nature/grass_clump_large`; `tree`, `tree-tall`, `tree-autumn`, `tree-autumn-tall` ->
   `nature/tree_pine`, `tree_pine_tall`, `tree_pine_autumn`, `tree_pine_autumn_tall`; other
   `tree-*` and `rock-*` -> `nature/<name>`; `patch-grass*` -> `terrain/patch_grass*`;
-  everything else -> `prop/<name>`. Building Kit: every file -> `structure/<name>`.
+  everything else -> `prop/<name>`. Building Kit: every file -> `structure/<name>`. Nature Kit
+  terrain: `cliff_*` and `ground_*` -> `terrain/<name>`, `rock_*` and `stone_*` -> `nature/<name>`
+  (`nature/rock_large_a`, `nature/stone_tall_j`; no clash with the Survival Kit's `rock_a`).
 - Categories: `furniture` (indoor furniture, appliances, electronics, decor), `structure`
   (modular building parts: walls, floors, doorways, doors, windows, stairs, fences,
   gates, bridges), `building` (complete buildings), `street` (urban street props and
   paving, street furniture, signs, lights, poles, cones), `nature` (trees, plants, rocks),
   `road` (road, bridge and tile pieces), `vehicle` (cars, trucks, tractors, karts, wheels
   and car parts); `prop` (loose props: camp gear, tools, containers, tents), `terrain`
-  (flat ground patches); later `food`, `kitchenware`.
+  (flat ground patches, Nature Kit cliffs and ground tiles); later `food`, `kitchenware`.
 - Furniture Kit room pieces (`wall*`, `floor*`, `doorway*`, `paneling`, `stairs*`) are
   `structure/interior_<name>`; the plain names `structure/wall`, `structure/floor_half`,
   ... stay free for the Building Kit.
@@ -250,8 +252,10 @@ Zero-thickness `terrain/patch_grass*` needs `y = 0.01` over a ground.
 
 #### Scale: Nature Kit
 
-One manifest for the whole kit; the vegetation and props issue creates it, the terrain issue
-appends `cliff_*`, `ground_*`, `rock_*`, `stone_*` with the same `normalize` block and licence.
+One manifest for the whole kit (329 files, all ingested); the vegetation and props issue created it,
+the terrain issue appended `cliff_*`, `ground_*`, `rock_*`, `stone_*` with the same `normalize` block and
+licence. Each `stone_<shape>` has the geometry of `rock_<shape>` (`stone_large_a`, `rock_large_a`) with
+grey stone instead of grass on earth, except `stone_tall_f` and `stone_tall_g`, which are mirrored (x flipped).
 
 | Reference | Raw size | Target | Result at 3.0 |
 |---|---|---|---|
@@ -271,3 +275,19 @@ fences (`fence_simple`, `fence_simple_center`, `fence_simple_high`, `fence_simpl
 `fence_planks`, `fence_planks_double`, `fence_gate`) lie on a tile edge 1.4 m from the tile
 centre, `hanging_moss` 1.45 m, path and crop-row corners and ends 0.3-0.6 m, and the trunk of
 `tree_thin` and its variants 0.3 m.
+
+Terrain: the 56 cliff pieces and the 29 ground tiles share the 1.0 raw (3 m) grid: `cliff_block_*` and
+every ground tile are 3 m squares. Base-height exception: the lowest point of every cliff, rock, stone and
+of `ground_grass` is 0.05 raw (0.15 m) below the origin, but that of the other 28 ground tiles
+(the path and river tiles, including the flat `ground_path_open` and `ground_river_open`) is 0.10 raw
+(0.30 m) below it: ingestion grounds each file at its own lowest point, so a tile with a rim has its
+bed at the origin and its grass rim 0.15 m higher, and `ground_grass`, `ground_path_open` and
+`ground_river_open` are flat (height 0). Next to a rimmed tile, `ground_grass` and the cliffs therefore need
+`y = 0.15` above the tile's `y`. Off-centre pieces (offsets in the agent guide section 6, at
+`yaw_deg: 0` in placement axes): `cliff_rock`/`_stone`, `cliff_cave`, `cliff_waterfall` 1.247 m from
+the tile centre towards the wall (-Z), `cliff_top` and `cliff_waterfall_top` 1.097 m, `cliff_large` and
+`cliff_half` 0.872 m, the corner posts 1.247, 1.097 and 0.872 m on both axes, `cliff_diagonal` 0.253 m,
+`cliff_top_diagonal` 0.403 m, `cliff_steps` and `cliff_steps_corner` 0.075 m; every other terrain
+file, rocks and stones included, is centred. `cliff_block_slope_rock` and `_stone` are 3.6 m wide and overhang their tile
+by 0.3 m on each side. The terrain fronts agree with `-z`: walls, caves, waterfalls, steps and slopes
+face +Z after normalisation.

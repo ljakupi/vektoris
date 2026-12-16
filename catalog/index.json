@@ -9532,6 +9532,244 @@
       ]
     },
     {
+      "id": "nature/rock_large_a",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "low",
+        "elongated"
+      ],
+      "description": "Large grass-topped earth rock: low elongated lump, wedge-shaped in plan, 2.4 x 3.0 m, 0.8 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.35472,
+        0.77932787,
+        3.0463843
+      ],
+      "sha256": "6dd15390fd96501dcd1454765a17ba61dbbd8d47705dfe5149c8dd92b353ce25",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_large_b",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "tall",
+        "blocky"
+      ],
+      "description": "Large grass-topped earth rock: same plan as variant A but taller, steep flat sides, 2.3 x 3.0 m, 1.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.3001454,
+        1.2907621,
+        3.0463843
+      ],
+      "sha256": "caa8b025833d4dabf6d98fe2e96cf2fbd886693ac990df0db75f9d827194374b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_large_c",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "wide",
+        "flat",
+        "notch"
+      ],
+      "description": "Large grass-topped earth rock: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.1932297,
+        0.963336,
+        3.046986
+      ],
+      "sha256": "23aee8b727adeaf260207af3e0615dc69aa766c6d87de1d44cbc8c2711d74dd1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_large_d",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "tall",
+        "mound",
+        "notch"
+      ],
+      "description": "Large grass-topped earth rock: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.2063305,
+        1.7047799,
+        3.0908494
+      ],
+      "sha256": "e4fefd8d8d7deab42be61bd222bcd088330012f0025789146b81f25a46095ffd",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_large_e",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "wide",
+        "flat",
+        "slab"
+      ],
+      "description": "Large grass-topped earth rock: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeE.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.2863762,
+        0.8767439,
+        2.7596133
+      ],
+      "sha256": "8207ce8100b7c756e55e67bee030edadeb332d7d72220027b5818f1987039def",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_large_f",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "wide",
+        "mound",
+        "faceted"
+      ],
+      "description": "Large grass-topped earth rock: wide faceted mound with steep sides and a flat top, 3.3 x 2.7 m, 1.4 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_largeF.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.2863762,
+        1.4368861,
+        2.696947
+      ],
+      "sha256": "4222107db4a47471494bdbf1eb2ad0ff297628afbcb7c392618e5742d831e0d4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
       "id": "nature/rock_sand_a",
       "kind": "prop",
       "tags": [
@@ -9664,6 +9902,2156 @@
           "sha256": "6ca023be9f12e8c2358fcf94320c8a894b4c05a3dd0bad1f5c268312053caca1"
         }
       ]
+    },
+    {
+      "id": "nature/rock_small_a",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tapered",
+        "pentagon"
+      ],
+      "description": "Small grass-topped earth rock: tapered five-sided block with a narrow flat top, 1.1 x 1.1 m, 0.6 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0824,
+        0.57367206,
+        1.0824
+      ],
+      "sha256": "df9fff9d711e61370e8df0caa2514c89b8f8a8dc6c6fafaf4eb2ec79c5ae07c1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_b",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tapered",
+        "lopsided"
+      ],
+      "description": "Small grass-topped earth rock: tapered lopsided block with a narrow top, 1.1 x 1.1 m, 0.5 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0824,
+        0.530376,
+        1.0824
+      ],
+      "sha256": "11b26bc0a12e971a3b69df1401e530e24432d528c262df94b99c412e7f372763",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_c",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "squat",
+        "low",
+        "pyramid"
+      ],
+      "description": "Small grass-topped earth rock: very squat tapered pyramid with a tiny top, 1.1 x 1.1 m, 0.4 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0824,
+        0.368016,
+        1.0824
+      ],
+      "sha256": "5cbc0a805f275771baf19165c7132288e4834ba97ec0fb16ce9cc37e1c2522e2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_d",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "hexagon",
+        "blocky"
+      ],
+      "description": "Small grass-topped earth rock: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.277232,
+        0.692736,
+        1.1061153
+      ],
+      "sha256": "d5a09ec917231fbaf5a0d6868e1c0320fd4cb139851dcefbe9e3794eec73ee6c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_e",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tower",
+        "tiered"
+      ],
+      "description": "Small grass-topped earth rock: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallE.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0824,
+        0.7685039,
+        0.9373858
+      ],
+      "sha256": "e6e03586ca03316bab707ced869f5d4fa50dccc67dd056e94b667fc1e929c05c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_f",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tower",
+        "tiered"
+      ],
+      "description": "Small grass-topped earth rock: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallF.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.060752,
+        0.736032,
+        0.9186382
+      ],
+      "sha256": "51099549e8dd6a68db2afe2e5c514a8601ee59e11766d5975c540314f9b7deb8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_flat_a",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grass-topped earth rock: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallFlatA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4873692,
+        0.19483197,
+        1.288732
+      ],
+      "sha256": "40ceafacfaabb0f04f93688fd8696c1464c65512bef219e1459c1f238cbbbe21",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_flat_b",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grass-topped earth rock: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallFlatB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2885239,
+        0.19483197,
+        1.2070597
+      ],
+      "sha256": "83e4af8ef8050974de45e255cb7a6959116d77174d6931fd95b219b74e23fb8d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_flat_c",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grass-topped earth rock: flat irregular slab with a notched corner, 1.4 x 1.1 m, 0.2 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallFlatC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4111358,
+        0.194832,
+        1.0810399
+      ],
+      "sha256": "dc889263e79ab77a147d6b413e1d099de00c4dab10eb8fbe284e3c95ce715120",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_g",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "wide",
+        "hexagon",
+        "drum"
+      ],
+      "description": "Small grass-topped earth rock: wide flat hexagonal drum with a hexagonal top, 1.8 x 2.1 m, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallG.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.7810335,
+        0.736032,
+        2.0565598
+      ],
+      "sha256": "d7135a8763b685dcc8c6c839c668d8e9efbfd25b203d878d66e0198dc28fa30f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_h",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "round",
+        "ball",
+        "faceted"
+      ],
+      "description": "Small grass-topped earth rock: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallH.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.385472,
+        1.2221757,
+        1.385472
+      ],
+      "sha256": "c798f7445350e8d79710a1d3e344b9ce4d4bcff5416a50268781d5121a353a7f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_i",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "round",
+        "faceted",
+        "hexagon"
+      ],
+      "description": "Small grass-topped earth rock: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallI.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.074994,
+        0.83344793,
+        1.2412963
+      ],
+      "sha256": "f7bbf2f4efbfe63977c4c6520762143ede95c63bff6484b9719db5e666a618e4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_top_a",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tiered",
+        "knob",
+        "stepped"
+      ],
+      "description": "Small grass-topped earth rock: pentagonal stepped rock with a small knob on top, 1.5 x 1.5 m, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallTopA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4632027,
+        0.65999997,
+        1.4674392
+      ],
+      "sha256": "758063d1f535da58c6a0d40416b011b268e5f9f888bbb7eddef0a31ba37e30b5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_small_top_b",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "wide",
+        "tiered",
+        "knob",
+        "stepped"
+      ],
+      "description": "Small grass-topped earth rock: wide stepped rock with a knob on top and a tiny bump, 1.9 x 1.9 m, 0.8 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_smallTopB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8664309,
+        0.8399999,
+        1.9387841
+      ],
+      "sha256": "134e2a324190f6093b80c05fb3e1b6c46681d6462953de99bb54bf4c8a7665c6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_a",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "tower",
+        "stack",
+        "cluster"
+      ],
+      "description": "Tall grass-topped earth rock: tall tower with lower blocks and ledges around it, 2.9 x 2.0 m, 3.0 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.9492066,
+        2.9877777,
+        2.0496323
+      ],
+      "sha256": "88250f236a3b75f8b55c1d8afb6af020f8a91b1e81f9fb51f7ef513420d45a2d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_b",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "tower",
+        "stack",
+        "cluster"
+      ],
+      "description": "Tall grass-topped earth rock: tall tower rising from a cluster of lower blocks, 2.3 x 2.3 m, 2.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.2943654,
+        2.6513388,
+        2.3101122
+      ],
+      "sha256": "b3fb7899c317a3b026fa6ced0e1eaaa596d9dd0d95efeacfb5e05d25322f19b9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_c",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "slab",
+        "ledge"
+      ],
+      "description": "Tall grass-topped earth rock: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3685833,
+        2.348808,
+        1.3095229
+      ],
+      "sha256": "87943b8b0d244ec9832d5dca9bf3cee2ab62aaa81797749f21a972f85c1f3be4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_d",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "spire"
+      ],
+      "description": "Tall grass-topped earth rock: tall pillar with a narrower upper block, 1.3 x 1.4 m, 2.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3285091,
+        2.316336,
+        1.3844457
+      ],
+      "sha256": "c0c6965e87e81cda1524110243f158aba8fbd0218af74432fb352fe4f647cb78",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_e",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "stump",
+        "short"
+      ],
+      "description": "Tall grass-topped earth rock: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallE.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3685833,
+        1.331352,
+        1.5803039
+      ],
+      "sha256": "21f135fa85c5fde5f1136ceefe7f9c9103f292109a5b1d77a6675e97d7a782fb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_f",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "stepped"
+      ],
+      "description": "Tall grass-topped earth rock: pillar with a lower level at 0.8 m, top at 1.7 m, 1.3 x 1.5 m, 1.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallF.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3310881,
+        1.7210159,
+        1.537008
+      ],
+      "sha256": "823cecdfa45e9b23c608a4b3ade9e699e0dea0e0141dde4e757fe97ad5850c10",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_g",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "ledge",
+        "stepped"
+      ],
+      "description": "Tall grass-topped earth rock: pillar with levels at 1.1, 1.6 and 2.3 m, 1.3 x 1.5 m, 2.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallG.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2748449,
+        2.348808,
+        1.472064
+      ],
+      "sha256": "831683e6f920d0d6156132f73a1078ed4d0470bc3e862eff4436763898c68a96",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_h",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "ledge",
+        "stepped"
+      ],
+      "description": "Tall grass-topped earth rock: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallH.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.7247901,
+        2.132328,
+        1.9916158
+      ],
+      "sha256": "bc1db23172176726c4f9fac55c1114a7619fb414e4ca62f242bc48a89d7a9300",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_i",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "slim",
+        "spire",
+        "ledge"
+      ],
+      "description": "Tall grass-topped earth rock: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallI.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3685833,
+        2.4354,
+        1.3930533
+      ],
+      "sha256": "653ac732b440346ad7addd65e92caa54e34e150d78f0ea6fec8863a07cdb9e4c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/rock_tall_j",
+      "kind": "prop",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "leaning",
+        "spire",
+        "ledge"
+      ],
+      "description": "Tall grass-topped earth rock: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/rock_tallJ.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4638427,
+        1.86,
+        1.6146989
+      ],
+      "sha256": "3ddaae3745f5f99b335c7888bc9ee9a8fc4da28ddb206ec61a518d90e618a051",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_large_a",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "low",
+        "elongated"
+      ],
+      "description": "Large grey stone rock, no grass: low elongated lump, wedge-shaped in plan, 2.4 x 3.0 m, 0.8 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.35472,
+        0.77932787,
+        3.0463843
+      ],
+      "sha256": "fe486a13775e833b1aca99413a89e013f300841de80f42ecd44ceaf43720f17b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_large_b",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "tall",
+        "blocky"
+      ],
+      "description": "Large grey stone rock, no grass: same plan as variant A but taller, steep flat sides, 2.3 x 3.0 m, 1.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.3001454,
+        1.2907621,
+        3.0463843
+      ],
+      "sha256": "2b6b96b701b42d96efaa92ad4aba0cc8d23417f1bc07f0e996ee1a5acd52b4b8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_large_c",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "wide",
+        "flat",
+        "notch"
+      ],
+      "description": "Large grey stone rock, no grass: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.1932297,
+        0.963336,
+        3.046986
+      ],
+      "sha256": "f78e984f04f2c9d3a242d42b1c8f65b8a095b9ccf9f74ac55a97b7cdd1c4668c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_large_d",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "tall",
+        "mound",
+        "notch"
+      ],
+      "description": "Large grey stone rock, no grass: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.2063305,
+        1.7047799,
+        3.0908494
+      ],
+      "sha256": "db945df5cc1fb3113777dc208bac3f46d3fb970aaf39f2c517612f99fbf3532b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_large_e",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "wide",
+        "flat",
+        "slab"
+      ],
+      "description": "Large grey stone rock, no grass: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeE.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.2863762,
+        0.8767439,
+        2.7596133
+      ],
+      "sha256": "392cf28f85aa4b7b7c5e12b1a3b87fe2b3a7c5ec1797d5d1d0d58edca6da9de8",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_large_f",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "wide",
+        "mound",
+        "faceted"
+      ],
+      "description": "Large grey stone rock, no grass: wide faceted mound with steep sides and a flat top, 3.3 x 2.7 m, 1.4 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_largeF.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.2863762,
+        1.4368861,
+        2.696947
+      ],
+      "sha256": "6fd7761da24e492b9e763cfc8ebb5f3c2bb33aa68fb0f320a8769ab71fcc6c9e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_a",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tapered",
+        "pentagon"
+      ],
+      "description": "Small grey stone rock, no grass: tapered five-sided block with a narrow flat top, 1.1 x 1.1 m, 0.6 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0824,
+        0.57367206,
+        1.0824
+      ],
+      "sha256": "b48e731e6c4b453e8e5e8caace6edc18da40bc09874d831b7914e840fc853ae4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_b",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tapered",
+        "lopsided"
+      ],
+      "description": "Small grey stone rock, no grass: tapered lopsided block with a narrow top, 1.1 x 1.1 m, 0.5 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0824,
+        0.530376,
+        1.0824
+      ],
+      "sha256": "27765cdf708ff130be161eeee22eb56c014cb23b6b0c657e2a7659d02dc25459",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_c",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "squat",
+        "low",
+        "pyramid"
+      ],
+      "description": "Small grey stone rock, no grass: very squat tapered pyramid with a tiny top, 1.1 x 1.1 m, 0.4 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0824,
+        0.368016,
+        1.0824
+      ],
+      "sha256": "dfc8129bc9290155c524aeaf3b845aa68eb72580afccd5b969d598294d147136",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_d",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "hexagon",
+        "blocky"
+      ],
+      "description": "Small grey stone rock, no grass: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.277232,
+        0.692736,
+        1.1061153
+      ],
+      "sha256": "0ef496ce0f17e18a12a66ba8ec69889fb5b5247fed04b58c0d417a0f5221f579",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_e",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tower",
+        "tiered"
+      ],
+      "description": "Small grey stone rock, no grass: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallE.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.0824,
+        0.7685039,
+        0.9373858
+      ],
+      "sha256": "17cb3e6f6c58f5fdc0bf4080bbfb7c72c4fe1ddfc65682637f4b335ff98fa291",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_f",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tower",
+        "tiered"
+      ],
+      "description": "Small grey stone rock, no grass: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallF.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.060752,
+        0.736032,
+        0.9186382
+      ],
+      "sha256": "b845a25c9b92ede6aeb78c1c5d5264b721674be707576fe7b16a430af99b4bbc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_flat_a",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grey stone rock, no grass: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallFlatA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4873692,
+        0.19483197,
+        1.288732
+      ],
+      "sha256": "04f2d1bf9dba77426a5fa076a07d7b1319fb78021b7fe619a6ca3599d96d762a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_flat_b",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grey stone rock, no grass: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallFlatB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2885239,
+        0.19483197,
+        1.2070597
+      ],
+      "sha256": "1a0b6363f66a31372656e40f83c9d604325a8bb91a7de3697400b92b1cdf6fae",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_flat_c",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grey stone rock, no grass: flat irregular slab with a notched corner, 1.4 x 1.1 m, 0.2 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallFlatC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4111358,
+        0.194832,
+        1.0810399
+      ],
+      "sha256": "8c7069b5c9b9fee5afa8bb7949df82f43935f7d4b513852b0846da5bb8337d91",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_g",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "wide",
+        "hexagon",
+        "drum"
+      ],
+      "description": "Small grey stone rock, no grass: wide flat hexagonal drum with a hexagonal top, 1.8 x 2.1 m, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallG.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.7810335,
+        0.736032,
+        2.0565598
+      ],
+      "sha256": "07c24e47be85709a54beca6396c2252ce918039d8ef0ec7ffc2faa01e523b28d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_h",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "round",
+        "ball",
+        "faceted"
+      ],
+      "description": "Small grey stone rock, no grass: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallH.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.385472,
+        1.2221757,
+        1.385472
+      ],
+      "sha256": "c13f8f724cb64f06df2fd7fa1b9964690f2f44f5f45c459874d6e9546c90613b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_i",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "round",
+        "faceted",
+        "hexagon"
+      ],
+      "description": "Small grey stone rock, no grass: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallI.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.074994,
+        0.83344793,
+        1.2412963
+      ],
+      "sha256": "f210ea4a4e60c3fa0b6d1601a33ef8efb6e1d0ea17121319c1c685ae72ac5a79",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_top_a",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tiered",
+        "knob",
+        "stepped"
+      ],
+      "description": "Small grey stone rock, no grass: pentagonal stepped rock with a small knob on top, 1.5 x 1.5 m, 0.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallTopA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4632027,
+        0.65999997,
+        1.4674392
+      ],
+      "sha256": "544faf6690361eaa291b20be0c31787440dabc35548d130b9fb56d086c9ca0dc",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_small_top_b",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "wide",
+        "tiered",
+        "knob",
+        "stepped"
+      ],
+      "description": "Small grey stone rock, no grass: wide stepped rock with a knob on top and a tiny bump, 1.9 x 1.9 m, 0.8 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_smallTopB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.8664309,
+        0.8399999,
+        1.9387841
+      ],
+      "sha256": "b9a2deeafdd2fa1e15cea0a9a37c5e1b70c74b58b21738202654aae5313a7fb0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_a",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "tower",
+        "stack",
+        "cluster"
+      ],
+      "description": "Tall grey stone rock, no grass: tall tower with lower blocks and ledges around it, 2.9 x 2.0 m, 3.0 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallA.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.9492066,
+        2.9877777,
+        2.0496323
+      ],
+      "sha256": "3070bd574104abce19f5e3c82c917cb7f52801720377beba7aad76058408d5db",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_b",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "tower",
+        "stack",
+        "cluster"
+      ],
+      "description": "Tall grey stone rock, no grass: tall tower rising from a cluster of lower blocks, 2.3 x 2.3 m, 2.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallB.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        2.2943654,
+        2.6513388,
+        2.3101122
+      ],
+      "sha256": "4dc2798870b56fe4028f47418994c8b7c336baf7045bf034fe8117cb7e635ba1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_c",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "slab",
+        "ledge"
+      ],
+      "description": "Tall grey stone rock, no grass: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallC.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3685833,
+        2.348808,
+        1.3095229
+      ],
+      "sha256": "5fe5c30a5afe1aba91d998e295c1a95c26901cb8bb3f44b68b29eb052b7e019d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_d",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "spire"
+      ],
+      "description": "Tall grey stone rock, no grass: tall pillar with a narrower upper block, 1.3 x 1.4 m, 2.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallD.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3285091,
+        2.316336,
+        1.3844457
+      ],
+      "sha256": "51c9337a482cc2c00e7c2861d99a29c9116e61be814949c95510516c54505c1c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_e",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "stump",
+        "short"
+      ],
+      "description": "Tall grey stone rock, no grass: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallE.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3685833,
+        1.331352,
+        1.5803039
+      ],
+      "sha256": "626eb1f842d8bdfe4c2be86dc7b469ebceadaed2402871c21a90324a0231a318",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_f",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "stepped"
+      ],
+      "description": "Tall grey stone rock, no grass: pillar with a lower level at 0.8 m, top at 1.7 m, mirrored, 1.3 x 1.5 m, 1.7 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallF.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3310881,
+        1.7210159,
+        1.537008
+      ],
+      "sha256": "2c7698f979742da434f0dd928706b7ee9fb1abd0e3ac13ca6651c624165f7992",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_g",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "ledge",
+        "stepped"
+      ],
+      "description": "Tall grey stone rock, no grass: pillar with levels at 1.1, 1.6 and 2.3 m, mirrored, 1.3 x 1.5 m, 2.3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallG.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.2748449,
+        2.348808,
+        1.472064
+      ],
+      "sha256": "a686a7bde391b49822ab299aac00c18fa3422c8099585be12fd594ecb0580137",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_h",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "ledge",
+        "stepped"
+      ],
+      "description": "Tall grey stone rock, no grass: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallH.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.7247901,
+        2.132328,
+        1.9916158
+      ],
+      "sha256": "e00d9e5219f8caed495eb1594fa6eb39c9c9df7d4950e5b1945a89e0375cda00",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_i",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "slim",
+        "spire",
+        "ledge"
+      ],
+      "description": "Tall grey stone rock, no grass: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallI.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.3685833,
+        2.4354,
+        1.3930533
+      ],
+      "sha256": "5667332535676fd95d23ea9be0da8b70af196fff7b648cddd26a3e8e4e9bee65",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "nature/stone_tall_j",
+      "kind": "prop",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "leaning",
+        "spire",
+        "ledge"
+      ],
+      "description": "Tall grey stone rock, no grass: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/stone_tallJ.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        1.4638427,
+        1.86,
+        1.6146989
+      ],
+      "sha256": "b7f50a935be4e98da74d665658b31c0b7039416ccf0d6f330c0a3fe230e72ab6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "nature/stump_old",
@@ -26801,6 +29189,3595 @@
           "sha256": "01741a46a279bef667de3143ee653d0073ed7cae925d88341281391d9220092b"
         }
       ]
+    },
+    {
+      "id": "terrain/cliff_block_cave_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "cave",
+        "arch",
+        "opening",
+        "tunnel"
+      ],
+      "description": "3 m block of earth with an arched cave opening in the +Z face and a grass top; the back is closed",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockCave_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "2c373a596840a4f3bffa1aba7a93d7da9d2aa1dded54f7a9966e4e4b3fce7d43",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_cave_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "cave",
+        "arch",
+        "opening",
+        "tunnel"
+      ],
+      "description": "3 m block of grey stone with an arched cave opening in the +Z face and a grass top; the back is closed",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockCave_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "f02a4190d8428722f00583dc751168c84fb1227bac35c517f2dcad58cb327c7a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_diagonal_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "diagonal",
+        "triangle",
+        "half",
+        "wedge"
+      ],
+      "description": "Half of a 3 m earth block cut along the diagonal, a triangular prism with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockDiagonal_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          2.9802322e-7
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "32b61e963ba99695624f213e4d893c5d2ac028dd831ba65bcd220ee5a6006114",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_diagonal_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "diagonal",
+        "triangle",
+        "half",
+        "wedge"
+      ],
+      "description": "Half of a 3 m grey stone block cut along the diagonal, a triangular prism with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockDiagonal_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          2.9802322e-7
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "62835e048b252fc2283352ef301b671e3f77f5ca511ffc5b6c90a5eac6869c54",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_half_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "half",
+        "low"
+      ],
+      "description": "Half-height 3 m block of earth, 1.5 m high, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockHalf_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.5,
+        3.0
+      ],
+      "sha256": "a3d29368524dd6968d5920f1aba2bdf6e6d189ccc60123f5d036c56653c31c5e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_half_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "half",
+        "low"
+      ],
+      "description": "Half-height 3 m block of grey stone, 1.5 m high, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockHalf_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.5,
+        3.0
+      ],
+      "sha256": "fa932c3107dcabebafb005f1aeefea5bddb585909320ac7b2781a35caa0b187c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_quarter_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "quarter",
+        "slab",
+        "low"
+      ],
+      "description": "Quarter-height 3 m slab of earth, only 0.75 m high, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockQuarter_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.75,
+        3.0
+      ],
+      "sha256": "748f3f4c8695e46567819f3ae73ba53bbc7db827254bc68f9fca27f01f481666",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_quarter_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "quarter",
+        "slab",
+        "low"
+      ],
+      "description": "Quarter-height 3 m slab of grey stone, only 0.75 m high, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockQuarter_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.75,
+        3.0
+      ],
+      "sha256": "991afa18fbfce25d4b1b758b7266c74e14793351a7875f00be01874b00bc7abb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "cube",
+        "solid"
+      ],
+      "description": "Solid 3 m cube of earth with a grass top, the basic cliff block",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_block_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "2f31de8502288d6adcdae4d5605cfe65d4bcd4369dd0decd116c2615b9d3d01f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_slope_half_walls_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "walls",
+        "half"
+      ],
+      "description": "Grass ramp rising 1.5 m to the back between two earth side walls, a half-height block",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlopeHalfWalls_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.5,
+        3.0
+      ],
+      "sha256": "95a25398990b978071d461998c442c034feb517ecea6538e88ed2ee957a2c3e6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_slope_half_walls_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "walls",
+        "half"
+      ],
+      "description": "Grass ramp rising 1.5 m to the back between two grey stone side walls, a half-height block",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlopeHalfWalls_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.5,
+        3.0
+      ],
+      "sha256": "afc1db3ed3cde8d7bb5669f220ea4e6998b59414208bc046e6356829fac581a0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_slope_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "hill"
+      ],
+      "description": "Grass ramp over a 3 m block of earth, 3.6 m wide with ragged edges, rising to the back and with no side walls",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlope_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          5.9604645e-8,
+          0.15000002,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.6,
+        3.0,
+        3.0
+      ],
+      "sha256": "82fe2e0477c7ce2c5994435f44074022cb2a36f56ff40bd34598cbfc87286885",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_slope_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "hill"
+      ],
+      "description": "Grass ramp over a 3 m block of grey stone, 3.6 m wide with ragged edges, rising to the back and with no side walls",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlope_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          5.9604645e-8,
+          0.15000002,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.6,
+        3.0,
+        3.0
+      ],
+      "sha256": "88fbc6e54df6bff3793dd4b296471173220e0f88800c7cb744ce9747150a4c5b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_slope_walls_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "walls"
+      ],
+      "description": "Grass ramp rising 3 m to the back between two earth side walls, a 3 m block",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlopeWalls_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "055776add47ad3a13c53900a728ace7533c02f7afa27fdb57557ca117d44a55d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_slope_walls_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "walls"
+      ],
+      "description": "Grass ramp rising 3 m to the back between two grey stone side walls, a 3 m block",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_blockSlopeWalls_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "cd2c3d5ce44db2705146b0992ba494ab5d625136ff4e10dab6b94f67f600e3a6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_block_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "cube",
+        "solid"
+      ],
+      "description": "Solid 3 m cube of grey stone with a grass top, the basic cliff block",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_block_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "5c73f45e20848747b38695ba155882f8645630fb47f7d4f80ab565786fcf65a3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_cave_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "cave",
+        "arch",
+        "opening",
+        "tunnel",
+        "wall"
+      ],
+      "description": "Thin cliff wall of earth with a large arched cave opening, 3 m wide and high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cave_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.24725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.5055
+      ],
+      "sha256": "2d83296b0166ad0e980152ad4f45b4e45349e932a6b6c2adbe7eb606a6472d8d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_cave_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "cave",
+        "arch",
+        "opening",
+        "tunnel",
+        "wall"
+      ],
+      "description": "Thin cliff wall of grey stone with a large arched cave opening, 3 m wide and high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cave_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.24725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.5055
+      ],
+      "sha256": "8795c3d3bf3311d30403c10a8d1225d1e2075535554dab8a5235146668168c5c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_inner_large_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "corner",
+        "inner",
+        "large",
+        "thick",
+        "inside"
+      ],
+      "description": "Inner corner for the thick cliff wall: two thick earth walls at a right angle, 3 m high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInnerLarge_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "03b7038dfc6449f646e789819014f3a26548a64ef42d028979c00df949c5d49f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_inner_large_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "corner",
+        "inner",
+        "large",
+        "thick",
+        "inside"
+      ],
+      "description": "Inner corner for the thick cliff wall: two thick grey stone walls at a right angle, 3 m high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInnerLarge_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "3f8956c7c3c9cad4a93d54f9fed1aac138e32767b3d1811ca0056331007237bf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_inner_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "corner",
+        "inner",
+        "inside"
+      ],
+      "description": "Inner cliff corner of earth, two thin walls at a right angle, 3 m high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInner_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "fd04f7428e961511dc3fba4ee5127f1a048b89dcbd65f88578579c2b134ac44c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_inner_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "corner",
+        "inner",
+        "inside"
+      ],
+      "description": "Inner cliff corner of grey stone, two thin walls at a right angle, 3 m high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInner_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "6b4cbd2f5d1de770ba862f9d7a405ea6ef382628da5593ea6fbf9ec3b8216f3d",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_inner_top_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "corner",
+        "inner",
+        "top",
+        "inside"
+      ],
+      "description": "Inner cliff corner of earth with a grass top, two walls at a right angle, 3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInnerTop_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "2eab4f506d45ee35da03da6ab222d90108c96b267edc8d969262a4c7a42008f9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_inner_top_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "corner",
+        "inner",
+        "top",
+        "inside"
+      ],
+      "description": "Inner cliff corner of grey stone with a grass top, two walls at a right angle, 3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerInnerTop_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "fc18f8195c2850731bec89b99b0102f625bab539ef4fdd9dee6d618986125abf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_large_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "corner",
+        "outer",
+        "large",
+        "thick",
+        "post"
+      ],
+      "description": "Outer corner post for the thick cliff wall, 1.3 m square and 3 m high, of earth, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerLarge_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.87224996,
+          0.15,
+          0.87225
+        ]
+      },
+      "dimensions_m": [
+        1.2555001,
+        3.0,
+        1.2555
+      ],
+      "sha256": "05a24065218db62977cc66032348213f6ab8e00ab6b7e359600f8c261e33704c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_large_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "corner",
+        "outer",
+        "large",
+        "thick",
+        "post"
+      ],
+      "description": "Outer corner post for the thick cliff wall, 1.3 m square and 3 m high, of grey stone, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerLarge_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.87224996,
+          0.15,
+          0.87225
+        ]
+      },
+      "dimensions_m": [
+        1.2555001,
+        3.0,
+        1.2555
+      ],
+      "sha256": "14f4277abed51493896bbf223fbc9cda9d1813a6b34a6e6ccb859e00ac1dd38a",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "corner",
+        "outer",
+        "post",
+        "thin"
+      ],
+      "description": "Thin outer cliff corner post of earth, 0.5 m square and 3 m high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_corner_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -1.24725,
+          0.15,
+          1.2472501
+        ]
+      },
+      "dimensions_m": [
+        0.5055,
+        3.0,
+        0.50549996
+      ],
+      "sha256": "4a22b80e18ac1798035867b7ff6e4d78161fa25b507112c903ad6f80765cf181",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "corner",
+        "outer",
+        "post",
+        "thin"
+      ],
+      "description": "Thin outer cliff corner post of grey stone, 0.5 m square and 3 m high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_corner_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -1.24725,
+          0.15,
+          1.2472501
+        ]
+      },
+      "dimensions_m": [
+        0.5055,
+        3.0,
+        0.50549996
+      ],
+      "sha256": "3cd59838e68f195f42b107935f7930e5bf74affe2b9d8d7e525b62188191a921",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_top_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "corner",
+        "outer",
+        "top",
+        "post"
+      ],
+      "description": "Outer cliff corner post of earth with a grass top, 0.8 m square and 3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerTop_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -1.09725,
+          0.15,
+          1.09725
+        ]
+      },
+      "dimensions_m": [
+        0.80550003,
+        3.0,
+        0.8055
+      ],
+      "sha256": "1cebec53101f64332d911dfffb752b9d465224e7a2f91a25f8532fa749fee1b6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_corner_top_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "corner",
+        "outer",
+        "top",
+        "post"
+      ],
+      "description": "Outer cliff corner post of grey stone with a grass top, 0.8 m square and 3 m high",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_cornerTop_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -1.09725,
+          0.15,
+          1.09725
+        ]
+      },
+      "dimensions_m": [
+        0.80550003,
+        3.0,
+        0.8055
+      ],
+      "sha256": "cb008d764f7196fa6240942413d894cb19deee0d38dfe343e5d7984b16df8522",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_diagonal_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "diagonal",
+        "wall",
+        "thin",
+        "slanted"
+      ],
+      "description": "Thin diagonal cliff wall of earth running corner to corner of a 3 m tile, 3 m high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_diagonal_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.25275004,
+          0.15,
+          -0.25275004
+        ]
+      },
+      "dimensions_m": [
+        3.5055,
+        3.0,
+        3.5055
+      ],
+      "sha256": "648bdb3118cda8900bad55e281f56c245a1a0252cc1c0e1bf4fa085d8ef75a0b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_diagonal_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "diagonal",
+        "wall",
+        "thin",
+        "slanted"
+      ],
+      "description": "Thin diagonal cliff wall of grey stone running corner to corner of a 3 m tile, 3 m high, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_diagonal_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.25275004,
+          0.15,
+          -0.25275004
+        ]
+      },
+      "dimensions_m": [
+        3.5055,
+        3.0,
+        3.5055
+      ],
+      "sha256": "6c6f93c685053d2dc50e2befa45fc45e3c5beac1c35b693f277056a990e8850c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_half_corner_inner_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "half",
+        "corner",
+        "inner",
+        "inside",
+        "low"
+      ],
+      "description": "Inner corner of a half-height cliff of earth, 1.5 m high, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_halfCornerInner_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.5,
+        3.0
+      ],
+      "sha256": "aaa3e59a48e56547199c212037d0ee06fa5de3a58a9ac25355c8932bc7b096fe",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_half_corner_inner_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "half",
+        "corner",
+        "inner",
+        "inside",
+        "low"
+      ],
+      "description": "Inner corner of a half-height cliff of grey stone, 1.5 m high, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_halfCornerInner_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.5,
+        3.0
+      ],
+      "sha256": "5fb3e4e213d082d829eb12486f5d28f373086fec74dce65056d4863f846c7fcf",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_half_corner_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "half",
+        "corner",
+        "outer",
+        "post",
+        "low"
+      ],
+      "description": "Outer corner post of a half-height cliff of earth, 1.3 m square and 1.5 m high, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_halfCorner_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.87224996,
+          0.15,
+          0.87224996
+        ]
+      },
+      "dimensions_m": [
+        1.2555001,
+        1.5,
+        1.2555001
+      ],
+      "sha256": "66bf0d002431f55e99aad464862c133420b3e4b78cf878091c7b5d94ed371ec9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_half_corner_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "half",
+        "corner",
+        "outer",
+        "post",
+        "low"
+      ],
+      "description": "Outer corner post of a half-height cliff of grey stone, 1.3 m square and 1.5 m high, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_halfCorner_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.87224996,
+          0.15,
+          0.87224996
+        ]
+      },
+      "dimensions_m": [
+        1.2555001,
+        1.5,
+        1.2555001
+      ],
+      "sha256": "0f0b76f0e219eecc81f0f27b8ce46c22502e8c66fb766f68d4b0b2d1991cb76f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_half_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "half",
+        "wall",
+        "thick",
+        "low"
+      ],
+      "description": "Half-height cliff wall of earth, 3 m wide, 1.5 m high and 1.3 m thick, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_half_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.87224996
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.5,
+        1.2555001
+      ],
+      "sha256": "ceeb985b16171ac5b30794239de27779ad0b39f389f8b8a8b1e03f1f89961995",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_half_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "half",
+        "wall",
+        "thick",
+        "low"
+      ],
+      "description": "Half-height cliff wall of grey stone, 3 m wide, 1.5 m high and 1.3 m thick, with a grass top",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_half_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.87224996
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        1.5,
+        1.2555001
+      ],
+      "sha256": "b78e96f149d349b11cea4d8cba50b8e1fd8a9e45d459d2c6cd3f3138b465772f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_large_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "large",
+        "wall",
+        "thick"
+      ],
+      "description": "Thick cliff wall of earth, 3 m wide, 3 m high and 1.3 m thick, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_large_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.87224996
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        1.2555001
+      ],
+      "sha256": "f9bf79cd3a76bbe11f4887053655585e467e14f2528678215a820896669e4e8e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_large_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "large",
+        "wall",
+        "thick"
+      ],
+      "description": "Thick cliff wall of grey stone, 3 m wide, 3 m high and 1.3 m thick, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_large_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          0.87224996
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        1.2555001
+      ],
+      "sha256": "d63595d0a8727a7a339dd315117fbb85e000224c0add26b6cc907054df046dac",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "wall",
+        "thin",
+        "plain"
+      ],
+      "description": "Thin cliff wall of earth, 3 m wide and 3 m high, with a bare earth top and no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.24725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.5055
+      ],
+      "sha256": "64b555b394b4312938ccd389862d5c01beb3fc417100aa41bb1e5e96a9889de0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_steps_corner_inner_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "corner",
+        "inner",
+        "inside"
+      ],
+      "description": "Stairs for an inside corner: five grass-topped earth steps rising 3 m between two solid walls",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_stepsCornerInner_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "e076973baeedd79dc24fe90610978cde5805d04bc629b9034b4bb34d80ded6af",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_steps_corner_inner_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "corner",
+        "inner",
+        "inside"
+      ],
+      "description": "Stairs for an inside corner: five grass-topped grey stone steps rising 3 m between two solid walls",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_stepsCornerInner_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "sha256": "ff81f319fc30783eced2f60bf1022389d51212de251bb7f4667bf0520e60fa3b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_steps_corner_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "corner",
+        "outer",
+        "curved"
+      ],
+      "description": "Stairs round an outside corner: five curved grass-topped earth steps rising 3 m, 3.15 m wide",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_stepsCorner_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.07500005,
+          0.15,
+          -0.07500005
+        ]
+      },
+      "dimensions_m": [
+        3.15,
+        3.0,
+        3.15
+      ],
+      "sha256": "5a44b8d6be16b43e007818bb55e9558aac980caae30b6b3dfb20a24c6cc7d5d3",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_steps_corner_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "corner",
+        "outer",
+        "curved"
+      ],
+      "description": "Stairs round an outside corner: five curved grass-topped grey stone steps rising 3 m, 3.15 m wide",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_stepsCorner_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.07500005,
+          0.15,
+          -0.07500005
+        ]
+      },
+      "dimensions_m": [
+        3.15,
+        3.0,
+        3.15
+      ],
+      "sha256": "df0fe800aa10384ddf961896dc07e17f7ece73783a728708e458656b793e9ee2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_steps_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "straight"
+      ],
+      "description": "Straight stairs of five grass-topped earth steps rising 3 m, 3 m wide, low at +Z and high at -Z",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_steps_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.07500005
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.15
+      ],
+      "sha256": "f290e67a836ec459efcedb013f67258c2043fec128f07d6a16454e8505b7530f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_steps_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "straight"
+      ],
+      "description": "Straight stairs of five grass-topped grey stone steps rising 3 m, 3 m wide, low at +Z and high at -Z",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_steps_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.07500005
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        3.15
+      ],
+      "sha256": "38dd9531a716738f5204e6f523d1bc2711b618daf3b34b02e6a39ff1db787793",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "wall",
+        "thin",
+        "plain"
+      ],
+      "description": "Thin cliff wall of grey stone, 3 m wide and 3 m high, with a bare grey stone top and no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.24725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.5055
+      ],
+      "sha256": "226a8da66da4908835bcf1b6d8c51ed84ce2e546401def685ba491c65c7c71f7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_top_diagonal_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "top",
+        "diagonal",
+        "wall",
+        "slanted"
+      ],
+      "description": "Diagonal cliff wall of earth running corner to corner of a tile, 3 m high, grass top, for the highest level",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_topDiagonal_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.40275002,
+          0.15,
+          -0.40275002
+        ]
+      },
+      "dimensions_m": [
+        3.8055,
+        3.0,
+        3.8055
+      ],
+      "sha256": "005c3bf817333dc2e5e6e1bc08439641a8340ebb93f637208b6c1b00878f3b2e",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_top_diagonal_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "top",
+        "diagonal",
+        "wall",
+        "slanted"
+      ],
+      "description": "Diagonal cliff wall of grey stone running corner to corner of a tile, 3 m high, grass top, for the highest level",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_topDiagonal_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          0.40275002,
+          0.15,
+          -0.40275002
+        ]
+      },
+      "dimensions_m": [
+        3.8055,
+        3.0,
+        3.8055
+      ],
+      "sha256": "866d18b509592e88cba8b0e9414727e17c3d615f1a8731a241258a70fde417f4",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_top_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "top",
+        "wall",
+        "upper"
+      ],
+      "description": "Cliff wall of earth with a grass top, 3 m wide and high and 0.8 m thick, for the highest level",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_top_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.09725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.80550003
+      ],
+      "sha256": "8c3b4d37fad0bacf39d0315a51850dfe9c55eea03de74854e3d92ce4157bbebb",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_top_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "top",
+        "wall",
+        "upper"
+      ],
+      "description": "Cliff wall of grey stone with a grass top, 3 m wide and high and 0.8 m thick, for the highest level",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_top_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.09725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.80550003
+      ],
+      "sha256": "0327759fe95f6be7e263a2f07bf72f212a8df3e16ef1240643f5641a76ec0ec7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_waterfall_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "waterfall",
+        "water",
+        "wall",
+        "river"
+      ],
+      "description": "Cliff wall of earth with a pale blue waterfall in a recessed channel about 1.5 m wide, bare top with no grass",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_waterfall_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.24725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.5055
+      ],
+      "sha256": "08063b24498cae385c204e9038a72f0dd438fdfa29ecf106a0df5e656b7edff6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_waterfall_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "waterfall",
+        "wall",
+        "channel"
+      ],
+      "description": "Cliff wall of grey stone with a recessed 1.5 m channel for a waterfall; no water is visible",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_waterfall_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.24725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.5055
+      ],
+      "sha256": "a246a52a974b25cd530909c4a512693515aad5f3493983a4c1050050ce4a0093",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_waterfall_top_rock",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "waterfall",
+        "water",
+        "top",
+        "wall",
+        "upper",
+        "river"
+      ],
+      "description": "Cliff wall with grass corners and a pale blue waterfall in the middle gap between earth sides, 0.8 m thick",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_waterfallTop_rock.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.09725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.80550003
+      ],
+      "sha256": "c5f7b299f3a8ec16c138bd962eace461f06a882f3614c396d3ba8020f1a8bbe6",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/cliff_waterfall_top_stone",
+      "kind": "prop",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "waterfall",
+        "water",
+        "top",
+        "wall",
+        "upper",
+        "river"
+      ],
+      "description": "Cliff wall with grass corners and a pale blue waterfall in the middle gap between grey stone sides, 0.8 m thick",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/cliff_waterfallTop_stone.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          1.09725
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        3.0,
+        0.80550003
+      ],
+      "sha256": "92ea675e7d42f81f1b4e185e8caf3518e33a7ef5044198d6a02641a4bf19fad7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_grass",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "grass",
+        "flat",
+        "green",
+        "turf",
+        "lawn",
+        "meadow"
+      ],
+      "description": "Flat 3 m square of teal-green grass with no thickness, the plain filler between path, river and cliff tiles",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_grass.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "sha256": "da741e8ab34ca70c0c85ccda21538558a798188db2f1e265885bcdd226a5cca2",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_bend",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "bend",
+        "curve",
+        "turn"
+      ],
+      "description": "Path bend: a sunken earth path about 1.3 m wide turns from the -X edge to the -Z edge, grass around",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathBend.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "9a0009dc7a8389f12a76ba6f3b793d3fe21d31148d6b8ffde7c10b85a73a7a62",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_bend_bank",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "bend",
+        "curve",
+        "bank",
+        "turn"
+      ],
+      "description": "Path bend like ground_path_bend but with a wide sloping earth bank on the outer side",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathBendBank.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "9455bde3c36450d5b9cca2e7e9958c83d70c3f20f058e88ec13757d2624d9667",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_corner",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "corner",
+        "wide",
+        "bank"
+      ],
+      "description": "Path corner: a wide sunken earth area open to -X and -Z, with grass banks on the +X and +Z sides",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "704324699e7151e72d4d06bb782fbc4017c418a1c0d562c5d9bdc96c95e9c081",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_corner_small",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "corner",
+        "small",
+        "open"
+      ],
+      "description": "Nearly flat earth tile open on all sides, with a small raised grass corner at +X/-Z",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathCornerSmall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "d48127637fb555a2af23ef60928952de10c2adc67796dd8263c3a7e86a04706b",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_cross",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "cross",
+        "crossing",
+        "junction",
+        "intersection"
+      ],
+      "description": "Path crossing: earth open on all four edges, a raised grass block with banks in each corner",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathCross.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "6638d277b1fa06912d7fe2617f25507c14dfa7a39b16211d73bf4ae6ca79bb2f",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_end",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "end",
+        "ramp",
+        "source",
+        "start"
+      ],
+      "description": "Path end: the earth path enters at the -Z edge and rises on a ramp to grass level at +Z",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathEnd.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "2682ba6e407dd86227550fe1c4f5f4940d033e532140787a5d5838c4e5eca610",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_end_closed",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "end",
+        "closed",
+        "dead",
+        "rounded"
+      ],
+      "description": "Path dead end: the earth path enters at the -Z edge and ends in a rounded head inside the tile",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathEndClosed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "d260528d7bf288792f6e2dcb63be5eb25957cd92edd5dcb53e12295ea5e22358",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_open",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "open",
+        "flat",
+        "plain"
+      ],
+      "description": "Flat all-earth tile with no thickness and no grass, for wide path areas",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "sha256": "bfa52db11cb99d784e47f144816b8ded6ad0c083790e8dd781de14790ff5fb22",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_rocks",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "rocks",
+        "straight",
+        "stones"
+      ],
+      "description": "Straight earth path along Z, open at +Z and -Z, with two small rocks lying on its bed",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathRocks.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "2447aca8c95d4d3583111e696056b024cb42c43290f8b0e7731b6486fc85f234",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_side",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "side",
+        "edge",
+        "bank",
+        "wide"
+      ],
+      "description": "Wide earth area open to -X, +X and -Z with a thin grass bank along the +Z edge",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathSide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "b2b71d110214958231ad3691ee491643b101b3329f83add48ce7c48d90be16d5",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_side_open",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "side",
+        "open",
+        "edge",
+        "wide"
+      ],
+      "description": "Flat earth area open to -X, +X and +Z with two raised grass corner blocks at -Z leaving a path exit",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathSideOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "4ae5f19361e3e8cacfe0940bd37802a85e46383a8f758ecae93e93b6542f67c1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_split",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "split",
+        "junction",
+        "fork",
+        "branch"
+      ],
+      "description": "Path T-junction: earth open to -X, +X and -Z, with a grass bank along +Z and raised grass corners",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathSplit.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "0b0aae1c5a4666f0dab57846349d5ff145d5c944ab4b2f4fbf44f232084d58c0",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_straight",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "straight"
+      ],
+      "description": "Straight earth path along Z, about 1.3 m wide at the bed, open at +Z and -Z, grass on both sides",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathStraight.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "86a1e88aaa028ccdfb98b6653c282c6aadb0fbccf9c4de00a834516b9bf79d37",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_path_tile",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "closed",
+        "hollow",
+        "pond",
+        "ring"
+      ],
+      "description": "Closed path tile: a ring of earth bank round a small earth hollow in the grass, no exits",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_pathTile.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "b169d96d4143d8dd00ef074b8beb5395d8743b73bbafb88506512c1270075b42",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_bend",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "bend",
+        "curve",
+        "turn"
+      ],
+      "description": "River bend: a sunken channel of pale blue water, about 1.3 m wide, turns from the -X edge to the -Z edge",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverBend.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "26bc9c6cc1a9f6c0e9e6a430a92b655e53150dd6dea0085e76a3828d0fd92f86",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_bend_bank",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "bend",
+        "curve",
+        "bank",
+        "turn"
+      ],
+      "description": "River bend like ground_river_bend but with a wide sloping earth bank on the outer side",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverBendBank.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "fe9a92785a74bf4c3b716a83b5bdddc2a28e4ca9266db8922d4d3f24ee3eaef1",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_corner",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "corner",
+        "wide",
+        "bank"
+      ],
+      "description": "River corner: a wide sunken pool of pale blue water open to -X and -Z, banks on the +X and +Z sides",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverCorner.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "e6e1eece775ad0fd23bc60fe5d7094a792bef53de71e68790afac692f511edb9",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_corner_small",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "corner",
+        "small",
+        "open"
+      ],
+      "description": "Nearly flat water tile open on all sides, with a small raised earth and grass corner at +X/-Z",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverCornerSmall.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "fcf19878a611b57364e9dd4e9fd8b9f55bd6f9dd6334ccbf9dc437b70c3dc6ee",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_cross",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "cross",
+        "crossing",
+        "junction",
+        "intersection"
+      ],
+      "description": "River crossing: water open on all four edges, a raised earth and grass block in each corner",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverCross.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "dcea9a91eb3117162ea70dd7f8718c1df7490d2eb27ed0a94e0f8f0d27f14033",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_end",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "end",
+        "ramp",
+        "source",
+        "start"
+      ],
+      "description": "River source: the water channel enters at the -Z edge and ends in an earth ramp up to grass at +Z",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverEnd.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "b04a26243915db0feb3037b3777396dcefc8377bf6fe7989277c4e278ec32d23",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_end_closed",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "end",
+        "closed",
+        "dead",
+        "rounded"
+      ],
+      "description": "River dead end: the water channel enters at the -Z edge and ends in a rounded pond-like head",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverEndClosed.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "402150e81fa7b0a8b92baa7bce5bab48518e4b34a9aa07c542d17e9e912a8862",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_open",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "open",
+        "flat",
+        "plain"
+      ],
+      "description": "Flat tile of pale blue water with no thickness and no banks, for wide rivers and lakes",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "sha256": "ee0965c137af0a584fd594e0b9b3692d268608fc476860bb4e89f83a818b19f7",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_rocks",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "rocks",
+        "straight",
+        "stones"
+      ],
+      "description": "Straight river along Z, open at +Z and -Z, with two small grey rocks in the water",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverRocks.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "06e40c741da37f02070a9aca75e3ecb1051b3726dda4d5d4d1e3618abb4600de",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_side",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "side",
+        "edge",
+        "bank",
+        "wide"
+      ],
+      "description": "Wide pool of water open to -X, +X and -Z with an earth and grass bank along the +Z edge",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverSide.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "99d5d9f3d12fde4e34b7b341507dcb332bfc054351d4d01ccf35d8e9d0197155",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_side_open",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "side",
+        "open",
+        "edge",
+        "wide"
+      ],
+      "description": "Flat water area open to -X, +X and +Z, two raised earth and grass corner blocks at -Z leave a channel exit",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverSideOpen.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "3ed902b9f4c9c82049fb9fc7965fc0b7e42cf477b183845eab18da4208879e62",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_split",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "split",
+        "junction",
+        "fork",
+        "branch"
+      ],
+      "description": "River T-junction: water open to -X, +X and -Z, with an earth and grass bank along +Z",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverSplit.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "d91fdbc71e3ea97d33a011c36dc0e922319744041ea88e62504c736ac93e4e9c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_straight",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "straight"
+      ],
+      "description": "Straight river along Z, about 1.3 m wide at the bed, open at +Z and -Z, grass on both sides",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverStraight.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "d1061c7ab8d883fb26177e7cc36b2564b0a437620465c24f1a29629423cda096",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
+    },
+    {
+      "id": "terrain/ground_river_tile",
+      "kind": "prop",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "closed",
+        "hollow",
+        "pond",
+        "ring"
+      ],
+      "description": "Closed river tile: a small pond of pale blue water inside a ring of earth bank, no exits",
+      "file": "core/kenney/kenney_nature_kit/Models/GLTF format/ground_riverTile.glb",
+      "location": "core",
+      "normalize": {
+        "scale": 3.0,
+        "up": "+y",
+        "forward": "-z",
+        "offset_m": [
+          -0.0,
+          0.3,
+          -0.0
+        ]
+      },
+      "dimensions_m": [
+        3.0,
+        0.15,
+        3.0
+      ],
+      "sha256": "371ea7754e2869a9d1ae57261ef52aebf54ae8bd49f9b9f05dd006bfba6a758c",
+      "license": {
+        "spdx": "CC0-1.0",
+        "author": "Kenney",
+        "source_name": "Nature Kit",
+        "source_url": "https://kenney.nl/assets/nature-kit"
+      }
     },
     {
       "id": "terrain/patch_grass",

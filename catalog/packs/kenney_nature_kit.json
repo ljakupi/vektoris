@@ -2605,6 +2605,2503 @@
         "orange"
       ],
       "description": "Tree with a branching trunk, a big crown and two small side crowns, 4.5 m, tan-orange autumn crown on a cream trunk"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockCave_rock.glb",
+      "id": "terrain/cliff_block_cave_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "cave",
+        "arch",
+        "opening",
+        "tunnel"
+      ],
+      "description": "3 m block of earth with an arched cave opening in the +Z face and a grass top; the back is closed"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockCave_stone.glb",
+      "id": "terrain/cliff_block_cave_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "cave",
+        "arch",
+        "opening",
+        "tunnel"
+      ],
+      "description": "3 m block of grey stone with an arched cave opening in the +Z face and a grass top; the back is closed"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockDiagonal_rock.glb",
+      "id": "terrain/cliff_block_diagonal_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "diagonal",
+        "triangle",
+        "half",
+        "wedge"
+      ],
+      "description": "Half of a 3 m earth block cut along the diagonal, a triangular prism with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockDiagonal_stone.glb",
+      "id": "terrain/cliff_block_diagonal_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "diagonal",
+        "triangle",
+        "half",
+        "wedge"
+      ],
+      "description": "Half of a 3 m grey stone block cut along the diagonal, a triangular prism with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockHalf_rock.glb",
+      "id": "terrain/cliff_block_half_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "half",
+        "low"
+      ],
+      "description": "Half-height 3 m block of earth, 1.5 m high, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockHalf_stone.glb",
+      "id": "terrain/cliff_block_half_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "half",
+        "low"
+      ],
+      "description": "Half-height 3 m block of grey stone, 1.5 m high, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockQuarter_rock.glb",
+      "id": "terrain/cliff_block_quarter_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "quarter",
+        "slab",
+        "low"
+      ],
+      "description": "Quarter-height 3 m slab of earth, only 0.75 m high, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockQuarter_stone.glb",
+      "id": "terrain/cliff_block_quarter_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "quarter",
+        "slab",
+        "low"
+      ],
+      "description": "Quarter-height 3 m slab of grey stone, only 0.75 m high, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockSlopeHalfWalls_rock.glb",
+      "id": "terrain/cliff_block_slope_half_walls_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "walls",
+        "half"
+      ],
+      "description": "Grass ramp rising 1.5 m to the back between two earth side walls, a half-height block"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockSlopeHalfWalls_stone.glb",
+      "id": "terrain/cliff_block_slope_half_walls_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "walls",
+        "half"
+      ],
+      "description": "Grass ramp rising 1.5 m to the back between two grey stone side walls, a half-height block"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockSlopeWalls_rock.glb",
+      "id": "terrain/cliff_block_slope_walls_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "walls"
+      ],
+      "description": "Grass ramp rising 3 m to the back between two earth side walls, a 3 m block"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockSlopeWalls_stone.glb",
+      "id": "terrain/cliff_block_slope_walls_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "walls"
+      ],
+      "description": "Grass ramp rising 3 m to the back between two grey stone side walls, a 3 m block"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockSlope_rock.glb",
+      "id": "terrain/cliff_block_slope_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "hill"
+      ],
+      "description": "Grass ramp over a 3 m block of earth, 3.6 m wide with ragged edges, rising to the back and with no side walls"
+    },
+    {
+      "path": "Models/GLTF format/cliff_blockSlope_stone.glb",
+      "id": "terrain/cliff_block_slope_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "slope",
+        "ramp",
+        "hill"
+      ],
+      "description": "Grass ramp over a 3 m block of grey stone, 3.6 m wide with ragged edges, rising to the back and with no side walls"
+    },
+    {
+      "path": "Models/GLTF format/cliff_block_rock.glb",
+      "id": "terrain/cliff_block_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "block",
+        "cube",
+        "solid"
+      ],
+      "description": "Solid 3 m cube of earth with a grass top, the basic cliff block"
+    },
+    {
+      "path": "Models/GLTF format/cliff_block_stone.glb",
+      "id": "terrain/cliff_block_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "block",
+        "cube",
+        "solid"
+      ],
+      "description": "Solid 3 m cube of grey stone with a grass top, the basic cliff block"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cave_rock.glb",
+      "id": "terrain/cliff_cave_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "cave",
+        "arch",
+        "opening",
+        "tunnel",
+        "wall"
+      ],
+      "description": "Thin cliff wall of earth with a large arched cave opening, 3 m wide and high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cave_stone.glb",
+      "id": "terrain/cliff_cave_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "cave",
+        "arch",
+        "opening",
+        "tunnel",
+        "wall"
+      ],
+      "description": "Thin cliff wall of grey stone with a large arched cave opening, 3 m wide and high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerInnerLarge_rock.glb",
+      "id": "terrain/cliff_corner_inner_large_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "corner",
+        "inner",
+        "large",
+        "thick",
+        "inside"
+      ],
+      "description": "Inner corner for the thick cliff wall: two thick earth walls at a right angle, 3 m high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerInnerLarge_stone.glb",
+      "id": "terrain/cliff_corner_inner_large_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "corner",
+        "inner",
+        "large",
+        "thick",
+        "inside"
+      ],
+      "description": "Inner corner for the thick cliff wall: two thick grey stone walls at a right angle, 3 m high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerInnerTop_rock.glb",
+      "id": "terrain/cliff_corner_inner_top_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "corner",
+        "inner",
+        "top",
+        "inside"
+      ],
+      "description": "Inner cliff corner of earth with a grass top, two walls at a right angle, 3 m high"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerInnerTop_stone.glb",
+      "id": "terrain/cliff_corner_inner_top_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "corner",
+        "inner",
+        "top",
+        "inside"
+      ],
+      "description": "Inner cliff corner of grey stone with a grass top, two walls at a right angle, 3 m high"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerInner_rock.glb",
+      "id": "terrain/cliff_corner_inner_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "corner",
+        "inner",
+        "inside"
+      ],
+      "description": "Inner cliff corner of earth, two thin walls at a right angle, 3 m high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerInner_stone.glb",
+      "id": "terrain/cliff_corner_inner_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "corner",
+        "inner",
+        "inside"
+      ],
+      "description": "Inner cliff corner of grey stone, two thin walls at a right angle, 3 m high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerLarge_rock.glb",
+      "id": "terrain/cliff_corner_large_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "corner",
+        "outer",
+        "large",
+        "thick",
+        "post"
+      ],
+      "description": "Outer corner post for the thick cliff wall, 1.3 m square and 3 m high, of earth, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerLarge_stone.glb",
+      "id": "terrain/cliff_corner_large_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "corner",
+        "outer",
+        "large",
+        "thick",
+        "post"
+      ],
+      "description": "Outer corner post for the thick cliff wall, 1.3 m square and 3 m high, of grey stone, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerTop_rock.glb",
+      "id": "terrain/cliff_corner_top_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "corner",
+        "outer",
+        "top",
+        "post"
+      ],
+      "description": "Outer cliff corner post of earth with a grass top, 0.8 m square and 3 m high"
+    },
+    {
+      "path": "Models/GLTF format/cliff_cornerTop_stone.glb",
+      "id": "terrain/cliff_corner_top_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "corner",
+        "outer",
+        "top",
+        "post"
+      ],
+      "description": "Outer cliff corner post of grey stone with a grass top, 0.8 m square and 3 m high"
+    },
+    {
+      "path": "Models/GLTF format/cliff_corner_rock.glb",
+      "id": "terrain/cliff_corner_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "corner",
+        "outer",
+        "post",
+        "thin"
+      ],
+      "description": "Thin outer cliff corner post of earth, 0.5 m square and 3 m high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_corner_stone.glb",
+      "id": "terrain/cliff_corner_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "corner",
+        "outer",
+        "post",
+        "thin"
+      ],
+      "description": "Thin outer cliff corner post of grey stone, 0.5 m square and 3 m high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_diagonal_rock.glb",
+      "id": "terrain/cliff_diagonal_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "diagonal",
+        "wall",
+        "thin",
+        "slanted"
+      ],
+      "description": "Thin diagonal cliff wall of earth running corner to corner of a 3 m tile, 3 m high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_diagonal_stone.glb",
+      "id": "terrain/cliff_diagonal_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "diagonal",
+        "wall",
+        "thin",
+        "slanted"
+      ],
+      "description": "Thin diagonal cliff wall of grey stone running corner to corner of a 3 m tile, 3 m high, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_halfCornerInner_rock.glb",
+      "id": "terrain/cliff_half_corner_inner_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "half",
+        "corner",
+        "inner",
+        "inside",
+        "low"
+      ],
+      "description": "Inner corner of a half-height cliff of earth, 1.5 m high, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_halfCornerInner_stone.glb",
+      "id": "terrain/cliff_half_corner_inner_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "half",
+        "corner",
+        "inner",
+        "inside",
+        "low"
+      ],
+      "description": "Inner corner of a half-height cliff of grey stone, 1.5 m high, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_halfCorner_rock.glb",
+      "id": "terrain/cliff_half_corner_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "half",
+        "corner",
+        "outer",
+        "post",
+        "low"
+      ],
+      "description": "Outer corner post of a half-height cliff of earth, 1.3 m square and 1.5 m high, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_halfCorner_stone.glb",
+      "id": "terrain/cliff_half_corner_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "half",
+        "corner",
+        "outer",
+        "post",
+        "low"
+      ],
+      "description": "Outer corner post of a half-height cliff of grey stone, 1.3 m square and 1.5 m high, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_half_rock.glb",
+      "id": "terrain/cliff_half_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "half",
+        "wall",
+        "thick",
+        "low"
+      ],
+      "description": "Half-height cliff wall of earth, 3 m wide, 1.5 m high and 1.3 m thick, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_half_stone.glb",
+      "id": "terrain/cliff_half_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "half",
+        "wall",
+        "thick",
+        "low"
+      ],
+      "description": "Half-height cliff wall of grey stone, 3 m wide, 1.5 m high and 1.3 m thick, with a grass top"
+    },
+    {
+      "path": "Models/GLTF format/cliff_large_rock.glb",
+      "id": "terrain/cliff_large_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "large",
+        "wall",
+        "thick"
+      ],
+      "description": "Thick cliff wall of earth, 3 m wide, 3 m high and 1.3 m thick, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_large_stone.glb",
+      "id": "terrain/cliff_large_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "large",
+        "wall",
+        "thick"
+      ],
+      "description": "Thick cliff wall of grey stone, 3 m wide, 3 m high and 1.3 m thick, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_rock.glb",
+      "id": "terrain/cliff_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "wall",
+        "thin",
+        "plain"
+      ],
+      "description": "Thin cliff wall of earth, 3 m wide and 3 m high, with a bare earth top and no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_stepsCornerInner_rock.glb",
+      "id": "terrain/cliff_steps_corner_inner_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "corner",
+        "inner",
+        "inside"
+      ],
+      "description": "Stairs for an inside corner: five grass-topped earth steps rising 3 m between two solid walls"
+    },
+    {
+      "path": "Models/GLTF format/cliff_stepsCornerInner_stone.glb",
+      "id": "terrain/cliff_steps_corner_inner_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "corner",
+        "inner",
+        "inside"
+      ],
+      "description": "Stairs for an inside corner: five grass-topped grey stone steps rising 3 m between two solid walls"
+    },
+    {
+      "path": "Models/GLTF format/cliff_stepsCorner_rock.glb",
+      "id": "terrain/cliff_steps_corner_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "corner",
+        "outer",
+        "curved"
+      ],
+      "description": "Stairs round an outside corner: five curved grass-topped earth steps rising 3 m, 3.15 m wide"
+    },
+    {
+      "path": "Models/GLTF format/cliff_stepsCorner_stone.glb",
+      "id": "terrain/cliff_steps_corner_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "corner",
+        "outer",
+        "curved"
+      ],
+      "description": "Stairs round an outside corner: five curved grass-topped grey stone steps rising 3 m, 3.15 m wide"
+    },
+    {
+      "path": "Models/GLTF format/cliff_steps_rock.glb",
+      "id": "terrain/cliff_steps_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "straight"
+      ],
+      "description": "Straight stairs of five grass-topped earth steps rising 3 m, 3 m wide, low at +Z and high at -Z"
+    },
+    {
+      "path": "Models/GLTF format/cliff_steps_stone.glb",
+      "id": "terrain/cliff_steps_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "steps",
+        "stairs",
+        "staircase",
+        "straight"
+      ],
+      "description": "Straight stairs of five grass-topped grey stone steps rising 3 m, 3 m wide, low at +Z and high at -Z"
+    },
+    {
+      "path": "Models/GLTF format/cliff_stone.glb",
+      "id": "terrain/cliff_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "wall",
+        "thin",
+        "plain"
+      ],
+      "description": "Thin cliff wall of grey stone, 3 m wide and 3 m high, with a bare grey stone top and no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_topDiagonal_rock.glb",
+      "id": "terrain/cliff_top_diagonal_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "top",
+        "diagonal",
+        "wall",
+        "slanted"
+      ],
+      "description": "Diagonal cliff wall of earth running corner to corner of a tile, 3 m high, grass top, for the highest level"
+    },
+    {
+      "path": "Models/GLTF format/cliff_topDiagonal_stone.glb",
+      "id": "terrain/cliff_top_diagonal_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "top",
+        "diagonal",
+        "wall",
+        "slanted"
+      ],
+      "description": "Diagonal cliff wall of grey stone running corner to corner of a tile, 3 m high, grass top, for the highest level"
+    },
+    {
+      "path": "Models/GLTF format/cliff_top_rock.glb",
+      "id": "terrain/cliff_top_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "top",
+        "wall",
+        "upper"
+      ],
+      "description": "Cliff wall of earth with a grass top, 3 m wide and high and 0.8 m thick, for the highest level"
+    },
+    {
+      "path": "Models/GLTF format/cliff_top_stone.glb",
+      "id": "terrain/cliff_top_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "top",
+        "wall",
+        "upper"
+      ],
+      "description": "Cliff wall of grey stone with a grass top, 3 m wide and high and 0.8 m thick, for the highest level"
+    },
+    {
+      "path": "Models/GLTF format/cliff_waterfallTop_rock.glb",
+      "id": "terrain/cliff_waterfall_top_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "grass",
+        "waterfall",
+        "water",
+        "top",
+        "wall",
+        "upper",
+        "river"
+      ],
+      "description": "Cliff wall with grass corners and a pale blue waterfall in the middle gap between earth sides, 0.8 m thick"
+    },
+    {
+      "path": "Models/GLTF format/cliff_waterfallTop_stone.glb",
+      "id": "terrain/cliff_waterfall_top_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "grass",
+        "waterfall",
+        "water",
+        "top",
+        "wall",
+        "upper",
+        "river"
+      ],
+      "description": "Cliff wall with grass corners and a pale blue waterfall in the middle gap between grey stone sides, 0.8 m thick"
+    },
+    {
+      "path": "Models/GLTF format/cliff_waterfall_rock.glb",
+      "id": "terrain/cliff_waterfall_rock",
+      "tags": [
+        "cliff",
+        "rock",
+        "terrain",
+        "modular",
+        "earth",
+        "dirt",
+        "brown",
+        "waterfall",
+        "water",
+        "wall",
+        "river"
+      ],
+      "description": "Cliff wall of earth with a pale blue waterfall in a recessed channel about 1.5 m wide, bare top with no grass"
+    },
+    {
+      "path": "Models/GLTF format/cliff_waterfall_stone.glb",
+      "id": "terrain/cliff_waterfall_stone",
+      "tags": [
+        "cliff",
+        "stone",
+        "terrain",
+        "modular",
+        "grey",
+        "gray",
+        "waterfall",
+        "wall",
+        "channel"
+      ],
+      "description": "Cliff wall of grey stone with a recessed 1.5 m channel for a waterfall; no water is visible"
+    },
+    {
+      "path": "Models/GLTF format/ground_grass.glb",
+      "id": "terrain/ground_grass",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "grass",
+        "flat",
+        "green",
+        "turf",
+        "lawn",
+        "meadow"
+      ],
+      "description": "Flat 3 m square of teal-green grass with no thickness, the plain filler between path, river and cliff tiles"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathBend.glb",
+      "id": "terrain/ground_path_bend",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "bend",
+        "curve",
+        "turn"
+      ],
+      "description": "Path bend: a sunken earth path about 1.3 m wide turns from the -X edge to the -Z edge, grass around"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathBendBank.glb",
+      "id": "terrain/ground_path_bend_bank",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "bend",
+        "curve",
+        "bank",
+        "turn"
+      ],
+      "description": "Path bend like ground_path_bend but with a wide sloping earth bank on the outer side"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathCorner.glb",
+      "id": "terrain/ground_path_corner",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "corner",
+        "wide",
+        "bank"
+      ],
+      "description": "Path corner: a wide sunken earth area open to -X and -Z, with grass banks on the +X and +Z sides"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathCornerSmall.glb",
+      "id": "terrain/ground_path_corner_small",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "corner",
+        "small",
+        "open"
+      ],
+      "description": "Nearly flat earth tile open on all sides, with a small raised grass corner at +X/-Z"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathCross.glb",
+      "id": "terrain/ground_path_cross",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "cross",
+        "crossing",
+        "junction",
+        "intersection"
+      ],
+      "description": "Path crossing: earth open on all four edges, a raised grass block with banks in each corner"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathEnd.glb",
+      "id": "terrain/ground_path_end",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "end",
+        "ramp",
+        "source",
+        "start"
+      ],
+      "description": "Path end: the earth path enters at the -Z edge and rises on a ramp to grass level at +Z"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathEndClosed.glb",
+      "id": "terrain/ground_path_end_closed",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "end",
+        "closed",
+        "dead",
+        "rounded"
+      ],
+      "description": "Path dead end: the earth path enters at the -Z edge and ends in a rounded head inside the tile"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathOpen.glb",
+      "id": "terrain/ground_path_open",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "open",
+        "flat",
+        "plain"
+      ],
+      "description": "Flat all-earth tile with no thickness and no grass, for wide path areas"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathRocks.glb",
+      "id": "terrain/ground_path_rocks",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "rocks",
+        "straight",
+        "stones"
+      ],
+      "description": "Straight earth path along Z, open at +Z and -Z, with two small rocks lying on its bed"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathSide.glb",
+      "id": "terrain/ground_path_side",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "side",
+        "edge",
+        "bank",
+        "wide"
+      ],
+      "description": "Wide earth area open to -X, +X and -Z with a thin grass bank along the +Z edge"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathSideOpen.glb",
+      "id": "terrain/ground_path_side_open",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "side",
+        "open",
+        "edge",
+        "wide"
+      ],
+      "description": "Flat earth area open to -X, +X and +Z with two raised grass corner blocks at -Z leaving a path exit"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathSplit.glb",
+      "id": "terrain/ground_path_split",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "split",
+        "junction",
+        "fork",
+        "branch"
+      ],
+      "description": "Path T-junction: earth open to -X, +X and -Z, with a grass bank along +Z and raised grass corners"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathStraight.glb",
+      "id": "terrain/ground_path_straight",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "straight"
+      ],
+      "description": "Straight earth path along Z, about 1.3 m wide at the bed, open at +Z and -Z, grass on both sides"
+    },
+    {
+      "path": "Models/GLTF format/ground_pathTile.glb",
+      "id": "terrain/ground_path_tile",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "path",
+        "dirt",
+        "earth",
+        "trail",
+        "grass",
+        "closed",
+        "hollow",
+        "pond",
+        "ring"
+      ],
+      "description": "Closed path tile: a ring of earth bank round a small earth hollow in the grass, no exits"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverBend.glb",
+      "id": "terrain/ground_river_bend",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "bend",
+        "curve",
+        "turn"
+      ],
+      "description": "River bend: a sunken channel of pale blue water, about 1.3 m wide, turns from the -X edge to the -Z edge"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverBendBank.glb",
+      "id": "terrain/ground_river_bend_bank",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "bend",
+        "curve",
+        "bank",
+        "turn"
+      ],
+      "description": "River bend like ground_river_bend but with a wide sloping earth bank on the outer side"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverCorner.glb",
+      "id": "terrain/ground_river_corner",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "corner",
+        "wide",
+        "bank"
+      ],
+      "description": "River corner: a wide sunken pool of pale blue water open to -X and -Z, banks on the +X and +Z sides"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverCornerSmall.glb",
+      "id": "terrain/ground_river_corner_small",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "corner",
+        "small",
+        "open"
+      ],
+      "description": "Nearly flat water tile open on all sides, with a small raised earth and grass corner at +X/-Z"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverCross.glb",
+      "id": "terrain/ground_river_cross",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "cross",
+        "crossing",
+        "junction",
+        "intersection"
+      ],
+      "description": "River crossing: water open on all four edges, a raised earth and grass block in each corner"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverEnd.glb",
+      "id": "terrain/ground_river_end",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "end",
+        "ramp",
+        "source",
+        "start"
+      ],
+      "description": "River source: the water channel enters at the -Z edge and ends in an earth ramp up to grass at +Z"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverEndClosed.glb",
+      "id": "terrain/ground_river_end_closed",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "end",
+        "closed",
+        "dead",
+        "rounded"
+      ],
+      "description": "River dead end: the water channel enters at the -Z edge and ends in a rounded pond-like head"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverOpen.glb",
+      "id": "terrain/ground_river_open",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "open",
+        "flat",
+        "plain"
+      ],
+      "description": "Flat tile of pale blue water with no thickness and no banks, for wide rivers and lakes"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverRocks.glb",
+      "id": "terrain/ground_river_rocks",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "rocks",
+        "straight",
+        "stones"
+      ],
+      "description": "Straight river along Z, open at +Z and -Z, with two small grey rocks in the water"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverSide.glb",
+      "id": "terrain/ground_river_side",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "side",
+        "edge",
+        "bank",
+        "wide"
+      ],
+      "description": "Wide pool of water open to -X, +X and -Z with an earth and grass bank along the +Z edge"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverSideOpen.glb",
+      "id": "terrain/ground_river_side_open",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "side",
+        "open",
+        "edge",
+        "wide"
+      ],
+      "description": "Flat water area open to -X, +X and +Z, two raised earth and grass corner blocks at -Z leave a channel exit"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverSplit.glb",
+      "id": "terrain/ground_river_split",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "split",
+        "junction",
+        "fork",
+        "branch"
+      ],
+      "description": "River T-junction: water open to -X, +X and -Z, with an earth and grass bank along +Z"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverStraight.glb",
+      "id": "terrain/ground_river_straight",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "straight"
+      ],
+      "description": "Straight river along Z, about 1.3 m wide at the bed, open at +Z and -Z, grass on both sides"
+    },
+    {
+      "path": "Models/GLTF format/ground_riverTile.glb",
+      "id": "terrain/ground_river_tile",
+      "tags": [
+        "ground",
+        "tile",
+        "terrain",
+        "river",
+        "water",
+        "stream",
+        "grass",
+        "closed",
+        "hollow",
+        "pond",
+        "ring"
+      ],
+      "description": "Closed river tile: a small pond of pale blue water inside a ring of earth bank, no exits"
+    },
+    {
+      "path": "Models/GLTF format/rock_largeA.glb",
+      "id": "nature/rock_large_a",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "low",
+        "elongated"
+      ],
+      "description": "Large grass-topped earth rock: low elongated lump, wedge-shaped in plan, 2.4 x 3.0 m, 0.8 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_largeB.glb",
+      "id": "nature/rock_large_b",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "tall",
+        "blocky"
+      ],
+      "description": "Large grass-topped earth rock: same plan as variant A but taller, steep flat sides, 2.3 x 3.0 m, 1.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_largeC.glb",
+      "id": "nature/rock_large_c",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "wide",
+        "flat",
+        "notch"
+      ],
+      "description": "Large grass-topped earth rock: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_largeD.glb",
+      "id": "nature/rock_large_d",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "tall",
+        "mound",
+        "notch"
+      ],
+      "description": "Large grass-topped earth rock: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_largeE.glb",
+      "id": "nature/rock_large_e",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "wide",
+        "flat",
+        "slab"
+      ],
+      "description": "Large grass-topped earth rock: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_largeF.glb",
+      "id": "nature/rock_large_f",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "large",
+        "wide",
+        "mound",
+        "faceted"
+      ],
+      "description": "Large grass-topped earth rock: wide faceted mound with steep sides and a flat top, 3.3 x 2.7 m, 1.4 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallA.glb",
+      "id": "nature/rock_small_a",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tapered",
+        "pentagon"
+      ],
+      "description": "Small grass-topped earth rock: tapered five-sided block with a narrow flat top, 1.1 x 1.1 m, 0.6 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallB.glb",
+      "id": "nature/rock_small_b",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tapered",
+        "lopsided"
+      ],
+      "description": "Small grass-topped earth rock: tapered lopsided block with a narrow top, 1.1 x 1.1 m, 0.5 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallC.glb",
+      "id": "nature/rock_small_c",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "squat",
+        "low",
+        "pyramid"
+      ],
+      "description": "Small grass-topped earth rock: very squat tapered pyramid with a tiny top, 1.1 x 1.1 m, 0.4 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallD.glb",
+      "id": "nature/rock_small_d",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "hexagon",
+        "blocky"
+      ],
+      "description": "Small grass-topped earth rock: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallE.glb",
+      "id": "nature/rock_small_e",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tower",
+        "tiered"
+      ],
+      "description": "Small grass-topped earth rock: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallF.glb",
+      "id": "nature/rock_small_f",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tower",
+        "tiered"
+      ],
+      "description": "Small grass-topped earth rock: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallFlatA.glb",
+      "id": "nature/rock_small_flat_a",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grass-topped earth rock: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallFlatB.glb",
+      "id": "nature/rock_small_flat_b",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grass-topped earth rock: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallFlatC.glb",
+      "id": "nature/rock_small_flat_c",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grass-topped earth rock: flat irregular slab with a notched corner, 1.4 x 1.1 m, 0.2 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallG.glb",
+      "id": "nature/rock_small_g",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "wide",
+        "hexagon",
+        "drum"
+      ],
+      "description": "Small grass-topped earth rock: wide flat hexagonal drum with a hexagonal top, 1.8 x 2.1 m, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallH.glb",
+      "id": "nature/rock_small_h",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "round",
+        "ball",
+        "faceted"
+      ],
+      "description": "Small grass-topped earth rock: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallI.glb",
+      "id": "nature/rock_small_i",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "round",
+        "faceted",
+        "hexagon"
+      ],
+      "description": "Small grass-topped earth rock: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallTopA.glb",
+      "id": "nature/rock_small_top_a",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "tiered",
+        "knob",
+        "stepped"
+      ],
+      "description": "Small grass-topped earth rock: pentagonal stepped rock with a small knob on top, 1.5 x 1.5 m, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_smallTopB.glb",
+      "id": "nature/rock_small_top_b",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "small",
+        "wide",
+        "tiered",
+        "knob",
+        "stepped"
+      ],
+      "description": "Small grass-topped earth rock: wide stepped rock with a knob on top and a tiny bump, 1.9 x 1.9 m, 0.8 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallA.glb",
+      "id": "nature/rock_tall_a",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "tower",
+        "stack",
+        "cluster"
+      ],
+      "description": "Tall grass-topped earth rock: tall tower with lower blocks and ledges around it, 2.9 x 2.0 m, 3.0 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallB.glb",
+      "id": "nature/rock_tall_b",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "tower",
+        "stack",
+        "cluster"
+      ],
+      "description": "Tall grass-topped earth rock: tall tower rising from a cluster of lower blocks, 2.3 x 2.3 m, 2.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallC.glb",
+      "id": "nature/rock_tall_c",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "slab",
+        "ledge"
+      ],
+      "description": "Tall grass-topped earth rock: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallD.glb",
+      "id": "nature/rock_tall_d",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "spire"
+      ],
+      "description": "Tall grass-topped earth rock: tall pillar with a narrower upper block, 1.3 x 1.4 m, 2.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallE.glb",
+      "id": "nature/rock_tall_e",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "stump",
+        "short"
+      ],
+      "description": "Tall grass-topped earth rock: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallF.glb",
+      "id": "nature/rock_tall_f",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "stepped"
+      ],
+      "description": "Tall grass-topped earth rock: pillar with a lower level at 0.8 m, top at 1.7 m, 1.3 x 1.5 m, 1.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallG.glb",
+      "id": "nature/rock_tall_g",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "ledge",
+        "stepped"
+      ],
+      "description": "Tall grass-topped earth rock: pillar with levels at 1.1, 1.6 and 2.3 m, 1.3 x 1.5 m, 2.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallH.glb",
+      "id": "nature/rock_tall_h",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "ledge",
+        "stepped"
+      ],
+      "description": "Tall grass-topped earth rock: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallI.glb",
+      "id": "nature/rock_tall_i",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "slim",
+        "spire",
+        "ledge"
+      ],
+      "description": "Tall grass-topped earth rock: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high"
+    },
+    {
+      "path": "Models/GLTF format/rock_tallJ.glb",
+      "id": "nature/rock_tall_j",
+      "tags": [
+        "rock",
+        "boulder",
+        "earth",
+        "dirt",
+        "grass",
+        "tall",
+        "pillar",
+        "leaning",
+        "spire",
+        "ledge"
+      ],
+      "description": "Tall grass-topped earth rock: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_largeA.glb",
+      "id": "nature/stone_large_a",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "low",
+        "elongated"
+      ],
+      "description": "Large grey stone rock, no grass: low elongated lump, wedge-shaped in plan, 2.4 x 3.0 m, 0.8 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_largeB.glb",
+      "id": "nature/stone_large_b",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "tall",
+        "blocky"
+      ],
+      "description": "Large grey stone rock, no grass: same plan as variant A but taller, steep flat sides, 2.3 x 3.0 m, 1.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_largeC.glb",
+      "id": "nature/stone_large_c",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "wide",
+        "flat",
+        "notch"
+      ],
+      "description": "Large grey stone rock, no grass: wide flat slab with a V-shaped notch in one side, 3.2 x 3.0 m, 1.0 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_largeD.glb",
+      "id": "nature/stone_large_d",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "tall",
+        "mound",
+        "notch"
+      ],
+      "description": "Large grey stone rock, no grass: tall rounded mound with a notch cut into one side, 3.2 x 3.1 m, 1.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_largeE.glb",
+      "id": "nature/stone_large_e",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "wide",
+        "flat",
+        "slab"
+      ],
+      "description": "Large grey stone rock, no grass: low wide slab with an irregular many-sided top, 3.3 x 2.8 m, 0.9 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_largeF.glb",
+      "id": "nature/stone_large_f",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "large",
+        "wide",
+        "mound",
+        "faceted"
+      ],
+      "description": "Large grey stone rock, no grass: wide faceted mound with steep sides and a flat top, 3.3 x 2.7 m, 1.4 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallA.glb",
+      "id": "nature/stone_small_a",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tapered",
+        "pentagon"
+      ],
+      "description": "Small grey stone rock, no grass: tapered five-sided block with a narrow flat top, 1.1 x 1.1 m, 0.6 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallB.glb",
+      "id": "nature/stone_small_b",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tapered",
+        "lopsided"
+      ],
+      "description": "Small grey stone rock, no grass: tapered lopsided block with a narrow top, 1.1 x 1.1 m, 0.5 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallC.glb",
+      "id": "nature/stone_small_c",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "squat",
+        "low",
+        "pyramid"
+      ],
+      "description": "Small grey stone rock, no grass: very squat tapered pyramid with a tiny top, 1.1 x 1.1 m, 0.4 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallD.glb",
+      "id": "nature/stone_small_d",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "hexagon",
+        "blocky"
+      ],
+      "description": "Small grey stone rock, no grass: six-sided block tapering slightly to a wide flat top, 1.3 x 1.1 m, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallE.glb",
+      "id": "nature/stone_small_e",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tower",
+        "tiered"
+      ],
+      "description": "Small grey stone rock, no grass: six-sided base 0.5 m high with a short narrow tower on top, 1.1 x 0.9 m, 0.8 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallF.glb",
+      "id": "nature/stone_small_f",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tower",
+        "tiered"
+      ],
+      "description": "Small grey stone rock, no grass: lower six-sided base 0.35 m high with a taller tower on top, 1.1 x 0.9 m, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallFlatA.glb",
+      "id": "nature/stone_small_flat_a",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grey stone rock, no grass: flat six-sided slab, 1.5 x 1.3 m, 0.2 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallFlatB.glb",
+      "id": "nature/stone_small_flat_b",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grey stone rock, no grass: flat elongated five-sided slab, 1.3 x 1.2 m, 0.2 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallFlatC.glb",
+      "id": "nature/stone_small_flat_c",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "flat",
+        "slab",
+        "low"
+      ],
+      "description": "Small grey stone rock, no grass: flat irregular slab with a notched corner, 1.4 x 1.1 m, 0.2 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallG.glb",
+      "id": "nature/stone_small_g",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "wide",
+        "hexagon",
+        "drum"
+      ],
+      "description": "Small grey stone rock, no grass: wide flat hexagonal drum with a hexagonal top, 1.8 x 2.1 m, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallH.glb",
+      "id": "nature/stone_small_h",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "round",
+        "ball",
+        "faceted"
+      ],
+      "description": "Small grey stone rock, no grass: eight-sided faceted round lump, about as tall as wide, 1.4 x 1.4 m, 1.2 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallI.glb",
+      "id": "nature/stone_small_i",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "round",
+        "faceted",
+        "hexagon"
+      ],
+      "description": "Small grey stone rock, no grass: faceted rounded six-sided lump, like small H but smaller, 1.1 x 1.2 m, 0.8 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallTopA.glb",
+      "id": "nature/stone_small_top_a",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "tiered",
+        "knob",
+        "stepped"
+      ],
+      "description": "Small grey stone rock, no grass: pentagonal stepped rock with a small knob on top, 1.5 x 1.5 m, 0.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_smallTopB.glb",
+      "id": "nature/stone_small_top_b",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "small",
+        "wide",
+        "tiered",
+        "knob",
+        "stepped"
+      ],
+      "description": "Small grey stone rock, no grass: wide stepped rock with a knob on top and a tiny bump, 1.9 x 1.9 m, 0.8 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallA.glb",
+      "id": "nature/stone_tall_a",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "tower",
+        "stack",
+        "cluster"
+      ],
+      "description": "Tall grey stone rock, no grass: tall tower with lower blocks and ledges around it, 2.9 x 2.0 m, 3.0 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallB.glb",
+      "id": "nature/stone_tall_b",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "tower",
+        "stack",
+        "cluster"
+      ],
+      "description": "Tall grey stone rock, no grass: tall tower rising from a cluster of lower blocks, 2.3 x 2.3 m, 2.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallC.glb",
+      "id": "nature/stone_tall_c",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "slab",
+        "ledge"
+      ],
+      "description": "Tall grey stone rock, no grass: ledge at 1.9 m beside a slightly smaller tip at 2.3 m, 1.4 x 1.3 m, 2.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallD.glb",
+      "id": "nature/stone_tall_d",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "spire"
+      ],
+      "description": "Tall grey stone rock, no grass: tall pillar with a narrower upper block, 1.3 x 1.4 m, 2.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallE.glb",
+      "id": "nature/stone_tall_e",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "stump",
+        "short"
+      ],
+      "description": "Tall grey stone rock, no grass: short wide pillar, flat top in two levels 0.2 m apart, 1.4 x 1.6 m, 1.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallF.glb",
+      "id": "nature/stone_tall_f",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "stepped"
+      ],
+      "description": "Tall grey stone rock, no grass: pillar with a lower level at 0.8 m, top at 1.7 m, mirrored, 1.3 x 1.5 m, 1.7 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallG.glb",
+      "id": "nature/stone_tall_g",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "ledge",
+        "stepped"
+      ],
+      "description": "Tall grey stone rock, no grass: pillar with levels at 1.1, 1.6 and 2.3 m, mirrored, 1.3 x 1.5 m, 2.3 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallH.glb",
+      "id": "nature/stone_tall_h",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "ledge",
+        "stepped"
+      ],
+      "description": "Tall grey stone rock, no grass: pillar with levels at 0.6, 1.0 and 2.1 m, lowest widest, 1.7 x 2.0 m, 2.1 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallI.glb",
+      "id": "nature/stone_tall_i",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "slim",
+        "spire",
+        "ledge"
+      ],
+      "description": "Tall grey stone rock, no grass: slim pillar, larger ledge 0.6 m below the narrow tip, 1.4 x 1.4 m, 2.4 m high"
+    },
+    {
+      "path": "Models/GLTF format/stone_tallJ.glb",
+      "id": "nature/stone_tall_j",
+      "tags": [
+        "stone",
+        "rock",
+        "boulder",
+        "grey",
+        "gray",
+        "tall",
+        "pillar",
+        "leaning",
+        "spire",
+        "ledge"
+      ],
+      "description": "Tall grey stone rock, no grass: leaning pillar, large ledge at half height, small flat top, 1.5 x 1.6 m, 1.9 m high"
     }
   ]
 }
