@@ -1,6 +1,6 @@
 //! CPU triangle meshes shared by import, primitives, scene, renderer and validators.
 
-use glam::Vec3;
+use glam::{Mat4, Vec3};
 
 use crate::color::LinearRgb;
 use crate::geometry::Aabb;
@@ -116,6 +116,11 @@ impl Mesh {
     pub fn bounds(&self) -> Aabb {
         Aabb::from_points(self.positions.iter().copied())
             .expect("a Mesh always has at least one vertex")
+    }
+
+    /// Bounds of all positions after transforming them by `m`.
+    pub fn transformed_bounds(&self, m: &Mat4) -> Aabb {
+        todo!("bounds of the positions transformed by {m:?}")
     }
 
     /// One vertex per triangle corner, each with its face normal.

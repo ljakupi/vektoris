@@ -51,6 +51,10 @@ name = "catalog_food"
 path = "catalog_food.rs"
 
 [[test]]
+name = "catalog_geometry"
+path = "catalog_geometry.rs"
+
+[[test]]
 name = "agent_guide"
 path = "agent_guide.rs"
 

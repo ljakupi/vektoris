@@ -1,9 +1,10 @@
-//! Tests for `Mesh` (issue #3, criteria 3 to 6).
+//! Tests for `Mesh` (issue #3, criteria 3 to 6; issue #142, criterion 1).
 
 use super::{Mesh, MeshError};
 use crate::color::LinearRgb;
 use crate::geometry::Aabb;
-use glam::Vec3;
+use glam::{Mat4, Vec3};
+use std::f32::consts::{FRAC_1_SQRT_2, SQRT_2};
 
 const GREY: LinearRgb = LinearRgb {
     r: 0.5,
@@ -287,5 +288,75 @@ fn bounds_match_from_points() {
             min: Vec3::splat(-0.5),
             max: Vec3::splat(0.5),
         }
+    );
+}
+
+/// A sphere of radius 1 at the origin: rings at latitudes -90°..90° in steps of 45°, each
+/// with 8 vertices at longitudes `k * 45°`; a turn by 45° about Y maps it onto itself.
+fn sphere() -> Mesh {
+    let positions: Vec<Vec3> = (0..5u8)
+        .flat_map(|ring| (0..8u8).map(move |segment| (ring, segment)))
+        .map(|(ring, segment)| {
+            let lat = (f32::from(ring) * 45.0 - 90.0).to_radians();
+            let lon = (f32::from(segment) * 45.0).to_radians();
+            Vec3::new(lat.cos() * lon.cos(), lat.sin(), lat.cos() * lon.sin())
+        })
+        .collect();
+    let indices = (0..4u32)
+        .flat_map(|r| (0..8u32).map(move |s| (r * 8 + s, r * 8 + (s + 1) % 8)))
+        .flat_map(|(a, b)| [a, b + 8, b, a, a + 8, b + 8])
+        .collect();
+    Mesh::new(positions, indices, GREY).expect("valid sphere")
+}
+
+fn assert_bounds_near(actual: Aabb, min: Vec3, max: Vec3) {
+    assert_vec_near(actual.min, min, 1e-4);
+    assert_vec_near(actual.max, max, 1e-4);
+}
+
+// #142 AC1: a box 2 x 1 x 4 turned by 45 degrees about Y: the half extents 1 and 2 both
+// become (1 + 2) / sqrt 2. The identity gives the plain bounds.
+#[test]
+fn transformed_bounds_of_a_turned_box() {
+    let stretched = cube_positions()
+        .into_iter()
+        .map(|p| p * Vec3::new(2.0, 1.0, 4.0))
+        .collect();
+    let m = Mesh::new(stretched, cube_indices(), GREY).expect("valid box");
+    assert_eq!(m.transformed_bounds(&Mat4::IDENTITY), m.bounds());
+    let h = 3.0 * FRAC_1_SQRT_2;
+    assert_bounds_near(
+        m.transformed_bounds(&Mat4::from_rotation_y(45_f32.to_radians())),
+        Vec3::new(-h, -0.5, -h),
+        Vec3::new(h, 0.5, h),
+    );
+}
+
+// #142 AC1: a sphere turned by 45 degrees about Y, scaled by 2 and moved to (1, 2, 3) keeps
+// its size (its vertices map onto themselves): bounds +-2 around (1, 2, 3). The corners of
+// its box give 2 * sqrt 2 on x and z instead. Turned by 22.5 degrees its vertices lie at
+// longitudes 22.5 + k * 45, so x and z reach only cos 22.5 = 0.92388.
+#[test]
+fn transformed_bounds_of_a_turned_sphere_are_smaller_than_the_corner_bounds() {
+    let m = sphere();
+    let centre = Vec3::new(1.0, 2.0, 3.0);
+    let world = Mat4::from_translation(centre)
+        * Mat4::from_rotation_y(45_f32.to_radians())
+        * Mat4::from_scale(Vec3::splat(2.0));
+    let b = m.transformed_bounds(&world);
+    assert_bounds_near(b, centre - Vec3::splat(2.0), centre + Vec3::splat(2.0));
+    let corners = m.bounds().transformed(&world);
+    assert_vec_near(
+        corners.size(),
+        Vec3::new(4.0 * SQRT_2, 4.0, 4.0 * SQRT_2),
+        1e-4,
+    );
+    assert!(b.size().x < corners.size().x && b.size().z < corners.size().z);
+
+    let r = 0.923_88;
+    assert_bounds_near(
+        m.transformed_bounds(&Mat4::from_rotation_y(22.5_f32.to_radians())),
+        Vec3::new(-r, -1.0, -r),
+        Vec3::new(r, 1.0, r),
     );
 }
