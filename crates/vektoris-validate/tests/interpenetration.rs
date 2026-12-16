@@ -117,8 +117,8 @@ fn partial_box(size_m: [f32; 3], keep: impl Fn(Vec3, usize) -> bool) -> Mesh {
 
 /// Asserts that `found` is exactly one `OBJECTS_INTERPENETRATE` about `objects`, over the
 /// whole time range, with only `depth_m` = `depth_m` (± 0.01), a message that names both
-/// `parts` and the depth, and a fix of the form [`fix_text`] along some axis. (Equal boxes
-/// have several shortest ways out; the `fix_*` tests check the direction.)
+/// `parts` and the depth, and a fix that names one move of at least that depth. (The `fix_*`
+/// tests check which object moves, the direction and the distance.)
 fn assert_overlap(
     found: &[Diagnostic],
     severity: Severity,
@@ -157,15 +157,12 @@ fn assert_overlap(
         "the message gives {depth}: {:?}",
         d.message
     );
-    let distance_m = rounded_up(d.details["depth_m"]);
-    let fixes: Vec<String> = ["X", "Y", "Z"]
-        .into_iter()
-        .flat_map(|axis| ["+", "-"].map(|sign| fix_text(objects, sign, distance_m, axis)))
-        .collect();
+    let (id, distance_m) = fix_move(&d.fix);
+    assert!(objects.contains(&id), "the fix moves one of the two: {d:?}");
+    assert_ne!(id, "room", "a room is never moved: {d:?}");
     assert!(
-        fixes.contains(&d.fix),
-        "fix {:?} is none of {fixes:?}",
-        d.fix
+        distance_m >= rounded_up(d.details["depth_m"]) - 1e-9,
+        "no direction needs less than the depth: {d:?}"
     );
 }
 
@@ -174,16 +171,20 @@ fn rounded_up(depth_m: f64) -> f64 {
     ((depth_m - 0.0001) * 100.0).ceil() / 100.0
 }
 
-/// The fix that moves the second object of the pair along `sign` `axis`, or the first one the
-/// other way. Rooms (here: the ID `"room"`) are never told to move.
-fn fix_text([a, b]: [&str; 2], sign: &str, distance_m: f64, axis: &str) -> String {
-    let opposite = if sign == "+" { "-" } else { "+" };
-    let step = |id: &str, sign: &str| format!("{id} by {sign}{distance_m:.2} m along {axis}");
-    match (a, b) {
-        ("room", _) => format!("move {}", step(b, sign)),
-        (_, "room") => format!("move {}", step(a, opposite)),
-        _ => format!("move {}, or {}", step(b, sign), step(a, opposite)),
-    }
+/// The ID and the distance of a fix, which must name exactly one move:
+/// `move <id> by <sign><distance> m along <axis>`.
+fn fix_move(fix: &str) -> (&str, f64) {
+    let words: Vec<&str> = fix.split(' ').collect();
+    let ["move", id, "by", step, "m", "along", "X" | "Y" | "Z"] = words[..] else {
+        panic!("not one move: {fix:?}");
+    };
+    let distance = step.strip_prefix(['+', '-']).expect("a sign");
+    assert_eq!(
+        distance.split('.').nth(1).map(str::len),
+        Some(2),
+        "two decimals: {fix:?}"
+    );
+    (id, distance.parse().expect("a distance"))
 }
 
 /// [`assert_overlap`] for boxes `"a"` and `"b"`.
@@ -653,10 +654,7 @@ fn open_span_ends_at_the_bounds_of_the_object() {
     let keep = |n: Vec3, _: usize| n != -Vec3::Y;
     let ts = partial_a(UNIT, keep, UNIT, [0.5, -0.85, 0.0]);
     assert_shell(&ts, 0.15);
-    assert_eq!(
-        check(&ts)[0].fix,
-        "move b by -0.15 m along Y, or a by +0.15 m along Y"
-    );
+    assert_eq!(check(&ts)[0].fix, "move a by +0.15 m along Y");
 }
 
 // Second amendment: one triangle is missing from three faces, so every axis has unreliable
@@ -719,6 +717,42 @@ fn coincident_faces_apart_by_rounding_are_one_crossing() {
     );
 }
 
+// Third amendment: a group of close crossings on both sides of a sample point counts as one
+// group. `a` is a unit box with a double sheet in it, 6e-6 m thick, inward side out (leaving at
+// x − 3e-6, entering at x + 3e-6), and one more face at x = 1.5 that makes the line along X
+// unreliable. Taken apart, the entering side alone would raise the count and the span would end
+// at 1.5 instead of 0.5. The sheet is at one of the 16 sample lines of the overlap
+// (x ∈ [0.3, 1.3]); `b` starts at 0.3, so the depth is 0.2.
+#[test]
+fn close_crossings_around_a_sample_point_are_one_group() {
+    const HALF_M: f32 = 3e-6;
+    // Two offsets: x is the first or the second coordinate of the grid.
+    for offset in [0.4871, 0.5093] {
+        let x = 0.3 + (1.0 + offset) / 16.0;
+        let sheet = partial_box([2.0 * HALF_M, 1.0, 1.0], |n, _| n.x != 0.0);
+        let mut indices = sheet.indices().to_vec();
+        for tri in indices.as_chunks_mut::<3>().0 {
+            tri.swap(1, 2);
+        }
+        let sheet = Mesh::new(sheet.positions().to_vec(), indices, GREY).expect("sheet");
+        let parts = vec![
+            ("core", mesh(Primitive::Box, UNIT), ORIGIN),
+            ("sheet", sheet, [x, 0.0, 0.0]),
+            ("face", partial_box(UNIT, |n, _| n.x > 0.0), [1.0, 0.0, 0.0]),
+        ];
+        let mut ts = empty_scene();
+        add_parts(&mut ts, "a", ObjectKind::Prop, parts, ORIGIN);
+        add(&mut ts, "b", UNIT, [0.8, 0.0, 0.0]);
+        assert_overlap(
+            &check(&ts),
+            Severity::Error,
+            ["a", "b"],
+            ["a/core", "b/mesh"],
+            0.2,
+        );
+    }
+}
+
 // Amendment: a square tube without top and bottom. Vertical lines at the sample points meet
 // no surface of `a`, so no span contains the point and Y has no shift; it does not count as 0.
 #[test]
@@ -761,46 +795,41 @@ fn single_sheet_gives_no_diagnostics() {
     assert_eq!(check(&ts), []);
 }
 
+// Third amendment: the fix names one safe move
 // ---------------------------------------------------------------------------------------
-// Second amendment: the fix names the axis, the sign and the distance
-// ---------------------------------------------------------------------------------------
+
+/// The fix of the only diagnostic in `found`.
+fn the_fix(found: &[Diagnostic]) -> &str {
+    assert_eq!(found.len(), 1, "{found:?}");
+    &found[0].fix
+}
 
 /// The fix of the only diagnostic of `ts`.
 fn only_fix(ts: &TestScene) -> String {
-    let found = check(ts);
-    assert_eq!(found.len(), 1, "{found:?}");
-    found[0].fix.clone()
+    the_fix(&check(ts)).to_owned()
 }
 
-// `b` moves away from `a` on the side where it stands, `a` the other way. The depth 0.30 is
-// stored as 0.300000012, which must not give 0.31.
+/// The fix for two boxes, each `(id, size_m, ground point)`.
+fn fix_of(first: (&str, [f32; 3], [f32; 3]), second: (&str, [f32; 3], [f32; 3])) -> String {
+    let mut ts = empty_scene();
+    for (id, size_m, at) in [first, second] {
+        add(&mut ts, id, size_m, at);
+    }
+    only_fix(&ts)
+}
+
+// Equal boxes: the second ID moves away sideways on the side where it stands. Along Y the upper
+// box is lifted, also when it is the first ID. The depth 0.30 is stored as 0.300000012, which
+// must not give 0.31.
 #[test]
 fn fix_names_the_direction_that_separates() {
     for (at, fix) in [
-        (
-            [0.7, 0.0, 0.0],
-            "move b by +0.30 m along X, or a by -0.30 m along X",
-        ),
-        (
-            [-0.7, 0.0, 0.0],
-            "move b by -0.30 m along X, or a by +0.30 m along X",
-        ),
-        (
-            [0.0, 0.6, 0.0],
-            "move b by +0.40 m along Y, or a by -0.40 m along Y",
-        ),
-        (
-            [0.0, -0.6, 0.0],
-            "move b by -0.40 m along Y, or a by +0.40 m along Y",
-        ),
-        (
-            [0.0, 0.0, 0.8],
-            "move b by +0.20 m along Z, or a by -0.20 m along Z",
-        ),
-        (
-            [0.0, 0.0, -0.8],
-            "move b by -0.20 m along Z, or a by +0.20 m along Z",
-        ),
+        ([0.7, 0.0, 0.0], "move b by +0.30 m along X"),
+        ([-0.7, 0.0, 0.0], "move b by -0.30 m along X"),
+        ([0.0, 0.6, 0.0], "move b by +0.40 m along Y"),
+        ([0.0, -0.6, 0.0], "move a by +0.40 m along Y"),
+        ([0.0, 0.0, 0.8], "move b by +0.20 m along Z"),
+        ([0.0, 0.0, -0.8], "move b by -0.20 m along Z"),
     ] {
         assert_eq!(only_fix(&two_boxes(UNIT, at)), fix, "b at {at:?}");
     }
@@ -813,9 +842,240 @@ fn fix_distance_is_rounded_up() {
     for (x, distance) in [(0.766, "0.24"), (0.978, "0.03"), (0.699, "0.31")] {
         assert_eq!(
             only_fix(&two_boxes(UNIT, [x, 0.0, 0.0])),
-            format!("move b by +{distance} m along X, or a by -{distance} m along X"),
+            format!("move b by +{distance} m along X"),
             "b at x = {x}"
         );
+    }
+}
+
+// Rule 1: `b` starts at x = 0.2, 0.3 m before the end of the unit box `a`. The object with the
+// smaller volume moves. The last `b` is the longest object but has the smaller volume (0.4 m³);
+// it overlaps `a` by only 0.2 m in height, but nothing may be moved up or down, so the distance
+// is larger than the depth.
+#[test]
+fn smaller_object_moves_sideways() {
+    for (size_m, x, fix) in [
+        ([0.6, 1.0, 1.0], 0.5, "move b by +0.30 m along X"),
+        ([1.4, 1.0, 1.0], 0.9, "move a by -0.30 m along X"),
+        ([2.0, 0.2, 1.0], 1.2, "move b by +0.30 m along X"),
+    ] {
+        let ts = two_boxes(size_m, [x, 0.0, 0.0]);
+        assert_eq!(only_fix(&ts), fix, "b: {size_m:?}");
+    }
+    let found = check(&two_boxes([2.0, 0.2, 1.0], [1.2, 0.0, 0.0]));
+    assert!(
+        (found[0].details["depth_m"] - 0.2).abs() <= 0.01,
+        "{found:?}"
+    );
+}
+
+// Rule 1: with equal volumes the second ID moves. World-space bounds carry rounding: 20 m from
+// the origin, equal boxes do not have exactly equal bounds.
+#[test]
+fn second_object_moves_sideways_when_the_volumes_are_equal() {
+    for x in [0.0, 20.1, -33.3] {
+        for (step, sign) in [(0.7, "+"), (-0.7, "-")] {
+            let fix = fix_of(
+                ("a", UNIT, [x, 0.0, 0.0]),
+                ("b", UNIT, [x + step, 0.0, 0.0]),
+            );
+            assert_eq!(
+                fix,
+                format!("move b by {sign}0.30 m along X"),
+                "a at x = {x}"
+            );
+        }
+    }
+}
+
+// Rule 2: an object is lifted if its lowest point is more than 0.02 m above that of the other:
+// a post 0.03 m above the bottom of a platform 0.5 m high moves up by 0.47 m. At 0.01 m it must
+// go sideways: from x = 0.25 to 2. Being the smaller object does not matter: a large box
+// 0.05 m deep in a small one is lifted too.
+#[test]
+fn only_a_sunk_object_is_lifted() {
+    for (id, other) in [("post", "platform"), ("box", "platform")] {
+        let fix = |y: f32| {
+            fix_of(
+                (other, [4.0, 0.5, 4.0], ORIGIN),
+                (id, [0.5, 1.0, 0.5], [0.5, y, 0.1]),
+            )
+        };
+        assert_eq!(fix(0.03), format!("move {id} by +0.47 m along Y"));
+        assert_eq!(fix(0.01), format!("move {id} by +1.75 m along X"));
+    }
+    assert_eq!(
+        fix_of(
+            ("large", [2.0, 1.0, 2.0], [0.0, 0.45, 0.0]),
+            ("small", [0.5; 3], ORIGIN)
+        ),
+        "move large by +0.05 m along Y"
+    );
+}
+
+/// The fix for a tile 6 × 0.06 × 6 m and a box at `[x, 0.1]`, both on the ground, with these
+/// catalog IDs.
+fn fix_on_tile(tile: &str, id: &str, size_m: [f32; 3], x: f32, catalog: Option<&str>) -> String {
+    let mut ts = empty_scene();
+    add(&mut ts, "m_tile", [6.0, 0.06, 6.0], ORIGIN);
+    add(&mut ts, id, size_m, [x, 0.0, 0.1]);
+    let mut input = ts.input(&[]);
+    for (object, catalog) in input.objects.iter_mut().zip([Some(tile), catalog]) {
+        object.catalog = catalog.map(|id| CatalogInfo {
+            id: id.to_owned(),
+            tags: Vec::new(),
+            dimensions_m: UNIT,
+        });
+    }
+    the_fix(&check_input(input)).to_owned()
+}
+
+// Rule 2: on a road piece everything but a building is lifted, also if its volume is larger
+// than that of the tile (2.16 m³), with the ID before or after the tile's.
+#[test]
+fn objects_are_lifted_onto_a_road() {
+    for id in ["a", "z"] {
+        for (size_m, catalog) in [
+            ([5.0, 2.5, 2.0], Some("vehicle/garbage_truck")),
+            ([0.5, 1.0, 0.5], Some("prop/barrel")),
+            ([0.5, 1.7, 0.3], None),
+        ] {
+            assert_eq!(
+                fix_on_tile("road/road_straight", id, size_m, 0.5, catalog),
+                format!("move {id} by +0.06 m along Y"),
+                "{catalog:?}"
+            );
+        }
+    }
+}
+
+// Rule 2: a building is not lifted onto a road, nor the road over the building (that would be
+// 5 m): the smaller object, the tile, moves from x = 3 to 0.5. Other flat pieces are no road:
+// the truck (25 m³) stays on the ground, too, and the tile moves along Z from 3 to
+// −0.9.
+#[test]
+fn neither_buildings_nor_roads_are_lifted() {
+    for id in ["a", "z"] {
+        let building = Some("building/commercial_a");
+        assert_eq!(
+            fix_on_tile("road/road_straight", id, [4.0, 5.0, 4.0], 2.5, building),
+            "move m_tile by -2.50 m along X"
+        );
+        let truck = Some("vehicle/garbage_truck");
+        assert_eq!(
+            fix_on_tile("street/path_long", id, [5.0, 2.5, 2.0], 0.5, truck),
+            "move m_tile by -3.90 m along Z"
+        );
+    }
+}
+
+// Rule 3 and equal shifts: a lamp (y from 2.15 to 2.75) hangs through a ceiling slab (2.5 to
+// 2.7). Lamp down and slab up are the same 0.25 m; the smaller object moves. A cabinet (2 to 3)
+// through a smaller plate (2.9 to 2.95): the plate moves up by 0.1 m.
+#[test]
+fn smaller_object_moves_when_the_shifts_are_equal() {
+    for lamp in ["lamp", "z_lamp"] {
+        assert_eq!(
+            fix_of(
+                ("slab", [4.0, 0.2, 4.0], [0.0, 2.5, 0.0]),
+                (lamp, [0.3, 0.6, 0.3], [0.2, 2.15, 0.1]),
+            ),
+            format!("move {lamp} by -0.25 m along Y")
+        );
+    }
+    for plate in ["a_plate", "plate"] {
+        assert_eq!(
+            fix_of(
+                ("cabinet", UNIT, [0.0, 2.0, 0.0]),
+                (plate, [1.2, 0.05, 1.2], [0.0, 2.9, 0.0]),
+            ),
+            format!("move {plate} by +0.10 m along Y")
+        );
+    }
+}
+
+// Rule 3: only an object that hangs from above moves down: a box 0.4 m deep in the underside of
+// an equal box does not end above it, so the upper box is lifted.
+#[test]
+fn object_that_ends_inside_the_other_is_not_moved_down() {
+    assert_eq!(
+        fix_of(("a", UNIT, [0.0, 2.0, 0.0]), ("b", UNIT, [0.0, 1.4, 0.0])),
+        "move a by +0.40 m along Y"
+    );
+}
+
+// Rule 3: never below y = 0. A post 0.6 m high goes through a shelf 0.05 m thick and ends
+// 0.1 m above its underside. From y = 0.3 it can move down by 0.1 m, from y = 0.05 it cannot.
+#[test]
+fn fix_never_moves_an_object_below_the_ground() {
+    let fix = |y: f32| {
+        fix_of(
+            ("post", [0.1, 0.6, 0.1], [0.1, y, 0.1]),
+            ("shelf", [1.0, 0.05, 1.0], [0.0, y + 0.5, 0.0]),
+        )
+    };
+    assert_eq!(fix(0.3), "move post by -0.10 m along Y");
+    assert_eq!(fix(0.05), "move shelf by +0.10 m along Y");
+    assert_eq!(fix(0.0), "move shelf by +0.10 m along Y");
+}
+
+// Rule 3: down, if no other move is allowed. `a` (y from 2 to 3) has only a top and a bottom, so
+// no line along X or Z is inside it. `b` has the same height, so neither is lifted and neither
+// hangs. Both could move down by 1 m; the smaller object does.
+#[test]
+fn fix_moves_down_when_no_other_move_is_allowed() {
+    let plates = partial_box(UNIT, |n, _| n.y != 0.0);
+    let mut ts = empty_scene();
+    let at = [0.0, 2.0, 0.0];
+    add_parts(
+        &mut ts,
+        "a",
+        ObjectKind::Prop,
+        vec![("plates", plates, ORIGIN)],
+        at,
+    );
+    add(&mut ts, "b", [0.5, 1.0, 0.5], [0.1, 2.0, 0.1]);
+    assert_eq!(only_fix(&ts), "move b by -1.00 m along Y");
+}
+
+// Rule 4: the box is larger than the room (27 m³ against 2.2 × 2.5 × 2.2 m) and still the one
+// that moves: the outside of the east wall is at x = 1.1, the box starts at 0.9.
+#[test]
+fn fix_does_not_move_a_room_that_is_smaller_than_the_object() {
+    for id in ["box", "sofa"] {
+        let mut ts = empty_scene();
+        ts.add_room("room", [2.0, 2.5, 2.0], ORIGIN);
+        add(&mut ts, id, [3.0; 3], [2.4, 0.0, 0.0]);
+        assert_eq!(only_fix(&ts), format!("move {id} by +0.20 m along X"));
+    }
+}
+
+// Rule 4: of two rooms the second ID moves sideways, also if it is the larger one. The walls are
+// 0.1 m thick: the outside of `a` is at x = ±2.1 and z = ±1.6. Standing 0.1 m deep on top of
+// `a`, `b` (z from −1.55) is not lifted but moves 3.15 m.
+#[test]
+fn second_of_two_rooms_moves_sideways() {
+    for (size_m, at, fix) in [
+        (
+            [6.0, 2.5, 3.0],
+            [5.0, 0.0, 0.0],
+            "move b by +0.20 m along X",
+        ),
+        (
+            [6.0, 2.5, 3.0],
+            [-5.0, 0.0, 0.0],
+            "move b by -0.20 m along X",
+        ),
+        (
+            [4.0, 2.5, 3.0],
+            [0.0, 2.4, 0.05],
+            "move b by +3.15 m along Z",
+        ),
+    ] {
+        let mut ts = empty_scene();
+        ts.add_room("a", [4.0, 2.5, 3.0], ORIGIN);
+        ts.add_room("b", size_m, at);
+        assert_eq!(only_fix(&ts), fix, "b at {at:?}");
     }
 }
 

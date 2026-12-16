@@ -13,7 +13,9 @@ use vektoris::{Diagnostic, Severity, validation_input};
 use vektoris_assets::catalog::Catalog;
 use vektoris_scene::build_scene;
 use vektoris_schema::load_json;
-use vektoris_validate::{Interpenetration, ValidationContext, Validator};
+use vektoris_validate::{
+    Interpenetration, ValidationContext, Validator, default_validators, run_validators,
+};
 
 /// Height of the top of `furniture/table`, `table_glass` and `table_cloth`.
 const TABLE_TOP_M: f64 = 0.687;
@@ -30,6 +32,11 @@ fn item(id: &str, asset: &str, position_m: [f64; 3], yaw_deg: f64) -> Value {
 
 /// Runs only the interpenetration validator on a shot with this `set`.
 fn check(set: &[Value]) -> Vec<Diagnostic> {
+    run(set, &[Box::new(Interpenetration)])
+}
+
+/// Runs `validators` on a shot with this `set`.
+fn run(set: &[Value], validators: &[Box<dyn Validator>]) -> Vec<Diagnostic> {
     let text = json!({
         "shot": "interpenetration",
         "duration_s": 2.0,
@@ -48,9 +55,7 @@ fn check(set: &[Value]) -> Vec<Diagnostic> {
         Err(e) => panic!("the test shot must build: {e}"),
     };
     let ctx = ValidationContext::new(validation_input(&shot, &built, &catalog)).expect("input");
-    let mut out = Vec::new();
-    Interpenetration.check(&ctx, &mut out);
-    out
+    run_validators(&ctx, validators).diagnostics().to_vec()
 }
 
 /// Asserts exactly one error, about `objects`.
@@ -192,7 +197,7 @@ fn vehicle_slightly_below_the_lane_gives_no_error() {
         &scene(0.0),
         Severity::Warning,
         0.06,
-        "move van by +0.06 m along Y, or road by -0.06 m along Y",
+        "move van by +0.06 m along Y",
     );
 }
 
@@ -216,7 +221,7 @@ fn pillow_sunk_into_a_bed_has_the_depth_of_the_dent() {
         &scene(0.05),
         Severity::Warning,
         0.05,
-        "move pillow by +0.05 m along Y, or bed by -0.05 m along Y",
+        "move pillow by +0.05 m along Y",
     );
 }
 
@@ -229,7 +234,7 @@ fn sunk_table_has_the_same_depth_on_every_platform() {
             &[platform(size_m), table],
             Severity::Error,
             0.4,
-            "move table by +0.40 m along Y, or platform by -0.40 m along Y",
+            "move table by +0.40 m along Y",
         );
     }
 }
@@ -259,7 +264,7 @@ fn open_cabinets_in_shallow_contact_give_no_error() {
         &[platform(4.0), cabinet],
         Severity::Warning,
         0.05,
-        "move platform by -0.05 m along Y, or cabinet by +0.05 m along Y",
+        "move cabinet by +0.05 m along Y",
     );
 }
 
@@ -272,7 +277,7 @@ fn overlap_of_two_open_cabinets_keeps_its_depth() {
         &[cabinet("a", 0.0), cabinet("b", 0.603)],
         Severity::Error,
         0.3,
-        "move b by +0.30 m along X, or a by -0.30 m along X",
+        "move b by +0.30 m along X",
     );
 }
 
@@ -286,4 +291,130 @@ fn chair_inside_a_table_is_reported() {
         ],
         ["chair", "table"],
     );
+}
+
+/// Follows `fix` (`move <id> by <distance> m along <axis>`): the changed set.
+fn follow(set: &[Value], fix: &str) -> Vec<Value> {
+    let words: Vec<&str> = fix.split(' ').collect();
+    let ["move", id, "by", distance, "m", "along", axis] = words[..] else {
+        panic!("not one move: {fix:?}");
+    };
+    let distance: f64 = distance.parse().expect("a distance");
+    let axis = ["X", "Y", "Z"]
+        .iter()
+        .position(|name| *name == axis)
+        .expect("an axis");
+    let mut set = set.to_vec();
+    let object = set
+        .iter_mut()
+        .find(|object| object["id"] == id)
+        .expect("the fix names an object of the shot");
+    let old = object["position_m"][axis].as_f64().expect("a position");
+    object["position_m"][axis] = json!(old + distance);
+    set
+}
+
+/// Asserts that after following `fix` no validator reports an overlap or a wrong height, so
+/// that nothing leads back to the first error.
+fn assert_fix_separates(set: &[Value], fix: &str) {
+    let found: Vec<Diagnostic> = run(&follow(set, fix), &default_validators())
+        .into_iter()
+        .filter(|d| d.code == "OBJECTS_INTERPENETRATE" || d.code.starts_with("GROUND_"))
+        .collect();
+    assert_eq!(found, [], "after {fix:?}");
+}
+
+/// Bounds volume of a catalog model, m³.
+fn volume_m3(id: &str) -> f32 {
+    let catalog = Catalog::bundled().expect("bundled catalog");
+    let entry = catalog.get(id).expect("catalog entry");
+    entry.dimensions_m.iter().product()
+}
+
+// Third amendment: a car or a chair in a house, all on the ground: the small object moves
+// sideways. It is neither pushed into the ground nor is the house lifted.
+#[test]
+fn object_in_a_building_moves_out_sideways() {
+    for (id, asset) in [("car", "vehicle/sedan"), ("seat", "furniture/chair")] {
+        let set = [
+            item("house", "building/house_a", [0.0; 3], 0.0),
+            item(id, asset, [1.0, 0.0, 0.0], 0.0),
+        ];
+        assert_error(
+            &set,
+            if id == "car" {
+                [id, "house"]
+            } else {
+                ["house", id]
+            },
+        );
+        let fix = check(&set)[0].fix.clone();
+        assert!(fix.starts_with(&format!("move {id} by ")), "{fix:?}");
+        assert!(!fix.ends_with('Y'), "sideways: {fix:?}");
+        assert_fix_separates(&set, &fix);
+    }
+}
+
+// Third amendment: vehicles on the ground are lifted onto the lane (y = 0.06), also the truck
+// whose bounds have a larger volume than those of the flat tile.
+#[test]
+fn vehicles_are_lifted_onto_the_road() {
+    let tile_m3 = volume_m3("road/road_straight");
+    assert!(volume_m3("vehicle/garbage_truck") > tile_m3, "fixture");
+    for (asset, id) in [("sedan", "car"), ("garbage_truck", "truck")] {
+        let set = [
+            item("road", "road/road_straight", [0.0; 3], 0.0),
+            item(id, &format!("vehicle/{asset}"), [0.2, 0.0, 0.9], 90.0),
+        ];
+        let fix = format!("move {id} by +0.06 m along Y");
+        assert_overlap(&set, Severity::Warning, 0.06, &fix);
+        assert_fix_separates(&set, &fix);
+    }
+}
+
+// Third amendment: a building on a road tile: neither is lifted, one of them moves sideways.
+#[test]
+fn building_on_a_road_is_not_lifted() {
+    let set = [
+        item("road", "road/road_straight", [0.0; 3], 0.0),
+        item("shop", "building/commercial_c", [0.0; 3], 0.0),
+    ];
+    let found = check(&set);
+    assert_eq!(found.len(), 1, "{found:?}");
+    let fix = &found[0].fix;
+    assert!(!fix.ends_with('Y'), "sideways: {fix:?}");
+    follow(&set, fix);
+}
+
+// Third amendment: an object sunk into what it stands on moves up onto it.
+#[test]
+fn sunk_furniture_stands_on_its_support_after_the_fix() {
+    let table = item("table", "furniture/table", [0.1, 0.1, 0.1], 0.0);
+    let sunk = [platform(4.0), table];
+    assert_overlap(&sunk, Severity::Error, 0.4, "move table by +0.40 m along Y");
+    assert_fix_separates(&sunk, "move table by +0.40 m along Y");
+
+    let bed = item("bed", "furniture/bed_double", [0.0; 3], 0.0);
+    let pillow = item("pillow", "furniture/pillow", [0.1, 0.475, 0.1], 0.0);
+    assert_fix_separates(&[bed, pillow], "move pillow by +0.05 m along Y");
+}
+
+// Third amendment: two kitchen cabinets, 0.903 m wide and both turned by 30°, overlap by 0.2 m
+// along their own width. Along X that is 0.2 / cos 30° = 0.231 m.
+#[test]
+fn overlap_of_turned_cabinets_is_measured_along_the_world_axes() {
+    let (sin, cos) = 30.0_f64.to_radians().sin_cos();
+    let step = 0.903 - 0.2;
+    let set = [
+        item("a", "furniture/kitchen_cabinet", [0.0; 3], 30.0),
+        item(
+            "b",
+            "furniture/kitchen_cabinet",
+            [step * cos, 0.0, -step * sin],
+            30.0,
+        ),
+    ];
+    let fix = "move b by +0.24 m along X";
+    assert_overlap(&set, Severity::Error, 0.231, fix);
+    assert_fix_separates(&set, fix);
 }
