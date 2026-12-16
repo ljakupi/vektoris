@@ -13,7 +13,9 @@
 //! `error`: the codes of `Error::report()`, in order, equal `codes`.
 //!
 //! Every file in `examples/shots/` must also pass `vektoris::load_shot`.
-//! Cases here use no catalog assets, so they pass with the empty bundled catalog.
+//! `catalog_shots` holds the extra checks of the cases built from catalog assets (#103).
+
+mod catalog_shots;
 
 use std::path::{Path, PathBuf};
 
@@ -193,8 +195,7 @@ fn case_without_shot_file_fails_naming_the_directory() {
     );
 }
 
-// AC5: every `*.json` / `*.ron` file in `examples/shots/` passes `load_shot` (vacuously
-// true until #103 adds the kitchen shot).
+// AC5: every `*.json` / `*.ron` file in `examples/shots/` passes `load_shot`.
 #[test]
 fn example_shots_load() {
     let dir = workspace_root().join("examples/shots");

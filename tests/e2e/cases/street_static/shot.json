@@ -1,0 +1,25 @@
+{
+  "shot": "street_static",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 640, "height_px": 360 },
+  "set": [
+    { "id": "ground", "generator": "ground", "size_m": [200.0, 0.0, 200.0] },
+    { "id": "road_west", "asset": "catalog:road/road_straight", "position_m": [-6.0, 0.0, 3.0] },
+    { "id": "road_mid", "asset": "catalog:road/road_straight", "position_m": [0.0, 0.0, 3.0] },
+    { "id": "road_east", "asset": "catalog:road/road_straight", "position_m": [6.0, 0.0, 3.0] },
+    { "id": "bench_west", "asset": "catalog:furniture/bench", "position_m": [-2.72, 0.0, -0.8] },
+    { "id": "bench_east", "asset": "catalog:furniture/bench", "position_m": [-1.87, 0.0, -0.8] },
+    { "id": "street_light", "asset": "catalog:street/light_square", "position_m": [3.9, 0.0, 0.1], "yaw_deg": 180.0 },
+    { "id": "path_gate", "asset": "catalog:street/path_long", "position_m": [0.0, 0.0, -1.2] },
+    { "id": "path_house", "asset": "catalog:street/path_long", "position_m": [0.0, 0.0, -3.6] },
+    { "id": "fence_west", "asset": "catalog:structure/fence", "position_m": [-2.1, 0.0, -1.6] },
+    { "id": "fence_east", "asset": "catalog:structure/fence", "position_m": [2.1, 0.0, -1.6] },
+    { "id": "fence_far_west", "asset": "catalog:structure/fence", "position_m": [-4.96, 0.0, -1.6] },
+    { "id": "fence_far_east", "asset": "catalog:structure/fence", "position_m": [4.96, 0.0, -1.6] },
+    { "id": "house", "asset": "catalog:building/house_a", "position_m": [0.0, 0.0, -8.0], "yaw_deg": 180.0 },
+    { "id": "tree", "asset": "catalog:nature/tree_poplar_large", "position_m": [-5.0, 0.0, -3.4] }
+  ],
+  "camera": { "position_m": [1.6, 1.7, 8.5], "look_at": [-0.4, 1.7, -1.5], "focal_length_mm": 28.0 },
+  "background": "#b5cde0"
+}

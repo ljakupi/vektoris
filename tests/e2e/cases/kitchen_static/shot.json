@@ -1,0 +1,37 @@
+{
+  "shot": "kitchen_static",
+  "duration_s": 2.0,
+  "fps": 24,
+  "output": { "width_px": 640, "height_px": 360 },
+  "set": [
+    {
+      "id": "kitchen",
+      "generator": "room",
+      "size_m": [6.0, 2.6, 6.0],
+      "openings": [
+        { "wall": "north", "kind": "window", "offset_m": -0.72, "width_m": 1.4, "height_m": 1.0, "sill_m": 1.2 },
+        { "wall": "west", "kind": "door", "offset_m": -0.8, "width_m": 0.9, "height_m": 2.0 }
+      ]
+    },
+    { "id": "fridge", "asset": "catalog:furniture/kitchen_fridge_built_in", "position_m": [-2.54, 0.0, -2.52] },
+    { "id": "stove", "asset": "catalog:furniture/kitchen_stove", "position_m": [-1.63, 0.0, -2.52] },
+    { "id": "sink", "asset": "catalog:furniture/kitchen_sink", "position_m": [-0.72, 0.0, -2.52] },
+    { "id": "cabinet", "asset": "catalog:furniture/kitchen_cabinet_drawer", "position_m": [0.19, 0.0, -2.52] },
+    { "id": "shelf", "asset": "catalog:furniture/bookcase_open", "position_m": [1.15, 0.0, -2.72] },
+    { "id": "lamp", "asset": "catalog:furniture/lamp_square_floor", "position_m": [-2.75, 0.0, 0.2] },
+    { "id": "table", "asset": "catalog:furniture/table", "position_m": [-0.3, 0.0, -0.3] },
+    { "id": "chair_north", "asset": "catalog:furniture/chair", "position_m": [-0.3, 0.0, -1.02] },
+    { "id": "chair_west", "asset": "catalog:furniture/chair", "position_m": [-1.45, 0.0, -0.3], "yaw_deg": 90.0 },
+    { "id": "chair_south", "asset": "catalog:furniture/chair", "position_m": [-0.3, 0.0, 0.42], "yaw_deg": 180.0 },
+    { "id": "plate", "asset": "catalog:kitchenware/plate", "position_m": [-0.3, 0.686, -0.05] },
+    { "id": "coffee", "asset": "catalog:food/cup_coffee", "position_m": [-0.05, 0.686, -0.15] },
+    { "id": "bowl", "asset": "catalog:kitchenware/bowl", "position_m": [0.2, 0.686, -0.35] },
+    { "id": "apple", "asset": "catalog:food/apple", "position_m": [0.164, 0.709, -0.37] },
+    { "id": "orange", "asset": "catalog:food/orange", "position_m": [0.234, 0.709, -0.37] },
+    { "id": "lemon", "asset": "catalog:food/lemon", "position_m": [0.2, 0.709, -0.31] },
+    { "id": "pot", "asset": "catalog:kitchenware/pot", "position_m": [-1.45, 0.924, -2.35] },
+    { "id": "plant", "asset": "catalog:furniture/plant_small1", "position_m": [0.4, 0.882, -2.6] },
+    { "id": "books", "asset": "catalog:furniture/books", "position_m": [1.15, 1.281, -2.72] }
+  ],
+  "camera": { "position_m": [1.2, 1.5, 2.7], "look_at": "table", "focal_length_mm": 22.0 }
+}
