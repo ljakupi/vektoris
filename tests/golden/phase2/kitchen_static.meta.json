@@ -1,0 +1,8 @@
+{
+  "name": "phase2/kitchen_static",
+  "approved_at": "2026-12-16T10:34:52Z",
+  "os": "macOS 27.0.1 (26A434)",
+  "chip": "Apple M2",
+  "wgpu": "31.0.1",
+  "commit": "eb51ed1"
+}
