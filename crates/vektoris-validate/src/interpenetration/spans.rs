@@ -199,14 +199,41 @@ pub(super) fn line_spans<'a>(
 }
 
 impl LineSpans {
+    /// The crossings above `c` in walking order, and those at or below it in walking order
+    /// (downwards). A group of crossings within [`MERGE_GAP_M`] that lies on both sides of
+    /// `c` is one group on one side (the side of its middle), in its group order: entering
+    /// first, not by position.
+    fn sides(&self, c: f64) -> (Vec<&[Crossing]>, Vec<&[Crossing]>) {
+        let mut above: Vec<&[Crossing]> = Vec::new();
+        let mut below: Vec<&[Crossing]> = Vec::new();
+        let mut start = 0;
+        while start < self.crossings.len() {
+            let mut end = start + 1;
+            while end < self.crossings.len()
+                && self.crossings[end].t - self.crossings[end - 1].t <= MERGE_GAP_M
+            {
+                end += 1;
+            }
+            let group = &self.crossings[start..end];
+            let middle = (group[0].t + group[group.len() - 1].t) / 2.0;
+            if middle > c {
+                above.push(group);
+            } else {
+                below.push(group);
+            }
+            start = end;
+        }
+        below.reverse();
+        (above, below)
+    }
+
     /// The span around coordinate `c`, known to be inside the object although the line is
     /// unreliable: walks outwards in both directions starting with a count of 1. Going up,
     /// entering counts +1 and leaving -1; going down the reverse. A span ends where the
     /// count reaches 0 and, if it never does, at `bounds` (the object's first part then
     /// starts it).
     pub fn span_around(&self, c: f64, bounds: [f64; 2]) -> Span {
-        let above: Vec<&Crossing> = self.crossings.iter().filter(|x| x.t > c).collect();
-        let below: Vec<&Crossing> = self.crossings.iter().rev().filter(|x| x.t <= c).collect();
+        let (above, below) = self.sides(c);
         let hi = walk(&above, true).map_or(bounds[1], |x| x.t);
         let lo = walk(&below, false);
         Span {
@@ -217,29 +244,20 @@ impl LineSpans {
     }
 }
 
-/// Follows `crossings` (in walking order) with a count of 1; the crossing that brings it to 0.
-/// Crossings within [`MERGE_GAP_M`] of each other count together, increases first.
-fn walk(crossings: &[&Crossing], upwards: bool) -> Option<Crossing> {
+/// Follows `groups` (in walking order) with a count of 1; the crossing that brings it to 0.
+/// The crossings of a group count together, increases first.
+fn walk(groups: &[&[Crossing]], upwards: bool) -> Option<Crossing> {
     let mut count = 1_i64;
-    let mut i = 0;
-    while i < crossings.len() {
-        let mut end = i + 1;
-        while end < crossings.len()
-            && (crossings[end].t - crossings[end - 1].t).abs() <= MERGE_GAP_M
-        {
-            end += 1;
-        }
-        let group = &crossings[i..end];
+    for group in groups {
         // Walking up, an entering crossing raises the count; walking down, a leaving one.
         let raises = |x: &&Crossing| x.enters == upwards;
-        count += i64::try_from(group.iter().filter(|x| raises(x)).count()).unwrap_or(i64::MAX);
+        count += i64::try_from(group.iter().filter(raises).count()).unwrap_or(i64::MAX);
         for x in group.iter().filter(|x| !raises(x)) {
             count -= 1;
             if count == 0 {
-                return Some(**x);
+                return Some(*x);
             }
         }
-        i = end;
     }
     None
 }

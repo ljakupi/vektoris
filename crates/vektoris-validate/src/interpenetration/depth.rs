@@ -41,10 +41,22 @@ pub(super) struct PairDepth {
     pub part_a: u32,
     /// Part of the second solid whose surface starts its span in the chosen direction.
     pub part_b: u32,
-    /// Axis along which the solids separate (0 = X, 1 = Y, 2 = Z).
-    pub axis: usize,
-    /// Whether the second solid moves along +axis (and the first along -axis) to separate.
-    pub positive: bool,
+    /// The shifts of all six directions.
+    pub shifts: Shifts,
+}
+
+/// The shift that separates the solids in each direction, metres; `None` where no sample
+/// point has a span in that direction.
+///
+/// `plus[k]` is `a.hi - b.lo` along axis `k`: the second solid moves along +axis by it, or
+/// the first along -axis. `minus[k]` is `b.hi - a.lo`: the second moves along -axis, or the
+/// first along +axis.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub(super) struct Shifts {
+    /// Shifts for `a.hi - b.lo`, per axis X, Y, Z.
+    pub plus: [Option<f64>; 3],
+    /// Shifts for `b.hi - a.lo`, per axis X, Y, Z.
+    pub minus: [Option<f64>; 3],
 }
 
 /// The largest shift in one direction and the parts that start the spans there.
@@ -53,10 +65,6 @@ struct Shift {
     value: f64,
     part_a: u32,
     part_b: u32,
-    /// Axis of the line (0 = X, 1 = Y, 2 = Z).
-    axis: usize,
-    /// Whether the second solid moves along +axis (`a.hi - b.lo`), else along -axis.
-    positive: bool,
 }
 
 impl Shift {
@@ -236,16 +244,14 @@ pub(super) fn pair_depth(a: &Solid, b: &Solid, min: [f64; 3], max: [f64; 3]) -> 
                 (span(&grids[axis].0), span(&grids[axis].1))
             };
             if let (Some(sa), Some(sb)) = (sa, sb) {
-                let shift = |value, positive| Shift {
+                let shift = |value| Shift {
                     value,
                     part_a: sa.start_part,
                     part_b: sb.start_part,
-                    axis,
-                    positive,
                 };
                 let result = &mut results[axis];
-                Shift::keep_larger(&mut result.plus, shift(sa.hi - sb.lo, true));
-                Shift::keep_larger(&mut result.minus, shift(sb.hi - sa.lo, false));
+                Shift::keep_larger(&mut result.plus, shift(sa.hi - sb.lo));
+                Shift::keep_larger(&mut result.minus, shift(sb.hi - sa.lo));
             }
         }
     }
@@ -261,7 +267,9 @@ pub(super) fn pair_depth(a: &Solid, b: &Solid, min: [f64; 3], max: [f64; 3]) -> 
             depth_m: s.value,
             part_a: s.part_a,
             part_b: s.part_b,
-            axis: s.axis,
-            positive: s.positive,
+            shifts: Shifts {
+                plus: std::array::from_fn(|k| results[k].plus.map(|s| s.value)),
+                minus: std::array::from_fn(|k| results[k].minus.map(|s| s.value)),
+            },
         })
 }

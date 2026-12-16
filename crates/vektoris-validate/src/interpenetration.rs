@@ -3,8 +3,8 @@
 //! Each object counts as one solid made of the triangles of all its candidate parts (parts
 //! with a shape, except the floor of a room). For every pair of objects whose bounds overlap,
 //! sample lines parallel to the world axes find the stretches inside both objects, and the
-//! depth is the smallest shift along one axis that separates them (see the private modules `depth` and
-//! `spans`).
+//! depth is the smallest shift along one axis that separates them (see the private modules
+//! `spans` for the lines and `depth` for the sample points and shifts).
 //!
 //! parry3d's `contact` and `contains_point` are deliberately not used. `contact` on two
 //! triangle meshes gives the deepest single triangle pair and not the overlap of the solids
@@ -17,11 +17,17 @@
 //! unreliable, the span is walked outwards from the point with a count of 1 and ends where
 //! the count reaches 0, or at the object's bounds. No axis is dropped.
 //!
+//! The fix names one move of one object (private module `fix`): the smallest of the allowed
+//! moves, sideways for the smaller object, up for an object that sank into its support or
+//! stands in a road tile, down only for what hangs and stays above the ground; a room never
+//! moves. Its distance can be larger than the depth, which is the smallest shift of all.
+//!
 //! Limits: single sheets (cloth, carton sides) have no inside; an overlap that is small
 //! against the objects can fall between the sample lines; and the depth is measured along
 //! the world axes, so for turned objects it can be larger than the real overlap.
 
 mod depth;
+mod fix;
 mod spans;
 
 use crate::context::{ObjectKind, ValidationContext};
@@ -29,7 +35,8 @@ use crate::diagnostic::{Diagnostic, Severity};
 use crate::validator::Validator;
 use crate::world::ObjectGeometry;
 
-use depth::{PairDepth, Solid, pair_depth};
+use depth::{PairDepth, Shifts, Solid, pair_depth};
+use fix::{Mover, Party, choose_move};
 use spans::Triangle;
 
 /// Overlap depth up to which touching objects are accepted, metres.
@@ -143,8 +150,7 @@ fn check_pair(
         depth_m,
         part_a,
         part_b,
-        axis,
-        positive,
+        shifts,
     } = pair_depth(solid_a, solid_b, min, max)?;
     // Depths are reported in f32 like every other length.
     let depth = depth_m as f32;
@@ -157,6 +163,7 @@ fn check_pair(
         Severity::Warning
     };
     let depth_m = f64::from(depth);
+    let parties = [party(ctx, a, solid_a), party(ctx, b, solid_b)];
     let name_a = &solid_a.part_names[part_a as usize];
     let name_b = &solid_b.part_names[part_b as usize];
     Some(
@@ -166,28 +173,44 @@ fn check_pair(
             vec![a.id.clone(), b.id.clone()],
             ctx.time_range(),
             format!("{name_a} and {name_b} overlap by {depth_m:.2} m"),
-            fix_text(a, b, axis, positive, depth_m),
+            fix_text([&a.id, &b.id], [&parties[0], &parties[1]], &shifts, depth_m),
         )
         .with_detail("depth_m", depth_m),
     )
 }
 
-/// The fix: `b` moves along `+axis` (`positive`) or `-axis`, or `a` the other way. A room is
-/// never told to move; the distance is rounded up to 0.01 m, ignoring an excess of 0.0001 m.
-fn fix_text(
-    a: &ObjectGeometry,
-    b: &ObjectGeometry,
-    axis: usize,
-    positive: bool,
-    depth_m: f64,
-) -> String {
-    let distance = ((depth_m - 0.0001) * 100.0).ceil() / 100.0;
-    let name = ["X", "Y", "Z"][axis];
-    let (sign_b, sign_a) = if positive { ("+", "-") } else { ("-", "+") };
-    let step = |id: &str, sign: &str| format!("{id} by {sign}{distance:.2} m along {name}");
-    match (a.kind == ObjectKind::Room, b.kind == ObjectKind::Room) {
-        (true, false) => format!("move {}", step(&b.id, sign_b)),
-        (false, true) => format!("move {}", step(&a.id, sign_a)),
-        _ => format!("move {}, or {}", step(&b.id, sign_b), step(&a.id, sign_a)),
+/// The fix: one move of one object (see `fix`), with the distance rounded up to 0.01 m,
+/// ignoring an excess of 0.0001 m.
+fn fix_text(ids: [&str; 2], parties: [&Party<'_>; 2], shifts: &Shifts, depth_m: f64) -> String {
+    let [a, b] = parties;
+    // `choose_move` finds a move whenever there is a shift, and the depth is one.
+    let (id, axis, positive, distance_m) = match choose_move(a, b, shifts) {
+        Some(m) => (
+            ids[usize::from(m.mover == Mover::Second)],
+            m.axis,
+            m.positive,
+            m.distance_m,
+        ),
+        None => (ids[1], 1, true, depth_m),
+    };
+    let distance = ((distance_m - 0.0001) * 100.0).ceil() / 100.0;
+    let sign = if positive { "+" } else { "-" };
+    format!(
+        "move {id} by {sign}{distance:.2} m along {}",
+        ["X", "Y", "Z"][axis]
+    )
+}
+
+/// What the choice of the move needs to know about `object`.
+fn party<'a>(ctx: &'a ValidationContext<'_>, object: &ObjectGeometry, solid: &Solid) -> Party<'a> {
+    Party {
+        is_room: object.kind == ObjectKind::Room,
+        catalog: ctx
+            .object(&object.id)
+            .and_then(|o| o.catalog.as_ref())
+            .map(|c| c.id.as_str()),
+        min_y: solid.min[1],
+        max_y: solid.max[1],
+        volume: (0..3).map(|k| solid.max[k] - solid.min[k]).product(),
     }
 }
