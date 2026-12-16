@@ -90,8 +90,8 @@ const MIN_OVERLAP_AREA_M2: f32 = 1e-7;
 
 /// Whether the top of `lower` touches the underside of `upper`: an up-facing triangle of
 /// `lower` and a down-facing triangle of `upper` overlap in plan view (area above
-/// [`MIN_OVERLAP_AREA_M2`]), and their heights differ by at most the tolerance at a corner of
-/// the overlap, which lies within the top 0.02 m of `lower` or the bottom 0.02 m of `upper`.
+/// [`MIN_OVERLAP_AREA_M2`]), and their heights differ by at most the tolerance somewhere in
+/// the overlap, at a height within the top 0.02 m of `lower` or the bottom 0.02 m of `upper`.
 /// This compares areas, so narrow rods and crossing beams count, which a test of vertices
 /// would miss. Cost is bounded by the triangles near the contact height of overlapping pairs.
 pub(super) fn touches(lower: &ObjectGeometry, upper: &ObjectGeometry) -> bool {
@@ -142,48 +142,82 @@ fn band_triangles(
         .collect()
 }
 
+/// A corner of the plan-view overlap of two triangles: `x`, `z`, then the height of the
+/// first and of the second triangle's plane there. All four vary linearly over the overlap.
+type Corner = [f32; 4];
+
+/// Whether triangles `a` and `b` overlap in plan view and touch there: somewhere in the
+/// overlap their heights differ by at most `reach`, and the height of `a` or of `b` is in
+/// `band`.
+///
+/// Both heights are linear over the overlap, so each condition is a half-plane and the places
+/// that satisfy all of them form a convex polygon. We clip the overlap by them in turn (once
+/// with the band applied to `a`, once to `b`) and the triangles touch if something is left.
+/// This is exact: it also finds a sloped crossing whose touching line lies inside the
+/// overlap, and it checks the band where the surfaces touch, not at some other corner.
+fn triangles_touch(a: &[Vec3; 3], b: &[Vec3; 3], band: [f32; 2], reach: f32) -> bool {
+    let overlap = plan_overlap(a, b);
+    let plan: Vec<[f32; 2]> = overlap.iter().map(|c| [c[0], c[1]]).collect();
+    if polygon_area(&plan) <= MIN_OVERLAP_AREA_M2 {
+        return false;
+    }
+    let slack = TIE_EPSILON_M;
+    [2, 3].into_iter().any(|banded| {
+        let mut poly = overlap.clone();
+        let constraints: [&dyn Fn(&Corner) -> f32; 4] = [
+            &|c| reach - (c[2] - c[3]),
+            &|c| reach + (c[2] - c[3]),
+            &|c| c[banded] - (band[0] - slack),
+            &|c| (band[1] + slack) - c[banded],
+        ];
+        for constraint in constraints {
+            poly = clip(&poly, constraint);
+            if poly.is_empty() {
+                return false;
+            }
+        }
+        true
+    })
+}
+
 /// Height of the plane of `t` at `(x, z)`; `t` must not be edge-on.
 fn plane_height(t: &[Vec3; 3], x: f32, z: f32) -> f32 {
     let n = (t[1] - t[0]).cross(t[2] - t[0]);
     t[0].y - (n.x * (x - t[0].x) + n.z * (z - t[0].z)) / n.y
 }
 
-/// Whether triangles `a` and `b` overlap in plan view and are within `reach` in height at a
-/// corner of the overlap that lies in `band` on at least one of them.
-fn triangles_touch(a: &[Vec3; 3], b: &[Vec3; 3], band: [f32; 2], reach: f32) -> bool {
-    let overlap = plan_overlap(a, b);
-    if polygon_area(&overlap) <= MIN_OVERLAP_AREA_M2 {
-        return false;
+/// Clips the convex polygon `poly` to where the linear function `f` is not negative.
+/// Empty if nothing is left.
+fn clip(poly: &[Corner], f: &dyn Fn(&Corner) -> f32) -> Vec<Corner> {
+    let mut out = Vec::with_capacity(poly.len() + 1);
+    for (j, u) in poly.iter().enumerate() {
+        let v = &poly[(j + 1) % poly.len()];
+        let (fu, fv) = (f(u), f(v));
+        if fu >= 0.0 {
+            out.push(*u);
+        }
+        if (fu > 0.0 && fv < 0.0) || (fu < 0.0 && fv > 0.0) {
+            let t = fu / (fu - fv);
+            out.push(std::array::from_fn(|k| u[k] + (v[k] - u[k]) * t));
+        }
     }
-    let in_band = |y: f32| y >= band[0] - TIE_EPSILON_M && y <= band[1] + TIE_EPSILON_M;
-    overlap.iter().any(|v| {
-        let (ya, yb) = (plane_height(a, v[0], v[1]), plane_height(b, v[0], v[1]));
-        (ya - yb).abs() <= reach && (in_band(ya) || in_band(yb))
-    })
+    out
 }
 
-/// The polygon `a` ∩ `b` in the x-z plane (Sutherland-Hodgman clip of `a` by `b`).
-fn plan_overlap(a: &[Vec3; 3], b: &[Vec3; 3]) -> Vec<[f32; 2]> {
-    let mut poly: Vec<[f32; 2]> = a.iter().map(|v| [v.x, v.z]).collect();
+/// The polygon `a` ∩ `b` in the x-z plane (Sutherland-Hodgman clip of `a` by the edges of
+/// `b`), with the plane heights of both triangles at each corner. Empty if they do not overlap.
+fn plan_overlap(a: &[Vec3; 3], b: &[Vec3; 3]) -> Vec<Corner> {
+    let mut poly: Vec<Corner> = a
+        .iter()
+        .map(|v| [v.x, v.z, v.y, plane_height(b, v.x, v.z)])
+        .collect();
     let orientation =
         ((b[1].x - b[0].x) * (b[2].z - b[0].z) - (b[1].z - b[0].z) * (b[2].x - b[0].x)).signum();
     for i in 0..3 {
         let (p, q) = (b[i], b[(i + 1) % 3]);
         let side =
-            |v: [f32; 2]| orientation * ((q.x - p.x) * (v[1] - p.z) - (q.z - p.z) * (v[0] - p.x));
-        let mut clipped = Vec::with_capacity(poly.len() + 1);
-        for j in 0..poly.len() {
-            let (u, v) = (poly[j], poly[(j + 1) % poly.len()]);
-            let (du, dv) = (side(u), side(v));
-            if du >= 0.0 {
-                clipped.push(u);
-            }
-            if (du > 0.0 && dv < 0.0) || (du < 0.0 && dv > 0.0) {
-                let f = du / (du - dv);
-                clipped.push([u[0] + (v[0] - u[0]) * f, u[1] + (v[1] - u[1]) * f]);
-            }
-        }
-        poly = clipped;
+            |c: &Corner| orientation * ((q.x - p.x) * (c[1] - p.z) - (q.z - p.z) * (c[0] - p.x));
+        poly = clip(&poly, &side);
         if poly.len() < 3 {
             return Vec::new();
         }

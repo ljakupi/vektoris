@@ -888,7 +888,7 @@ Known limits of ground contact:
 - A floating object with something low under it may be missed. Check by eye.
 - An object that hangs from something that itself counts as floating (a lamp under a
   wall-mounted cabinet) is still reported as floating.
-- A thin object sunk into a single-sheet top (`furniture/table_glass`, `furniture/table_cloth`)
+- A thin object sunk into a single-sheet top (`furniture/table_glass`)
   may get no ground advice or misleading advice, and `OBJECTS_INTERPENETRATE` does not report
   it either. Put the object's bottom at the top of the table, `y = 0.686`, and check by eye.
 - A hollow or open object that overlaps something standing at the same height is reported
