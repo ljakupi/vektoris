@@ -428,15 +428,20 @@ contain `wooden` and `chair`.
 
 ### Bundled core set
 
-The bundled catalog (`catalog/core/`, all CC0, author Kenney) currently holds 854 models
-from eight kits: Kenney *Furniture Kit* (140), *City Kit Suburban* (40), *City Kit Commercial*
-(41), *City Kit Roads* (95), *Car Kit* (50), *Survival Kit* (80), *Building Kit* (79) and *Nature
-Kit* (329). IDs are `<category>/<name>`; names are the kit's file names in
+The bundled catalog (`catalog/core/`, all CC0, author Kenney) currently holds 1054 models
+from nine kits: Kenney *Furniture Kit* (140), *City Kit Suburban* (40), *City Kit Commercial*
+(41), *City Kit Roads* (95), *Car Kit* (50), *Survival Kit* (80), *Building Kit* (79), *Nature
+Kit* (329) and *Food Kit* (200). IDs are `<category>/<name>`; names are the kit's file names in
 snake_case. All assets are scaled to real-world metres; the three city kits share one scale (a
 road tile is 6 m wide, a sedan is 1.9 m wide), so roads, buildings, street props and cars fit
 together. The Survival Kit is scaled to real-world size (a fence 1.35 m, a barrel 0.9 m) and the
 Building Kit already is (a wall is 2.0 m wide and 2.4 m high). In the Nature Kit a fence is 1.04 m
-high, a tent 1.7 m and a tree 2.7 to 6.2 m; its cliff blocks and ground tiles are 3 m squares. More kits will extend this table.
+high, a tent 1.7 m and a tree 2.7 to 6.2 m; its cliff blocks and ground tiles are 3 m squares. The Food Kit is real-size on average (plate 0.32 m,
+wine bottle 0.25 m) but not to one scale: `food/strawberry`, `cupcake`, `muffin`, `pie` and `mincemeat_pie` are 1.3 to 3
+times too large; `watermelon`, `pumpkin`, `pineapple`, `corn` and `loaf_baguette` 1.7 to 2 times too small;
+fix with `scale`. Zero-thickness `kitchenware/utensil_fork`, `_knife` and `_spoon` flicker on a table: place
+them at `y: 0.002` above it. Misleading names: `cup_saucer` is only a saucer, `mortar` and `mortar_pestle` the
+bowl and the pestle, `plate_broken` looks intact, `food/paprika` is a bell pepper, `food/pepper` a chilli.
 
 | Category | Holds | Example IDs |
 |---|---|---|
@@ -448,6 +453,8 @@ high, a tent 1.7 m and a tree 2.7 to 6.2 m; its cliff blocks and ground tiles ar
 | `vehicle` | Cars, trucks, tractors, karts (facing +Z), wheels and car parts (tag `part`) | `vehicle/sedan`, `vehicle/police`, `vehicle/taxi`, `vehicle/firetruck`, `vehicle/wheel_default` |
 | `prop` | Loose props: barrels, boxes, bottles, bucket, bedrolls, campfires, chest, fish, resource piles, signposts, tents, tools (axe, hammer, hoe, pickaxe, shovel; `*_upgraded` have a dark metal handle), workbenches; Nature Kit: `bed`, `bed_floor`, `canoe`, `canoe_paddle`, `campfire_bricks`, `campfire_logs`, `campfire_planks`, `campfire_stones`, `pot_large`, `pot_small`, `sign`, `statue_*`, `tent_small_*`, `tent_detailed_*` | `prop/cardboard_box`, `prop/box`, `prop/barrel`, `prop/tent`, `prop/tool_axe`, `prop/campfire_pit`, `prop/chest`, `prop/workbench`, `prop/canoe`, `prop/tent_detailed_closed`, `prop/statue_obelisk`, `prop/campfire_logs` |
 | `nature` | Trees, rocks, grass; Nature Kit: eleven tree shapes (`tree_oak`, `tree_cone`, `tree_thin`, ...) each in a base, `_dark` and `_fall` colour, pines (`tree_pine_default_*`, `tree_pine_ground_*`, `tree_pine_round_*`, `tree_pine_small_*`, `tree_pine_tall_*`), palms (`tree_palm*`), bushes and plants (`plant_*`), flowers (`flower_*`), mushrooms, stumps, logs, lilies, cacti, crops (`crop_*`, `crops_*`), `hanging_moss`, rocks `rock_large_*`, `rock_small_*`, `rock_tall_*` (grass on earth) and `stone_*` (matching shapes in grey stone) | `nature/tree_poplar_large`, `nature/tree_pine`, `nature/tree_log`, `nature/rock_a`, `nature/grass_clump`, `nature/tree_oak`, `nature/tree_oak_fall`, `nature/tree_pine_tall_a_detailed`, `nature/tree_palm`, `nature/flower_red_a`, `nature/plant_bush`, `nature/mushroom_red`, `nature/crops_corn_stage_d`, `nature/cactus_tall`, `nature/stump_old`, `nature/rock_large_a`, `nature/stone_large_a` |
+| `food` | Fruit, vegetables, meat, fish, bread, sweets, drinks and meals, including containers shown with food (`bowl_soup`, `cup_coffee`) | `food/apple`, `food/wine_red`, `food/burger`, `food/pizza` |
+| `kitchenware` | Empty cookware, tableware, utensils and tools; empty or closed packaging, `barrel`, `steamer` | `kitchenware/plate`, `kitchenware/frying_pan`, `kitchenware/pot`, `kitchenware/utensil_fork` |
 | `terrain` | Flat ground patches; Nature Kit: stepping-stone and plank paths (`terrain/path_stone*`, `terrain/path_wood*`), platforms (`terrain/platform_*`), 56 cliff pieces (`cliff_*`, each `_rock` and `_stone`) and 29 ground tiles (`ground_*`), see "Nature Kit terrain" | `terrain/patch_grass`, `terrain/patch_grass_large`, `terrain/path_stone`, `terrain/path_wood`, `terrain/platform_grass`, `terrain/cliff_block_rock`, `terrain/ground_grass`, `terrain/ground_river_straight` |
 
 Facing and directions (at `yaw_deg: 0`):
