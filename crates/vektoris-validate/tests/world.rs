@@ -452,3 +452,126 @@ fn context_world_matches_a_direct_world() {
     assert_vec3_near(bounds.min, [1.5, 0.0, -0.5], EPS_BOUNDS, "min");
     assert_vec3_near(bounds.max, [2.5, 1.0, 0.5], EPS_BOUNDS, "max");
 }
+
+// ---------------------------------------------------------------------------------------
+// #152: vertical rays hit the edges of triangles
+// ---------------------------------------------------------------------------------------
+
+/// Half the size of the #152 test quad in x and z.
+const QUAD_HALF_M: [f32; 2] = [0.5, 0.25];
+
+/// Height of the test quad's plane at `(dx, dz)` from its centre: `0.75 + slope · dx`.
+fn quad_height(slope: f32, dx: f32) -> f32 {
+    0.75 + slope * dx
+}
+
+/// A world with one object, `quad`: two triangles that share the diagonal from
+/// `(-0.5, -0.25)` to `(0.5, 0.25)`, seen from the centre `(x, z)`.
+fn quad_world([cx, cz]: [f32; 2], slope: f32) -> CollisionWorld {
+    let [hx, hz] = QUAD_HALF_M;
+    let corners = [[-hx, -hz], [-hx, hz], [hx, hz], [hx, -hz]]
+        .map(|[dx, dz]| Vec3::new(cx + dx, quad_height(slope, dx), cz + dz));
+    let grey = vektoris_core::color::LinearRgb {
+        r: 0.5,
+        g: 0.5,
+        b: 0.5,
+    };
+    let mesh = vektoris_core::mesh::Mesh::new(corners.to_vec(), vec![0, 1, 2, 0, 2, 3], grey)
+        .expect("quad");
+    let mut ts = TestScene::new([0.0, 2.0, 10.0], [0.0, 0.5, 0.0]);
+    let scene = ts.scene_mut();
+    let mesh = scene.add_mesh(mesh);
+    let node = scene
+        .add_node("quad", None, Transform::IDENTITY, Some(mesh))
+        .expect("quad node");
+    let object = SceneObject {
+        id: "quad".to_owned(),
+        node,
+        kind: ObjectKind::Prop,
+        scale: 1.0,
+        catalog: None,
+    };
+    CollisionWorld::new(scene, &[object])
+}
+
+// #152 AC1: a vertical ray, up or down, hits a quad of two triangles on the shared diagonal,
+// on every outer edge and at every corner, and hits nothing 1 mm outside. All positions are
+// multiples of 1/32 m, so they lie exactly on the edges, also as f32 and 50 m from the origin
+// (30² + 40² = 50²). A level quad and a sloped one, as supports have both. The ground-contact
+// rays are over 1000 m long, its other rays much shorter, so both lengths are tested.
+#[test]
+fn vertical_rays_hit_the_edges_of_triangles() {
+    let [hx, hz] = QUAD_HALF_M;
+    let mut on_edge: Vec<(&str, [f32; 2])> = Vec::new();
+    let mut outside: Vec<[f32; 2]> = Vec::new();
+    for i in -7..=7_i8 {
+        let f = f32::from(i) / 8.0;
+        on_edge.push(("diagonal", [f * hx, f * hz]));
+        for side in [-1.0, 1.0] {
+            on_edge.push(("edge along z", [side * hx, f * hz]));
+            on_edge.push(("edge along x", [f * hx, side * hz]));
+            outside.push([side * (hx + 0.001), f * hz]);
+            outside.push([f * hx, side * (hz + 0.001)]);
+        }
+    }
+    for sx in [-1.0, 1.0] {
+        for sz in [-1.0, 1.0] {
+            on_edge.push(("corner", [sx * hx, sz * hz]));
+            outside.push([sx * (hx + 0.001), sz * hz]);
+            outside.push([sx * hx, sz * (hz + 0.001)]);
+            outside.push([sx * (hx + 0.001), sz * (hz + 0.001)]);
+        }
+    }
+
+    let (mut rays, mut missed, mut false_hits) = (0, Vec::new(), Vec::new());
+    for slope in [0.0, 0.5] {
+        for [cx, cz] in [[0.0, 0.0], [30.0, -40.0]] {
+            let world = quad_world([cx, cz], slope);
+            for away in [0.05, 0.5, 5.0] {
+                for direction in [Vec3::NEG_Y, Vec3::Y] {
+                    for max_m in [away + 0.25, away + 1000.0] {
+                        let cast = |[dx, dz]: [f32; 2]| {
+                            let on_plane = Vec3::new(cx + dx, quad_height(slope, dx), cz + dz);
+                            world.cast_ray(on_plane - direction * away, direction, max_m, &all)
+                        };
+                        let ray = format!(
+                            "slope {slope}, centre ({cx}, {cz}), from {away} m, \
+                             direction y {}, length {max_m}",
+                            direction.y
+                        );
+                        for &(what, at) in &on_edge {
+                            rays += 1;
+                            let hit = cast(at);
+                            if !hit.is_some_and(|h| (h.distance_m - away).abs() <= EPS_DIST) {
+                                missed.push(format!("{what} {at:?}: {ray}"));
+                            }
+                        }
+                        for &at in &outside {
+                            if let Some(hit) = cast(at) {
+                                false_hits.push(format!("{at:?}: {ray}: {hit:?}"));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert!(
+        false_hits.is_empty(),
+        "{} hits 1 mm outside, for example:\n{}",
+        false_hits.len(),
+        false_hits[..false_hits.len().min(10)].join("\n")
+    );
+    let count = |what: &str| missed.iter().filter(|m| m.starts_with(what)).count();
+    let examples: Vec<&str> = missed.iter().step_by(101).map(String::as_str).collect();
+    assert!(
+        missed.is_empty(),
+        "{} of {rays} rays on an edge miss the quad (diagonal {}, outer edges {}, corners {}), \
+         for example:\n{}",
+        missed.len(),
+        count("diagonal"),
+        count("edge"),
+        count("corner"),
+        examples.join("\n")
+    );
+}

@@ -674,3 +674,299 @@ fn items_sunk_into_everyday_supports_are_told_to_rise_to_the_top() {
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
+
+// ---------------------------------------------------------------------------------------
+// Issue #152: advice that alternates without end
+// ---------------------------------------------------------------------------------------
+
+/// An item above a support that stands at the origin.
+#[derive(Debug, Clone, Copy)]
+struct Placement {
+    support: &'static str,
+    support_yaw_deg: f64,
+    item: &'static str,
+    /// The item's `position_m[0]` and `position_m[2]`.
+    offset_m: [f64; 2],
+    start_y_m: f64,
+}
+
+/// What following the ground advice about the item led to.
+#[derive(Debug)]
+struct Way {
+    /// The start height and then the height of every fix.
+    heights: Vec<f64>,
+    /// Whether nothing is reported about the item at the last height.
+    settled: bool,
+    /// Heights of the support's surfaces on the vertical lines through the item's 9 samples.
+    surfaces: Vec<f64>,
+}
+
+impl Way {
+    /// How many fixes were followed.
+    fn fixes(&self) -> usize {
+        self.heights.len() - 1
+    }
+
+    /// Whether the item rests at a surface of the support, within the tolerance of 0.02 m.
+    fn rests_on_support(&self) -> bool {
+        let end = self.heights[self.fixes()];
+        self.settled && self.surfaces.iter().any(|s| (s - end).abs() <= 0.02)
+    }
+}
+
+/// World-space triangles, corners as `[x, y, z]`, of the nodes whose name starts with `prefix`.
+fn world_triangles(scene: &vektoris_scene::Scene, prefix: &str) -> Vec<[[f64; 3]; 3]> {
+    let mut triangles = Vec::new();
+    for drawn in scene.draw_list() {
+        if !scene.node(drawn.node).name.starts_with(prefix) {
+            continue;
+        }
+        let mesh = scene.mesh(drawn.mesh);
+        for corners in mesh.indices().as_chunks::<3>().0 {
+            triangles.push(corners.map(|i| {
+                let p = mesh.positions()[i as usize];
+                drawn.world.transform_point3(p).to_array().map(f64::from)
+            }));
+        }
+    }
+    triangles
+}
+
+/// Height of the triangle `[a, b, c]` on the vertical line at `(x, z)`, if the line hits it.
+/// Edges count, with a slack of 1e-5 of the triangle's size; edge-on triangles do not.
+fn height_on([a, b, c]: &[[f64; 3]; 3], x: f64, z: f64) -> Option<f64> {
+    let [ux, uz, vx, vz] = [b[0] - a[0], b[2] - a[2], c[0] - a[0], c[2] - a[2]];
+    let [px, pz] = [x - a[0], z - a[2]];
+    let doubled_area = ux * vz - uz * vx;
+    if doubled_area.abs() < 1e-12 {
+        return None;
+    }
+    let s = (px * vz - pz * vx) / doubled_area;
+    let r = (ux * pz - uz * px) / doubled_area;
+    (s.min(r).min(1.0 - s - r) >= -1e-5).then(|| a[1] + s * (b[1] - a[1]) + r * (c[1] - a[1]))
+}
+
+/// Heights of the support's surfaces under (or above) the item's 9 footprint samples, at 0.1,
+/// 0.5 and 0.9 of its extent in x and z. Computed from the meshes, without the validator.
+fn support_surfaces(scene: &vektoris_scene::Scene) -> Vec<f64> {
+    let item = world_triangles(scene, "item/");
+    let support = world_triangles(scene, "support/");
+    let samples = [0, 2].map(|axis| {
+        let along = || item.iter().flatten().map(|corner| corner[axis]);
+        let (min, max) = (
+            along().fold(f64::MAX, f64::min),
+            along().fold(f64::MIN, f64::max),
+        );
+        [0.1, 0.5, 0.9].map(|f| min + (max - min) * f)
+    });
+    let mut surfaces = Vec::new();
+    for x in samples[0] {
+        for z in samples[1] {
+            surfaces.extend(support.iter().filter_map(|t| height_on(t, x, z)));
+        }
+    }
+    surfaces
+}
+
+/// Follows the ground advice about the item until nothing is reported, a height returns, or
+/// `max_fixes` fixes were followed. Nothing but the height changes, so a height that returns
+/// means that the advice never ends.
+fn follow_to_the_end(catalog: &Catalog, placement: Placement, max_fixes: usize) -> Way {
+    let [x, z] = placement.offset_m;
+    let set = [
+        item(
+            "support",
+            placement.support,
+            [0.0; 3],
+            placement.support_yaw_deg,
+        ),
+        item("item", placement.item, [x, 0.0, z], 0.0),
+    ];
+    let shot = load_json(&shot_text(&set)).expect("a valid shot");
+    let mut built = build_scene(&shot, catalog, Path::new(".")).expect("the shot builds");
+    let node = built.objects["item"];
+    let surfaces = support_surfaces(&built.scene);
+
+    let mut y = placement.start_y_m;
+    let mut heights = vec![y];
+    let settled = loop {
+        #[expect(clippy::cast_possible_truncation, reason = "a height in metres")]
+        let height_m = y as f32;
+        built.scene.node_mut(node).local.translation.y = height_m;
+        let input = validation_input(&shot, &built, catalog);
+        let ctx = ValidationContext::new(input).expect("valid input");
+        let mut found = Vec::new();
+        GroundContact.check(&ctx, &mut found);
+        let Some(d) = ground_about(&found, "item").first().copied() else {
+            break true;
+        };
+        if heights.len() > max_fixes {
+            break false;
+        }
+        y = fix_height(d);
+        let returned = heights.contains(&y);
+        heights.push(y);
+        if returned {
+            break false;
+        }
+    };
+    Way {
+        heights,
+        settled,
+        surfaces,
+    }
+}
+
+/// Where the items start: above the five low supports, and in the window opening of the walls.
+const ABOVE_M: f64 = 2.0;
+const IN_WINDOW_M: f64 = 1.2;
+
+// Issue #152, AC2: the first four placements of the issue's table. Their advice alternated
+// because the support ray missed edges of triangles. Each item must come to rest within 3
+// fixes at a surface of the support under one of its samples (see `support_surfaces`).
+#[test]
+fn advice_about_items_on_triangle_edges_settles_on_the_support() {
+    let catalog = Catalog::bundled().expect("bundled catalog");
+    let mut wrong = Vec::new();
+    for (support, support_yaw_deg, item, start_y_m) in [
+        (
+            "structure/interior_wall_window",
+            0.0,
+            "furniture/books",
+            IN_WINDOW_M,
+        ),
+        (
+            "furniture/lamp_round_table",
+            0.0,
+            "kitchenware/pizza_box",
+            ABOVE_M,
+        ),
+        ("nature/plant_flat_short", 90.0, "food/pie", ABOVE_M),
+        ("nature/mushroom_tan", 0.0, "furniture/books", ABOVE_M),
+    ] {
+        let placement = Placement {
+            support,
+            support_yaw_deg,
+            item,
+            offset_m: [0.0; 2],
+            start_y_m,
+        };
+        let way = follow_to_the_end(&catalog, placement, 3);
+        if !((1..=3).contains(&way.fixes()) && way.rests_on_support()) {
+            wrong.push(format!(
+                "{item} on {support} (yaw {support_yaw_deg}): {:?}, settled: {}",
+                way.heights, way.settled
+            ));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+// Issue #152, AC3: the last three placements of the issue's table. The supports have steep,
+// thin or nearly vertical faces under a sample. The advice must end within 8 fixes; where it
+// ends is out of scope. If this cannot be reached for a model, see AC3 of the issue.
+#[test]
+fn advice_about_items_on_steep_supports_settles() {
+    let catalog = Catalog::bundled().expect("bundled catalog");
+    let mut wrong = Vec::new();
+    for (support, support_yaw_deg, item, start_y_m) in [
+        ("nature/lily_large", 0.0, "furniture/books", ABOVE_M),
+        ("nature/plant_flat_tall", 30.0, "food/pie", ABOVE_M),
+        (
+            "structure/wall_window_wide_round_detailed",
+            30.0,
+            "food/pie",
+            IN_WINDOW_M,
+        ),
+    ] {
+        let placement = Placement {
+            support,
+            support_yaw_deg,
+            item,
+            offset_m: [0.0; 2],
+            start_y_m,
+        };
+        let way = follow_to_the_end(&catalog, placement, 8);
+        if !((1..=8).contains(&way.fixes()) && way.settled) {
+            wrong.push(format!(
+                "{item} on {support} (yaw {support_yaw_deg}): {:?}, settled: {}",
+                way.heights, way.settled
+            ));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// Items of the AC4 sweep: those of the issue's table and others, 0.01 to 0.32 m high.
+const SWEEP_ITEMS: [&str; 10] = [
+    "furniture/books",
+    "kitchenware/pizza_box",
+    "food/pie",
+    "food/apple",
+    "food/bowl_soup",
+    "food/cake",
+    "food/fish",
+    "kitchenware/chopstick",
+    "kitchenware/mug",
+    "kitchenware/plate",
+];
+
+/// Issue #152, AC4: the advice about each of [`SWEEP_ITEMS`] on each `(support, start height)`
+/// never returns to an earlier height and comes to an end. The support is turned by 0, 30 and
+/// 90 degrees; the item is centred on it or 1 cm aside.
+fn assert_advice_ends(supports: &[(&'static str, f64)]) {
+    let catalog = Catalog::bundled().expect("bundled catalog");
+    let (mut checked, mut wrong) = (0, Vec::new());
+    for &(support, start_y_m) in supports {
+        for support_yaw_deg in [0.0, 30.0, 90.0] {
+            for item in SWEEP_ITEMS {
+                for offset_m in [[0.0, 0.0], [0.01, 0.0]] {
+                    let placement = Placement {
+                        support,
+                        support_yaw_deg,
+                        item,
+                        offset_m,
+                        start_y_m,
+                    };
+                    checked += 1;
+                    // The limit only keeps the test finite: fixes have 2 decimals, so advice
+                    // that never ends returns to a height at some point.
+                    let way = follow_to_the_end(&catalog, placement, 100);
+                    if !way.settled {
+                        wrong.push(format!(
+                            "{item} at {offset_m:?} on {support} (yaw {support_yaw_deg}): {:?}",
+                            way.heights
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    assert!(
+        wrong.is_empty(),
+        "the advice does not end for {} of {checked} placements:\n{}",
+        wrong.len(),
+        wrong.join("\n")
+    );
+}
+
+// Issue #152, AC4, supports of AC2.
+#[test]
+fn advice_never_returns_to_a_height_on_supports_with_edges_under_the_samples() {
+    assert_advice_ends(&[
+        ("structure/interior_wall_window", IN_WINDOW_M),
+        ("furniture/lamp_round_table", ABOVE_M),
+        ("nature/plant_flat_short", ABOVE_M),
+        ("nature/mushroom_tan", ABOVE_M),
+    ]);
+}
+
+// Issue #152, AC4, supports of AC3 (only these may be excepted, under the terms of AC3).
+#[test]
+fn advice_never_returns_to_a_height_on_steep_supports() {
+    assert_advice_ends(&[
+        ("nature/lily_large", ABOVE_M),
+        ("nature/plant_flat_tall", ABOVE_M),
+        ("structure/wall_window_wide_round_detailed", IN_WINDOW_M),
+    ]);
+}
