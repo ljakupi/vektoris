@@ -159,7 +159,7 @@ pub fn ingest_pack(
         let mut normalize = Normalization {
             scale: pack.normalize.scale,
             up: pack.normalize.up,
-            forward: pack.normalize.forward,
+            forward: file.forward.unwrap_or(pack.normalize.forward),
             offset_m: [0.0; 3],
         };
         let invalid = || CatalogError::InvalidNormalization {
