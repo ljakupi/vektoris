@@ -56,6 +56,9 @@ pub struct PackFile {
     pub tags: Vec<String>,
     /// Short human-readable description.
     pub description: String,
+    /// The source axis this file faces; overrides the pack's `normalize.forward`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub forward: Option<Axis>,
 }
 
 /// What an ingestion run changed.
