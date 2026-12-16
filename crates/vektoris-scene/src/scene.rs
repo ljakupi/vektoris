@@ -270,7 +270,7 @@ impl Scene {
     pub fn bounds(&self) -> Option<Aabb> {
         self.draw_list()
             .iter()
-            .map(|item| self.mesh(item.mesh).bounds().transformed(&item.world))
+            .map(|item| self.mesh(item.mesh).transformed_bounds(&item.world))
             .reduce(|a, b| a.union(&b))
     }
 }

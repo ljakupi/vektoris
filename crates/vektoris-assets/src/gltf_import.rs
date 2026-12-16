@@ -28,6 +28,7 @@ use vektoris_core::geometry::Aabb;
 use vektoris_core::glam::{Mat4, Quat, Vec3};
 use vektoris_core::mesh::{Mesh, MeshError};
 
+mod doubled;
 mod texture;
 
 /// A primitive whose base-colour texture could not be baked and fell back to the factor
@@ -86,7 +87,7 @@ impl ImportedModel {
             };
             let world = parent_world * node.local.to_mat4();
             for mesh in node.meshes.iter().filter_map(|&m| self.meshes.get(m)) {
-                let b = mesh.bounds().transformed(&world);
+                let b = mesh.transformed_bounds(&world);
                 result = Some(result.map_or(b, |r| r.union(&b)));
             }
             stack.extend(node.children.iter().rev().map(|&c| (c, world)));
@@ -271,7 +272,7 @@ impl Importer<'_> {
         if let Some(done) = self.mesh_map.get(&mesh.index()) {
             return Ok(done.clone());
         }
-        let mut imported = Vec::new();
+        let mut pieces: Vec<doubled::Piece> = Vec::new();
         for primitive in mesh.primitives() {
             if primitive.mode() != gltf::mesh::Mode::Triangles {
                 self.model.warnings.push(format!(
@@ -341,9 +342,12 @@ impl Importer<'_> {
                             &indices,
                             &group.triangles,
                         );
-                        let built = build_mesh(p, n, i, color).map_err(ImportError::InvalidMesh)?;
-                        self.model.meshes.push(built);
-                        imported.push(self.model.meshes.len() - 1);
+                        pieces.push(doubled::Piece {
+                            positions: p,
+                            normals: n,
+                            indices: i,
+                            color,
+                        });
                     }
                 }
                 None => {
@@ -352,12 +356,22 @@ impl Importer<'_> {
                         g: factor[1],
                         b: factor[2],
                     };
-                    let built = build_mesh(positions, normals, indices, color)
-                        .map_err(ImportError::InvalidMesh)?;
-                    self.model.meshes.push(built);
-                    imported.push(self.model.meshes.len() - 1);
+                    pieces.push(doubled::Piece {
+                        positions,
+                        normals,
+                        indices,
+                        color,
+                    });
                 }
             }
+        }
+        // Before the meshes are built, so that computed normals see one layer only.
+        let mut imported = Vec::new();
+        for piece in doubled::remove_doubled(pieces) {
+            let built = build_mesh(piece.positions, piece.normals, piece.indices, piece.color)
+                .map_err(ImportError::InvalidMesh)?;
+            self.model.meshes.push(built);
+            imported.push(self.model.meshes.len() - 1);
         }
         self.mesh_map.insert(mesh.index(), imported.clone());
         Ok(imported)

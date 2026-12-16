@@ -900,32 +900,43 @@ table, a chair under a table, furniture on a rug at `y = 0.021`.
 Known limits of interpenetration:
 
 - An object 0.02 m thick or less along a world axis is never reported, because overlaps up
-  to 0.02 m are accepted: cutlery (`kitchenware/utensil_*`, `kitchenware/chopstick*`),
-  `food/pizza`, `food/*_slice`, `food/bread`, `kitchenware/cup_saucer`, thin primitives.
+  to 0.02 m are accepted (compare `dimensions_m`), for example cutlery
+  (`kitchenware/cooking_knife*`, `kitchenware/utensil_*`, `kitchenware/chopstick*`,
+  `kitchenware/cheese_slicer`, `kitchenware/cooking_spoon`), `food/pizza`,
+  `food/*_slice`, `food/bread`, `kitchenware/cup_saucer`, thin primitives.
 - Modular pieces of the same category are not compared with each other: two `structure/*`
   pieces, or two `road/*` pieces (doors in doorways, boards on windows, wall corners,
   borders, camp shelter panels, barriers on a road tile overlap on purpose). A
   `structure/*` piece is still compared with a room wall or a prop. Check the placement
   rules of section 6 by eye.
-- Models without an inside are never reported when they overlap something: cloth;
-  `furniture/cardboard_box_*`, `prop/bucket`; `nature/log`, `nature/grass*`,
+- Models without an inside are never reported when they overlap something, also when turned
+  (`yaw_deg`) or enlarged: `furniture/cardboard_box_*`, `prop/bucket`; `nature/grass*`,
   `nature/plant_bush*`, `nature/flower_yellow_b`, `nature/crops_wheat_stage_a`; the trees
   `nature/tree_blocks_fall`, `tree_cone_dark`, `tree_default_fall`, `tree_small_dark`,
-  `tree_tall_fall`, `tree_thin_dark`; `structure/camp_metal_panel`,
-  `camp_metal_panel_narrow`; `terrain/cliff_corner_inner_stone`, `cliff_corner_large_stone`,
-  `cliff_top_diagonal_stone`, `cliff_waterfall_stone`; `terrain/ground_grass`,
-  `terrain/patch_grass*`; `kitchenware/ginger_bread_cutter`, `kitchenware/utensil_*` (no inside
-  even when enlarged); all `terrain/ground_path_*` and `ground_river_*` except
-  `_straight` and `_rocks`.
-- Often missed: `nature/crops_leafs_*`, `nature/crops_corn_*`, `nature/crop_carrot`,
-  `nature/plant_flat_*`, `nature/tree_palm`, `nature/tree_palm_bend`; `prop/tent_small_*`, `prop/tent_detailed_*`;
-  `terrain/ground_path_straight`, `_rocks` and the same two for `ground_river`;
-  `structure/camp_metal_panel_screws*`, `structure/camp_shelter_metal_floor`;
-  `furniture/kitchen_cabinet_upper_double`, `furniture/shower_round`;
-  `furniture/bathroom_mirror` and `furniture/lamp_wall` against a wall; `food/corn`, `food/beet`, `food/radish`,
-  `food/carrot`, `food/leek`, `food/chinese`, `kitchenware/cake_slicer`,
-  `kitchenware/cooking_spatula`, `kitchenware/cooking_fork`, `kitchenware/whisk`, and
-  `food/sub` sunk into a table top. Check these by eye.
+  `tree_tall_fall`; `terrain/cliff_top_diagonal_stone`, `cliff_waterfall_stone`;
+  `terrain/ground_grass`, `terrain/patch_grass*`; `kitchenware/ginger_bread_cutter`,
+  `kitchenware/utensil_*`; the tiles `terrain/ground_path_<shape>` and
+  `terrain/ground_river_<shape>` with the shape `corner`, `end`, `end_closed`, `open`, `side`
+  or `tile`. `nature/log`, `structure/camp_metal_panel`, `camp_metal_panel_narrow` and
+  `terrain/cliff_corner_large_stone` are found.
+- Often missed (found in some positions only): `nature/crops_leafs_*`,
+  `nature/crops_corn_stage_a`, `_b`, `_c`, `nature/crop_carrot`, `nature/plant_flat_*`,
+  `nature/tree_palm`, `nature/tree_palm_bend`, `nature/flower_*_a`, `nature/rock_flat_grass`;
+  `prop/tent_small_*`, `prop/tent_detailed_*`; the tiles `terrain/ground_path_<shape>` and
+  `terrain/ground_river_<shape>` with the shape `straight` or `rocks` (found in some
+  positions when the tile's yaw is a multiple of 90, otherwise almost never) or `bend`,
+  `bend_bank`, `corner_small`, `cross`, `side_open` or `split` (found only when the tile is
+  turned to a yaw that is not a multiple of 90); `terrain/cliff_corner_inner_stone`;
+  `structure/camp_metal_panel_screws*`, `structure/camp_shelter_metal_floor`,
+  `structure/camp_shelter_canvas`, `structure/camp_shelter_metal_roof`;
+  `road/road_end_round_barrier`; `furniture/kitchen_cabinet_upper_double`,
+  `furniture/shower_round`; `furniture/bathroom_mirror` and `furniture/lamp_wall` against a
+  wall; `food/corn`, `food/beet`, `food/radish`, `food/carrot`, `food/leek`, `food/chinese`,
+  `food/pineapple`, `food/pepper`, `food/fries`, `food/frikandel_speciaal`,
+  `food/mussel_open`, `food/bowl_cereal`, `food/candy_bar_wrapper`,
+  `food/chocolate_wrapper`, `kitchenware/cake_slicer`, `kitchenware/cooking_spatula`,
+  `kitchenware/cooking_fork`, `kitchenware/whisk`, `kitchenware/pizza_cutter`. Check these by
+  eye.
 - An object standing free inside a hollow model (a fridge, a washer) is not an overlap.
 - An overlap that is small compared with the objects can be missed: check thin parts of
   large objects by eye.

@@ -59,6 +59,35 @@ source file unchanged. A file whose texture cannot be baked (no UV set, unreadab
 unsupported image) is rejected by ingestion with `TextureNotBaked`. Vertex colours are
 ignored.
 
+## Doubled triangles
+
+Some files store a surface twice: every triangle of it exists a second time with the same
+three positions and opposite winding (one layer per side, often with different materials).
+Inside/outside tests count two layers as none, so `OBJECTS_INTERPENETRATE` would never
+report such a model. The importer therefore drops, per glTF mesh and across all its
+primitives, one triangle of each such pair (positions rounded to 1e-5 m in mesh space). The
+triangle that comes first in the imported mesh order (after texture baking) stays, so the
+colours stay as they were. Triangles with the same winding are not touched, and the
+triangles are dropped before normals are computed. Three layers of one triangle are paired
+one by one (A, reversed A, A leaves one A).
+
+This is done only if what remains is **closed**: every directed edge of the remaining
+triangles occurs as often as its opposite, counted over the whole glTF mesh. Otherwise the
+mesh is imported unchanged, for two reasons:
+
+- It would stay open: cartons, buckets and tents made of doubled sheets, single sheets,
+  models without a bottom. With one layer dropped such a container would count as filled,
+  and things placed inside it would be reported as overlapping it.
+- Its first-drawn layer mixes outer and inner triangles, so the directed edges do not match
+  although there is no hole (for example five trees and `terrain/cliff_waterfall_stone`).
+
+Files with invalid indices or non-finite positions are not cleaned and give the usual import
+errors. Entries keep the source file unchanged; the clean-up happens at import and does not
+change the bounds. In the current kits 18 models have at least one cleaned mesh (among them
+`nature/log`, `structure/camp_metal_panel`, `terrain/cliff_corner_large_stone`); the four
+burgers and `food/sub` are cleaned only in part, because some of their meshes stay open.
+190 more models have doubled triangles and are imported unchanged.
+
 ## Kenney kits
 
 Every model of a Kenney kit becomes one catalog entry (`catalog/core/kenney/<pack>/`).
