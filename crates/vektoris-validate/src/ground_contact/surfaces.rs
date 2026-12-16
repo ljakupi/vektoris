@@ -7,9 +7,6 @@ use vektoris_core::glam::Vec3;
 use super::{TIE_EPSILON_M, TOLERANCE_M};
 use crate::world::ObjectGeometry;
 
-/// At most this many rim points are checked per object, so cost stays bounded on large meshes.
-const MAX_RIM_POINTS: usize = 256;
-
 /// Which side of an object's surface a crossing lies on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Facing {
@@ -88,47 +85,119 @@ fn triangle_crossing(t: &[Vec3; 3], x: f64, z: f64) -> Option<Crossing> {
     })
 }
 
-/// Points on the surface of `o` within 0.02 m of its top (`top`) or bottom, moved 1 mm
-/// towards the object's centre so they lie on the inside of rims. At most
-/// [`MAX_RIM_POINTS`] points, evenly strided, in mesh order.
-pub(super) fn rim_points(o: &ObjectGeometry, top: bool) -> Vec<Vec3> {
-    let Some(b) = o.bounds else {
-        return Vec::new();
-    };
-    let near = |v: &Vec3| {
-        if top {
-            v.y >= b.max.y - TOLERANCE_M
-        } else {
-            v.y <= b.min.y + TOLERANCE_M
-        }
-    };
-    let centre = (b.min + b.max) / 2.0;
-    let mut points = Vec::new();
-    for t in o.parts.iter().flat_map(|p| p.triangles()) {
-        if t.iter().all(near) {
-            points.push((t[0] + t[1] + t[2]) / 3.0);
-        }
-        for v in t.into_iter().filter(near) {
-            let inward = Vec3::new(centre.x - v.x, 0.0, centre.z - v.z).normalize_or_zero();
-            points.push(v + inward * 1e-3);
-        }
-    }
-    let stride = points.len().div_ceil(MAX_RIM_POINTS).max(1);
-    points.into_iter().step_by(stride).collect()
-}
+/// Overlaps in plan view smaller than this (m²) are not contact.
+const MIN_OVERLAP_AREA_M2: f32 = 1e-7;
 
-/// Whether a surface of `o` that faces `facing` lies within the tolerance (vertically) of
-/// one of `points`.
-pub(super) fn meets(points: &[Vec3], o: &ObjectGeometry, facing: Facing) -> bool {
-    let Some(b) = o.bounds else {
+/// Whether the top of `lower` touches the underside of `upper`: an up-facing triangle of
+/// `lower` and a down-facing triangle of `upper` overlap in plan view (area above
+/// [`MIN_OVERLAP_AREA_M2`]), and their heights differ by at most the tolerance at a corner of
+/// the overlap, which lies within the top 0.02 m of `lower` or the bottom 0.02 m of `upper`.
+/// This compares areas, so narrow rods and crossing beams count, which a test of vertices
+/// would miss. Cost is bounded by the triangles near the contact height of overlapping pairs.
+pub(super) fn touches(lower: &ObjectGeometry, upper: &ObjectGeometry) -> bool {
+    let (Some(lb), Some(ub)) = (lower.bounds, upper.bounds) else {
         return false;
     };
     let reach = TOLERANCE_M + TIE_EPSILON_M;
-    points.iter().any(|p| {
-        p.y >= b.min.y - reach
-            && p.y <= b.max.y + reach
-            && crossings(o, p.x, p.z, &(p.y - reach..=p.y + reach))
-                .iter()
-                .any(|c| c.facing == facing && (c.y - p.y).abs() <= reach)
+    if lb.max.x < ub.min.x
+        || ub.max.x < lb.min.x
+        || lb.max.z < ub.min.z
+        || ub.max.z < lb.min.z
+        || lb.max.y < ub.min.y - reach
+        || ub.max.y < lb.min.y - reach
+    {
+        return false;
+    }
+    let top = [lb.max.y - TOLERANCE_M, lb.max.y];
+    let bottom = [ub.min.y, ub.min.y + TOLERANCE_M];
+    [top, bottom].into_iter().any(|band| {
+        let ups = band_triangles(lower, Facing::Up, band, reach);
+        let downs = band_triangles(upper, Facing::Down, band, reach);
+        ups.iter()
+            .any(|a| downs.iter().any(|b| triangles_touch(a, b, band, reach)))
     })
+}
+
+/// Triangles of `o` that face `facing` and reach into `band` (heights `[low, high]`, widened
+/// by `reach`). Edge-on triangles are dropped.
+fn band_triangles(
+    o: &ObjectGeometry,
+    facing: Facing,
+    band: [f32; 2],
+    reach: f32,
+) -> Vec<[Vec3; 3]> {
+    o.parts
+        .iter()
+        .flat_map(|p| p.triangles())
+        .filter(|t| {
+            let ny = (t[1] - t[0]).cross(t[2] - t[0]).y;
+            let faces = match facing {
+                Facing::Up => ny > 1e-12,
+                Facing::Down => ny < -1e-12,
+            };
+            faces
+                && t.iter().any(|v| v.y >= band[0] - reach)
+                && t.iter().any(|v| v.y <= band[1] + reach)
+        })
+        .collect()
+}
+
+/// Height of the plane of `t` at `(x, z)`; `t` must not be edge-on.
+fn plane_height(t: &[Vec3; 3], x: f32, z: f32) -> f32 {
+    let n = (t[1] - t[0]).cross(t[2] - t[0]);
+    t[0].y - (n.x * (x - t[0].x) + n.z * (z - t[0].z)) / n.y
+}
+
+/// Whether triangles `a` and `b` overlap in plan view and are within `reach` in height at a
+/// corner of the overlap that lies in `band` on at least one of them.
+fn triangles_touch(a: &[Vec3; 3], b: &[Vec3; 3], band: [f32; 2], reach: f32) -> bool {
+    let overlap = plan_overlap(a, b);
+    if polygon_area(&overlap) <= MIN_OVERLAP_AREA_M2 {
+        return false;
+    }
+    let in_band = |y: f32| y >= band[0] - TIE_EPSILON_M && y <= band[1] + TIE_EPSILON_M;
+    overlap.iter().any(|v| {
+        let (ya, yb) = (plane_height(a, v[0], v[1]), plane_height(b, v[0], v[1]));
+        (ya - yb).abs() <= reach && (in_band(ya) || in_band(yb))
+    })
+}
+
+/// The polygon `a` ∩ `b` in the x-z plane (Sutherland-Hodgman clip of `a` by `b`).
+fn plan_overlap(a: &[Vec3; 3], b: &[Vec3; 3]) -> Vec<[f32; 2]> {
+    let mut poly: Vec<[f32; 2]> = a.iter().map(|v| [v.x, v.z]).collect();
+    let orientation =
+        ((b[1].x - b[0].x) * (b[2].z - b[0].z) - (b[1].z - b[0].z) * (b[2].x - b[0].x)).signum();
+    for i in 0..3 {
+        let (p, q) = (b[i], b[(i + 1) % 3]);
+        let side =
+            |v: [f32; 2]| orientation * ((q.x - p.x) * (v[1] - p.z) - (q.z - p.z) * (v[0] - p.x));
+        let mut clipped = Vec::with_capacity(poly.len() + 1);
+        for j in 0..poly.len() {
+            let (u, v) = (poly[j], poly[(j + 1) % poly.len()]);
+            let (du, dv) = (side(u), side(v));
+            if du >= 0.0 {
+                clipped.push(u);
+            }
+            if (du > 0.0 && dv < 0.0) || (du < 0.0 && dv > 0.0) {
+                let f = du / (du - dv);
+                clipped.push([u[0] + (v[0] - u[0]) * f, u[1] + (v[1] - u[1]) * f]);
+            }
+        }
+        poly = clipped;
+        if poly.len() < 3 {
+            return Vec::new();
+        }
+    }
+    poly
+}
+
+/// Area of a simple polygon given by its corners, 0 for fewer than three.
+fn polygon_area(poly: &[[f32; 2]]) -> f32 {
+    let doubled: f32 = (0..poly.len())
+        .map(|j| {
+            let (u, v) = (poly[j], poly[(j + 1) % poly.len()]);
+            u[0] * v[1] - u[1] * v[0]
+        })
+        .sum();
+    doubled.abs() / 2.0
 }

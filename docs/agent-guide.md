@@ -866,7 +866,9 @@ object's footprint, or the ground `y = 0`: rays go straight down from 9 points o
 footprint (3 × 3 at 10 %, 50 % and 90 % of its extent), starting 0.25 m above the object's
 bottom (half its height for lower objects), so a table top above a chair standing under
 it is not its support. The gap and the depth are measured from the object's bottom to
-that height, with a tolerance of 0.02 m. A floor or ground object at the same height as
+that height, with a tolerance of 0.02 m. A surface that the object is sunk into counts up
+to 0.25 m above its bottom, also for thin objects (a plate sunk 0.04 m into a table top is
+measured against the top, not against what is below the table). A floor or ground object at the same height as
 `y = 0` is named as the support. A surface above the object's bottom that the object only
 straddles (a storage box under a table top) is not its support, and neither are things the
 object carries (a ball in a bathtub, books in an open carton, a person on a stair step).
@@ -886,8 +888,9 @@ Known limits of ground contact:
 - A floating object with something low under it may be missed. Check by eye.
 - An object that hangs from something that itself counts as floating (a lamp under a
   wall-mounted cabinet) is still reported as floating.
-- A thin object sunk into a single-sheet top (`furniture/table_glass`) may get no ground
-  advice or misleading advice; `OBJECTS_INTERPENETRATE` reports it.
+- A thin object sunk into a single-sheet top (`furniture/table_glass`, `furniture/table_cloth`)
+  may get no ground advice or misleading advice, and `OBJECTS_INTERPENETRATE` does not report
+  it either. Put the object's bottom at the top of the table, `y = 0.686`, and check by eye.
 - A hollow or open object that overlaps something standing at the same height is reported
   by `OBJECTS_INTERPENETRATE`, except for the models listed in its limits below.
 - A closed container with a single-sheet bottom (for example `furniture/cardboard_box_closed`)

@@ -108,26 +108,58 @@ fn check_object(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> Option<
     Some(diagnostic)
 }
 
+/// Heights of the lowest and highest surface of the checked object on one vertical line.
+#[derive(Debug, Clone, Copy)]
+struct OwnSpan {
+    underside: f32,
+    top: f32,
+}
+
+impl OwnSpan {
+    /// The span of `object` at `(x, z)`; `None` if the line misses it.
+    fn at(object: &ObjectGeometry, x: f32, z: f32) -> Option<Self> {
+        let all = f32::NEG_INFINITY..=f32::INFINITY;
+        let own = crossings(object, x, z, &all);
+        Some(Self {
+            underside: own.first()?.y,
+            top: own.last()?.y,
+        })
+    }
+}
+
+/// Cheap test from the bounds of `o` alone: whether `o` can have a surface that the checked
+/// object is sunk into at `(x, z)`. Anything but a room or ground must reach below the
+/// object's bottom, and every candidate must lie over the sample and reach above `probe_y`.
+fn may_be_sunk_into(o: &ObjectGeometry, (x, z): (f32, f32), probe_y: f32, y_min: f32) -> bool {
+    let Some(b) = o.bounds else {
+        return false;
+    };
+    let reaches_below =
+        matches!(o.kind, ObjectKind::Room | ObjectKind::Ground) || b.min.y < y_min - TOLERANCE_M;
+    reaches_below
+        && b.max.y >= probe_y
+        && (b.min.x..=b.max.x).contains(&x)
+        && (b.min.z..=b.max.z).contains(&z)
+}
+
 /// The height of the surface of `o` that `object` is sunk into at the footprint sample
 /// `(x, z)`, if any. Such a surface lies above the support ray's start `probe_y` and at most
 /// [`PROBE_HEIGHT_M`] above the object's bottom `y_min`, and the object's underside is below
 /// it. Unless it is a room floor or ground, `o` must also reach below the object and have
 /// material under the surface that overlaps the object.
 fn sunk_surface(
-    object: &ObjectGeometry,
+    own: OwnSpan,
     o: &ObjectGeometry,
     (x, z): (f32, f32),
     probe_y: f32,
     y_min: f32,
 ) -> Option<f32> {
-    let other_bounds = o.bounds?;
-    if other_bounds.max.y < probe_y {
+    if !may_be_sunk_into(o, (x, z), probe_y, y_min) {
         return None;
     }
+    let other_bounds = o.bounds?;
+    let OwnSpan { underside, top } = own;
     let all = f32::NEG_INFINITY..=f32::INFINITY;
-    let own = crossings(object, x, z, &all);
-    let underside = own.first()?.y;
-    let top = own.last()?.y;
     let line = crossings(o, x, z, &all);
     let mut best = None;
     for (i, c) in line.iter().enumerate() {
@@ -245,11 +277,19 @@ fn find(
             }
             break;
         }
+        let mut span: Option<Option<OwnSpan>> = None;
         for o in world.objects() {
-            if o.id == id || excluded.contains(&o.id) {
+            if o.id == id
+                || excluded.contains(&o.id)
+                || !may_be_sunk_into(o, (x, z), probe_y, y_min)
+            {
                 continue;
             }
-            if let Some(h) = sunk_surface(object, o, (x, z), probe_y, y_min)
+            // The object's own span is computed once per sample, and only when needed.
+            let Some(span) = *span.get_or_insert_with(|| OwnSpan::at(object, x, z)) else {
+                break;
+            };
+            if let Some(h) = sunk_surface(span, o, (x, z), probe_y, y_min)
                 && best.as_ref().is_none_or(|s| s.loses_to(&o.id, h))
             {
                 best = Some(Support {

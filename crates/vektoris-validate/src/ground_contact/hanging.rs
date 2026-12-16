@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use super::surfaces::{Facing, meets, rim_points};
+use super::surfaces::touches;
 use super::{SUNK, TOLERANCE_M, find};
 use crate::context::{ObjectKind, ValidationContext};
 use crate::world::ObjectGeometry;
@@ -16,34 +16,46 @@ pub(super) fn hangs(ctx: &ValidationContext<'_>, object: &ObjectGeometry) -> boo
 
 /// Objects whose underside touches the top of `object` (within the tolerance).
 fn hangers<'a>(ctx: &'a ValidationContext<'_>, object: &ObjectGeometry) -> Vec<&'a ObjectGeometry> {
-    let points = rim_points(object, true);
     ctx.world()
         .objects()
         .iter()
-        .filter(|h| {
-            h.id != object.id && h.kind != ObjectKind::Ground && meets(&points, h, Facing::Down)
-        })
+        .filter(|h| h.id != object.id && h.kind != ObjectKind::Ground && touches(object, h))
         .collect()
 }
 
-/// Objects that `object` rests on: its underside touches their top, seen from either
-/// side (the rim of its bottom over their top, or the rim of their top under its bottom).
+/// Objects that `object` rests on: their top touches its underside.
 fn holders<'a>(ctx: &'a ValidationContext<'_>, object: &ObjectGeometry) -> Vec<&'a ObjectGeometry> {
-    let own_rim = rim_points(object, false);
     ctx.world()
         .objects()
         .iter()
-        .filter(|x| {
-            x.id != object.id
-                && (meets(&own_rim, x, Facing::Up)
-                    || meets(&rim_points(x, true), object, Facing::Down))
-        })
+        .filter(|x| x.id != object.id && touches(x, object))
         .collect()
+}
+
+/// What an object that is sunk into its support (ignoring `banned`) leans on.
+enum SunkInto<'a> {
+    /// The object is not sunk.
+    No,
+    /// Sunk into the implicit ground: held up.
+    Ground,
+    /// Sunk into this object, which must be held up in turn.
+    Object(&'a ObjectGeometry),
+}
+
+/// The support that the `GROUND_SUNK` diagnostic of `o` names, if `o` is sunk.
+fn sunk_into<'a>(ctx: &'a ValidationContext<'_>, o: &ObjectGeometry, banned: &str) -> SunkInto<'a> {
+    match find(ctx, o, &[banned.to_owned()]) {
+        Some(d) if d.code == SUNK => match d.objects.get(1).and_then(|id| ctx.world().object(id)) {
+            Some(support) => SunkInto::Object(support),
+            None => SunkInto::Ground,
+        },
+        _ => SunkInto::No,
+    }
 }
 
 /// Whether any of `start` is held up when the object `banned` is ignored: it is a root
-/// itself, or it rests on, or hangs from, something held up. The walk keeps a visited set,
-/// so it ends on cycles and visits each object once.
+/// itself, or it rests on, hangs from, or is sunk into something held up. The walk keeps a
+/// visited set, so it ends on cycles and visits each object once.
 fn is_held(ctx: &ValidationContext<'_>, start: Vec<&ObjectGeometry>, banned: &str) -> bool {
     let mut visited: BTreeSet<&str> = BTreeSet::from([banned]);
     let mut stack: Vec<&ObjectGeometry> = Vec::new();
@@ -53,10 +65,18 @@ fn is_held(ctx: &ValidationContext<'_>, start: Vec<&ObjectGeometry>, banned: &st
         }
     }
     while let Some(o) = stack.pop() {
-        if is_root(ctx, o, banned) {
+        if is_root(o) {
             return true;
         }
-        let next = holders(ctx, o).into_iter().chain(hangers(ctx, o));
+        let support = match sunk_into(ctx, o, banned) {
+            SunkInto::Ground => return true,
+            SunkInto::Object(support) => Some(support),
+            SunkInto::No => None,
+        };
+        let next = holders(ctx, o)
+            .into_iter()
+            .chain(hangers(ctx, o))
+            .chain(support);
         for n in next {
             if visited.insert(n.id.as_str()) {
                 stack.push(n);
@@ -66,10 +86,8 @@ fn is_held(ctx: &ValidationContext<'_>, start: Vec<&ObjectGeometry>, banned: &st
     false
 }
 
-/// Whether `o` is held up by itself: a room, the ground, an object at ground level, or one
-/// that is sunk into its support (ignoring `banned`).
-fn is_root(ctx: &ValidationContext<'_>, o: &ObjectGeometry, banned: &str) -> bool {
+/// Whether `o` is held up by itself: a room, the ground, or an object at ground level.
+fn is_root(o: &ObjectGeometry) -> bool {
     matches!(o.kind, ObjectKind::Room | ObjectKind::Ground)
         || o.bounds.is_some_and(|b| b.min.y <= TOLERANCE_M)
-        || matches!(find(ctx, o, &[banned.to_owned()]), Some(d) if d.code == SUNK)
 }
