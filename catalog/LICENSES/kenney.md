@@ -16,4 +16,4 @@ file is bundled unchanged under `catalog/core/kenney/<staging folder>/`.
 | Car Kit 3.1 | `kenney_car_kit` | https://kenney.nl/assets/car-kit | 50 |
 | Survival Kit 2.0 | `kenney_survival_kit` | https://kenney.nl/assets/survival-kit | 80 |
 | Building Kit 1.0 | `kenney_building_kit` | https://kenney.nl/assets/building-kit | 79 |
-| Nature Kit 2.1 | `kenney_nature_kit` | https://kenney.nl/assets/nature-kit | 329 (184 so far: trees, crops, plants, fences, bridges, paths, props; the 145 terrain models follow) |
+| Nature Kit 2.1 | `kenney_nature_kit` | https://kenney.nl/assets/nature-kit | 329 (trees, crops, plants, fences, bridges, paths, props, cliffs, ground tiles, rocks and stones) |
